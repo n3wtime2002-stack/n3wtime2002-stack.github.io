@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOVA Roasters — Спешелти кофе с характером</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #120b08;
+      --roast: #1c120d;
+      --crema: #e8b878;
+      --caramel: #c97a3a;
+      --foam: #f7efe4;
+      --muted: #b8a392;
+      --line: rgba(232, 184, 120, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Manrope, sans-serif;
+      background: var(--espresso);
+      color: var(--foam);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    /* LIQUID SHIMMERING ESPRESSO & CARAMEL AURORA BACKGROUND */
+    .liquid-bg {
+      position: fixed; inset: -25%; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(45% 40% at 22% 24%, rgba(201, 122, 58, 0.34), transparent 65%),
+        radial-gradient(42% 45% at 78% 18%, rgba(232, 184, 120, 0.24), transparent 62%),
+        radial-gradient(50% 45% at 62% 78%, rgba(138, 67, 29, 0.35), transparent 68%),
+        radial-gradient(40% 35% at 15% 82%, rgba(214, 144, 72, 0.22), transparent 60%);
+      filter: blur(42px);
+      animation: liquidFlow 16s ease-in-out infinite alternate;
+    }
+    @keyframes liquidFlow {
+      0% { transform: translate(0%, 0%) scale(1) rotate(0deg); }
+      50% { transform: translate(4%, -3%) scale(1.07) rotate(3deg); }
+      100% { transform: translate(-3%, 4%) scale(1.03) rotate(-3deg); }
+    }
+    #steamCanvas {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55;
+    }
+
+    .wrap { width: min(1180px, 92vw); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(18, 11, 8, 0.76);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head { display: flex; justify-content: space-between; align-items: center; min-height: 66px; gap: 14px; }
+    .logo { font-family: Unbounded, sans-serif; font-weight: 700; letter-spacing: 0.08em; font-size: 0.94rem; }
+    .logo span { color: var(--crema); }
+    .cart-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px;
+      border: 1px solid rgba(232, 184, 120, 0.45);
+      background: linear-gradient(135deg, var(--crema), var(--caramel));
+      color: #160c07; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 8px 28px rgba(201, 122, 58, 0.35);
+      transition: transform 0.16s;
+    }
+    .cart-pill:active { transform: scale(0.97); }
+
+    /* HERO */
+    .hero {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 38px; align-items: center;
+      padding: 54px 0 46px;
+    }
+    .batch-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(255,255,255,0.04);
+      font-size: 0.7rem; letter-spacing: 0.09em; color: var(--crema); margin-bottom: 18px;
+    }
+    .batch-dot { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
+    h1 {
+      font-family: Unbounded, sans-serif;
+      font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+      line-height: 1.09; letter-spacing: -0.03em; margin: 0 0 18px;
+    }
+    h1 em { font-style: normal; background: linear-gradient(90deg, #f6d5a3, #d9833d); -webkit-background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); font-size: 1rem; margin: 0 0 26px; max-width: 520px; }
+
+    .hero-mosaic {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px;
+    }
+    .mosaic-card {
+      position: relative; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .mosaic-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mosaic-main { aspect-ratio: 4/5; }
+    .mosaic-stack { display: grid; gap: 12px; }
+    .mosaic-small { aspect-ratio: 16/11; }
+    .mosaic-badge {
+      position: absolute; left: 12px; bottom: 12px;
+      padding: 6px 10px; border-radius: 8px; font-size: 0.68rem;
+      background: rgba(18, 11, 8, 0.8); backdrop-filter: blur(8px); color: var(--crema);
+      border: 1px solid var(--line);
+    }
+
+    /* TASTE MATCHER */
+    .matcher {
+      background: rgba(28, 18, 13, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 34px;
+      display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+    }
+    .matcher h2 { font-family: Unbounded, sans-serif; font-size: 1.05rem; margin: 0 0 4px; }
+    .matcher p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .mood-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mood-btn {
+      padding: 9px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(255,255,255,0.03); color: var(--foam);
+      font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.18s;
+    }
+    .mood-btn.is-active, .mood-btn:hover { background: var(--crema); color: #160c07; border-color: var(--crema); }
+
+    /* FILTERS & CATALOG */
+    .filters { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-tabs button {
+      padding: 9px 16px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(28,18,13,0.7); color: var(--muted);
+      font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.18s;
+    }
+    .cat-tabs button.active { background: var(--foam); color: var(--espresso); border-color: var(--foam); }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-bottom: 72px;
+    }
+    .item {
+      background: rgba(28, 18, 13, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(232, 184, 120, 0.52);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+    .item.is-match {
+      border-color: var(--crema);
+      box-shadow: 0 0 0 1px var(--crema), 0 20px 50px rgba(201, 122, 58, 0.26);
+    }
+    .item-pic { position: relative; aspect-ratio: 16/10; overflow: hidden; background: #140c08; }
+    .item-pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .item:hover .item-pic img { transform: scale(1.06); }
+    .item-tag {
+      position: absolute; top: 10px; left: 10px;
+      padding: 4px 9px; border-radius: 7px; font-size: 0.67rem; letter-spacing: 0.06em;
+      background: rgba(18, 11, 8, 0.82); backdrop-filter: blur(6px); color: var(--crema);
+      border: 1px solid var(--line);
+    }
+    .item-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .notes { font-size: 0.7rem; color: var(--crema); margin-bottom: 6px; letter-spacing: 0.05em; }
+    .item h3 { margin: 0 0 6px; font-family: Unbounded, sans-serif; font-size: 0.98rem; line-height: 1.25; }
+    .item p { margin: 0 0 14px; color: var(--muted); font-size: 0.85rem; flex: 1; }
+
+    /* Flavor Bars */
+    .bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .bar-col span { display: block; font-size: 0.64rem; color: var(--muted); margin-bottom: 4px; }
+    .bar-track { height: 4px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--caramel), var(--crema)); }
+
+    .grind-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 14px; }
+    .grind-btn {
+      padding: 4px 8px; border-radius: 6px;
+      border: 1px solid var(--line); background: transparent; color: var(--muted);
+      font-size: 0.72rem; cursor: pointer;
+    }
+    .grind-btn.active { background: rgba(232,184,120,0.18); border-color: var(--crema); color: var(--foam); }
+
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .price { font-family: Unbounded, sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--foam); }
+    .add {
+      padding: 9px 15px; border-radius: 10px; border: 1px solid var(--crema);
+      background: rgba(232,184,120,0.12); color: var(--crema);
+      font: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.16s;
+    }
+    .add:hover { background: var(--crema); color: #160c07; }
+
+    /* DRAWER */
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 94vw);
+      background: #170f0b; border-left: 1px solid var(--line); padding: 24px;
+      transform: translateX(102%); transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 50; display: flex; flex-direction: column; box-shadow: -24px 0 70px rgba(0,0,0,0.65);
+    }
+    .drawer.open { transform: translateX(0); }
+    .free-ship {
+      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(232,184,120,0.08); border: 1px solid var(--line); font-size: 0.78rem; color: var(--crema);
+    }
+    .free-track { height: 5px; background: rgba(255,255,255,0.1); border-radius: 99px; margin-top: 7px; overflow: hidden; }
+    .free-fill { height: 100%; width: 0%; background: var(--crema); transition: width 0.25s; }
+    .drawer-list { flex: 1; overflow-y: auto; margin: 16px 0; display: grid; gap: 12px; align-content: start; }
+    .c-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
+    .qty { display: inline-flex; align-items: center; gap: 6px; }
+    .qty button { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); color: var(--foam); cursor: pointer; }
+
+    @media (max-width: 900px) { .hero, .grid { grid-template-columns: 1fr; } .hero-mosaic { grid-template-columns: 1fr; } .mosaic-main { aspect-ratio: 16/10; } }
+  </style>
+</head>
+<body>
+  <div class="liquid-bg" aria-hidden="true"></div>
+  <canvas id="steamCanvas" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="wrap head">
+      <div class="logo">KOVA<span>.</span>ROASTERS</div>
+      <button class="cart-pill" id="openCart" type="button">Корзина · <span id="cartCount">0</span> · <span id="cartSum">0 ₽</span></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="batch-pill mono"><span class="batch-dot"></span>СВЕЖАЯ ОБЖАРКА СЕГОДНЯ · ПАРТИЯ #412</div>
+        <h1>Тёплый спешелти с <em>живым</em> вкусом.</h1>
+        <p>Отбираем микролоты из Эфиопии, Колумбии, Кении и Бразилии. Обжариваем под заказ, смалываем точно под ваш способ заваривания и отправляем день в день.</p>
+        <a href="#catalogWrap" class="cart-pill" style="text-decoration:none">Выбрать зерно (12 позиций) ↓</a>
+      </div>
+      <div class="hero-mosaic">
+        <div class="mosaic-card mosaic-main">
+          <img src="../../assets/kova-pour.jpg" alt="Эспрессо крема KOVA" />
+          <span class="mosaic-badge mono">ЭСПРЕССО · КРЕМА</span>
+        </div>
+        <div class="mosaic-stack">
+          <div class="mosaic-card mosaic-small">
+            <img src="../../assets/kova-beans.jpg" alt="Свежеобжаренные зёрна KOVA" />
+            <span class="mosaic-badge mono">МИКРОЛОТЫ 86+ SCA</span>
+          </div>
+          <div class="mosaic-card mosaic-small">
+            <img src="../../assets/case-kova.jpg" alt="Керамика и воронка V60" />
+            <span class="mosaic-badge mono">КЕРАМИКА И V60</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TASTE MATCHER -->
+    <section class="matcher">
+      <div>
+        <h2>Подобрать кофе за 5 секунд</h2>
+        <p>Выберите, какой вкус любите — подсветим лучшие лоты в витрине.</p>
+      </div>
+      <div class="mood-btns" id="moodBtns">
+        <button type="button" class="mood-btn" data-mood="berry">Ягодный и сочный</button>
+        <button type="button" class="mood-btn" data-mood="choco">Шоколад и орех</button>
+        <button type="button" class="mood-btn" data-mood="milk">Идеально под молоко</button>
+        <button type="button" class="mood-btn" data-mood="gift">В подарок</button>
+      </div>
+    </section>
+
+    <div class="filters" id="catalogWrap">
+      <div class="cat-tabs" id="filters">
+        <button type="button" class="active" data-cat="all">Все (12)</button>
+        <button type="button" data-cat="filter">Фильтр</button>
+        <button type="button" data-cat="espresso">Эспрессо</button>
+        <button type="button" data-cat="sets">Дрипы и наборы</button>
+        <button type="button" data-cat="gear">Аксессуары</button>
+      </div>
+      <span class="mono" style="font-size:0.75rem;color:var(--crema)">БЕСПЛАТНАЯ ДОСТАВКА ОТ 2 500 ₽</span>
+    </div>
+
+    <div class="grid" id="catalog"></div>
+  </main>
+
+  <aside class="drawer" id="drawer">
+    <div class="row">
+      <strong style="font-family:Unbounded,sans-serif">Ваш заказ</strong>
+      <button type="button" id="closeCart" style="border:none;background:none;color:var(--foam);font-size:1.25rem;cursor:pointer">✕</button>
+    </div>
+    <div class="free-ship">
+      <div id="freeShipText">До бесплатной доставки: 2 500 ₽</div>
+      <div class="free-track"><div class="free-fill" id="freeFill"></div></div>
+    </div>
+    <div class="drawer-list" id="cartList"></div>
+    <div>
+      <div class="row" style="margin-bottom:12px">
+        <span style="color:var(--muted)">Итого</span>
+        <strong class="price" id="drawerTotal">0 ₽</strong>
+      </div>
+      <button type="button" id="checkoutBtn" class="cart-pill" style="width:100%;justify-content:center">Оформить заказ в Telegram →</button>
+      <p id="orderDone" style="display:none;color:#86efac;font-size:.84rem;margin:10px 0 0"></p>
+    </div>
+  </aside>
+
+  <script>
+    const ITEMS = [
+      { id:"eth", cat:"filter", mood:["berry"], img:"../../assets/kova-pour.jpg", tag:"87.5 SCA", notes:"БЕРГАМОТ · ПЕРСИК · ЖАСМИН", name:"Эфиопия Гуджи, 250г", desc:"Мытая обработка, шёлковая текстура и цветочная сладость.", price:890, a:85, b:55, s:82, coffee:true },
+      { id:"col", cat:"filter", mood:["berry"], img:"../../assets/kova-beans.jpg", tag:"ХИТ", notes:"ЧЁРНАЯ СМОРОДИНА · КАКАО", name:"Колумбия Уила, 250г", desc:"Сочный ягодный фильтр на каждый день с плотным телом.", price:940, a:78, b:72, s:86, coffee:true },
+      { id:"ken", cat:"filter", mood:["berry"], img:"../../assets/kova-pour.jpg", tag:"МИКРОЛОТ", notes:"ГРЕЙПФРУТ · КЛЮКВА · КАРАМЕЛЬ", name:"Кения Ньери AA, 250г", desc:"Искристый яркий микролот для воронки V60 и аэропресса.", price:1090, a:94, b:62, s:78, coffee:true },
+      { id:"cos", cat:"filter", mood:["choco","berry"], img:"../../assets/kova-beans.jpg", tag:"ХАНИ", notes:"СПЕЛАЯ СЛИВА · МЁД · МИНДАЛЬ", name:"Коста-Рика Тарразу, 250г", desc:"Медовая обработка, мягкая кислотность и долгое сладкое послевкусие.", price:990, a:65, b:75, s:92, coffee:true },
+      { id:"bra", cat:"espresso", mood:["choco","milk"], img:"../../assets/kova-beans.jpg", tag:"КЛАССИКА", notes:"ФУНДУК · МОЛОЧНЫЙ ШОКОЛАД", name:"Бразилия Можиана, 250г", desc:"Плотный сладкий эспрессо без лишней горечи. Идеален в капучино.", price:760, a:32, b:90, s:85, coffee:true },
+      { id:"gua", cat:"espresso", mood:["choco","milk"], img:"../../assets/kova-pour.jpg", tag:"БАЛАНС", notes:"ТЁМНЫЙ ШОКОЛАД · АПЕЛЬСИН", name:"Гватемала Антигуа, 250г", desc:"Бархатный эспрессо с какао-нотками и лёгкой цитрусовой искрой.", price:880, a:48, b:88, s:82, coffee:true },
+      { id:"blk", cat:"espresso", mood:["milk","choco"], img:"../../assets/kova-pour.jpg", tag:"1 КГ ВЫГОДА", notes:"КАРАМЕЛЬ · ЖАРЕНЫЙ ОРЕХ", name:"Эспрессо-бленд KOVA House, 1кг", desc:"Наш фирменный бленд для кофемашин дома и в офисе.", price:2490, a:35, b:94, s:88, coffee:true },
+      { id:"dec", cat:"espresso", mood:["choco","milk"], img:"../../assets/kova-beans.jpg", tag:"DECAF", notes:"КАКАО · ПЕЧЁНОЕ ЯБЛОКО", name:"Колумбия Декаф (Sugar Cane)", desc:"Натуральное удаление кофеина тростниковым экстрактом. Можно пить вечером.", price:960, a:44, b:78, s:84, coffee:true },
+      { id:"drp", cat:"sets", mood:["gift","berry"], img:"../../assets/kova-beans.jpg", tag:"10 ШТ", notes:"5 РАЗНЫХ СТРАН В КОРОБКЕ", name:"Дрип-бокс «Мировой тур»", desc:"Свежемолотый спешелти в дрипах — нужен только кипяток и чашка.", price:1150, a:72, b:68, s:84, coffee:false },
+      { id:"set", cat:"sets", mood:["gift"], img:"../../assets/case-kova.jpg", tag:"ПОДАРОК", notes:"2 ПАЧКИ + ДРИПЫ + ОТКРЫТКА", name:"Подарочный сет KOVA Tasting", desc:"Эфиопия + Бразилия + 4 дрипа в фирменной матовой коробке.", price:2350, a:65, b:80, s:88, coffee:false },
+      { id:"v60", cat:"gear", mood:["gift"], img:"../../assets/case-kova.jpg", tag:"КЕРАМИКА", notes:"HARIO 02 + 40 ФИЛЬТРОВ", name:"Воронка V60 + фильтры", desc:"Классический набор для идеального фильтра дома за 3 минуты.", price:2100, a:0, b:0, s:0, coffee:false },
+      { id:"cup", cat:"gear", mood:["gift"], img:"../../assets/case-kova.jpg", tag:"РУЧНАЯ РАБОТА", notes:"ОБСИДИАН · 200 МЛ", name:"Керамическая чашка KOVA", desc:"Толстостенная матовая керамика, держит аромат и температуру.", price:1650, a:0, b:0, s:0, coffee:false },
+    ];
+
+    let cat = "all";
+    let mood = null;
+    const grinds = {};
+    const cart = {};
+    const fmt = (n) => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
+
+    function renderCatalog() {
+      const el = document.getElementById("catalog");
+      el.innerHTML = "";
+      ITEMS.filter((x) => cat === "all" || x.cat === cat).forEach((x) => {
+        const curGrind = grinds[x.id] || "В зёрнах";
+        const isMatch = mood && x.mood.includes(mood);
+        const div = document.createElement("article");
+        div.className = "item" + (isMatch ? " is-match" : "");
+        const barsHtml = x.coffee ? `
+          <div class="bars mono">
+            <div class="bar-col"><span>КИСЛОТНОСТЬ</span><div class="bar-track"><div class="bar-fill" style="width:${x.a}%"></div></div></div>
+            <div class="bar-col"><span>ПЛОТНОСТЬ</span><div class="bar-track"><div class="bar-fill" style="width:${x.b}%"></div></div></div>
+            <div class="bar-col"><span>СЛАДОСТЬ</span><div class="bar-track"><div class="bar-fill" style="width:${x.s}%"></div></div></div>
+          </div>
+          <div class="grind-row">
+            ${["В зёрнах", "Фильтр", "Эспрессо", "Турка"].map((g) => `<button type="button" class="grind-btn ${g===curGrind?"active":""}" data-g="${g}">${g}</button>`).join("")}
+          </div>` : "";
+        div.innerHTML = `
+          <div class="item-pic">
+            <img src="${x.img}" alt="${x.name}" loading="lazy" />
+            <span class="item-tag mono">${isMatch ? "★ ИДЕАЛЬНЫЙ ВЫБОР" : x.tag}</span>
+          </div>
+          <div class="item-body">
+            <span class="notes mono">${x.notes}</span>
+            <h3>${x.name}</h3>
+            <p>${x.desc}</p>
+            ${barsHtml}
+            <div class="row"><span class="price">${fmt(x.price)}</span><button class="add" type="button">+ В корзину</button></div>
+          </div>`;
+        div.querySelectorAll(".grind-btn").forEach((gb) => {
+          gb.onclick = () => { grinds[x.id] = gb.dataset.g; renderCatalog(); };
+        });
+        div.querySelector(".add").onclick = () => {
+          const key = x.coffee ? `${x.id}|${grinds[x.id] || "В зёрнах"}` : x.id;
+          cart[key] = (cart[key] || 0) + 1;
+          renderCart();
+        };
+        el.appendChild(div);
+      });
+    }
+
+    function renderCart() {
+      const list = document.getElementById("cartList");
+      list.innerHTML = "";
+      let total = 0, cnt = 0;
+      Object.entries(cart).forEach(([key, q]) => {
+        if (!q) return;
+        const [id, g] = key.split("|");
+        const it = ITEMS.find((x) => x.id === id);
+        total += it.price * q; cnt += q;
+        const row = document.createElement("div");
+        row.className = "c-row";
+        row.innerHTML = `<div><strong>${it.name}</strong><div style="color:var(--muted);font-size:.78rem">${g ? g + " · " : ""}${fmt(it.price * q)}</div></div><div class="qty"><button data-d="-1">−</button><span>${q}</span><button data-d="1">+</button></div>`;
+        row.querySelectorAll("button").forEach((b) => {
+          b.onclick = () => { cart[key] = Math.max(0, cart[key] + Number(b.dataset.d)); renderCart(); };
+        });
+        list.appendChild(row);
+      });
+      if (!cnt) list.innerHTML = `<span style="color:var(--muted);font-size:.88rem">Корзина пуста — добавьте свежее зерно из каталога.</span>`;
+      document.getElementById("cartCount").textContent = cnt;
+      document.getElementById("cartSum").textContent = fmt(total);
+      document.getElementById("drawerTotal").textContent = fmt(total);
+      const rem = Math.max(0, 2500 - total);
+      document.getElementById("freeShipText").textContent = rem === 0 ? "✓ Бесплатная доставка активирована!" : `До бесплатной доставки: ${fmt(rem)}`;
+      document.getElementById("freeFill").style.width = `${Math.min(100, (total / 2500) * 100)}%`;
+    }
+
+    document.querySelectorAll("#filters button").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#filters button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); cat = b.dataset.cat; renderCatalog();
+      };
+    });
+    document.querySelectorAll("#moodBtns button").forEach((b) => {
+      b.onclick = () => {
+        const same = mood === b.dataset.mood;
+        mood = same ? null : b.dataset.mood;
+        document.querySelectorAll("#moodBtns button").forEach((x) => x.classList.toggle("is-active", x.dataset.mood === mood));
+        cat = "all";
+        document.querySelectorAll("#filters button").forEach((x) => x.classList.toggle("active", x.dataset.cat === "all"));
+        renderCatalog();
+        document.getElementById("catalogWrap").scrollIntoView({ behavior: "smooth" });
+      };
+    });
+
+    const drawer = document.getElementById("drawer");
+    document.getElementById("openCart").onclick = () => drawer.classList.add("open");
+    document.getElementById("closeCart").onclick = () => drawer.classList.remove("open");
+    document.getElementById("checkoutBtn").onclick = () => {
+      const sum = document.getElementById("drawerTotal").textContent;
+      if (sum === "0 ₽") return;
+      const done = document.getElementById("orderDone");
+      done.style.display = "block";
+      done.textContent = `✓ Заказ на ${sum} сформирован! Состав и выбранный помол отправлены в Telegram-бот обжарщика.`;
+    };
+
+    // Subtle rising golden aroma motes canvas
+    const cv = document.getElementById("steamCanvas");
+    const ctx = cv.getContext("2d");
+    let pts = [];
+    function resize() {
+      cv.width = window.innerWidth; cv.height = window.innerHeight;
+      pts = Array.from({ length: 38 }, () => ({
+        x: Math.random() * cv.width, y: Math.random() * cv.height,
+        r: 1 + Math.random() * 2.4, vy: -0.18 - Math.random() * 0.45,
+        vx: (Math.random() - 0.5) * 0.25, a: 0.15 + Math.random() * 0.4
+      }));
+    }
+    function tick() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      for (const p of pts) {
+        p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.01) * 0.15;
+        if (p.y < -10) { p.y = cv.height + 10; p.x = Math.random() * cv.width; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(232, 184, 120, ${p.a})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    window.addEventListener("resize", resize);
+    resize(); tick();
+    renderCatalog(); renderCart();
+  </script>
+</body>
+</html>

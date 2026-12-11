@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORD Barbershop — Флагманский барбершоп и онлайн-запись</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0b0a;
+      --surface: #151311;
+      --line: rgba(255, 226, 190, 0.12);
+      --text: #f6f2ec;
+      --muted: #a69c92;
+      --copper: #d9823b;
+      --lime: #c8ff3e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Manrope, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .wrap { width: min(1140px, 92vw); margin: 0 auto; }
+
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(12, 11, 10, 0.72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head { display: flex; justify-content: space-between; align-items: center; min-height: 64px; gap: 14px; }
+    .logo { font-family: Unbounded, sans-serif; font-weight: 800; letter-spacing: 0.08em; font-size: 0.94rem; }
+    .logo span { color: var(--copper); }
+    nav { display: flex; gap: 22px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem; }
+    nav a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; border: 1px solid transparent;
+      font: inherit; font-weight: 700; font-size: 0.86rem; cursor: pointer; text-decoration: none;
+    }
+    .btn-copper { background: var(--copper); color: #0e0b09; }
+    .btn-copper:hover { background: #e8944f; }
+    .btn-ghost { background: rgba(255,255,255,0.06); border-color: var(--line); color: var(--text); }
+
+    /* FULL-BLEED ATMOSPHERIC HERO */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 110px 0 64px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: -2;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: brightness(0.62) contrast(1.06);
+      transform: scale(1.03);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        radial-gradient(600px 340px at 78% 30%, rgba(217, 130, 59, 0.22), transparent 70%),
+        linear-gradient(180deg, rgba(12,11,10,0.45) 0%, rgba(12,11,10,0.2) 38%, rgba(12,11,10,0.96) 96%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: end;
+    }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 13px; border-radius: 999px;
+      background: rgba(12, 11, 10, 0.72); backdrop-filter: blur(8px);
+      border: 1px solid var(--line); font-size: 0.72rem; color: var(--copper); margin-bottom: 18px;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+    h1 {
+      font-family: Unbounded, sans-serif;
+      font-size: clamp(2rem, 4.3vw, 3.4rem);
+      line-height: 1.07; letter-spacing: -0.03em; margin: 0 0 16px;
+    }
+    .hero p { color: #d1c7bc; max-width: 520px; margin: 0 0 26px; font-size: 1rem; }
+
+    .hero-glass {
+      background: rgba(21, 19, 17, 0.76);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      display: grid; gap: 14px;
+    }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat-row strong { display: block; font-family: Unbounded, sans-serif; font-size: 1.35rem; color: var(--copper); }
+    .stat-row span { font-size: 0.75rem; color: var(--muted); }
+
+    /* MASTERS PORTRAIT SECTION */
+    .sec { padding: 78px 0; border-top: 1px solid var(--line); }
+    .eyebrow { display: block; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--copper); margin-bottom: 8px; }
+    h2 { font-family: Unbounded, sans-serif; font-size: clamp(1.5rem, 3vw, 2.25rem); margin: 0 0 12px; letter-spacing: -0.025em; }
+    .sec-sub { color: var(--muted); margin: 0 0 34px; max-width: 540px; }
+
+    .masters-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+    }
+    .master-card {
+      display: grid; grid-template-columns: 0.92fr 1.08fr;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .master-card:hover { transform: translateY(-4px); border-color: rgba(217, 130, 59, 0.55); }
+    .master-photo { position: relative; min-height: 320px; overflow: hidden; background: #0d0c0b; }
+    .master-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.5s ease; }
+    .master-card:hover .master-photo img { transform: scale(1.05); }
+    .rating-badge {
+      position: absolute; top: 12px; left: 12px;
+      padding: 5px 10px; border-radius: 8px; font-size: 0.72rem;
+      background: rgba(12,11,10,0.82); backdrop-filter: blur(8px); color: var(--lime);
+      border: 1px solid var(--line);
+    }
+    .master-info { padding: 24px; display: flex; flex-direction: column; }
+    .master-role { font-size: 0.7rem; color: var(--copper); letter-spacing: 0.08em; margin-bottom: 6px; }
+    .master-info h3 { font-family: Unbounded, sans-serif; font-size: 1.3rem; margin: 0 0 10px; }
+    .master-info p { margin: 0 0 16px; color: var(--muted); font-size: 0.88rem; flex: 1; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tags span {
+      padding: 4px 9px; border-radius: 6px; font-size: 0.72rem;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line); color: #dfd6cc;
+    }
+
+    /* BOOKING CONSOLE */
+    .panel { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 22px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .label { display: block; font-size: 0.7rem; color: var(--copper); letter-spacing: 0.09em; margin: 18px 0 10px; }
+    .label:first-child { margin-top: 0; }
+    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .master-opt {
+      display: flex; align-items: center; gap: 12px; padding: 10px;
+      border-radius: 12px; border: 1px solid var(--line); background: #0f0d0c;
+      color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: all 0.16s;
+    }
+    .master-opt img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: center top; }
+    .master-opt.active { border-color: var(--copper); background: rgba(217, 130, 59, 0.13); }
+    .master-opt small { display: block; color: var(--muted); font-size: 0.75rem; }
+
+    .opt {
+      padding: 12px; border-radius: 11px; border: 1px solid var(--line);
+      background: #0f0d0c; color: var(--text); font: inherit; font-size: 0.86rem; text-align: left; cursor: pointer;
+    }
+    .opt small { display: block; color: var(--muted); font-size: 0.76rem; }
+    .opt.active { border-color: var(--copper); background: rgba(217, 130, 59, 0.14); }
+
+    .dates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .dates .opt, .slots .opt { text-align: center; padding: 10px 6px; }
+
+    .ticket { display: flex; flex-direction: column; justify-content: space-between; }
+    .ticket-master {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line); margin: 14px 0;
+    }
+    .ticket-master img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; object-position: center top; }
+    .line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 0.88rem; }
+    .ok {
+      display: none; margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: rgba(200, 255, 62, 0.1); border: 1px solid rgba(200, 255, 62, 0.4);
+      font-size: 0.84rem; color: #ecfccb;
+    }
+
+    @media (max-width: 860px) {
+      nav { display: none; }
+      .hero-grid, .masters-grid, .master-card, .panel, .opts { grid-template-columns: 1fr; }
+      .dates { grid-template-columns: repeat(3, 1fr); }
+      .slots { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <div class="logo">NORD<span>/</span>BARBER</div>
+      <nav>
+        <a href="#mastersSec">Мастера</a>
+        <a href="#bookingSec">Онлайн-запись</a>
+      </nav>
+      <a href="#bookingSec" class="btn btn-copper">Записаться</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="../../assets/nord-interior.jpg" alt="Интерьер барбершопа NORD" />
+    </div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="live-pill mono"><span class="live-dot"></span>ЦЕНТР · ЕЖЕДНЕВНО 10:00–22:00 · ЕСТЬ ОКНА СЕГОДНЯ</div>
+        <h1>Мужская форма<br/>и характер.</h1>
+        <p>Точные стрижки, чистый фейд и моделирование бороды в атмосфере тёмного ореха, тёплого света и хорошего эспрессо. Запись в 4 клика с напоминанием в Telegram.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="#bookingSec" class="btn btn-copper">Выбрать мастера и время →</a>
+          <a href="#mastersSec" class="btn btn-ghost">Познакомиться с командой</a>
+        </div>
+      </div>
+
+      <div class="hero-glass">
+        <span class="mono" style="font-size:0.7rem;color:var(--copper)">КОРОТКО О СТУДИИ</span>
+        <div class="stat-row">
+          <div><strong>4.97</strong><span>рейтинг Яндекс</span></div>
+          <div><strong>45 м</strong><span>средний визит</span></div>
+          <div><strong>0 ₽</strong><span>эспрессо / виски</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM WITH REAL EDITORIAL PORTRAITS -->
+  <section class="sec" id="mastersSec">
+    <div class="wrap">
+      <span class="mono eyebrow">КОМАНДА NORD</span>
+      <h2>Мастера с твёрдой рукой</h2>
+      <p class="sec-sub">Никаких стажёров и конвейера. Нажмите «Записаться», чтобы сразу выбрать мастера в календаре ниже.</p>
+
+      <div class="masters-grid">
+        <article class="master-card">
+          <div class="master-photo">
+            <img src="../../assets/nord-barber-1.jpg" alt="Артём — старший барбер" />
+            <span class="rating-badge mono">★ 4.98 · 6 ЛЕТ ОПЫТА</span>
+          </div>
+          <div class="master-info">
+            <span class="mono master-role">СТАРШИЙ БАРБЕР</span>
+            <h3>Артём Волков</h3>
+            <p>Специалист по чистым skin-fade, кропу и текстурным стрижкам, которые держат форму даже через 3 недели без сложной укладки.</p>
+            <div class="tags">
+              <span>Skin Fade</span><span>Crop</span><span>Борода</span>
+            </div>
+            <button type="button" class="btn btn-copper" data-pick-master="artem">Записаться к Артёму →</button>
+          </div>
+        </article>
+
+        <article class="master-card">
+          <div class="master-photo">
+            <img src="../../assets/nord-barber-3.jpg" alt="Давид — топ-барбер" />
+            <span class="rating-badge mono">★ 4.96 · 9 ЛЕТ ОПЫТА</span>
+          </div>
+          <div class="master-info">
+            <span class="mono master-role">ТОП-БАРБЕР / БРЕНД-МАСТЕР</span>
+            <h3>Давид Громов</h3>
+            <p>Классика ножницами, удлинённые формы, королевское бритьё опасной бритвой с горячим полотенцем и архитектура густой бороды.</p>
+            <div class="tags">
+              <span>Ножницы</span><span>Королевское бритьё</span><span>Архитектура бороды</span>
+            </div>
+            <button type="button" class="btn btn-copper" data-pick-master="david">Записаться к Давиду →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BOOKING CONSOLE -->
+  <section class="sec" id="bookingSec">
+    <div class="wrap">
+      <span class="mono eyebrow">ОНЛАЙН-ЗАПИСЬ · 20 СЕКУНД</span>
+      <h2>Выберите мастера, услугу и слот</h2>
+
+      <div class="panel">
+        <div class="card">
+          <span class="label mono">01 · МАСТЕР</span>
+          <div class="opts" id="masters">
+            <button type="button" class="master-opt active" data-id="artem" data-name="Артём Волков" data-role="Старший барбер" data-img="../../assets/nord-barber-1.jpg">
+              <img src="../../assets/nord-barber-1.jpg" alt="Артём" />
+              <span><strong>Артём Волков</strong><small>Старший барбер · ★ 4.98</small></span>
+            </button>
+            <button type="button" class="master-opt" data-id="david" data-name="Давид Громов" data-role="Топ-барбер" data-img="../../assets/nord-barber-3.jpg">
+              <img src="../../assets/nord-barber-3.jpg" alt="Давид" />
+              <span><strong>Давид Громов</strong><small>Топ-барбер · ★ 4.96</small></span>
+            </button>
+          </div>
+
+          <span class="label mono">02 · УСЛУГА</span>
+          <div class="opts" id="services">
+            <button type="button" class="opt active" data-v="Мужская стрижка" data-p="2 400 ₽"><strong>Мужская стрижка</strong><small>2 400 ₽ · 45 мин</small></button>
+            <button type="button" class="opt" data-v="Стрижка + Борода" data-p="3 600 ₽"><strong>Стрижка + Борода</strong><small>3 600 ₽ · 75 мин</small></button>
+            <button type="button" class="opt" data-v="Моделирование бороды" data-p="1 600 ₽"><strong>Моделирование бороды</strong><small>1 600 ₽ · 30 мин</small></button>
+            <button type="button" class="opt" data-v="Королевское бритьё" data-p="2 100 ₽"><strong>Королевское бритьё</strong><small>2 100 ₽ · 40 мин</small></button>
+          </div>
+
+          <span class="label mono">03 · ДЕНЬ</span>
+          <div class="dates" id="dates">
+            <button type="button" class="opt active" data-v="Сегодня">Сегодня</button>
+            <button type="button" class="opt" data-v="Завтра">Завтра</button>
+            <button type="button" class="opt" data-v="Сб, 13.12">Сб, 13.12</button>
+            <button type="button" class="opt" data-v="Вс, 14.12">Вс, 14.12</button>
+            <button type="button" class="opt" data-v="Пн, 15.12">Пн, 15.12</button>
+          </div>
+
+          <span class="label mono">04 · СВОБОДНОЕ ОКНО</span>
+          <div class="slots" id="slots">
+            <button type="button" class="opt active" data-v="11:30">11:30</button>
+            <button type="button" class="opt" data-v="14:00">14:00</button>
+            <button type="button" class="opt" data-v="17:30">17:30</button>
+            <button type="button" class="opt" data-v="20:00">20:00</button>
+          </div>
+        </div>
+
+        <div class="card ticket">
+          <div>
+            <span class="mono" style="font-size:0.72rem;color:var(--copper)">ТАЛОН ЗАПИСИ</span>
+            <div class="ticket-master">
+              <img id="tImg" src="../../assets/nord-barber-1.jpg" alt="Мастер" />
+              <div>
+                <strong id="tMaster">Артём Волков</strong>
+                <div id="tRole" style="font-size:0.78rem;color:var(--muted)">Старший барбер</div>
+              </div>
+            </div>
+            <div class="line"><span style="color:var(--muted)">Услуга</span><strong id="tSvc">Мужская стрижка</strong></div>
+            <div class="line"><span style="color:var(--muted)">Дата и время</span><strong id="tSlot">Сегодня, 11:30</strong></div>
+            <div class="line"><span style="color:var(--muted)">Стоимость</span><strong id="tPrice" style="color:var(--copper);font-family:Unbounded,sans-serif">2 400 ₽</strong></div>
+          </div>
+
+          <div>
+            <button class="btn btn-copper" style="width:100%;margin-top:18px" type="button" id="confirmBtn">Подтвердить запись →</button>
+            <div class="ok" id="okBox"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const st = {
+      master: "Артём Волков", role: "Старший барбер", img: "../../assets/nord-barber-1.jpg",
+      svc: "Мужская стрижка", price: "2 400 ₽", day: "Сегодня", slot: "11:30"
+    };
+    function sync() {
+      document.getElementById("tMaster").textContent = st.master;
+      document.getElementById("tRole").textContent = st.role;
+      document.getElementById("tImg").src = st.img;
+      document.getElementById("tSvc").textContent = st.svc;
+      document.getElementById("tSlot").textContent = `${st.day}, ${st.slot}`;
+      document.getElementById("tPrice").textContent = st.price;
+    }
+    function selectMasterById(id) {
+      const btn = document.querySelector(`#masters [data-id="${id}"]`);
+      if (!btn) return;
+      document.querySelectorAll("#masters .master-opt").forEach((x) => x.classList.remove("active"));
+      btn.classList.add("active");
+      st.master = btn.dataset.name; st.role = btn.dataset.role; st.img = btn.dataset.img;
+      sync();
+    }
+    document.querySelectorAll("#masters .master-opt").forEach((b) => (b.onclick = () => selectMasterById(b.dataset.id)));
+    document.querySelectorAll("[data-pick-master]").forEach((b) => {
+      b.onclick = () => { selectMasterById(b.dataset.pickMaster); document.getElementById("bookingSec").scrollIntoView({ behavior: "smooth" }); };
+    });
+    function bindGroup(id, fn) {
+      document.querySelectorAll(`#${id} .opt`).forEach((b) => {
+        b.onclick = () => {
+          document.querySelectorAll(`#${id} .opt`).forEach((x) => x.classList.remove("active"));
+          b.classList.add("active"); fn(b); sync();
+        };
+      });
+    }
+    bindGroup("services", (b) => { st.svc = b.dataset.v; st.price = b.dataset.p; });
+    bindGroup("dates", (b) => (st.day = b.dataset.v));
+    bindGroup("slots", (b) => (st.slot = b.dataset.v));
+    document.getElementById("confirmBtn").onclick = () => {
+      const box = document.getElementById("okBox");
+      box.style.display = "block";
+      box.textContent = `✓ Записали к мастеру ${st.master} (${st.day}, ${st.slot} · ${st.svc}). Напоминание придёт в Telegram за 2 часа.`;
+    };
+  </script>
+</body>
+</html>
