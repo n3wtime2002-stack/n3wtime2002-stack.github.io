@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3С Детейлинг — Студия детейлинга, оклейки авто и мото · ВДНХ</title>
+  <meta name="description" content="3С Детейлинг в Останкино (м. ВДНХ). Все 31 услуга: бронеплёнка PPF, полировка, керамика, химчистка, детейлинг мотоциклов, Bi-LED оптика и автоэлектрика." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-root">
+    <!-- Non-overlapping concept strip -->
+    <div class="concept-bar mono" id="conceptBar">
+      <span>Концепт флагманского сайта для «3С Детейлинг» · Запуск под ключ: <a href="https://t.me/moloz2002" target="_blank" rel="noopener">@moloz2002</a></span>
+      <button type="button" onclick="document.getElementById('conceptBar').remove()" aria-label="Скрыть">✕</button>
+    </div>
+
+    <!-- Pinned Multi-View App Header -->
+    <header>
+      <div class="wrap head">
+        <a class="brand" data-go="home">
+          <img class="dragon-logo" src="../../assets/3s-dragon-dark.png" alt="3С Детейлинг Дракон" />
+          <span>
+            <span class="brand__name">3С ДЕТЕЙЛИНГ</span>
+            <span class="brand__sub mono">1-Я ОСТАНКИНСКАЯ, 33К3 · ВДНХ</span>
+          </span>
+        </a>
+
+        <nav class="view-nav" role="tablist" aria-label="Разделы сайта">
+          <button type="button" class="view-tab is-active" data-go="home">Студия · 360°</button>
+          <button type="button" class="view-tab" data-go="catalog">Каталог <span class="tab-badge">31</span></button>
+          <button type="button" class="view-tab" data-go="calc">Калькулятор <span class="tab-badge" id="calcBadge">2</span></button>
+          <button type="button" class="view-tab" data-go="reviews">Отзывы <span class="tab-badge">4.9</span></button>
+          <button type="button" class="view-tab" data-go="contacts">Контакты</button>
+        </nav>
+
+        <div class="head-right">
+          <a href="tel:+79160442333" class="phone-link mono">+7 916 044-23-33</a>
+          <a href="https://t.me/detailing_3c" target="_blank" rel="noopener" class="btn btn--flame btn--sm">Telegram</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ==================== VIEW 1: STUDIO & 360 SHOWROOM ==================== -->
+      <section class="view is-active" id="view-home">
+        <div class="hero-shell">
+          <div class="hero-panel">
+            <img class="hero-dragon-bg" src="../../assets/3s-dragon-dark.png" alt="" aria-hidden="true" />
+
+            <div>
+              <div class="hero-badge-row mono">
+                <span class="live-pill"><span class="live-dot"></span>ОСТАНКИНО · м. ВДНХ · АВТО И МОТО</span>
+                <span class="star-pill">★ 4.9 · 28 ОТЗЫВОВ</span>
+              </div>
+
+              <div class="hero-emblem-lockup">
+                <img src="../../assets/3s-dragon-dark.png" alt="Логотип 3С Детейлинг" />
+                <div>
+                  <span class="mono">ОФИЦИАЛЬНАЯ СТУДИЯ · 120+ КЛИЕНТОВ</span>
+                  <strong>3С ДЕТЕЙЛИНГ</strong>
+                </div>
+              </div>
+
+              <h1>Оклейка, <em>полировка</em><br/>и свет нового уровня.</h1>
+              <p class="hero-sub">
+                Работаем с современными, ретро-автомобилями и мотоциклами. Полиуретановая броня, немецкая химия, Bi-LED оптика, химчистка и сложная автоэлектрика.
+              </p>
+
+              <div class="hero-actions">
+                <button type="button" class="btn btn--flame" data-go="catalog">Открыть каталог (31 услуга) →</button>
+                <button type="button" class="btn btn--ghost" data-go="calc">Собрать смету</button>
+              </div>
+            </div>
+
+            <div class="hero-proofs">
+              <div class="hp-item">Гарантия на работы до 1 года</div>
+              <div class="hp-item">Цена фиксируется в заказ-наряде</div>
+              <div class="hp-item">Полный фотоотчёт каждого этапа</div>
+              <div class="hp-item">Немецкая химия и премиум-плёнки</div>
+            </div>
+          </div>
+
+          <!-- Switchable 360° Turntable + Before/After Polish Stage -->
+          <div class="showroom-panel">
+            <div class="showroom-top">
+              <div class="mode-switch">
+                <button type="button" class="mode-btn is-active" data-stage-mode="360">360° Шоурум</button>
+                <button type="button" class="mode-btn" data-stage-mode="ba">До / После полировки</button>
+              </div>
+              <span class="mono" style="font-size:0.7rem;color:var(--muted)" id="stageTip">Тяни авто мышкой или кликай ракурсы</span>
+            </div>
+
+            <div class="stage-box">
+              <!-- Mode A: 360 Turntable -->
+              <div class="stage-360" id="stage360">
+                <div class="stage-3d" id="stage3d">
+                  <img class="stage-img is-active" src="../../assets/case-apex.jpg" alt="Спереди 3/4" />
+                  <img class="stage-img" src="../../assets/apex-side.jpg" alt="Профиль" />
+                  <img class="stage-img" src="../../assets/apex-rear.jpg" alt="Корма и оптика" />
+                  <img class="stage-img" src="../../assets/apex-interior.jpg" alt="Салон" />
+                  <div class="flame-sweep" id="flameSweep"></div>
+                </div>
+                <div class="stage-scrim"></div>
+
+                <button type="button" class="spot is-open" style="left:33%;top:53%" data-s="0">+</button>
+                <button type="button" class="spot" style="left:58%;top:42%" data-s="1">+</button>
+                <button type="button" class="spot" style="left:72%;top:55%" data-s="2">+</button>
+                <button type="button" class="spot" style="left:47%;top:35%" data-s="3">+</button>
+
+                <div class="spot-card" id="spotCard">
+                  <span class="mono">ЗОНЫ РИСКА · 65 000 ₽</span>
+                  <strong>Бронеплёнка PPF</strong>
+                  <p>Бампер, капот, крылья, фары, зеркала, полоса на крышу, пороги и под ручками.</p>
+                </div>
+
+                <div class="hud">
+                  <div class="hud-ring"><div class="hud-needle" id="hudNeedle"></div></div>
+                  <div>
+                    <div class="hud-deg" id="hudDeg">0°</div>
+                    <div class="mono" style="font-size:0.62rem;color:var(--muted)" id="hudLabel">СПЕРЕДИ</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mode B: Before / After Polish Slider -->
+              <div class="stage-ba" id="stageBA">
+                <div class="ba-layer ba-before"><img src="../../assets/apex-side.jpg" alt="До полировки" /></div>
+                <div class="ba-layer ba-after" id="baAfter"><img src="../../assets/apex-side.jpg" alt="После полировки 3С" /></div>
+                <span class="ba-pill ba-pill--l mono">ДО · ПАУТИНКА И МАТОВОСТЬ</span>
+                <span class="ba-pill ba-pill--r mono">ПОСЛЕ · ПОЛИРОВКА + КЕРАМИКА 3С</span>
+                <div class="ba-line" id="baLine"><div class="ba-handle">⇄</div></div>
+              </div>
+            </div>
+
+            <div class="angle-bar" id="angleBtns">
+              <button type="button" class="angle-btn is-active" data-i="0">0° Зоны риска</button>
+              <button type="button" class="angle-btn" data-i="1">90° Полировка</button>
+              <button type="button" class="angle-btn" data-i="2">180° Оптика Bi-LED</button>
+              <button type="button" class="angle-btn" data-i="3">270° Салон</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Real Promotions Row -->
+        <div class="offers-row">
+          <div class="offer-box" data-jump-svc="t_biled">
+            <span class="mono">АКЦИЯ · BI-LED СВЕТ</span>
+            <strong>Nissan Qashqai J10 — 15 000 ₽</strong>
+            <p>Замена линз под ключ с чисткой фар и регулировкой на стенде.</p>
+          </div>
+          <div class="offer-box" data-jump-svc="t_biled">
+            <span class="mono">БЕСПЛАТНО · ПРИБОР</span>
+            <strong>Диагностика света фар — 0 ₽</strong>
+            <p>Проверим яркость, отражатели и герметичность перед работами.</p>
+          </div>
+          <div class="offer-box" data-jump-svc="det_cer">
+            <span class="mono">ВЫГОДА В КОМПЛЕКСЕ</span>
+            <strong>Керамика от 10 000 ₽</strong>
+            <p>Спеццена при полировке: 2 слоя 10к / 3 слоя 13к / 5 слоёв 15к.</p>
+          </div>
+          <div class="offer-box" data-go="calc">
+            <span class="mono">БОНУС КЛИЕНТАМ</span>
+            <strong>−5% на следующий визит</strong>
+            <p>И бесплатный точный расчёт по фото в @detailing_3c за 5 мин.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: DARK MASTER-DETAIL CATALOG (31 SERVICES) ==================== -->
+      <section class="view" id="view-catalog">
+        <div class="cat-head">
+          <div>
+            <span class="mono eyebrow">ВСЕ 31 УСЛУГА НА ОДНОМ ЭКРАНЕ · БЕЗ БЕСКОНЕЧНОЙ ПРОКРУТКИ</span>
+            <h2>Каталог услуг 3С Детейлинг</h2>
+          </div>
+          <input type="search" id="catSearch" class="cat-search" placeholder="Поиск: Bi-LED, химчистка, бак, VAG, керамика..." />
+        </div>
+
+        <div class="cat-pills" id="catPills">
+          <button type="button" class="cat-pill is-active" data-cat="all">Все услуги (31)</button>
+          <button type="button" class="cat-pill" data-cat="wrap">🛡️ Оклейка и броня (8)</button>
+          <button type="button" class="cat-pill" data-cat="detail">✨ Полировка, керамика, химчистка (9)</button>
+          <button type="button" class="cat-pill" data-cat="moto">🏍️ Мото-детейлинг (10)</button>
+          <button type="button" class="cat-pill" data-cat="tech">💡 Оптика, стёкла, электрика (4)</button>
+        </div>
+
+        <div class="master-detail">
+          <div class="svc-list" id="svcList"></div>
+
+          <aside class="inspector" id="svcInspector">
+            <img class="inspector__dragon" src="../../assets/3s-dragon-dark.png" alt="" aria-hidden="true" />
+            <div>
+              <span class="inspector__cat mono" id="insCat">КАТЕГОРИЯ</span>
+              <h3 id="insTitle">Выберите услугу слева</h3>
+              <div class="inspector__price" id="insPrice"></div>
+              <div class="inspector__tiers mono" id="insTiers" style="display:none"></div>
+              <p class="inspector__desc" id="insDesc"></p>
+            </div>
+            <div class="inspector__acts">
+              <button type="button" class="btn btn--flame" id="insAddBtn" style="flex:1">➕ Добавить в смету</button>
+              <button type="button" class="btn btn--ghost" data-go="calc">Перейти в смету →</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: CLASS-AWARE CALCULATOR ==================== -->
+      <section class="view" id="view-calc">
+        <span class="mono eyebrow">ТОЧНАЯ СМЕТА ПО РЕАЛЬНОМУ ПРАЙСУ 3С ДЕТЕЙЛИНГ</span>
+        <h2>Калькулятор авто и мото</h2>
+
+        <div class="calc-grid">
+          <div>
+            <div class="seg-row">
+              <div class="seg-group" id="vehGroup">
+                <button type="button" class="seg-btn is-active" data-v="auto">🚗 Автомобиль</button>
+                <button type="button" class="seg-btn" data-v="moto">🏍️ Мотоцикл</button>
+              </div>
+              <div class="seg-group" id="classGroup">
+                <button type="button" class="seg-btn" data-c="coupe">Купе / Хэтч</button>
+                <button type="button" class="seg-btn is-active" data-c="sedan">Седан</button>
+                <button type="button" class="seg-btn" data-c="suv">Кроссовер</button>
+                <button type="button" class="seg-btn" data-c="van">Фургон</button>
+              </div>
+            </div>
+
+            <div class="calc-tiles" id="calcTiles"></div>
+          </div>
+
+          <aside class="summary">
+            <span class="mono" style="font-size:0.72rem;color:var(--flame)">ВАШ РАСЧЁТ · ФИКСИРУЕМ В ЗАКАЗ-НАРЯДЕ</span>
+            <div class="sum-total" id="sumTotal">25 400 ₽</div>
+            <ul class="sum-list mono" id="sumList"></ul>
+
+            <input class="input" id="fModel" placeholder="Марка и модель (например: BMW X5 / Ducati)" />
+            <input class="input" id="fPhone" placeholder="Ваш телефон или Telegram" />
+
+            <div style="display:grid;gap:8px">
+              <a href="https://t.me/detailing_3c" target="_blank" rel="noopener" class="btn btn--flame btn--full" id="tgSendBtn">Отправить расчёт в @detailing_3c →</a>
+              <button type="button" class="btn btn--ghost btn--full btn--sm" id="copySumBtn">Скопировать смету</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: DARK REVIEWS ==================== -->
+      <section class="view" id="view-reviews">
+        <span class="mono eyebrow">ПОДТВЕРЖДЁННЫЙ РЕЙТИНГ ЯНДЕКС КАРТ</span>
+        <h2>Отзывы клиентов 3С Детейлинг</h2>
+
+        <div class="reviews-grid">
+          <article class="rev-card rev-hero">
+            <div>
+              <span class="mono" style="font-size:0.72rem;color:var(--amber)">ЯНДЕКС КАРТЫ · ОСТАНКИНО</span>
+              <div class="display" style="font-size:3rem;margin:14px 0 6px;color:var(--amber)">4.9 ★</div>
+              <p style="color:#d6d7e2">28 подтверждённых отзывов и более 120 выполненных проектов по авто и мотоциклам.</p>
+            </div>
+            <a href="https://yandex.ru/maps/org/174762847546" target="_blank" rel="noopener" class="btn btn--flame btn--full">Открыть профиль на Картах ↗</a>
+          </article>
+
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars">★★★★★</span><span class="rev-date mono">14 ИЮНЯ</span></div>
+            <p>«Студия просто мощь, делал восстановительную полировку кузова и 2 слоя керамики. Всё сделали в лучшем виде! Очень доволен, смотрю на машину не отрываясь! Огромное спасибо!»</p>
+            <strong class="rev-author">Глеб Гор</strong>
+          </article>
+
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars">★★★★★</span><span class="rev-date mono">12 ИЮЛЯ</span></div>
+            <p>«Заказывал оклейку плёнкой зон риска, дополнительно на месте решил сделать полировку и покрыть кузов керамикой. Сделали ровно за 2 дня, держали обратную связь и комментировали каждый этап.»</p>
+            <strong class="rev-author">Павел</strong>
+          </article>
+
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars">★★★★★</span><span class="rev-date mono">17 ИЮНЯ</span></div>
+            <p>«Делала химчистку на BMW, у меня собака. Сделали за 2 дня, от шерсти и запаха не осталось и следа, бонусом полирнули пластик в салоне и дали скидку 5% на следующее посещение!»</p>
+            <strong class="rev-author">Александра Фукс</strong>
+          </article>
+
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars">★★★★★</span><span class="rev-date mono">13 ИЮЛЯ</span></div>
+            <p>«Приезжал к ребятам на замену лобового. Работу провели качественно, оперативно. Обязательно приеду на броню и химчистку, отдельное спасибо Александру. Буду рекомендовать!»</p>
+            <strong class="rev-author">Роман Н.</strong>
+          </article>
+
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars">★★★★★</span><span class="rev-date mono">23 СЕНТЯБРЯ</span></div>
+            <p>«Отличные ребята. Починили бампер (юбку для бампера) оперативно — собрали его по кусочкам, прикрепили! Всё надёжно. Отличный сервис, внимательные мастера.»</p>
+            <strong class="rev-author">Мария Д.</strong>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: CONTACTS & DARK MAP ==================== -->
+      <section class="view" id="view-contacts">
+        <span class="mono eyebrow">ОСТАНКИНСКИЙ РАЙОН · м. ВДНХ</span>
+        <h2>Контакты и проезд в бокс</h2>
+
+        <div class="contacts-grid">
+          <div class="contacts-card">
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px">
+              <img class="dragon-logo" src="../../assets/3s-dragon-dark.png" alt="3С Детейлинг" style="width:72px;height:72px" />
+              <div>
+                <strong class="display" style="font-size:1.2rem;display:block">3С Детейлинг</strong>
+                <span class="mono" style="font-size:0.74rem;color:var(--amber)">★ 4.9 · Современные, ретро авто и мото</span>
+              </div>
+            </div>
+
+            <div class="c-line"><span>Адрес</span><strong>Москва, 1-я Останкинская ул., 33, корп. 3</strong></div>
+            <div class="c-line"><span>Телефон</span><a href="tel:+79160442333"><strong>+7 (916) 044-23-33</strong></a></div>
+            <div class="c-line"><span>Telegram</span><a href="https://t.me/detailing_3c" target="_blank" rel="noopener"><strong>@detailing_3c</strong></a></div>
+            <div class="c-line"><span>ВКонтакте</span><a href="https://vk.com/3sdetailing" target="_blank" rel="noopener"><strong>vk.com/3sdetailing</strong></a></div>
+            <div class="c-line" style="border-bottom:none"><span>Приём</span><strong>По предварительной записи</strong></div>
+
+            <div class="tags-row mono">
+              <span>Ремонт царапин</span>
+              <span>Полировка</span>
+              <span>Химчистка</span>
+              <span>Антигравийная плёнка</span>
+              <span>Предпродажная подготовка</span>
+              <span>Парковка</span>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a href="https://t.me/detailing_3c" target="_blank" rel="noopener" class="btn btn--flame">Написать в Telegram</a>
+              <a href="tel:+79160442333" class="btn btn--ghost">Позвонить</a>
+              <a href="https://vk.com/3sdetailing" target="_blank" rel="noopener" class="btn btn--ghost">VK</a>
+            </div>
+          </div>
+
+          <iframe
+            class="map-frame"
+            title="Карта проезда — 3С Детейлинг"
+            src="https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%201-%D1%8F%20%D0%9E%D1%81%D1%82%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2033%2C%20%D0%BA%D0%BE%D1%80%D0%BF.%203&z=16"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
