@@ -365,7 +365,7 @@ function recalc() {
   ul.querySelectorAll("[data-rm]").forEach((b) => {
     b.onclick = () => { customCart.delete(b.dataset.rm); renderMasterDetail(); recalc(); };
   });
-  document.getElementById("tgSendBtn").href = `https://t.me/detailing_3c?text=${encodeURIComponent(text)}`;
+  document.getElementById("tgSendBtn").href = `https://wa.me/79100015074?text=${encodeURIComponent(text)}`;
 }
 
 document.querySelectorAll("#vehGroup button").forEach((b) => {
