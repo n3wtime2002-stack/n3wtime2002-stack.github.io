@@ -1,13 +1,12 @@
 :root {
-  --bg: #080b0f;
-  --surface: #0f141c;
-  --surface-hi: #151c27;
-  --line: rgba(255, 255, 255, 0.1);
-  --line-volt: rgba(204, 255, 0, 0.42);
-  --text: #f1f4f9;
-  --muted: #929eb2;
+  --bg: #05070a;
+  --panel: rgba(11, 15, 22, 0.78);
+  --panel-solid: #0d121b;
+  --line: rgba(255, 255, 255, 0.11);
   --volt: #ccff00;
   --cobalt: #2979ff;
+  --ice: #e8f1ff;
+  --muted: #93a0b7;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -17,7 +16,7 @@ html, body {
   padding: 0;
   min-height: 100%;
   background: var(--bg);
-  color: var(--text);
+  color: var(--ice);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -27,437 +26,567 @@ html, body {
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 
-/* Geometric White LED Tunnel Background Canvas (echoing Top Car's real ceiling LEDs) */
-#ledCanvas {
+/* Titanium Split-Door Curtain Transition */
+.blade-transition {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  z-index: 700;
   pointer-events: none;
-  z-index: 0;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
 }
-
-/* Precision Laser Iris Transition */
-.laser-wipe {
-  position: fixed;
-  inset: 0;
-  z-index: 600;
-  pointer-events: none;
-  background: radial-gradient(circle at center, rgba(204,255,0,0.22), #080b0f 65%);
-  clip-path: circle(0% at 50% 50%);
-  opacity: 0;
-}
-.laser-wipe.is-running {
-  animation: irisFlash 0.52s cubic-bezier(0.7, 0, 0.25, 1) forwards;
-}
-@keyframes irisFlash {
-  0% { opacity: 1; clip-path: circle(0% at 50% 50%); }
-  48% { opacity: 1; clip-path: circle(120% at 50% 50%); }
-  100% { opacity: 0; clip-path: circle(140% at 50% 50%); }
-}
-
-/* Top Pitch Bar */
-.pitch-bar {
+.blade-half {
+  background: #080b10;
   position: relative;
-  z-index: 50;
-  background: #121720;
-  border-bottom: 1px solid rgba(204,255,0,0.25);
-  padding: 6px 16px;
-  font-size: 0.71rem;
+  transform: scaleY(0);
+  transition: none;
+}
+.blade-half--top { transform-origin: top; border-bottom: 2px solid var(--volt); }
+.blade-half--bot { transform-origin: bottom; border-top: 2px solid var(--cobalt); }
+.blade-transition.is-running .blade-half {
+  animation: titaniumClamp 0.58s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+@keyframes titaniumClamp {
+  0% { transform: scaleY(0); }
+  45% { transform: scaleY(1.02); }
+  55% { transform: scaleY(1.02); }
+  100% { transform: scaleY(0); }
+}
+
+/* Pitch Strip */
+.pitch-strip {
+  position: relative;
+  z-index: 60;
+  background: #0b0f17;
+  border-bottom: 1px solid rgba(204,255,0,0.28);
+  padding: 6px 14px;
+  font-size: 0.7rem;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 12px;
-  color: #d6dfee;
+  color: #cdd8ec;
 }
-.pitch-bar a { color: var(--volt); text-decoration: underline; text-underline-offset: 3px; }
-.pitch-bar button {
+.pitch-strip a { color: var(--volt); text-decoration: underline; text-underline-offset: 3px; }
+.pitch-strip button {
   background: rgba(255,255,255,0.08);
   border: 1px solid rgba(255,255,255,0.14);
   border-radius: 99px;
   width: 20px;
   height: 20px;
   cursor: pointer;
-  font-size: 0.66rem;
   display: grid;
   place-items: center;
+  font-size: 0.65rem;
 }
 
-/* Running Telemetry Marquee Ticker */
-.ticker {
-  position: relative;
-  z-index: 40;
-  background: var(--volt);
-  color: #080b0f;
-  overflow: hidden;
-  white-space: nowrap;
-  font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  padding: 7px 0;
-}
-.ticker__track {
-  display: inline-block;
-  animation: marqueeRun 28s linear infinite;
-}
-@keyframes marqueeRun {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-/* Engineering Cockpit Header */
-.cockpit-head {
-  position: sticky;
-  top: 0;
-  z-index: 45;
-  background: rgba(8, 11, 15, 0.84);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--line);
-}
-.wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
-.head-row {
-  height: 70px;
+/* Floating Glass Cockpit Header */
+.hud-header {
+  position: fixed;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1320px, calc(100% - 28px));
+  z-index: 90;
+  padding: 10px 16px;
+  border-radius: 20px;
+  background: rgba(7, 10, 15, 0.74);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  transition: top 0.3s ease;
 }
-.logo-lockup {
+.hud-header.is-top { top: 14px; }
+
+.hud-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   cursor: pointer;
 }
-.logo-lockup img {
-  height: 44px;
+.hud-brand img {
+  height: 38px;
   width: auto;
-  filter: drop-shadow(0 0 12px rgba(41, 121, 255, 0.5));
+  filter: drop-shadow(0 0 12px rgba(41, 121, 255, 0.65));
 }
-.logo-meta strong { display: block; font-family: "Unbounded", sans-serif; font-size: 0.92rem; letter-spacing: 0.06em; }
-.logo-meta span { font-size: 0.66rem; color: var(--muted); letter-spacing: 0.08em; }
+.hud-brand strong { display: block; font-family: "Unbounded", sans-serif; font-size: 0.88rem; letter-spacing: 0.06em; }
+.hud-brand span { font-size: 0.62rem; color: var(--muted); letter-spacing: 0.08em; }
 
-.deck-tabs {
+.hud-nav {
   display: inline-flex;
-  gap: 6px;
-  padding: 5px;
+  gap: 4px;
+  padding: 4px;
   border-radius: 14px;
-  background: rgba(255,255,255,0.035);
-  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.deck-tab {
-  padding: 9px 15px;
+.hud-tab {
+  padding: 9px 14px;
   border-radius: 10px;
   border: none;
   background: transparent;
-  color: var(--muted);
-  font-size: 0.78rem;
+  color: #aab7cc;
+  font-size: 0.77rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.22s var(--ease);
   white-space: nowrap;
+  transition: all 0.22s var(--ease);
 }
-.deck-tab:hover { color: #fff; }
-.deck-tab.is-active {
+.hud-tab:hover { color: #fff; }
+.hud-tab.is-active {
   background: var(--volt);
-  color: #080b0f;
-  box-shadow: 0 0 22px rgba(204, 255, 0, 0.34);
+  color: #06080c;
+  box-shadow: 0 0 24px rgba(204, 255, 0, 0.38);
 }
-.deck-badge {
+.tab-cnt {
   display: inline-block;
   margin-left: 5px;
   padding: 1px 6px;
   border-radius: 99px;
   background: rgba(0,0,0,0.22);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
 }
 
-.head-actions { display: flex; align-items: center; gap: 10px; }
-.phone-mono { font-size: 0.8rem; font-weight: 600; color: #e2e8f5; }
-.phone-mono:hover { color: var(--volt); }
+.hud-right { display: flex; align-items: center; gap: 10px; }
+.hud-tel { font-size: 0.78rem; font-weight: 600; color: #e2ebfa; }
+.hud-tel:hover { color: var(--volt); }
 
-/* Buttons */
+/* Magnetic Buttons */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 12px 20px;
-  border-radius: 12px;
+  border-radius: 13px;
   border: 1px solid transparent;
   font-weight: 700;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   cursor: pointer;
+  overflow: hidden;
   transition: transform 0.22s var(--ease), box-shadow 0.22s, border-color 0.22s, background 0.22s;
 }
-.btn:hover { transform: translateY(-2px); }
 .btn--volt {
   background: var(--volt);
-  color: #080b0f;
-  box-shadow: 0 10px 26px rgba(204, 255, 0, 0.24);
+  color: #05070a;
+  box-shadow: 0 10px 28px rgba(204, 255, 0, 0.3);
 }
-.btn--volt:hover { box-shadow: 0 14px 34px rgba(204, 255, 0, 0.4); }
+.btn--volt:hover { box-shadow: 0 14px 36px rgba(204, 255, 0, 0.5); }
 .btn--cobalt {
-  background: var(--cobalt);
+  background: linear-gradient(135deg, #2979ff, #00b0ff);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(41, 121, 255, 0.28);
+  box-shadow: 0 10px 26px rgba(41, 121, 255, 0.34);
 }
-.btn--ghost {
-  background: rgba(255,255,255,0.045);
-  border-color: rgba(255,255,255,0.16);
-  color: var(--text);
+.btn--glass {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  backdrop-filter: blur(12px);
 }
-.btn--ghost:hover { border-color: var(--volt); color: var(--volt); }
-.btn--sm { padding: 8px 14px; font-size: 0.76rem; border-radius: 10px; }
+.btn--glass:hover { border-color: var(--volt); color: var(--volt); }
+.btn--sm { padding: 8px 14px; font-size: 0.75rem; border-radius: 10px; }
 .btn--full { width: 100%; }
 
-/* Main Stage */
-.main-deck {
-  position: relative;
-  z-index: 5;
-  padding: 22px 0 46px;
-}
-.deck { display: none; }
+/* Decks */
+.deck { display: none; min-height: 100vh; }
 .deck.is-active {
   display: block;
-  animation: deckIn 0.45s var(--ease) both;
+  animation: deckReveal 0.5s var(--ease) both;
 }
-@keyframes deckIn {
-  from { opacity: 0; transform: translateY(14px) scale(0.992); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes deckReveal {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-.eyebrow {
-  display: inline-block;
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  color: var(--volt);
-  margin-bottom: 8px;
-}
-h1, h2 { font-family: "Unbounded", sans-serif; margin: 0; letter-spacing: -0.02em; }
-
-/* ==================== DECK 01: GARAGE SHOWROOM & SERVFACES OFFER ==================== */
-.hero-split {
-  display: grid;
-  grid-template-columns: 1.04fr 0.96fr;
-  gap: 20px;
-  align-items: stretch;
-}
-.hero-card {
-  border-radius: 24px;
-  background: linear-gradient(155deg, #111620 0%, #0b0e14 100%);
-  border: 1px solid var(--line);
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 22px;
-}
-.k-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.k-pill {
-  padding: 5px 11px;
-  border-radius: 8px;
-  font-size: 0.68rem;
-  border: 1px solid var(--line);
-  background: rgba(255,255,255,0.03);
-  color: #d6e0f0;
-}
-.k-pill--volt {
-  border-color: var(--line-volt);
-  background: rgba(204,255,0,0.1);
-  color: var(--volt);
-}
-.hero-h1 { font-size: clamp(1.75rem, 3vw, 2.7rem); line-height: 1.09; margin-bottom: 14px; }
-.hero-h1 em { font-style: normal; color: var(--volt); }
-.hero-sub { color: var(--muted); font-size: 0.94rem; line-height: 1.56; margin: 0 0 20px; }
-
-/* Highlighted ServFaces Deal Strip inside Hero */
-.deal-strip {
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: linear-gradient(125deg, rgba(204,255,0,0.12), rgba(41,121,255,0.1));
-  border: 1px solid rgba(204,255,0,0.34);
-}
-.deal-strip__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
-  font-size: 0.7rem;
-  color: var(--volt);
-}
-.deal-strip strong { display: block; font-size: 0.96rem; margin-bottom: 4px; }
-.deal-strip p { margin: 0; font-size: 0.8rem; color: #d5dfef; }
-
-.kpi-trio {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-.kpi-cell strong { display: block; font-family: "Unbounded", sans-serif; font-size: 1.15rem; color: #fff; }
-.kpi-cell span { font-size: 0.72rem; color: var(--muted); }
-
-/* Right Real LED Box Gallery */
-.box-showcase {
-  border-radius: 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.box-frame {
+/* ==================== DECK 01: FULL-BLEED LED TUNNEL CINEMA + HYDROPHOBIC RAIN + SCANGRIP LAMP ==================== */
+.cinema-hero {
   position: relative;
-  border-radius: 18px;
+  min-height: 100vh;
+  width: 100%;
   overflow: hidden;
-  height: 430px;
-  background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px 0 28px;
 }
-.box-frame img {
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.07);
+  transition: opacity 0.85s var(--ease), transform 6s ease-out;
+}
+.hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1.0);
+  z-index: 1;
+}
+.hero-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 45%;
-  transition: transform 0.6s var(--ease), opacity 0.3s ease;
+  object-position: center 46%;
 }
-.box-frame:hover img { transform: scale(1.04); }
-.box-hud {
+
+/* Dramatic Vignette & Scangrip Inspection Flashlight Mask */
+.hero-vignette {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
-  padding: 13px 16px;
-  border-radius: 14px;
-  background: rgba(8, 11, 15, 0.84);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.12);
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(95deg, rgba(5,7,10,0.92) 0%, rgba(5,7,10,0.68) 42%, rgba(5,7,10,0.16) 72%, rgba(5,7,10,0.48) 100%),
+    linear-gradient(0deg, rgba(5,7,10,0.96) 0%, rgba(5,7,10,0.35) 38%, rgba(5,7,10,0.58) 100%);
+  pointer-events: none;
+}
+
+/* Interactive Scangrip Inspection Beam + Live Micron Readout */
+.scangrip-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.scangrip-beam.is-on { opacity: 1; }
+.micron-cursor {
+  position: fixed;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(5, 7, 10, 0.86);
+  border: 1px solid var(--volt);
+  color: var(--volt);
+  font-size: 0.66rem;
+  transform: translate(18px, -18px);
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.micron-cursor.is-on { opacity: 1; }
+
+/* Live Hydrophobic Ceramic Rain Canvas overlay right over the car! */
+#rainCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.wrap {
+  position: relative;
+  z-index: 10;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero-foreground {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 28px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: rgba(204, 255, 0, 0.13);
+  border: 1px solid rgba(204, 255, 0, 0.42);
+  color: var(--volt);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+.live-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--volt);
+  box-shadow: 0 0 12px var(--volt);
+  animation: pulseDot 1.8s infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.5; }
+}
+
+.hero-title {
+  font-family: "Unbounded", sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 3.8vw, 3.45rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin: 0 0 16px;
+  text-shadow: 0 10px 40px rgba(0,0,0,0.65);
+}
+.hero-title em {
+  font-style: normal;
+  color: var(--volt);
+  text-shadow: 0 0 32px rgba(204, 255, 0, 0.35);
+}
+.hero-lead {
+  font-size: 0.98rem;
+  line-height: 1.56;
+  color: #cdd8eb;
+  max-width: 540px;
+  margin: 0 0 22px;
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Interactive Lab Control Widget floating bottom-right over car */
+.lab-hud {
+  padding: 20px 22px;
+  border-radius: 22px;
+  background: rgba(8, 12, 19, 0.76);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.lab-hud__eyebrow {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  font-size: 0.67rem;
+  color: var(--volt);
+  margin-bottom: 10px;
 }
-.box-hud strong { display: block; font-size: 0.9rem; }
-.box-hud span { font-size: 0.72rem; color: var(--muted); }
-.car-switcher {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-.car-btn {
-  padding: 10px 8px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: rgba(255,255,255,0.03);
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.2s;
-}
-.car-btn strong { display: block; font-size: 0.78rem; }
-.car-btn span { font-size: 0.65rem; color: var(--muted); }
-.car-btn.is-active {
-  border-color: var(--volt);
-  background: rgba(204,255,0,0.12);
-}
-
-/* ==================== DECK 02: 3D ISOMETRIC SERVFACES LAYER STACK ==================== */
-.layers-layout {
+.lab-toggles {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
 }
-.iso-stage {
+.fx-btn {
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.04);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.22s var(--ease);
+}
+.fx-btn:hover { border-color: rgba(255,255,255,0.35); }
+.fx-btn.is-on {
+  background: rgba(204, 255, 0, 0.16);
+  border-color: var(--volt);
+  color: var(--volt);
+  box-shadow: 0 0 22px rgba(204, 255, 0, 0.2);
+}
+.fx-btn--blue.is-on {
+  background: rgba(41, 121, 255, 0.22);
+  border-color: #53a6ff;
+  color: #bce0ff;
+  box-shadow: 0 0 22px rgba(41, 121, 255, 0.28);
+}
+
+.deal-pill {
+  padding: 13px 15px;
+  border-radius: 15px;
+  background: linear-gradient(125deg, rgba(204,255,0,0.12), rgba(41,121,255,0.12));
+  border: 1px solid rgba(204,255,0,0.3);
+}
+.deal-pill strong { display: block; font-size: 0.88rem; margin-bottom: 3px; }
+.deal-pill span { font-size: 0.74rem; color: #cad6eb; }
+
+/* Bottom Car Selector Filmstrip inside Hero */
+.car-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.strip-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(8, 12, 18, 0.72);
+  backdrop-filter: blur(16px);
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  transition: all 0.25s var(--ease);
+}
+.strip-btn:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.3); }
+.strip-btn.is-active {
+  border-color: var(--volt);
+  background: rgba(204, 255, 0, 0.12);
+}
+.strip-btn img {
+  width: 56px;
+  height: 40px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.strip-btn strong { display: block; font-size: 0.82rem; }
+.strip-btn span { font-size: 0.67rem; color: var(--muted); }
+.strip-prog {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  width: 0%;
+  background: var(--volt);
+}
+.strip-btn.is-active .strip-prog { animation: stripFill 6s linear forwards; }
+@keyframes stripFill { from { width: 0%; } to { width: 100%; } }
+
+/* ==================== INNER DECKS COMMON PADDING ==================== */
+.inner-deck {
+  padding: 112px 0 48px;
+}
+.sec-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--volt);
+  margin-bottom: 8px;
+}
+.sec-title {
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  margin: 0 0 22px;
+}
+
+/* ==================== DECK 02: INTERACTIVE ORBITABLE 3D SERVFACES STACK ==================== */
+.layers-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 22px;
+  align-items: stretch;
+}
+.iso-viewport {
   border-radius: 26px;
-  background: radial-gradient(circle at 50% 42%, rgba(41,121,255,0.16), #0d1219 72%);
+  background: radial-gradient(circle at 50% 42%, rgba(41,121,255,0.2), #0a0e16 70%);
   border: 1px solid var(--line);
-  padding: 28px;
-  min-height: 490px;
+  padding: 24px;
+  min-height: 520px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  position: relative;
   overflow: hidden;
-  position: relative;
+  cursor: grab;
+  user-select: none;
 }
-.iso-stack {
+.iso-viewport:active { cursor: grabbing; }
+.iso-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  z-index: 5;
+}
+.iso-world {
   position: relative;
-  height: 310px;
+  height: 330px;
   display: grid;
   place-items: center;
-  perspective: 1100px;
+  perspective: 1200px;
+}
+.iso-rig {
+  position: relative;
+  width: 310px;
+  height: 185px;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
 }
 .iso-plate {
   position: absolute;
-  width: 290px;
-  height: 170px;
-  border-radius: 20px;
-  border: 1.5px solid rgba(255,255,255,0.22);
+  inset: 0;
+  border-radius: 22px;
+  border: 1.5px solid rgba(255,255,255,0.24);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding: 14px 16px;
+  padding: 15px 18px;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.72rem;
-  font-weight: 600;
-  transition: transform 0.6s var(--ease), opacity 0.45s ease, border-color 0.4s, box-shadow 0.4s;
-  transform: rotateX(58deg) rotateZ(-36deg) translateZ(0px);
+  font-weight: 700;
+  transition: transform 0.65s var(--ease), opacity 0.4s ease;
+  backface-visibility: visible;
 }
-.plate-base { background: linear-gradient(135deg, #1b222e, #0e131b); color: #9db0ca; }
-.plate-polish { background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04)); color: #fff; backdrop-filter: blur(6px); }
-.plate-ceramic { background: linear-gradient(135deg, rgba(41,121,255,0.38), rgba(25,211,255,0.14)); border-color: rgba(41,121,255,0.75); color: #cde2ff; box-shadow: 0 0 32px rgba(41,121,255,0.28); }
-.plate-ppf { background: linear-gradient(135deg, rgba(204,255,0,0.32), rgba(204,255,0,0.08)); border-color: rgba(204,255,0,0.8); color: #ecff99; box-shadow: 0 0 36px rgba(204,255,0,0.24); }
-.plate-gift { background: linear-gradient(135deg, rgba(255,255,255,0.24), rgba(204,255,0,0.16)); border-color: #fff; color: #fff; }
-.iso-plate.is-hidden { opacity: 0.08; filter: grayscale(1); }
+.pl-base { background: linear-gradient(135deg, #1b2432, #0d121b); color: #9ab0cc; }
+.pl-polish { background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.05)); color: #fff; }
+.pl-ceramic { background: linear-gradient(135deg, rgba(41,121,255,0.44), rgba(0,176,255,0.16)); border-color: #4aa3ff; color: #d6ecff; box-shadow: 0 0 36px rgba(41,121,255,0.34); }
+.pl-ppf { background: linear-gradient(135deg, rgba(204,255,0,0.36), rgba(204,255,0,0.08)); border-color: var(--volt); color: #f2ffaa; box-shadow: 0 0 38px rgba(204,255,0,0.28); }
+.pl-gift { background: linear-gradient(135deg, rgba(255,255,255,0.28), rgba(204,255,0,0.2)); border-color: #fff; color: #fff; }
+.iso-plate.is-off { opacity: 0.06; filter: grayscale(1); }
 
-.iso-specs {
+.iso-metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
-.iso-spec {
-  padding: 12px;
+.im-box {
+  padding: 12px 14px;
   border-radius: 14px;
-  background: rgba(8,11,15,0.7);
+  background: rgba(5,7,10,0.75);
   border: 1px solid var(--line);
 }
-.iso-spec span { display: block; font-size: 0.65rem; color: var(--muted); margin-bottom: 4px; }
-.iso-spec strong { font-family: "Unbounded", sans-serif; font-size: 0.96rem; color: var(--volt); }
+.im-box span { display: block; font-size: 0.64rem; color: var(--muted); margin-bottom: 4px; }
+.im-box strong { font-family: "Unbounded", sans-serif; font-size: 0.96rem; color: var(--volt); }
 
-.pkg-panel {
+.pkg-box {
   border-radius: 26px;
-  background: var(--surface);
+  background: var(--panel-solid);
   border: 1px solid var(--line);
   padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
 }
-.class-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin: 14px 0 18px;
-}
+.cls-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
 .cls-btn {
-  padding: 11px 10px;
-  border-radius: 12px;
+  padding: 12px 8px;
+  border-radius: 13px;
   border: 1px solid var(--line);
   background: rgba(255,255,255,0.03);
   cursor: pointer;
   text-align: center;
   transition: all 0.2s;
 }
-.cls-btn strong { display: block; font-size: 0.82rem; }
-.cls-btn span { font-size: 0.68rem; color: var(--muted); }
-.cls-btn.is-active {
-  border-color: var(--volt);
-  background: rgba(204,255,0,0.14);
-  color: #fff;
-}
-
-.pkg-list { display: grid; gap: 10px; margin-bottom: 18px; }
-.pkg-item {
-  padding: 15px 17px;
+.cls-btn strong { display: block; font-size: 0.84rem; }
+.cls-btn span { font-size: 0.7rem; color: var(--muted); }
+.cls-btn.is-active { border-color: var(--volt); background: rgba(204,255,0,0.14); }
+.pkg-list { display: grid; gap: 10px; }
+.pkg-row {
+  padding: 15px 16px;
   border-radius: 16px;
   border: 1px solid var(--line);
   background: rgba(255,255,255,0.025);
@@ -466,163 +595,144 @@ h1, h2 { font-family: "Unbounded", sans-serif; margin: 0; letter-spacing: -0.02e
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   transition: all 0.22s var(--ease);
 }
-.pkg-item:hover { border-color: rgba(255,255,255,0.28); }
-.pkg-item.is-active {
-  border-color: var(--volt);
-  background: rgba(204,255,0,0.1);
-}
-.pkg-item strong { display: block; font-size: 0.9rem; margin-bottom: 3px; }
-.pkg-item small { font-size: 0.76rem; color: var(--muted); }
-.pkg-price { text-align: right; white-space: nowrap; }
-.pkg-price b { display: block; font-family: "Unbounded", sans-serif; font-size: 1rem; color: var(--volt); }
-.pkg-price s { font-size: 0.74rem; color: var(--muted); }
+.pkg-row:hover { border-color: rgba(255,255,255,0.3); }
+.pkg-row.is-active { border-color: var(--volt); background: rgba(204,255,0,0.1); }
+.pkg-row strong { display: block; font-size: 0.9rem; margin-bottom: 3px; }
+.pkg-row small { font-size: 0.75rem; color: var(--muted); }
+.pkg-pr { text-align: right; white-space: nowrap; }
+.pkg-pr b { display: block; font-family: "Unbounded", sans-serif; font-size: 1rem; color: var(--volt); }
+.pkg-pr s { font-size: 0.72rem; color: var(--muted); }
 
-/* ==================== DECK 03: DEFECT SCANNER & CALCULATOR ==================== */
-.scan-layout {
+/* ==================== DECK 03: INTERACTIVE PDR ZEBRA-BOARD DENT REPAIR + DEFECT SCANNER ==================== */
+.pdr-banner {
+  border-radius: 24px;
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  padding: 20px;
+  margin-bottom: 22px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 20px;
+  align-items: center;
+}
+.pdr-canvas-wrap {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 220px;
+  border: 1px solid rgba(255,255,255,0.14);
+  cursor: pointer;
+}
+#pdrCanvas { width: 100%; height: 100%; display: block; }
+.pdr-tag {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: rgba(5,7,10,0.82);
+  border: 1px solid rgba(255,255,255,0.16);
+  font-size: 0.67rem;
+  color: var(--volt);
+}
+.pdr-status {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: rgba(5,7,10,0.85);
+  font-size: 0.68rem;
+  color: #fff;
+}
+
+.scan-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 20px;
   align-items: start;
 }
-.defects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-.defect-card {
-  padding: 18px;
+.defects-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.def-card {
+  padding: 17px;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--panel-solid);
   cursor: pointer;
   text-align: left;
-  transition: all 0.22s var(--ease);
+  transition: transform 0.2s var(--ease), border-color 0.2s, background 0.2s;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
-.defect-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.28); }
-.defect-card.is-picked {
-  border-color: var(--volt);
-  background: rgba(204,255,0,0.09);
-  box-shadow: 0 0 24px rgba(204,255,0,0.12);
-}
-.defect-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; color: var(--volt); }
-.defect-card strong { display: block; font-size: 0.92rem; margin-bottom: 4px; }
-.defect-card p { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
-.defect-price { font-family: "Unbounded", sans-serif; font-size: 0.88rem; color: #fff; }
+.def-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.28); }
+.def-card.is-on { border-color: var(--volt); background: rgba(204,255,0,0.09); }
+.def-card strong { display: block; font-size: 0.9rem; margin-bottom: 3px; }
+.def-card p { margin: 0; font-size: 0.76rem; color: var(--muted); line-height: 1.44; }
+.def-pr { font-family: "Unbounded", sans-serif; font-size: 0.86rem; color: #fff; }
 
-.order-box {
+.est-panel {
   border-radius: 24px;
-  background: var(--surface);
+  background: var(--panel-solid);
   border: 1px solid rgba(204,255,0,0.34);
   padding: 24px;
 }
-.order-total {
-  font-family: "Unbounded", sans-serif;
-  font-size: 2.35rem;
-  color: var(--volt);
-  margin: 8px 0 4px;
-}
-.order-lines {
-  list-style: none;
-  padding: 0;
-  margin: 14px 0 16px;
-  display: grid;
-  gap: 8px;
-}
-.order-lines li {
+.est-total { font-family: "Unbounded", sans-serif; font-size: 2.25rem; color: var(--volt); margin: 8px 0 4px; }
+.est-list { list-style: none; padding: 0; margin: 14px 0 16px; display: grid; gap: 8px; }
+.est-list li {
   display: flex;
   justify-content: space-between;
   padding: 9px 12px;
   border-radius: 10px;
   background: rgba(255,255,255,0.035);
   border: 1px solid var(--line);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
 }
 .in-tech {
   width: 100%;
   padding: 12px 14px;
   border-radius: 11px;
   border: 1px solid var(--line);
-  background: #080b0f;
+  background: #06080c;
   color: #fff;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   margin-bottom: 9px;
   outline: none;
 }
 .in-tech:focus { border-color: var(--volt); }
 
-/* ==================== DECK 04: REVIEWS + GSK LIYA LOCATION ==================== */
-.loc-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 20px;
-}
-.loc-card {
-  border-radius: 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  padding: 24px;
-}
-.loc-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.86rem;
-}
+/* ==================== DECK 04: REVIEWS + GSK LIYA ==================== */
+.loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.loc-card { border-radius: 24px; background: var(--panel-solid); border: 1px solid var(--line); padding: 24px; }
+.loc-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 0.85rem; }
 .loc-row span { color: var(--muted); }
-.gate-tip {
+.gate-box {
   margin-top: 14px;
   padding: 14px 16px;
   border-radius: 14px;
   background: rgba(204,255,0,0.1);
-  border: 1px solid var(--line-volt);
+  border: 1px solid rgba(204,255,0,0.36);
   font-size: 0.82rem;
   line-height: 1.5;
 }
-.map-el {
-  width: 100%;
-  height: 100%;
-  min-height: 410px;
-  border-radius: 24px;
-  border: 1px solid var(--line);
-}
-.rev-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-.rev-box {
-  padding: 18px 20px;
-  border-radius: 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-}
-.rev-box p { margin: 0; font-size: 0.84rem; line-height: 1.52; color: #d6e0f0; }
+.map-frame { width: 100%; height: 100%; min-height: 410px; border-radius: 24px; border: 1px solid var(--line); }
+.rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.rev-item { padding: 18px 20px; border-radius: 20px; background: var(--panel-solid); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.rev-item p { margin: 0; font-size: 0.83rem; line-height: 1.52; color: #d5dfef; }
 
-/* Responsive */
 @media (max-width: 1060px) {
-  .hero-split, .layers-layout, .scan-layout, .loc-grid { grid-template-columns: 1fr; }
-  .rev-strip { grid-template-columns: 1fr; }
-  .phone-mono { display: none; }
+  .hero-foreground, .layers-grid, .pdr-banner, .scan-grid, .loc-grid, .rev-grid { grid-template-columns: 1fr; }
+  .car-strip { grid-template-columns: repeat(2, 1fr); }
+  .hud-tel { display: none; }
 }
-@media (max-width: 720px) {
-  .wrap { padding: 0 14px; }
-  .head-row { height: auto; padding: 10px 0; flex-wrap: wrap; }
-  .deck-tabs { width: 100%; overflow-x: auto; }
-  .defects-grid, .car-switcher { grid-template-columns: 1fr 1fr; }
-  .iso-plate { width: 230px; height: 140px; }
+@media (max-width: 680px) {
+  .hud-header { flex-wrap: wrap; top: 34px; }
+  .hud-nav { width: 100%; overflow-x: auto; }
+  .defects-cards, .car-strip { grid-template-columns: 1fr; }
+  .iso-rig { width: 235px; height: 145px; }
 }
