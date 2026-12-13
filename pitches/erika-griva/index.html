@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erika.griva — Студия безопасного микрокапсульного наращивания волос · м. Динамо</title>
+  <meta name="description" content="Студия безопасного микрокапсульного наращивания волос Erika Griva в Москве (ЖК Искра-Парк, м. Динамо). Рейтинг 5.0 · 55 отзывов. Подбор волос тон-в-тон в день визита без доплат за окрашивание." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <canvas id="silkCanvas" aria-hidden="true"></canvas>
+  <div class="silk-veil" id="silkVeil" aria-hidden="true"></div>
+
+  <!-- Pitch Strip -->
+  <div class="pitch-ribbon mono" id="pitchRibbon">
+    <span>Концепт сайта + Telegram-бот записи для «Erika.griva» вместо упавшего erikagriva.ru · Запуск под ключ: <a href="https://t.me/moloz2002" target="_blank" rel="noopener">@moloz2002</a></span>
+    <button type="button" onclick="document.getElementById('pitchRibbon').remove()" aria-label="Скрыть">✕</button>
+  </div>
+
+  <div class="atelier-shell">
+    <!-- Left Vertical Parisian Editorial Chapter Rail -->
+    <aside class="chapter-rail">
+      <div>
+        <div class="brand-mark" data-ch="atelier">
+          <span class="brand-monogram">Eg</span>
+          <span class="brand-word">Erika<em>.griva</em></span>
+          <span class="brand-sub mono">ЖК ИСКРА-ПАРК · м. ДИНАМО</span>
+        </div>
+
+        <nav class="rail-nav" aria-label="Разделы студии">
+          <button type="button" class="rail-btn is-active" data-ch="atelier"><span class="rail-roman">I</span>Ателье & До/После</button>
+          <button type="button" class="rail-btn" data-ch="shades"><span class="rail-roman">II</span>Палитра & Тарифы</button>
+          <button type="button" class="rail-btn" data-ch="calc"><span class="rail-roman">III</span>Подбор длины</button>
+          <button type="button" class="rail-btn" data-ch="reviews"><span class="rail-roman">IV</span>Отзывы 5.0 ★</button>
+          <button type="button" class="rail-btn" data-ch="studio"><span class="rail-roman">V</span>Студия & Бот</button>
+        </nav>
+      </div>
+
+      <div class="rail-footer">
+        <a href="tel:+79266369952" class="rail-phone mono">+7 (926) 636-99-52</a>
+        <span class="rail-meta">Ежедневно · 10:00 — 21:00</span>
+        <a href="https://wa.me/79266369952" target="_blank" rel="noopener" class="btn btn--gold btn--sm btn--full">Записаться в WhatsApp</a>
+      </div>
+    </aside>
+
+    <!-- Main Editorial Stage -->
+    <main class="stage-content">
+      <!-- ==================== CHAPTER I: ATELIER & INTERACTIVE HAIR VEIL ==================== -->
+      <section class="chapter is-active" id="ch-atelier">
+        <div class="hero-grid">
+          <div class="hero-editorial">
+            <div>
+              <div class="hero-badges mono">
+                <span class="lux-pill lux-pill--dark">★ 5.0 ЯНДЕКС КАРТЫ · 55 ОТЗЫВОВ</span>
+                <span class="lux-pill">7+ ЛЕТ БЕЗОПАСНОЙ ПРАКТИКИ</span>
+              </div>
+
+              <span class="eyebrow mono">БЕЗОПАСНОЕ МИКРОКАПСУЛЬНОЕ НАРАЩИВАНИЕ ВОЛОС</span>
+              <h1 class="ch-title">
+                Волосы как <em>шёлк</em>,<br />капсулы абсолютно<br />невидимы.
+              </h1>
+
+              <p class="hero-lead">
+                Никаких доплат за окрашивание: подбираем славянские пряди точно в оттенок и структуру ваших волос в день визита. Клиентки носят высокие хвосты с первого дня и спокойно отращивают собственную длину.
+              </p>
+
+              <div class="hero-acts">
+                <button type="button" class="btn btn--dark" data-ch="calc">Рассчитать длину и пряди →</button>
+                <a href="https://t.me/nanana123_bot" target="_blank" rel="noopener" class="btn btn--outline">Демо Telegram-бота записи ↗</a>
+              </div>
+            </div>
+
+            <div class="hero-promise-strip">
+              <div class="promise-cell">
+                <strong>0 ₽</strong>
+                <span>доплат за подбор оттенка в день визита</span>
+              </div>
+              <div class="promise-cell">
+                <strong>0.3 г</strong>
+                <span>плоские микрокапсулы — не тянут корни</span>
+              </div>
+              <div class="promise-cell">
+                <strong>5.0 ★</strong>
+                <span>клиентки возвращаются по 3–7 лет</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Real Before/After Silk Curtain Mirror -->
+          <div class="mirror-card">
+            <div class="mirror-stage" id="mirrorStage">
+              <div class="mirror-layer"><img id="mBefore" src="assets/ponytail-before.jpg" alt="До наращивания" /></div>
+              <div class="mirror-layer mirror-after" id="mAfterWrap"><img id="mAfter" src="assets/ponytail-after.jpg" alt="После наращивания Erika Griva" /></div>
+              <span class="mirror-tag mirror-tag--l mono">ДО</span>
+              <span class="mirror-tag mirror-tag--r mono">ПОСЛЕ · ERIKA.GRIVA</span>
+              <div class="mirror-divider" id="mDivider"><div class="mirror-pearl">⇄</div></div>
+              <div class="mirror-caption">
+                <div>
+                  <strong id="mTitle">Высокий хвост · Холодный блонд</strong>
+                  <span id="mSub">Невидимые микрокапсулы — 140 прядей · Тариф Люкс</span>
+                </div>
+                <span class="mono" style="font-size:0.68rem;color:var(--gold)">ТЯНИ ШТОРКУ</span>
+              </div>
+            </div>
+
+            <div class="case-thumbs" id="caseThumbs">
+              <button type="button" class="thumb-btn is-active" data-case="0"><strong>Хвост</strong><span>Блонд</span></button>
+              <button type="button" class="thumb-btn" data-case="1"><strong>С каре</strong><span>Шоколад</span></button>
+              <button type="button" class="thumb-btn" data-case="2"><strong>Платина</strong><span>60 см</span></button>
+              <button type="button" class="thumb-btn" data-case="3"><strong>Жемчуг</strong><span>Густота</span></button>
+              <button type="button" class="thumb-btn" data-case="4"><strong>Эспрессо</strong><span>Длина</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER II: SHADE WALL, SAFETY & TARIFFS ==================== -->
+      <section class="chapter" id="ch-shades">
+        <span class="eyebrow mono">СТЕНА НАТУРАЛЬНЫХ ОТТЕНКОВ В СТУДИИ · В НАЛИЧИИ СЕГОДНЯ</span>
+        <h2 class="ch-title">Палитра волос и <em>тарифы</em></h2>
+
+        <div class="shade-wall">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+            <strong style="font-size:0.95rem">Выберите близкий к вашему оттенок — покажем рекомендацию мастеров:</strong>
+            <span class="mono" style="font-size:0.7rem;color:var(--gold)">БЕЗ ОКРАШИВАНИЯ · ПОДБОР ДЕНЬ В ДЕНЬ</span>
+          </div>
+
+          <div class="shade-swatches" id="shadeSwatches">
+            <button type="button" class="hair-swatch is-active" data-shade="0">
+              <div class="swatch-silk" style="background:linear-gradient(160deg,#f5efe6,#d9ccb8)"></div>
+              <strong>Платина</strong><span>Холодный блонд</span>
+            </button>
+            <button type="button" class="hair-swatch" data-shade="1">
+              <div class="swatch-silk" style="background:linear-gradient(160deg,#ede0ca,#cbb28b)"></div>
+              <strong>Жемчуг</strong><span>Сливочный блонд</span>
+            </button>
+            <button type="button" class="hair-swatch" data-shade="2">
+              <div class="swatch-silk" style="background:linear-gradient(160deg,#c9a276,#926a42)"></div>
+              <strong>Карамель</strong><span>Русый / AirTouch</span>
+            </button>
+            <button type="button" class="hair-swatch" data-shade="3">
+              <div class="swatch-silk" style="background:linear-gradient(160deg,#7a4f34,#4a2c1c)"></div>
+              <strong>Каштан</strong><span>Тёплый шоколад</span>
+            </button>
+            <button type="button" class="hair-swatch" data-shade="4">
+              <div class="swatch-silk" style="background:linear-gradient(160deg,#3d2a22,#1a110e)"></div>
+              <strong>Эспрессо</strong><span>Глубокий брюнет</span>
+            </button>
+            <button type="button" class="hair-swatch" data-shade="5">
+              <div class="swatch-silk" style="background:linear-gradient(160deg,#b5885c,#6d4a2d)"></div>
+              <strong>Волна</strong><span>Натуральный завиток</span>
+            </button>
+          </div>
+
+          <div class="shade-note">
+            <span id="shadeAdvice"><strong>Холодная платина:</strong> в наличии детские и славянские срезы без желтизны — подбираем тон-в-тон под ваш блонд, смешивая до 3 оттенков для невидимого перехода.</span>
+            <button type="button" class="btn btn--dark btn--sm" data-ch="calc">Рассчитать мой оттенок →</button>
+          </div>
+        </div>
+
+        <div class="tariffs-grid">
+          <article class="tariff-card">
+            <div>
+              <span class="t-badge mono">РАБОТА + ВОЛОСЫ ВКЛЮЧЕНЫ</span>
+              <h3>Тариф «Стандарт»</h3>
+              <div class="t-price">от 180 ₽ <small style="font-size:0.9rem;color:var(--cocoa)">/ прядь</small></div>
+              <p>Отборный мягкий волос для создания естественной густоты и длины до 60–70 см. Идеален для первого наращивания и загущения.</p>
+            </div>
+            <button type="button" class="btn btn--outline btn--full" data-tariff="std">Выбрать «Стандарт»</button>
+          </article>
+
+          <article class="tariff-card tariff-card--lux">
+            <div>
+              <span class="t-badge mono">ХИТ СТУДИИ · СЛАВЯНСКИЙ ШЁЛК</span>
+              <h3>Тариф «Люкс»</h3>
+              <div class="t-price">от 240 ₽ <small style="font-size:0.9rem;color:#cbbca9">/ прядь</small></div>
+              <p>Премиальные славянские срезы повышенной мягкости и шелковистости. Служат много коррекций подряд, не путаются и сливаются со своими волосами.</p>
+            </div>
+            <button type="button" class="btn btn--gold btn--full" data-tariff="lux">Выбрать «Люкс» →</button>
+          </article>
+
+          <article class="tariff-card">
+            <div>
+              <span class="t-badge mono">ПРИРОДНАЯ ТЕКСТУРА</span>
+              <h3>Тариф «Волны»</h3>
+              <div class="t-price">от 260 ₽ <small style="font-size:0.9rem;color:var(--cocoa)">/ прядь</small></div>
+              <p>Специальные волнистые и кудрявые срезы для обладательниц пористых или вьющихся волос — безупречное слияние без ежедневного утюжка.</p>
+            </div>
+            <button type="button" class="btn btn--outline btn--full" data-tariff="wave">Выбрать «Волны»</button>
+          </article>
+        </div>
+
+        <!-- Microcapsule Safety Proof + Master Training -->
+        <div class="safety-bar">
+          <div style="max-width:600px">
+            <span class="mono" style="font-size:0.68rem;color:var(--gold)">СРАВНЕНИЕ ТЕХНОЛОГИИ · ПОЧЕМУ СВОИ ВОЛОСЫ РАСТУТ</span>
+            <p id="safetyText" style="margin:6px 0 0;font-size:0.86rem;line-height:1.5">
+              <strong>Микрокапсулы Erika Griva (0.3 г):</strong> плоские, прозрачные под тон корня, абсолютно не ощущаются во сне и не перегружают фолликулы. Клиентки отращивают свои волосы с каре до лопаток!
+            </p>
+          </div>
+          <div class="safety-pills" id="safetyToggle">
+            <button type="button" class="safety-pill is-active" data-safe="erika">Микрокапсулы Erika</button>
+            <button type="button" class="safety-pill" data-safe="usual">Обычные капсулы</button>
+            <button type="button" class="safety-pill" data-safe="school">Обучение мастеров</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER III: ANIMATED HAIR LENGTH & STRAND CALCULATOR ==================== -->
+      <section class="chapter" id="ch-calc">
+        <span class="eyebrow mono">ПРОЗРАЧНАЯ СМЕТА · РАБОТА + ДОНОРСКИЕ ПРЯДИ ВКЛЮЧЕНЫ</span>
+        <h2 class="ch-title">Ателье подбора <em>длины</em> и густоты</h2>
+
+        <div class="calc-grid">
+          <div class="silhouette-panel">
+            <span class="mono" style="font-size:0.7rem;color:var(--gold)">ЖИВАЯ ВИЗУАЛИЗАЦИЯ ДЛИНЫ</span>
+            <div class="length-readout" id="lenLabel">60 см · ниже лопаток</div>
+            <p style="font-size:0.78rem;color:var(--cocoa);margin:4px 0 10px" id="strandHint">Рекомендация: 130 прядей · тариф «Люкс»</p>
+
+            <!-- Live Animated Flowing Hair Length SVG Silhouette -->
+            <svg class="hair-svg" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hairGrad" x1="130" y1="30" x2="130" y2="305" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3E2A20" />
+                  <stop offset="55%" stop-color="#8A6141" />
+                  <stop offset="100%" stop-color="#D7B184" />
+                </linearGradient>
+              </defs>
+              <!-- Length reference dashed guides -->
+              <line x1="22" y1="155" x2="238" y2="155" stroke="rgba(184,139,88,0.28)" stroke-dasharray="4 4" />
+              <text x="24" y="150" fill="#B88B58" font-family="JetBrains Mono" font-size="9">45 см</text>
+              <line x1="22" y1="200" x2="238" y2="200" stroke="rgba(184,139,88,0.28)" stroke-dasharray="4 4" />
+              <text x="24" y="195" fill="#B88B58" font-family="JetBrains Mono" font-size="9">55 см</text>
+              <line x1="22" y1="248" x2="238" y2="248" stroke="rgba(184,139,88,0.28)" stroke-dasharray="4 4" />
+              <text x="24" y="243" fill="#B88B58" font-family="JetBrains Mono" font-size="9">65 см</text>
+              <line x1="22" y1="295" x2="238" y2="295" stroke="rgba(184,139,88,0.28)" stroke-dasharray="4 4" />
+              <text x="24" y="290" fill="#B88B58" font-family="JetBrains Mono" font-size="9">75 см</text>
+
+              <!-- Minimalist shoulders & silhouette -->
+              <path d="M84 150 C96 132, 164 132, 176 150 L196 290 L64 290 Z" fill="#EFE6DA" stroke="rgba(28,21,18,0.12)" />
+              <circle cx="130" cy="86" r="36" fill="#F6ECE1" stroke="rgba(28,21,18,0.12)" />
+
+              <!-- Dynamic Animated Hair Canopy Path -->
+              <path id="hairSvgPath" class="hair-strand-path" d="M90 88 C90 42, 170 42, 170 88 C178 140, 182 195, 174 226 C154 236, 106 236, 86 226 C78 195, 82 140, 90 88 Z" fill="url(#hairGrad)" />
+              <!-- Silk sheen highlight -->
+              <path id="hairShinePath" d="M112 72 C108 130, 106 175, 110 218" stroke="rgba(255,255,255,0.34)" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div class="calc-form-card">
+            <div class="ctrl-group">
+              <div class="ctrl-label">1. Услуга <span>фикс за прядь</span></div>
+              <div class="seg-row" id="serviceSeg">
+                <button type="button" class="seg-chip is-active" data-svc="ext">Наращивание</button>
+                <button type="button" class="seg-chip" data-svc="vol">Загущение</button>
+                <button type="button" class="seg-chip" data-svc="corr">Коррекция (95 ₽)</button>
+                <button type="button" class="seg-chip" data-svc="rem">Снятие (20 ₽)</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group" id="tariffWrap">
+              <div class="ctrl-label">2. Качество волос <span id="tariffPriceTag">240 ₽ / прядь</span></div>
+              <div class="seg-row" id="tariffSeg">
+                <button type="button" class="seg-chip" data-t="std">Стандарт (180 ₽)</button>
+                <button type="button" class="seg-chip is-active" data-t="lux">Люкс (240 ₽)</button>
+                <button type="button" class="seg-chip" data-t="wave">Волны (260 ₽)</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group" id="lenWrap">
+              <div class="ctrl-label">3. Желаемая длина <span id="lenVal">60 см</span></div>
+              <input type="range" id="lenRange" min="45" max="75" step="5" value="60" />
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label">4. Количество микрокапсул <span id="cntVal">130 прядей</span></div>
+              <input type="range" id="cntRange" min="60" max="220" step="10" value="130" />
+            </div>
+
+            <div class="total-box">
+              <div>
+                <span class="mono" style="font-size:0.66rem;color:#d6bea3;display:block">ОРИЕНТИРОВОЧНО ИТОГО</span>
+                <div class="total-num" id="calcTotal">31 200 ₽</div>
+              </div>
+              <span class="mono" style="font-size:0.72rem;color:#e7d5be;text-align:right" id="calcNote">Работа + волосы<br />подбор тона 0 ₽</span>
+            </div>
+
+            <input class="in-lux" id="clientName" placeholder="Ваше имя и желаемый оттенок (например: Анна, холодный блонд)" />
+
+            <div style="display:grid;gap:8px">
+              <a href="https://wa.me/79266369952" target="_blank" rel="noopener" class="btn btn--gold btn--full" id="waBookBtn">Отправить расчёт в WhatsApp →</a>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <a href="https://t.me/nanana123_bot" target="_blank" rel="noopener" class="btn btn--dark btn--sm">Записаться через TG-бота</a>
+                <a href="https://vk.com/erika.griva" target="_blank" rel="noopener" class="btn btn--outline btn--sm">Написать в VK</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER IV: REVIEWS 5.0 ★ ==================== -->
+      <section class="chapter" id="ch-reviews">
+        <span class="eyebrow mono">РЕАЛЬНЫЕ ОТЗЫВЫ НА ЯНДЕКС КАРТАХ · БЕЗ НАКРУТОК</span>
+        <h2 class="ch-title">Рейтинг <em>5.0 ★</em> — клиентки с нами до 7 лет</h2>
+
+        <div class="rev-top-grid">
+          <div class="score-panel">
+            <div>
+              <span class="mono" style="font-size:0.68rem;color:#dfc09a">ЯНДЕКС КАРТЫ · ЖК ИСКРА-ПАРК</span>
+              <div class="serif" style="font-size:4.1rem;line-height:1;margin:10px 0 6px;color:#fff">5.0 ★</div>
+              <p style="margin:0;font-size:0.86rem;color:#d8c7b3;line-height:1.5">
+                55 подтверждённых отзывов. Девушки приходят с неудачным каре и отращивают собственные здоровые волосы под нашими микрокапсулами.
+              </p>
+            </div>
+            <a href="https://yandex.ru/maps/org/84925904252" target="_blank" rel="noopener" class="btn btn--gold btn--full btn--sm">Все 55 отзывов на Яндекс Картах ↗</a>
+          </div>
+
+          <div class="masters-strip">
+            <div class="master-tile">
+              <span class="mono">ОСНОВАТЕЛЬ</span>
+              <strong>Эрика</strong>
+              <p>Автор безопасной микрокапсульной методики и курсов обучения. Клиентки ходят к студии по 7 лет.</p>
+            </div>
+            <div class="master-tile">
+              <span class="mono">ТОП-МАСТЕР</span>
+              <strong>Олеся</strong>
+              <p>«Золотые руки, которые творят чудеса — после наращивания волосы выглядят ещё лучше!»</p>
+            </div>
+            <div class="master-tile">
+              <span class="mono">МАСТЕР</span>
+              <strong>Анастасия</strong>
+              <p>Идеальная скорость, точность капсуляции и бережное отношение к тонким волосам.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rev-grid">
+          <article class="rev-card">
+            <div>
+              <div style="color:var(--gold);margin-bottom:8px">★★★★★</div>
+              <p>«Хочу поблагодарить студию Erika Griva и замечательного мастера Олесю — золотые руки, которые творят чудеса! После наращивания волосы выглядят ещё лучше чем до, просто шикарный результат!»</p>
+            </div>
+            <div class="rev-foot mono"><strong>Наталия Мальцева</strong><span>16 НОЯБРЯ</span></div>
+          </article>
+
+          <article class="rev-card">
+            <div>
+              <div style="color:var(--gold);margin-bottom:8px">★★★★★</div>
+              <p>«Просто лучшая студия по безопасному наращиванию волос! Отрастила свою длину за два года! Самые маленькие капсулы, которые вообще не чувствуются с первого дня наращивания!»</p>
+            </div>
+            <div class="rev-foot mono"><strong>Виолетта Каграманян</strong><span>27 ОКТЯБРЯ</span></div>
+          </article>
+
+          <article class="rev-card">
+            <div>
+              <div style="color:var(--gold);margin-bottom:8px">★★★★★</div>
+              <p>«Отрастила с этой студией волосы до лопаток, начинали с неудачной стрижки каре. Действительно студия БЕЗОПАСНОГО наращивания! Спасибо за ваши ручки и вкусный кофе с печеньем!»</p>
+            </div>
+            <div class="rev-foot mono"><strong>Анна Девяткина</strong><span>8 СЕНТЯБРЯ</span></div>
+          </article>
+
+          <article class="rev-card">
+            <div>
+              <div style="color:var(--gold);margin-bottom:8px">★★★★★</div>
+              <p>«Ровно 7 лет назад я начала путь безопасного наращивания у создателя студии Эрики — с тех пор постоянный клиент. Мне, блондинке, всегда подбирают волосы точно в тон и структуру.»</p>
+            </div>
+            <div class="rev-foot mono"><strong>Екатерина Оболенская</strong><span>19 ИЮНЯ</span></div>
+          </article>
+
+          <article class="rev-card">
+            <div>
+              <div style="color:var(--gold);margin-bottom:8px">★★★★★</div>
+              <p>«Делала наращивание впервые! Атмосфера приятная, вкусный кофе. Работа получилась потрясающе, я в полном восторге!»</p>
+            </div>
+            <div class="rev-foot mono"><strong>Елизавета К.</strong><span>7 НОЯБРЯ</span></div>
+          </article>
+
+          <article class="rev-card">
+            <div>
+              <div style="color:var(--gold);margin-bottom:8px">★★★★★</div>
+              <p>«Рекомендую, если хотите шикарный результат! Хозяйка — бомба, мастера тоже! Ни разу не было разочарования, оценка 5 абсолютно заслуженна!»</p>
+            </div>
+            <div class="rev-foot mono"><strong>Мария</strong><span>14 НОЯБРЯ</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER V: STUDIO INTERIOR, MAP & LIVE BOT ==================== -->
+      <section class="chapter" id="ch-studio">
+        <span class="eyebrow mono">ЖК «ИСКРА-ПАРК» · м. ДИНАМО / ПЕТРОВСКИЙ ПАРК</span>
+        <h2 class="ch-title">Уютная студия и <em>онлайн-запись</em></h2>
+
+        <div class="studio-grid">
+          <div class="studio-card">
+            <div class="interior-photos">
+              <div class="int-pic">
+                <img src="assets/photo-4.jpg" alt="Интерьер студии Erika Griva и стена волос" />
+                <span class="mono">СТЕНА ОТТЕНКОВ · СТУДИЯ 261</span>
+              </div>
+              <div class="int-pic">
+                <img src="assets/photo-5.jpg" alt="Светлый зал студии с люстрой" />
+                <span class="mono">КОФЕ И УЮТ</span>
+              </div>
+            </div>
+
+            <div class="st-row"><span>Адрес</span><strong>Ленинградский пр., 35, стр. 2 (ЖК Искра-Парк)</strong></div>
+            <div class="st-row"><span>Вход</span><strong>Подъезд 5 · 4 этаж · студия 261 (домофон 261)</strong></div>
+            <div class="st-row"><span>График</span><strong>Ежедневно · 10:00 — 21:00</strong></div>
+            <div class="st-row"><span>Телефон / WA</span><a href="tel:+79266369952"><strong>+7 (926) 636-99-52</strong></a></div>
+            <div class="st-row"><span>Telegram-канал</span><a href="https://t.me/erikagriva" target="_blank" rel="noopener"><strong style="color:var(--gold)">@erikagriva</strong></a></div>
+            <div class="st-row" style="border-bottom:none"><span>ВКонтакте</span><a href="https://vk.com/erika.griva" target="_blank" rel="noopener"><strong>vk.com/erika.griva</strong></a></div>
+
+            <!-- Live Upsell: Working Hair Extensions Telegram Bot! -->
+            <div class="bot-upsell-box">
+              <div>
+                <span class="mono" style="font-size:0.64rem;color:#e8c396">ГОТОВОЕ РЕШЕНИЕ ДЛЯ АВТОЗАПИСИ 24/7</span>
+                <strong>Живой Telegram-бот для наращивания волос</strong>
+                <p>Расчёт по фото волос, выбор слота, управление графиком с телефона</p>
+              </div>
+              <a href="https://t.me/nanana123_bot" target="_blank" rel="noopener" class="btn btn--gold btn--sm">Протестировать бота ↗</a>
+            </div>
+          </div>
+
+          <iframe
+            class="map-box"
+            title="Карта проезда — студия Erika Griva"
+            src="https://yandex.ru/map-widget/v1/?ll=37.549940%2C55.790668&z=16&pt=37.549940,55.790668,pm2rdm"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
