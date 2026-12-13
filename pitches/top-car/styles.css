@@ -207,13 +207,13 @@ button { font: inherit; color: inherit; }
 /* ==================== DECK 01: FULL-BLEED LED TUNNEL CINEMA + HYDROPHOBIC RAIN + SCANGRIP LAMP ==================== */
 .cinema-hero {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100vh - 34px);
   width: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 120px 0 28px;
+  padding: 112px 0 22px;
 }
 
 .hero-backdrop {
