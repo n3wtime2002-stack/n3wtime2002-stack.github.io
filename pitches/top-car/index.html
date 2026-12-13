@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Car DETAILING — Полировка, керамика ServFaces, PPF и PDR · Бибирево</title>
+  <meta name="description" content="Детейлинг-студия Top Car в Москве (Белозерская ул., 10 · СВАО, Бибирево). 1200+ авто, рейтинг 5.0, оплата по факту. Комплекс полировка + керамика ServFaces от 20 000 ₽ + подарки." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <canvas id="ledCanvas" aria-hidden="true"></canvas>
+  <div class="laser-wipe" id="laserWipe" aria-hidden="true"></div>
+
+  <!-- Pitch Bar -->
+  <div class="pitch-bar mono" id="pitchBar">
+    <span>Концепт обновления для «Top Car DETAILING» (вместо старой Тильды 2022 года и сломанной кнопки Telegram) · Запуск: <a href="https://t.me/moloz2002" target="_blank" rel="noopener">@moloz2002</a></span>
+    <button type="button" onclick="document.getElementById('pitchBar').remove()" aria-label="Скрыть">✕</button>
+  </div>
+
+  <!-- Running Telemetry Marquee -->
+  <div class="ticker mono" aria-hidden="true">
+    <div class="ticker__track">
+      SERVFACES CERAMIC · КОМПЛЕКС ПОЛИРОВКА + КЕРАМИКА ОТ 20 000 ₽ · ПОЛИРОВКА ФАР + ЧЕРНЕНИЕ РЕЗИНЫ В ПОДАРОК · 1200+ АВТО · РЕЙТИНГ 5.0 ★ · ОПЛАТА ПО ФАКТУ РАБОТЫ · БИБИРЕВО / АЛТУФЬЕВО · &nbsp;
+      SERVFACES CERAMIC · КОМПЛЕКС ПОЛИРОВКА + КЕРАМИКА ОТ 20 000 ₽ · ПОЛИРОВКА ФАР + ЧЕРНЕНИЕ РЕЗИНЫ В ПОДАРОК · 1200+ АВТО · РЕЙТИНГ 5.0 ★ · ОПЛАТА ПО ФАКТУ РАБОТЫ · БИБИРЕВО / АЛТУФЬЕВО · &nbsp;
+    </div>
+  </div>
+
+  <!-- Cockpit Header -->
+  <header class="cockpit-head">
+    <div class="wrap head-row">
+      <div class="logo-lockup" data-deck="garage">
+        <img src="assets/logo.png" alt="Top Car Detailing" />
+        <div class="logo-meta">
+          <strong>TOP CAR</strong>
+          <span class="mono">СВАО · БЕЛОЗЕРСКАЯ, 10</span>
+        </div>
+      </div>
+
+      <nav class="deck-tabs" aria-label="Режимы студии">
+        <button type="button" class="deck-tab is-active" data-deck="garage">01 Бокс</button>
+        <button type="button" class="deck-tab" data-deck="layers">02 Слои ServFaces</button>
+        <button type="button" class="deck-tab" data-deck="scanner">03 Сканер и смета <span class="deck-badge" id="scanBadge">2</span></button>
+        <button type="button" class="deck-tab" data-deck="location">04 Отзывы & ГСК Лия</button>
+      </nav>
+
+      <div class="head-actions">
+        <a href="tel:+79670864638" class="phone-mono mono">+7 (967) 086-46-38</a>
+        <!-- FIXED Telegram link with + prefix! -->
+        <a href="https://t.me/+79670864638" target="_blank" rel="noopener" class="btn btn--volt btn--sm">Telegram</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-deck">
+    <div class="wrap">
+      <!-- ==================== DECK 01: GARAGE SHOWROOM ==================== -->
+      <section class="deck is-active" id="deck-garage">
+        <div class="hero-split">
+          <div class="hero-card">
+            <div>
+              <div class="k-badges mono">
+                <span class="k-pill k-pill--volt">★ 5.0 РЕЙТИНГ · 1200+ АВТО</span>
+                <span class="k-pill">ОПЛАТА СТРОГО ПО ФАКТУ</span>
+                <span class="k-pill">09:00–22:00 · ДО ПОСЛЕДНЕГО КЛИЕНТА</span>
+              </div>
+
+              <h1 class="hero-h1">
+                Детейлинг <em>без компромиссов</em><br />в СВАО и Бибирево.
+              </h1>
+
+              <p class="hero-sub">
+                За 5+ лет работы мы превратили полировку, керамику ServFaces, оклейку PPF и удаление вмятин без покраски (PDR) в точную инженерию. Подчёркиваем заводские линии и даём идеальный зеркальный глянец.
+              </p>
+
+              <div class="deal-strip">
+                <div class="deal-strip__top mono">
+                  <span>🔥 СПЕЦПРЕДЛОЖЕНИЕ · НЕМЕЦКАЯ КЕРАМИКА SERVFACES</span>
+                  <span>ВЫГОДА ДО 8 000 ₽</span>
+                </div>
+                <strong>Комплекс «Полировка + керамика ServFaces» — от 20 000 ₽</strong>
+                <p>🎁 В подарок: полировка фар и фонарей, чернение резины и чистка колёс!</p>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+                <button type="button" class="btn btn--volt" data-deck="layers">Посмотреть 3D-слои ServFaces →</button>
+                <button type="button" class="btn btn--ghost" data-deck="scanner">Сканер проблем и расчёт</button>
+              </div>
+            </div>
+
+            <div class="kpi-trio">
+              <div class="kpi-cell"><strong>1 200+</strong><span>авто вышли из бокса</span></div>
+              <div class="kpi-cell"><strong>5.0 ★</strong><span>подтверждённых отзывов</span></div>
+              <div class="kpi-cell"><strong>0 ₽ аванса</strong><span>оплата по факту приёмки</span></div>
+            </div>
+          </div>
+
+          <!-- Real Box Gallery Showcase -->
+          <div class="box-showcase">
+            <div class="box-frame">
+              <img id="boxImg" src="assets/car-3.jpg" alt="Tesla Model S в LED-боксе Top Car" />
+              <div class="box-hud">
+                <div>
+                  <span class="mono" style="font-size:0.66rem;color:var(--volt)" id="boxTag">LED-БОКС TOP CAR · SERVFACES</span>
+                  <strong id="boxTitle">Tesla Model S — зеркальная полировка + керамика 9H</strong>
+                  <span id="boxSub">Идеальные отражения под геометрическим светом без голограмм</span>
+                </div>
+                <button type="button" class="btn btn--volt btn--sm" data-deck="scanner">Рассчитать</button>
+              </div>
+            </div>
+
+            <div class="car-switcher" id="carSwitcher">
+              <button type="button" class="car-btn is-active" data-car="0"><strong>Tesla Model S</strong><span>Полировка + 9H</span></button>
+              <button type="button" class="car-btn" data-car="1"><strong>Porsche Cayenne</strong><span>Керамика</span></button>
+              <button type="button" class="car-btn" data-car="2"><strong>Jaguar XJ</strong><span>Глубокий глянец</span></button>
+              <button type="button" class="car-btn" data-car="3"><strong>Jeep Rubicon</strong><span>Защита + PPF</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DECK 02: 3D ISOMETRIC SERVFACES LAYER STACK ==================== -->
+      <section class="deck" id="deck-layers">
+        <span class="eyebrow mono">ИНЖЕНЕРНАЯ ВИЗУАЛИЗАЦИЯ ПОКРЫТИЙ · КЛИКАЙ ПО ПАКЕТАМ СПРАВА</span>
+        <h2 style="font-size:clamp(1.4rem,2.4vw,2.1rem);margin-bottom:20px">3D-слои защиты кузова ServFaces</h2>
+
+        <div class="layers-layout">
+          <div class="iso-stage">
+            <div class="mono" style="font-size:0.7rem;color:var(--volt);display:flex;justify-content:space-between">
+              <span>АРХИТЕКТУРА СЛОЁВ ЛКП</span>
+              <span id="isoModeLabel">КОМПЛЕКС SERVFACES (АКЦИЯ)</span>
+            </div>
+
+            <!-- 3D Isometric Physically Stacked Coating Plates -->
+            <div class="iso-stack" id="isoStack">
+              <div class="iso-plate plate-base" id="pBase"><span>01 · РОДНОЙ ЛАК</span><span>120 µm</span></div>
+              <div class="iso-plate plate-polish" id="pPolish"><span>02 · ПОЛИРОВКА БЕЗ ГОЛОГРАММ</span><span>−3 µm</span></div>
+              <div class="iso-plate plate-ceramic" id="pCeramic"><span>03 · КЕРАМИКА SERVFACES 9H</span><span>ГИДРОФОБ</span></div>
+              <div class="iso-plate plate-ppf" id="pPpf"><span>04 · БРОНЕПЛЁНКА PPF</span><span>+190 µm</span></div>
+              <div class="iso-plate plate-gift" id="pGift"><span>05 · ПОДАРОК: ФАРЫ + КОЛЁСА</span><span>0 ₽</span></div>
+            </div>
+
+            <div class="iso-specs">
+              <div class="iso-spec"><span>ТВЁРДОСТЬ</span><strong id="specHard">9H</strong></div>
+              <div class="iso-spec"><span>СРОК СЛУЖБЫ</span><strong id="specLife">до 2 лет</strong></div>
+              <div class="iso-spec"><span>ОПЛАТА</span><strong>ПО ФАКТУ</strong></div>
+            </div>
+          </div>
+
+          <div class="pkg-panel">
+            <span class="mono" style="font-size:0.7rem;color:var(--muted)">1. ВЫБЕРИТЕ КЛАСС АВТОМОБИЛЯ</span>
+            <div class="class-bar" id="clsBar">
+              <button type="button" class="cls-btn is-active" data-cls="sedan"><strong>Седан</strong><span>20 000 ₽</span></button>
+              <button type="button" class="cls-btn" data-cls="suv"><strong>Кроссовер</strong><span>22 000 ₽</span></button>
+              <button type="button" class="cls-btn" data-cls="jeep"><strong>Внедорожник</strong><span>24 000 ₽</span></button>
+            </div>
+
+            <span class="mono" style="font-size:0.7rem;color:var(--muted);display:block;margin-bottom:10px">2. ВЫБЕРИТЕ ПАКЕТ (СЛОИ СЛЕВА ПЕРЕСТРОЯТСЯ)</span>
+            <div class="pkg-list" id="pkgList"></div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <a href="https://wa.me/79670864638" target="_blank" rel="noopener" class="btn btn--volt btn--full" id="pkgWaBtn">Забронировать в WhatsApp →</a>
+              <a href="https://t.me/+79670864638" target="_blank" rel="noopener" class="btn btn--cobalt btn--full" id="pkgTgBtn">Написать в Telegram</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DECK 03: DEFECT SCANNER & LIVE ESTIMATE ==================== -->
+      <section class="deck" id="deck-scanner">
+        <span class="eyebrow mono">ОТМЕТЬТЕ, ЧТО БЕСПОКОИТ НА ВАШЕМ АВТО — СОБЕРЁМ ТОЧНЫЙ ПЛАН РАБОТ</span>
+        <h2 style="font-size:clamp(1.4rem,2.4vw,2.1rem);margin-bottom:20px">Сканер дефектов и смета</h2>
+
+        <div class="scan-layout">
+          <div class="defects-grid" id="defectsGrid"></div>
+
+          <aside class="order-box">
+            <span class="mono" style="font-size:0.7rem;color:var(--volt)">СМЕТА TOP CAR · ОПЛАТА ПО ФАКТУ</span>
+            <div class="order-total" id="orderTotal">25 000 ₽</div>
+            <div class="mono" style="font-size:0.74rem;color:#c9d6ea">🎁 При комплексе: фары, резина и колёса в подарок</div>
+
+            <ul class="order-lines mono" id="orderLines"></ul>
+
+            <input class="in-tech" id="fCar" placeholder="Марка и модель (например: Audi Q3 / Nissan Murano)" />
+            <input class="in-tech" id="fPhone" placeholder="Ваш телефон для фото-расчёта" />
+
+            <div style="display:grid;gap:8px;margin-top:6px">
+              <a href="https://wa.me/79670864638" target="_blank" rel="noopener" class="btn btn--volt btn--full" id="scanWaBtn">Отправить расчёт в WhatsApp →</a>
+              <a href="https://t.me/+79670864638" target="_blank" rel="noopener" class="btn btn--cobalt btn--full btn--sm" id="scanTgBtn">Отправить в Telegram (+7 967 086-46-38)</a>
+              <button type="button" class="btn btn--ghost btn--full btn--sm" id="copyOrderBtn">Скопировать расчёт</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== DECK 04: REVIEWS + GSK LIYA LOCATION ==================== -->
+      <section class="deck" id="deck-location">
+        <span class="eyebrow mono">СВАО · БИБИРЕВО · 5 МИНУТ ОТ м. АЛТУФЬЕВО</span>
+        <h2 style="font-size:clamp(1.4rem,2.4vw,2.1rem);margin-bottom:18px">Отзывы клиентов и въезд в ГСК «Лия»</h2>
+
+        <div class="loc-grid">
+          <div class="loc-card">
+            <div class="loc-row"><span>Адрес</span><strong>Москва, Белозерская улица, 10 (СВАО)</strong></div>
+            <div class="loc-row"><span>Ближайшее метро</span><strong>Алтуфьево (5 мин) · Бибирево (8 мин)</strong></div>
+            <div class="loc-row"><span>Режим работы</span><strong>Пн–Вс · 09:00 — 22:00 (до последнего клиента)</strong></div>
+            <div class="loc-row"><span>Телефон / WA / TG</span><a href="tel:+79670864638"><strong style="color:var(--volt)">+7 (967) 086-46-38</strong></a></div>
+            <div class="loc-row" style="border-bottom:none"><span>Оплата</span><strong>Строго по факту приёмки работ</strong></div>
+
+            <div class="gate-tip">
+              <strong style="color:var(--volt)">🚗 Как заехать без поисков:</strong><br />
+              Въезд в ГСК «Лия», сразу налево, вторые въездные ворота — мы встретим Вас прямо у бокса!
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+              <a href="https://wa.me/79670864638" target="_blank" rel="noopener" class="btn btn--volt">Написать в WhatsApp</a>
+              <a href="https://t.me/+79670864638" target="_blank" rel="noopener" class="btn btn--cobalt">Telegram (починили!)</a>
+              <a href="tel:+79670864638" class="btn btn--ghost">Позвонить</a>
+            </div>
+          </div>
+
+          <iframe
+            class="map-el"
+            title="Карта проезда Top Car — Белозерская 10"
+            src="https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%91%D0%B5%D0%BB%D0%BE%D0%B7%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2010&z=16"
+          ></iframe>
+        </div>
+
+        <div class="rev-strip">
+          <article class="rev-box">
+            <div>
+              <div style="color:var(--volt);margin-bottom:8px">★★★★★</div>
+              <p>«Пригнал свой Nissan Murano: выправили вмятину задней двери после ДТП, оклеили капот и зону погрузки, покрыли керамикой и почистили хром. Машина выглядит лучше новой, вмятины как не бывало!»</p>
+            </div>
+            <div class="mono" style="font-size:0.72rem;color:var(--muted)">Сергей Черенков · 10 апреля</div>
+          </article>
+
+          <article class="rev-box">
+            <div>
+              <div style="color:var(--volt);margin-bottom:8px">★★★★★</div>
+              <p>«Уже не первый раз обращаюсь: на Audi A3 делал полировку и керамику, а недавно купил новую Audi Q3 и сразу пригнал на комплекс — забронировали зоны риска и покрыли защитой.»</p>
+            </div>
+            <div class="mono" style="font-size:0.72rem;color:var(--muted)">Вячеслав · Audi A3 / Q3</div>
+          </article>
+
+          <article class="rev-box">
+            <div>
+              <div style="color:var(--volt);margin-bottom:8px">★★★★★</div>
+              <p>«Была неприятная царапина от прошлого хозяина и куча мелких притёртостей и вмятин. Ответили оперативно, на следующий день приняли машину и всё вывели в идеал.»</p>
+            </div>
+            <div class="mono" style="font-size:0.72rem;color:var(--muted)">Aleksandr M · 1 марта</div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
