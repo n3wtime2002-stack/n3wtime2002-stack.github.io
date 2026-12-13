@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moscow Detailing Ясенево — Оклейка, тонировка, полировка и охрана · ТРК FORT</title>
+  <meta name="description" content="Обновлённая студия автодетейлинга Moscow Detailing в ТРК FORT Ясенево (Новоясеневский пр., 11). Рейтинг 5.0 на Яндекс Картах · 113 отзывов. PPF, цветной и матовый винил, тонировка ГОСТ, полировка, химчистка, StarLine." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <canvas id="neonCanvas" aria-hidden="true"></canvas>
+  <div class="arch-grid" aria-hidden="true"></div>
+
+  <!-- Garage Door Laser Intro -->
+  <div class="intro-curtain" id="introCurtain">
+    <div class="intro-box">
+      <div class="intro-logo">
+        <span class="c-cyan">MOSCOW</span>
+        <span class="c-mag">DETAILING</span>
+      </div>
+      <div class="intro-beam"></div>
+      <div class="intro-sub mono">ТРК FORT ЯСЕНЕВО · БОКС −1 ЭТАЖ · 5.0 ★</div>
+    </div>
+  </div>
+
+  <!-- Liquid Dual-Neon Diagonal Transition Shutter -->
+  <div class="shutter-fx" id="shutterFx" aria-hidden="true">
+    <div class="shutter-blade shutter-blade--cyan"></div>
+    <div class="shutter-blade shutter-blade--mag"></div>
+  </div>
+
+  <!-- Concept Pitch Bar -->
+  <div class="concept-strip mono" id="conceptStrip">
+    <span>Концепт нового сайта для «Moscow Detailing Ясенево» вместо упавшего moscow-detailing.ru · Запуск под ключ: <a href="https://t.me/moloz2002" target="_blank" rel="noopener">@moloz2002</a></span>
+    <button type="button" onclick="document.getElementById('conceptStrip').remove()" aria-label="Скрыть">✕</button>
+  </div>
+
+  <!-- Minimal Floating Top Bar -->
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <div class="brand-lockup" data-screen="showroom">
+        <!-- Custom SVG Emblem matching real Moscow Detailing circular storefront logo -->
+        <svg class="md-emblem" viewBox="0 0 64 64" fill="none" aria-label="MD Logo">
+          <defs>
+            <linearGradient id="mdGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#19D3FF" />
+              <stop offset="55%" stop-color="#9A4DFF" />
+              <stop offset="100%" stop-color="#FF246A" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="29" fill="#070910" stroke="url(#mdGrad)" stroke-width="2.4" />
+          <circle cx="32" cy="32" r="23" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 3" />
+          <text x="32" y="38" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="18" font-style="italic" fill="url(#mdGrad)">MD</text>
+        </svg>
+        <div>
+          <div class="brand-title">
+            <span class="t-cyan">MOSCOW</span>
+            <span class="t-mag">DETAILING</span>
+          </div>
+          <span class="brand-loc mono">ТРК FORT ЯСЕНЕВО · НОВОЯСЕНЕВСКИЙ, 11</span>
+        </div>
+      </div>
+
+      <div class="top-telemetry">
+        <span class="status-chip mono" id="liveWorkStatus">
+          <span class="pulse-dot" id="liveWorkDot"></span>
+          <span id="liveWorkText">ЕЖЕДНЕВНО 10:00–21:00</span>
+        </span>
+        <a href="tel:+79035494649" class="top-phone mono">+7 903 549-46-49</a>
+        <a href="https://t.me/MDYasenevo" target="_blank" rel="noopener" class="btn btn--neon btn--sm magnetic">Telegram @MDYasenevo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage-main">
+    <div class="wrap">
+      <!-- ==================== SCREEN 01: CINEMA SHOWROOM ==================== -->
+      <section class="screen is-active" id="screen-showroom">
+        <div class="cinema-shell">
+          <div class="cinema-bg-layer" id="cinemaSlides">
+            <div class="cinema-slide is-active"><img src="assets/promo-ppf.jpg" alt="Ferrari F8 Tributo в Moscow Detailing" /></div>
+            <div class="cinema-slide"><img src="assets/promo-polish.jpg" alt="Porsche Panamera в матовой плёнке у Moscow Detailing" /></div>
+            <div class="cinema-slide"><img src="assets/studio-2.jpg" alt="BMW X5 M в боксе Moscow Detailing" /></div>
+            <div class="cinema-slide"><img src="assets/promo-tint.jpg" alt="Rolls-Royce Cullinan — тонирование стёкол" /></div>
+            <div class="cinema-slide"><img src="assets/promo-color.jpg" alt="Jeep Wrangler — цветной винил" /></div>
+            <div class="cinema-slide"><img src="assets/promo-chim.jpg" alt="Bentley — детейлинг-химчистка кожи" /></div>
+          </div>
+          <div class="cinema-scrim"></div>
+          <div class="cinema-ambient" id="cinemaAmbient"></div>
+
+          <div class="cinema-copy">
+            <div>
+              <div class="eyebrow-row mono">
+                <span class="pill-tag">★ 5.0 НА ЯНДЕКС КАРТАХ · 113 ОТЗЫВОВ</span>
+                <span class="pill-tag pill-tag--mag">ТРК FORT · ПАРКИНГ −1</span>
+              </div>
+
+              <h1 class="cinema-h1">
+                Защита, цвет<br />и <span class="neon-grad">идеальный глянец</span><br />в Ясенево.
+              </h1>
+
+              <p class="cinema-desc">
+                Обновлённая студия автодетейлинга на −1 этаже ТРК FORT: бронеплёнка PPF, цветной и матовый винил, тонирование по ГОСТ, полировка, химчистка, StarLine и контурная подсветка салона.
+              </p>
+
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn--neon magnetic" data-screen="configurator">Собрать проект на схеме авто →</button>
+                <button type="button" class="btn btn--glass magnetic" data-screen="lab">Симулятор тонировки и кейсы</button>
+              </div>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="metric-cell">
+                <strong>5.0 ★</strong>
+                <span>113 подтверждённых отзывов</span>
+              </div>
+              <div class="metric-cell">
+                <strong>PPF + ГОСТ</strong>
+                <span>Оригинальные плёнки с гарантией</span>
+              </div>
+              <div class="metric-cell">
+                <strong>10:00–21:00</strong>
+                <span>Ежедневно · кофе в боксе</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinema-hud-col">
+            <div class="mono" style="font-size:0.7rem;color:#cfe7ff;padding:6px 12px;border-radius:99px;background:rgba(5,6,10,0.68);border:1px solid rgba(255,255,255,0.14)">
+              РЕАЛЬНЫЕ ПРОЕКТЫ СТУДИИ · <span id="slideCounter">01 / 06</span>
+            </div>
+
+            <div class="car-spec-card">
+              <div class="spec-top mono">
+                <span id="specTag">ЗАЩИТНАЯ ПЛЁНКА PPF</span>
+                <span id="specCar">FERRARI F8 TRIBUTO</span>
+              </div>
+              <h3 class="spec-title" id="specTitle">Полная броня полиуретаном</h3>
+              <p class="spec-text" id="specDesc">Максимальная защита кузова от сколов, пескоструя и реагентов без шагрени и видимых стыков.</p>
+              <div class="spec-footer">
+                <span class="spec-price" id="specPrice">от 65 000 ₽</span>
+                <button type="button" class="btn btn--glass btn--sm" id="specActionBtn">В конфигуратор →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Film / Supercar Swatch Rail -->
+        <div class="swatch-rail" id="swatchRail">
+          <button type="button" class="swatch-card is-active" data-slide="0">
+            <span class="swatch-dot" style="background:#ef233c"></span>
+            <strong>Броня PPF</strong>
+            <span class="mono">Ferrari F8 · Защита</span>
+            <span class="swatch-bar"></span>
+          </button>
+          <button type="button" class="swatch-card" data-slide="1">
+            <span class="swatch-dot" style="background:#6c757d"></span>
+            <strong>Матовый сатин</strong>
+            <span class="mono">Panamera · Стиль</span>
+            <span class="swatch-bar"></span>
+          </button>
+          <button type="button" class="swatch-card" data-slide="2">
+            <span class="swatch-dot" style="background:#1d63ff"></span>
+            <strong>Полировка + 9H</strong>
+            <span class="mono">BMW X5 M · Глянец</span>
+            <span class="swatch-bar"></span>
+          </button>
+          <button type="button" class="swatch-card" data-slide="3">
+            <span class="swatch-dot" style="background:#11131a"></span>
+            <strong>Тонировка ГОСТ</strong>
+            <span class="mono">Cullinan · Без пузырей</span>
+            <span class="swatch-bar"></span>
+          </button>
+          <button type="button" class="swatch-card" data-slide="4">
+            <span class="swatch-dot" style="background:#ff6b00"></span>
+            <strong>Цветной винил</strong>
+            <span class="mono">Wrangler · Без покраски</span>
+            <span class="swatch-bar"></span>
+          </button>
+          <button type="button" class="swatch-card" data-slide="5">
+            <span class="swatch-dot" style="background:#d9c2ae"></span>
+            <strong>Химчистка кожи</strong>
+            <span class="mono">Bentley · Детейлинг</span>
+            <span class="swatch-bar"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 02: LIVE TINT SIMULATOR + 3D SERVICES ==================== -->
+      <section class="screen" id="screen-lab">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow mono">ИНТЕРАКТИВНАЯ ЛАБОРАТОРИЯ + РЕАЛЬНЫЕ РАБОТЫ СТУДИИ</span>
+            <h2>Симулятор тонировки и услуги</h2>
+          </div>
+          <button type="button" class="btn btn--neon btn--sm magnetic" data-screen="configurator">Перейти к расчёту →</button>
+        </div>
+
+        <!-- Unique Feature: Live Interactive Tint % Simulator -->
+        <div class="tint-lab">
+          <div class="tint-viewport">
+            <img src="assets/promo-tint.jpg" id="tintPhoto" alt="Симулятор тонировки Moscow Detailing" />
+            <div class="tint-glass-overlay" id="tintOverlay"></div>
+            <div class="tint-hud">
+              <div>
+                <span class="mono" style="font-size:0.66rem;color:var(--cyan);display:block">ПЛЁНКА В РЕАЛЬНОМ ВРЕМЕНИ</span>
+                <strong id="tintTitle" style="font-size:0.92rem">15% — Классическая приватность (задняя полусфера)</strong>
+              </div>
+              <span class="gost-pill is-rear mono" id="tintGost">ЗАДНЯЯ ПОЛУСФЕРА · ГОСТ ОК</span>
+            </div>
+          </div>
+
+          <div class="tint-controls">
+            <div>
+              <span class="mono" style="font-size:0.7rem;color:var(--magenta)">ПРИМЕРЬ ПРОЦЕНТ СВЕТОПРОПУСКАНИЯ</span>
+              <h3 class="disp" style="font-size:1.15rem;margin:6px 0 8px">Тонирование по ГОСТ</h3>
+              <p style="font-size:0.83rem;color:var(--muted);line-height:1.5;margin:0">
+                Никаких пузырей, пыли и неровностей — по отзывам клиентов мастер Алексей делает тонировку идеально с первого раза.
+              </p>
+            </div>
+
+            <div class="tint-presets" id="tintPresets">
+              <button type="button" class="tint-btn" data-tint="5"><strong>5%</strong><span>Гудрон</span></button>
+              <button type="button" class="tint-btn is-active" data-tint="15"><strong>15%</strong><span>Хит</span></button>
+              <button type="button" class="tint-btn" data-tint="35"><strong>35%</strong><span>Лайт</span></button>
+              <button type="button" class="tint-btn" data-tint="50"><strong>50%</strong><span>Комфорт</span></button>
+              <button type="button" class="tint-btn" data-tint="80"><strong>80%</strong><span>Атерм.</span></button>
+            </div>
+
+            <div class="tint-metrics">
+              <div class="tm-box"><span>ЗАЩИТА ОТ УФ</span><strong id="tmUv">99%</strong></div>
+              <div class="tm-box"><span>ОТРАЖ. ТЕПЛА</span><strong id="tmHeat">64%</strong></div>
+              <div class="tm-box"><span>ЦЕНА ОТ</span><strong id="tmPrice">5 500 ₽</strong></div>
+            </div>
+
+            <button type="button" class="btn btn--neon btn--full magnetic" id="addTintToCfg">Добавить эту тонировку в смету →</button>
+          </div>
+        </div>
+
+        <!-- 6 Real-Photo 3D Specular Tilt Service Cards -->
+        <div class="cases-grid" id="casesGrid">
+          <article class="tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="tilt-img">
+              <img src="assets/studio-3.jpg" alt="Оклейка полиуретановой плёнкой PPF" />
+              <span class="tilt-badge mono">01 · БРОНЕПЛЁНКА PPF</span>
+            </div>
+            <div class="tilt-body">
+              <div>
+                <h3>Антигравийная плёнка</h3>
+                <p>Оклейка зон риска или всего кузова полиуретаном с подворотами — защита от сколов, трассы и реагентов.</p>
+              </div>
+              <div class="tilt-foot">
+                <span class="tilt-price">от 65 000 ₽</span>
+                <button type="button" class="btn btn--glass btn--sm" data-pick-zone="ppf_front">Выбрать +</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="tilt-img">
+              <img src="assets/promo-matte.jpg" alt="Матовая и цветная плёнка" />
+              <span class="tilt-badge mono">02 · СТАЙЛИНГ</span>
+            </div>
+            <div class="tilt-body">
+              <div>
+                <h3>Цветной и матовый винил</h3>
+                <p>Смена цвета и сатиновой фактуры кузова без покраски. Широкая палитра оттенков, антихром и защита ЛКП.</p>
+              </div>
+              <div class="tilt-foot">
+                <span class="tilt-price">от 150 000 ₽</span>
+                <button type="button" class="btn btn--glass btn--sm" data-pick-zone="full_wrap">Выбрать +</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="tilt-img">
+              <img src="assets/studio-2.jpg" alt="Полировка и керамика BMW X5 M" />
+              <span class="tilt-badge mono">03 · ГЛЯНЕЦ</span>
+            </div>
+            <div class="tilt-body">
+              <div>
+                <h3>Полировка кузова и стёкол</h3>
+                <p>Удаление царапин, паутинки и затёртостей, восстановление глубины цвета + керамическая защита.</p>
+              </div>
+              <div class="tilt-foot">
+                <span class="tilt-price">от 15 000 ₽</span>
+                <button type="button" class="btn btn--glass btn--sm" data-pick-zone="polish">Выбрать +</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="tilt-img">
+              <img src="assets/promo-chim.jpg" alt="Химчистка салона Bentley" />
+              <span class="tilt-badge mono">04 · ИНТЕРЬЕР</span>
+            </div>
+            <div class="tilt-body">
+              <div>
+                <h3>Глубокая химчистка салона</h3>
+                <p>Бережная очистка кожи, алькантары, ткани и пластика. Удаление пятен, запахов и бактерий + защитный крем.</p>
+              </div>
+              <div class="tilt-foot">
+                <span class="tilt-price">от 14 000 ₽</span>
+                <button type="button" class="btn btn--glass btn--sm" data-pick-zone="cabin">Выбрать +</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="tilt-img">
+              <img src="assets/promo-color.jpg" alt="Тонировка и ремонт стёкол" />
+              <span class="tilt-badge mono">05 · СТЁКЛА</span>
+            </div>
+            <div class="tilt-body">
+              <div>
+                <h3>Тонировка и ремонт стёкол</h3>
+                <p>Атермальная и классическая тонировка ГОСТ, бронирование лобового, ремонт сколов и трещин.</p>
+              </div>
+              <div class="tilt-foot">
+                <span class="tilt-price">от 5 500 ₽</span>
+                <button type="button" class="btn btn--glass btn--sm" data-pick-zone="tint">Выбрать +</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="tilt-img">
+              <img src="assets/promo-ppf.jpg" alt="Сигнализация StarLine и атмосферная подсветка" />
+              <span class="tilt-badge mono">06 · ЭЛЕКТРОНИКА</span>
+            </div>
+            <div class="tilt-body">
+              <div>
+                <h3>StarLine + подсветка салона</h3>
+                <p>Установка автозапуска StarLine и штатной амбиентной подсветки салона (мастер Данила — топ по отзывам).</p>
+              </div>
+              <div class="tilt-foot">
+                <span class="tilt-price">от 18 000 ₽</span>
+                <button type="button" class="btn btn--glass btn--sm" data-pick-zone="starline">Выбрать +</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 03: INTERACTIVE SVG CAR BLUEPRINT CONFIGURATOR ==================== -->
+      <section class="screen" id="screen-configurator">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow mono">КЛИКАЙ ПО ЗОНАМ АВТОМОБИЛЯ — ПОЛУЧИ СМЕТУ И СРОК ЗА 10 СЕКУНД</span>
+            <h2>Интерактивный конфигуратор</h2>
+          </div>
+        </div>
+
+        <div class="cfg-layout">
+          <div class="blueprint-stage">
+            <div class="bp-header">
+              <span class="mono" style="font-size:0.74rem;color:var(--cyan)">СХЕМА КУЗОВА · НАЖМИ НА ЛЮБУЮ ЗОНУ</span>
+              <div class="class-pills" id="carClassPills">
+                <button type="button" class="class-pill is-active" data-mult="1" data-cname="Седан / Купе">Седан / Купе</button>
+                <button type="button" class="class-pill" data-mult="1.15" data-cname="Кроссовер">Кроссовер</button>
+                <button type="button" class="class-pill" data-mult="1.3" data-cname="Внедорожник / Премиум">SUV / Премиум</button>
+              </div>
+            </div>
+
+            <!-- Interactive Top-Down Supercar Blueprint SVG -->
+            <div class="car-svg-wrap">
+              <svg class="car-blueprint" viewBox="0 0 560 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Technical grid crosshairs -->
+                <line x1="20" y1="120" x2="540" y2="120" stroke="rgba(25,211,255,0.14)" stroke-dasharray="4 6" />
+                <line x1="280" y1="12" x2="280" y2="228" stroke="rgba(255,36,106,0.14)" stroke-dasharray="4 6" />
+
+                <!-- Wheels -->
+                <rect x="108" y="24" width="66" height="14" rx="5" fill="#131826" stroke="rgba(255,255,255,0.22)" />
+                <rect x="108" y="202" width="66" height="14" rx="5" fill="#131826" stroke="rgba(255,255,255,0.22)" />
+                <rect x="386" y="24" width="66" height="14" rx="5" fill="#131826" stroke="rgba(255,255,255,0.22)" />
+                <rect x="386" y="202" width="66" height="14" rx="5" fill="#131826" stroke="rgba(255,255,255,0.22)" />
+
+                <!-- Full body silhouette (Full Wrap / Polish) -->
+                <path class="car-zone" data-zone="full_wrap" d="M62 60 C95 36, 465 36, 498 62 C522 80, 526 160, 498 178 C465 204, 95 204, 62 180 C38 162, 38 78, 62 60 Z" />
+
+                <!-- Front Hood & Bumper Zone (PPF Risk Zone) -->
+                <path class="car-zone is-selected" data-zone="ppf_front" d="M62 62 C85 45, 160 44, 195 48 L182 192 C160 196, 85 195, 62 178 C40 162, 40 78, 62 62 Z" />
+
+                <!-- Headlights (Polish) -->
+                <path class="car-zone car-zone--mag" data-zone="polish" d="M52 72 L90 58 L84 78 L50 86 Z M52 168 L90 182 L84 162 L50 154 Z" />
+
+                <!-- Windshield & Rear Glass (Tinting) -->
+                <path class="car-zone is-selected" data-zone="tint" d="M196 56 C225 54, 245 56, 260 62 L260 178 C245 184, 225 186, 196 184 Z M372 62 C405 64, 435 72, 452 84 L452 156 C435 168, 405 176, 372 178 Z" />
+
+                <!-- Cabin Roof / Interior (Chim + Ambient Light) -->
+                <rect class="car-zone car-zone--mag" data-zone="cabin" x="262" y="64" width="108" height="112" rx="16" />
+
+                <!-- Rear Trunk / Security Module (StarLine) -->
+                <path class="car-zone car-zone--mag" data-zone="starline" d="M454 74 C480 76, 502 88, 510 120 C502 152, 480 164, 454 166 Z" />
+
+                <!-- Callout Labels -->
+                <text x="118" y="124" text-anchor="middle" fill="#E6F8FF" font-family="JetBrains Mono" font-size="10" pointer-events="none">PPF ЗОНЫ</text>
+                <text x="228" y="124" text-anchor="middle" fill="#E6F8FF" font-family="JetBrains Mono" font-size="10" pointer-events="none">ТОНИР.</text>
+                <text x="316" y="124" text-anchor="middle" fill="#FFD6E4" font-family="JetBrains Mono" font-size="10" pointer-events="none">САЛОН</text>
+                <text x="480" y="124" text-anchor="middle" fill="#FFD6E4" font-family="JetBrains Mono" font-size="9" pointer-events="none">STARLINE</text>
+              </svg>
+            </div>
+
+            <!-- Interactive Zone Chips synchronized with SVG -->
+            <div class="zone-legend" id="zoneLegend"></div>
+          </div>
+
+          <aside class="cfg-summary">
+            <span class="mono" style="font-size:0.7rem;color:var(--cyan)">РАСЧЁТ · MOSCOW DETAILING ЯСЕНЕВО</span>
+            <div class="cfg-total" id="cfgTotal">70 500 ₽</div>
+            <div class="cfg-time mono" id="cfgTime">Ориентировочный срок в боксе: 1 день</div>
+
+            <ul class="cfg-list mono" id="cfgList"></ul>
+
+            <input class="field-in" id="inCar" placeholder="Марка и модель авто (например: BMW X5 / Geely Monjaro)" />
+            <input class="field-in" id="inContact" placeholder="Ваш телефон или Telegram" />
+
+            <div style="display:grid;gap:9px;margin-top:6px">
+              <a href="https://t.me/MDYasenevo" target="_blank" rel="noopener" class="btn btn--neon btn--full magnetic" id="sendTgBtn">Отправить расчёт в @MDYasenevo →</a>
+              <a href="https://wa.me/79035494649" target="_blank" rel="noopener" class="btn btn--glass btn--full btn--sm" id="sendWaBtn">Отправить в WhatsApp (+7 903 549-46-49)</a>
+              <button type="button" class="btn btn--glass btn--full btn--sm" id="copyCfgBtn">Скопировать смету</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 04: REVIEWS 5.0 ★ (113) ==================== -->
+      <section class="screen" id="screen-reviews">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow mono">ПОДТВЕРЖДЁННАЯ РЕПУТАЦИЯ НА ЯНДЕКС КАРТАХ</span>
+            <h2>5.0 ★ из 5 — 113 реальных отзывов</h2>
+          </div>
+          <a href="https://yandex.ru/maps/org/3342468605" target="_blank" rel="noopener" class="btn btn--glass btn--sm">Все 113 отзывов на Картах ↗</a>
+        </div>
+
+        <div class="rev-hero-bar">
+          <div class="rating-prism">
+            <div>
+              <span class="mono" style="font-size:0.7rem;color:var(--cyan)">ЯНДЕКС КАРТЫ · ТРК FORT ЯСЕНЕВО</span>
+              <div class="big-score" style="margin:12px 0 8px">5.0 ★</div>
+              <p style="margin:0;color:#cfd7ec;font-size:0.9rem;line-height:1.5">
+                Без навязывания допов, точно в срок, с живыми фотоотчётами и вкусным кофе в клиентской зоне.
+              </p>
+            </div>
+            <a href="https://t.me/MDYasenevo" target="_blank" rel="noopener" class="btn btn--neon btn--full magnetic">Записаться в бокс через Telegram →</a>
+          </div>
+
+          <div class="masters-box">
+            <div class="master-card">
+              <span class="mono">МАСТЕР СТУДИИ · ТОП ПО ОТЗЫВАМ</span>
+              <strong>Алексей</strong>
+              <p>Тонирование и защитные плёнки — клиенты отмечают идеальную геометрию, ноль пузырей и неровностей.</p>
+            </div>
+            <div class="master-card">
+              <span class="mono">МАСТЕР СТУДИИ · ТОП ПО ОТЗЫВАМ</span>
+              <strong>Данила</strong>
+              <p>Установка сигнализаций StarLine с автозапуском и атмосферная контурная подсветка салона.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rev-cards-grid">
+          <article class="rev-item">
+            <div class="rev-stars">★★★★★</div>
+            <p>«Установили сигнализацию с автозапуском, затонировали. Сделали все быстро и качественно, лишнего не навязывали, все по делу. Я доволен, ребятам большое спасибо. Рекомендую на 100%.»</p>
+            <div class="rev-meta mono"><strong>Денис Л.</strong><span>1 ДЕКАБРЯ · ЯНДЕКС КАРТЫ</span></div>
+          </article>
+
+          <article class="rev-item">
+            <div class="rev-stars">★★★★★</div>
+            <p>«Наконец-то сделали тонировку. Машина сразу смотрится дороже и стильнее. Работа сделана на совесть: ни пузырей, ни неровностей, всё идеально ровно. Огромное спасибо мастеру Алексею.»</p>
+            <div class="rev-meta mono"><strong>Изабелла Полякова</strong><span>18 НОЯБРЯ · ЯНДЕКС КАРТЫ</span></div>
+          </article>
+
+          <article class="rev-item">
+            <div class="rev-stars">★★★★★</div>
+            <p>«Отличное место! Вежливые и веселые ребята. Отполировали багажник, установили старлайн. Спасибо мастеру Даниле за установку подсветки. Теперь зимой не нужно ждать прогрева и езжу с красивым светом в салоне.»</p>
+            <div class="rev-meta mono"><strong>Женевьева</strong><span>18 НОЯБРЯ · ЯНДЕКС КАРТЫ</span></div>
+          </article>
+
+          <article class="rev-item">
+            <div class="rev-stars">★★★★★</div>
+            <p>«Ребята делают все чётко-душевно, угощают кофе — за Детейлингом только сюда.»</p>
+            <div class="rev-meta mono"><strong>Виктор</strong><span>16 НОЯБРЯ · ЯНДЕКС КАРТЫ</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 05: UNDERGROUND BOX FORT ==================== -->
+      <section class="screen" id="screen-box">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow mono">КАК НАЙТИ БОКС БЕЗ ЛИШНИХ КРУГОВ</span>
+            <h2>ТРК FORT Ясенево · −1 этаж</h2>
+          </div>
+        </div>
+
+        <div class="box-grid">
+          <div class="box-card">
+            <div class="box-photos">
+              <div class="box-photo">
+                <img src="assets/studio-1.jpg" alt="Неоновая вывеска Moscow Detailing на паркинге ТРК FORT" />
+                <span class="mono">НЕОНОВЫЙ ВЪЕЗД · ПАРКИНГ −1</span>
+              </div>
+              <div class="box-photo">
+                <img src="assets/studio-4.jpg" alt="ТРК FORT Ясенево" />
+                <span class="mono">ТРК FORT · м. ЯСЕНЕВО</span>
+              </div>
+            </div>
+
+            <div class="info-row"><span>Адрес</span><strong>Москва, Новоясеневский пр., 11 (−1 этаж)</strong></div>
+            <div class="info-row"><span>Метро</span><strong>Ясенево (2 минуты от выхода)</strong></div>
+            <div class="info-row"><span>График работы</span><strong>Ежедневно · 10:00 — 21:00</strong></div>
+            <div class="info-row"><span>Телефон</span><a href="tel:+79035494649"><strong>+7 (903) 549-46-49</strong></a></div>
+            <div class="info-row"><span>Telegram</span><a href="https://t.me/MDYasenevo" target="_blank" rel="noopener"><strong style="color:var(--cyan)">@MDYasenevo</strong></a></div>
+            <div class="info-row" style="border-bottom:none"><span>Реквизиты</span><strong class="mono" style="font-size:0.8rem">ИНН 504513526706</strong></div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+              <a href="https://t.me/MDYasenevo" target="_blank" rel="noopener" class="btn btn--neon magnetic">Написать в @MDYasenevo</a>
+              <a href="https://wa.me/79035494649" target="_blank" rel="noopener" class="btn btn--glass">WhatsApp</a>
+              <a href="https://yandex.ru/maps/?rtext=~55.606302,37.535816&rtt=auto" target="_blank" rel="noopener" class="btn btn--glass">Маршрут ↗</a>
+            </div>
+          </div>
+
+          <iframe
+            class="map-iframe"
+            title="Карта проезда — Moscow Detailing Ясенево"
+            src="https://yandex.ru/map-widget/v1/?ll=37.535816%2C55.606302&z=16&pt=37.535816,55.606302,pm2rdm"
+          ></iframe>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Floating VisionOS Glass Dock Navigation -->
+  <nav class="floating-dock-wrap" aria-label="Навигация по экранам">
+    <div class="floating-dock" id="floatingDock">
+      <button type="button" class="dock-btn is-active" data-screen="showroom"><span class="dock-num">01</span>Шоурум</button>
+      <button type="button" class="dock-btn" data-screen="lab"><span class="dock-num">02</span>Тонировка и кейсы</button>
+      <button type="button" class="dock-btn" data-screen="configurator"><span class="dock-num">03</span>Конфигуратор <span class="dock-badge" id="dockCount">2</span></button>
+      <button type="button" class="dock-btn" data-screen="reviews"><span class="dock-num">04</span>Отзывы 5.0</button>
+      <button type="button" class="dock-btn" data-screen="box"><span class="dock-num">05</span>Бокс FORT</button>
+    </div>
+  </nav>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
