@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АТМОСФЕРА Detailing — Автомойка и детейлинг в Краснодаре · ул. Красных Партизан, 1К</title>
+  <meta name="description" content="Атмосфера Detailing в Краснодаре (ул. Красных Партизан, 1К, ЖК Светлоград): трёхфазная и детейлинг-мойка от 1 200 ₽, кварц, твёрдый воск, химчистка, бронеплёнка PPF и тонировка. 4.9 ★ · 160+ отзывов." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Фирменный каллиграфический фон Атмосферы + красные студийные огни -->
+  <div class="atmo-bg" aria-hidden="true">
+    <div class="calligraphy-layer"></div>
+    <div class="red-glow red-glow-top"></div>
+    <div class="red-glow red-glow-bot"></div>
+    <div class="carbon-vignette"></div>
+  </div>
+
+  <!-- Диагональный красный шифт-переход между экранами -->
+  <div class="shift-wipe" id="shiftWipe" aria-hidden="true">
+    <div class="shift-stripe"></div>
+  </div>
+
+  <!-- Верхняя компактная панель бренда -->
+  <header class="atmo-header">
+    <button class="atmo-brand" data-go="0" aria-label="На главную — Атмосфера Detailing">
+      <img src="assets/logo.svg" alt="Атмосфера Detailing" class="brand-svg" />
+    </button>
+
+    <div class="hdr-geo-strip">
+      <span class="red-pulse"></span>
+      <span>Краснодар · ул. Красных Партизан, 1К (ЖК «Светлоград»)</span>
+      <span class="sep">·</span>
+      <span>10:00 – 22:00</span>
+    </div>
+
+    <div class="hdr-contacts">
+      <a href="tel:+79892112488" class="hdr-tel">+7 (989) 211-24-88</a>
+      <a href="https://t.me/AtmosphereDetailing" target="_blank" rel="noopener" class="btn-tg-red">
+        <span>@AtmosphereDetailing</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== 5 ПОЛНОЭКРАННЫХ ЭКРАНОВ ==================== -->
+  <main class="atmo-deck">
+
+    <!-- ==================== 01: ГЛАВНЫЙ ШОУРУМ С PORSCHE MACAN GTS ==================== -->
+    <section class="screen screen-hero is-active" data-scr="0" aria-label="Атмосфера Detailing Краснодар">
+      <div class="hero-split">
+        <div class="hero-left">
+          <div class="trust-row">
+            <span class="star-pill">★ 4.9 · 160+ отзывов на картах</span>
+            <span class="tag-pill">КРАСНОДАР · С 10:00 ДО 22:00</span>
+          </div>
+
+          <h1 class="poster-h1">
+            БЕЗУПРЕЧНЫЙ<br />
+            УХОД ЗА ВАШИМ<br />
+            <span class="red-stroke">АВТОМОБИЛЕМ</span>
+          </h1>
+
+          <p class="hero-desc">
+            Трёхфазная и детейлинг-мойка, кварц и твёрдый воск до 6 месяцев, глубокая химчистка,
+            бронеплёнка PPF и тонировка. Уютный дворик, комната ожидания с кофе и бесплатный светлый бокс для фото авто.
+          </p>
+
+          <div class="hero-cta-bar">
+            <button class="btn-racing-red" data-go="1">
+              <span>Запустить симулятор 3-фазной мойки</span>
+              <span class="arr">→</span>
+            </button>
+            <button class="btn-carbon-line" data-go="3">
+              <span>Интерактивный прайс (от 1 200 ₽)</span>
+            </button>
+          </div>
+
+          <div class="hero-mini-metrics">
+            <div class="hm-box">
+              <strong>от 1 200 ₽</strong>
+              <span>Стандартная мойка 2 фазы</span>
+            </div>
+            <div class="hm-box">
+              <strong>от 1 500 ₽</strong>
+              <span>Трёхфазная + воск + диски</span>
+            </div>
+            <div class="hm-box">
+              <strong>от 2 100 ₽</strong>
+              <span>Детейлинг-мойка + арома</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая интерактивная сцена: реальный Porsche Macan GTS с точками осмотра -->
+        <div class="hero-stage-right">
+          <div class="macan-pedestal" id="heroPedestal">
+            <div class="pedestal-ring"></div>
+            <div class="pedestal-glow"></div>
+            <img src="assets/macan-gts.png" alt="Porsche Macan GTS — Атмосфера Detailing Краснодар" class="macan-hero-img" id="macanHeroImg" />
+
+            <!-- 4 интерактивные точки ухода прямо на кузове Porsche -->
+            <button class="hotspot is-active" style="left: 22%; top: 43%;" data-hs="0" aria-label="Кузов и фары">
+              <span class="hs-ping"></span><span class="hs-num">1</span>
+            </button>
+            <button class="hotspot" style="left: 27.5%; top: 51%;" data-hs="1" aria-label="Диски и резина">
+              <span class="hs-ping"></span><span class="hs-num">2</span>
+            </button>
+            <button class="hotspot" style="left: 54%; top: 40%;" data-hs="2" aria-label="Салон и кожа">
+              <span class="hs-ping"></span><span class="hs-num">3</span>
+            </button>
+            <button class="hotspot" style="left: 74%; top: 45%;" data-hs="3" aria-label="Третья фаза Кварц">
+              <span class="hs-ping"></span><span class="hs-num">4</span>
+            </button>
+
+            <!-- Живая карточка выбранной зоны -->
+            <div class="hotspot-card" id="hotspotCard">
+              <div class="hc-top">
+                <span class="mono-red" id="hsTag">ЗОНА 01 · КУЗОВ И ОПТИКА</span>
+                <strong class="hc-price" id="hsPrice">от 800 ₽</strong>
+              </div>
+              <h3 id="hsTitle">Двухфазная мойка кузова + бронеплёнка</h3>
+              <p id="hsDesc">Бережная бесконтактная и ручная мойка без царапин. По желанию защитим зоны риска полиуретановой бронеплёнкой PPF.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02: СИМУЛЯТОР 3-ФАЗНОЙ МОЙКИ И КВАРЦА ==================== -->
+    <section class="screen screen-wash" data-scr="1" aria-label="Интерактивный симулятор 3-фазной мойки и кварца">
+      <div class="scr-head">
+        <div>
+          <span class="mono-red">02 · ИНТЕРАКТИВНЫЙ ДЕТЕЙЛИНГ-БОКС</span>
+          <h2 class="poster-h2">ПРОВЕРЬТЕ <span>3-ФАЗНУЮ МОЙКУ</span> И ГИДРОФОБ ВЖИВУЮ</h2>
+        </div>
+        <div class="phase-steps-bar" role="tablist" aria-label="Этапы мойки">
+          <button class="phase-btn" data-phase="0">0. Дорожная грязь</button>
+          <button class="phase-btn" data-phase="1">1. Активная пена</button>
+          <button class="phase-btn" data-phase="2">2. Ручная фаза + диски</button>
+          <button class="phase-btn is-active" data-phase="3">3. Кварц / Воск (Гидрофоб)</button>
+        </div>
+      </div>
+
+      <div class="wash-grid">
+        <!-- Левая часть: Porsche Macan GTS + физика пены, грязи и скатывающихся капель -->
+        <div class="wash-bay-col">
+          <div class="wash-bay-frame" id="washBayFrame">
+            <div class="bay-floor-glow"></div>
+            <img src="assets/macan-gts.png" alt="Porsche Macan GTS в моечном боксе Атмосфера" class="wash-car-img" id="washCarImg" />
+            <canvas id="washCanvas"></canvas>
+
+            <div class="bay-hud-top">
+              <span class="bay-pill" id="phaseStatusBadge">ФАЗА 3 · ГИДРОФОБНЫЙ КВАРЦ / ТВЁРДЫЙ ВОСК</span>
+              <span class="bay-hint" id="phaseHintText">Двигайте или кликайте по кузову — капли скатываются мгновенно!</span>
+            </div>
+
+            <div class="bay-hud-bottom">
+              <div class="bay-progress-wrap">
+                <div class="bp-labels">
+                  <span>ЧИСТОТА И ГЛЯНЕЦ</span>
+                  <strong id="glossScore">98% · КАПЕЛЬНЫЙ ЭФФЕКТ</strong>
+                </div>
+                <div class="bp-track"><div class="bp-fill" id="glossBar" style="width: 98%;"></div></div>
+              </div>
+              <button class="btn-racing-red btn-sm" id="btnSprayWater">💧 Полить водой</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая часть: Выбор защитного состава Третьей фазы (реальные цены!) -->
+        <aside class="wash-specs-aside">
+          <div>
+            <span class="mono-red">ТРЕТЬЯ ФАЗА · РЕАЛЬНЫЙ ПРАЙС</span>
+            <h3 class="aside-h3">Защита после мойки</h3>
+            <p class="aside-p">Закрепляем чистый кузов составом на ваш выбор — вода и грязь Краснодара буквально соскальзывают с лака.</p>
+          </div>
+
+          <div class="coat-options" id="coatOptions">
+            <button class="coat-card" data-coat="wax">
+              <div><strong>Воск</strong><span>Гидрофоб · стойкость до 3 моек</span></div>
+              <em>300 ₽</em>
+            </button>
+            <button class="coat-card" data-coat="polymer">
+              <div><strong>Полимер</strong><span>Блеск + гидрофоб · до 7 моек</span></div>
+              <em>500 ₽</em>
+            </button>
+            <button class="coat-card is-active" data-coat="quartz">
+              <div><strong>Кварц</strong><span>Капельный эффект · до 7 моек</span></div>
+              <em>600 ₽</em>
+            </button>
+            <button class="coat-card" data-coat="hardwax">
+              <div><strong>Твёрдый воск</strong><span>Глубокий блеск · до 6 месяцев</span></div>
+              <em>1 200 ₽</em>
+            </button>
+          </div>
+
+          <button class="btn-racing-red btn-full" id="btnWashToCalc">
+            <span>Добавить детейлинг-мойку + состав в расчёт</span>
+            <span class="arr">→</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 03: УСЛУГИ, ФОТО И ЛАУНЖ-ЗОНА ==================== -->
+    <section class="screen screen-services" data-scr="2" aria-label="Направления услуг и лаунж-зона">
+      <div class="scr-head">
+        <div>
+          <span class="mono-red">03 · ЗАБОТИМСЯ НЕ ТОЛЬКО О МАШИНАХ, НО И О ВАС</span>
+          <h2 class="poster-h2">4 НАПРАВЛЕНИЯ <span>АТМОСФЕРЫ</span></h2>
+        </div>
+        <span class="head-note">Уютный дворик · Кофе и чай · Светлый бокс для фото авто</span>
+      </div>
+
+      <div class="bento-services">
+        <article class="bento-card bento-wide">
+          <img src="assets/wash-foam.jpg" alt="Комплексная 2-фазная, 3-фазная и детейлинг-мойка" />
+          <div class="bento-scrim"></div>
+          <div class="bento-body">
+            <span class="bento-num">01 · КОМПЛЕКСНЫЕ МОЙКИ</span>
+            <h3>Стандарт, Трёхфазная и Детейлинг-мойка</h3>
+            <p>2 фазы бережной мойки, очистка дисков, премиальное чернение резины, стёкла, коврики, уборка салона, полироль пластика и фирменный аромат на выбор.</p>
+            <div class="bento-pills">
+              <span>Стандарт · 1 200 ₽</span>
+              <span>3 фазы · 1 500 ₽</span>
+              <span>Детейлинг · 2 100 ₽</span>
+              <span>Двигатель · 2 500 ₽</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <img src="assets/brush-interior.jpg" alt="Детейлинг салона, полироль пластика и лосьон для кожи" />
+          <div class="bento-scrim"></div>
+          <div class="bento-body">
+            <span class="bento-num">02 · ИНТЕРЬЕР И КОЖА</span>
+            <h3>Уход за салоном и химчистка</h3>
+            <p>Сухая и влажная уборка, полироль пластика (300 ₽), питательный лосьон для кожи (600 ₽), глубокая химчистка и ароматизация.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <img src="assets/ppf-detail.jpg" alt="Оклейка бронеплёнкой и тонировка в Краснодаре" />
+          <div class="bento-scrim"></div>
+          <div class="bento-body">
+            <span class="bento-num">03 · ЗАЩИТА И СТАЙЛИНГ</span>
+            <h3>Бронеплёнка PPF и Тонировка</h3>
+            <p>Защита кузова и оптики антигравийной плёнкой, тонировка стёкол, нанесение воска, полимера, кварца и твёрдого воска до 6 мес.</p>
+          </div>
+        </article>
+
+        <article class="bento-card bento-lounge">
+          <div class="lounge-inner">
+            <span class="bento-num">04 · ФИРМЕННЫЙ СЕРВИС</span>
+            <h3>Комфорт, пока машина в работе</h3>
+            <ul class="lounge-list">
+              <li><strong>Комната ожидания:</strong> горячий кофе/чай, Wi-Fi и собственный закрытый дворик с зоной отдыха.</li>
+              <li><strong>Бесплатный фото-бокс:</strong> если готовите авто к продаже — предоставим светлый бокс под идеальные кадры.</li>
+              <li><strong>Продувка до капли:</strong> вытираем подтёки, продуваем ручки, замки и зеркала — без разводов на выезде.</li>
+            </ul>
+            <button class="btn-racing-red btn-full" data-go="3">Собрать свой комплекс в прайсе →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 04: ИНТЕРАКТИВНЫЙ 4-КЛАССОВЫЙ ПРАЙС-КАЛЬКУЛЯТОР ==================== -->
+    <section class="screen screen-price" data-scr="3" aria-label="Точный прайс-лист по 4 классам авто">
+      <div class="scr-head">
+        <div>
+          <span class="mono-red">04 · ТОЧНЫЙ ПРАЙС-ЛИСТ ПО КАТЕГОРИЯМ АВТО</span>
+          <h2 class="poster-h2">КАЛЬКУЛЯТОР ПО <span>4 КЛАССАМ АВТО</span></h2>
+        </div>
+        <div class="class-selector-4" role="radiogroup" aria-label="Категория автомобиля">
+          <button class="cls-btn is-active" data-cls-idx="0">1 класс · Седан</button>
+          <button class="cls-btn" data-cls-idx="1">2 класс · Кроссовер</button>
+          <button class="cls-btn" data-cls-idx="2">3 класс · Внедорожник</button>
+          <button class="cls-btn" data-cls-idx="3">4 класс · Большой SUV</button>
+        </div>
+      </div>
+
+      <div class="price-layout">
+        <div class="price-left">
+          <div class="cat-filter-bar">
+            <button class="cf-btn is-active" data-cf="all">Все услуги (13)</button>
+            <button class="cf-btn" data-cf="wash">Комплексы и мойка</button>
+            <button class="cf-btn" data-cf="phase3">Третья фаза</button>
+            <button class="cf-btn" data-cf="extra">Доп. уход и оклейка</button>
+          </div>
+          <div class="price-cards-grid" id="priceCardsGrid"></div>
+        </div>
+
+        <aside class="order-ticket">
+          <div class="ticket-head">
+            <span class="mono-red">ВАШ ЗАКАЗ · КРАСНЫХ ПАРТИЗАН, 1К</span>
+            <span class="ticket-cls" id="ticketClassBadge">1 класс</span>
+          </div>
+
+          <div class="ticket-items" id="ticketItems"></div>
+
+          <div class="ticket-totals">
+            <div class="tt-row"><span>Позиций выбрано</span><strong id="ticketCount">2</strong></div>
+            <div class="tt-main"><span>Итого по прайсу</span><strong id="ticketTotal">2 700 ₽</strong></div>
+            <div class="tt-note">При сильном загрязнении возможен доп. коэффициент 1.1–2.0 (согласуется до начала работ).</div>
+          </div>
+
+          <input type="text" id="atmoCarInput" class="atmo-input" placeholder="Марка авто и удобное время (например, BMW X5, сегодня в 18:00)" maxlength="70" />
+
+          <div class="msg-box">
+            <span>Заявка сразу в @AtmosphereDetailing / WhatsApp:</span>
+            <p id="atmoMsgPreview"></p>
+          </div>
+
+          <div class="ticket-cta-stack">
+            <a href="https://t.me/AtmosphereDetailing" id="atmoTgLink" target="_blank" rel="noopener" class="btn-racing-red btn-full">
+              <span>Записаться в @AtmosphereDetailing</span>
+              <span class="arr">→</span>
+            </a>
+            <div class="ticket-sub-btns">
+              <a href="#" id="atmoWaLink" target="_blank" rel="noopener" class="btn-carbon-line">WhatsApp</a>
+              <a href="tel:+79892112488" class="btn-carbon-line">Позвонить</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 05: ОТЗЫВЫ 4.9★ И ЗАЕЗД НА КРАСНЫХ ПАРТИЗАН, 1К ==================== -->
+    <section class="screen screen-visit" data-scr="4" aria-label="Отзывы клиентов и адрес в Краснодаре">
+      <div class="scr-head">
+        <div>
+          <span class="mono-red">05 · РЕЙТИНГ 4.9 ★ · 160+ ОЦЕНОК НА КАРТАХ</span>
+          <h2 class="poster-h2">ОТЗЫВЫ КРАСНОДАРА И <span>ЗАЕЗД В БОКС</span></h2>
+        </div>
+        <span class="head-note">Ежедневно 10:00 – 22:00 · Рядом ЖК «Светлоград»</span>
+      </div>
+
+      <div class="visit-grid-atmo">
+        <div class="reviews-2x2">
+          <article class="rv-box">
+            <div class="rv-head">
+              <div><strong>Анна Клименко</strong><span>Знаток города 11 ур. · Химчистка</span></div>
+              <span class="rv-stars">★★★★★</span>
+            </div>
+            <p>«Отличное место. Качественно выполнили химчистку, детейлинг салона и помыли авто. Ребята вежливые, всё рассказали и показали. Имеется свой дворик. Рекомендую от всей души!»</p>
+          </article>
+
+          <article class="rv-box">
+            <div class="rv-head">
+              <div><strong>Дмитрий Ш.</strong><span>Знаток города 4 ур. · Мойка + фото-бокс</span></div>
+              <span class="rv-stars">★★★★★</span>
+            </div>
+            <p>«Вытерли все подтёки, продули ручки, замки, зеркала, попшикали приятным ароматом. Комфортная комната ожидания с чаем-кофе. Сами бесплатно предложили отдельный светлый бокс для фото авто перед продажей!»</p>
+          </article>
+
+          <article class="rv-box">
+            <div class="rv-head">
+              <div><strong>Алексей М.</strong><span>Знаток города 4 ур. · Детейлинг</span></div>
+              <span class="rv-stars">★★★★★</span>
+            </div>
+            <p>«Отличная автомойка, где к вашему автомобилю отнесутся максимально бережно и с правильным подходом, всегда предлагают решения, чтобы улучшить внешний вид автомобиля.»</p>
+          </article>
+
+          <article class="rv-box">
+            <div class="rv-head">
+              <div><strong>Дав Мир</strong><span>Знаток города 5 ур. · Уход за авто</span></div>
+              <span class="rv-stars">★★★★★</span>
+            </div>
+            <p>«Отличное место, чтобы помыть машину и просто хорошо провести время. Химия качественная, ребята во всём помогают и подсказывают, одним словом мне понравилось!»</p>
+          </article>
+        </div>
+
+        <div class="map-contact-col">
+          <div class="atmo-map-box">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?ll=38.899702%2C45.076221&z=16&pt=38.899702%2C45.076221%2Cpm2rdm"
+              title="Атмосфера Detailing — Краснодар, ул. Красных Партизан, 1К"
+              frameborder="0"
+              allowfullscreen="true"
+            ></iframe>
+          </div>
+
+          <div class="atmo-contact-card">
+            <div class="ac-top">
+              <div>
+                <span class="mono-red">АДРЕС И ОРИЕНТИР ЗАЕЗДА</span>
+                <h3>Краснодар, ул. Красных Партизан, 1К</h3>
+                <p>Рядом ЖК «Светлоград» и комплекс «ШинТаж» · Если едете впервые — напишите в Telegram, подскажем точный заезд во дворик.</p>
+              </div>
+              <a href="https://yandex.ru/maps/?pt=38.899702,45.076221&z=16&l=map" target="_blank" rel="noopener" class="nav-red-pill">Навигатор ↗</a>
+            </div>
+
+            <div class="ac-links-row">
+              <a href="tel:+79892112488" class="ac-info-pill"><span>Телефон</span><strong>+7 (989) 211-24-88</strong></a>
+              <a href="mailto:atmosphere-detailing@yandex.ru" class="ac-info-pill"><span>Почта</span><strong>atmosphere-detailing@yandex.ru</strong></a>
+            </div>
+
+            <div class="ac-btns">
+              <a href="https://t.me/AtmosphereDetailing" target="_blank" rel="noopener" class="btn-racing-red">
+                <span>Написать в @AtmosphereDetailing</span>
+                <span class="arr">→</span>
+              </a>
+              <a href="https://wa.me/79892112488" target="_blank" rel="noopener" class="btn-carbon-line">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Нижняя моторспорт-панель переключения экранов (уникальный паттерн навигации!) -->
+  <nav class="shift-dock" aria-label="Навигация по экранам">
+    <button class="shift-tab is-active" data-go="0"><b>01</b><span>Шоурум</span></button>
+    <button class="shift-tab" data-go="1"><b>02</b><span>3-Фазная мойка</span></button>
+    <button class="shift-tab" data-go="2"><b>03</b><span>Услуги и лаунж</span></button>
+    <button class="shift-tab" data-go="3"><b>04</b><span>Прайс 4 классов</span></button>
+    <button class="shift-tab" data-go="4"><b>05</b><span>Отзывы и заезд</span></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
