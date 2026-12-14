@@ -135,21 +135,176 @@ function initNav() {
   });
 }
 
-/* ==================== 2. HERO PORSCHE HOTSPOTS & 3D TILT ==================== */
+/* ==================== 2. HERO OPEN MOTORSPORT SHOWROOM & LED GARAGE CANVAS ==================== */
 function initHeroPedestal() {
+  const heroSec = document.querySelector('.screen-hero');
   const pedestal = document.getElementById('heroPedestal');
   const carImg = document.getElementById('macanHeroImg');
+  const refImg = document.getElementById('macanReflectImg');
+  const canvas = document.getElementById('heroGarageCanvas');
 
-  if (pedestal && carImg) {
-    pedestal.addEventListener('pointermove', (e) => {
-      const r = pedestal.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
-      const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
-      carImg.style.transform = `translateY(-48px) translate(${nx * -14}px, ${ny * -8}px) scale(1.015)`;
+  let heroMood = 'neon'; // 'neon' | 'studio' | 'rain'
+  let mx = 0.65, my = 0.42, sx = 0.65, sy = 0.42;
+
+  if (heroSec) {
+    heroSec.dataset.mood = heroMood;
+    heroSec.addEventListener('pointermove', (e) => {
+      const r = heroSec.getBoundingClientRect();
+      mx = (e.clientX - r.left) / Math.max(1, r.width);
+      my = (e.clientY - r.top) / Math.max(1, r.height);
+      const dx = (mx - 0.5) * -18;
+      const dy = (my - 0.5) * -9;
+      if (carImg) carImg.style.transform = `translateY(-10px) translate(${dx}px, ${dy}px) scale(1.015)`;
+      if (refImg) refImg.style.transform = `translate(${dx}px, ${-dy * 0.4}px)`;
     });
-    pedestal.addEventListener('pointerleave', () => {
-      carImg.style.transform = 'translateY(-48px)';
+    heroSec.addEventListener('pointerleave', () => {
+      if (carImg) carImg.style.transform = 'translateY(-10px)';
+      if (refImg) refImg.style.transform = 'translate(0, 0)';
     });
+  }
+
+  document.querySelectorAll('[data-hero-mood]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      heroMood = btn.dataset.heroMood || 'neon';
+      if (heroSec) heroSec.dataset.mood = heroMood;
+      document.querySelectorAll('[data-hero-mood]').forEach((b) => b.classList.toggle('is-active', b === btn));
+    });
+  });
+
+  // Live full-bleed architectural LED tunnel + wet floor reflection + mist/rain particles
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let W = 1280, H = 800, dpr = 1;
+    const motes = Array.from({ length: 46 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1 + Math.random() * 2.2,
+      vx: -0.0002 - Math.random() * 0.0004,
+      vy: -0.0001 + (Math.random() - 0.5) * 0.0003,
+      a: 0.18 + Math.random() * 0.48,
+    }));
+    const streaks = Array.from({ length: 68 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      len: 16 + Math.random() * 26,
+      spd: 0.016 + Math.random() * 0.02,
+    }));
+
+    function resizeHeroCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeHeroCanvas);
+    resizeHeroCanvas();
+
+    let t = 0;
+    function drawHeroShowroom() {
+      t += 0.012;
+      sx += (mx - sx) * 0.06;
+      sy += (my - sy) * 0.06;
+
+      if (curScreen === 0 && W > 20 && H > 20) {
+        ctx.clearRect(0, 0, W, H);
+        const vpX = W * 0.67 + (sx - 0.5) * 52;
+        const floorY = H * 0.66;
+
+        // 1. Perspective glowing hexagonal/motorsport detailing bay LED arches centered behind Macan!
+        const isStudio = heroMood === 'studio';
+        const isRain = heroMood === 'rain';
+        const archMain = isStudio ? 'rgba(232, 244, 255,' : isRain ? 'rgba(110, 204, 255,' : 'rgba(235, 32, 54,';
+
+        ctx.save();
+        for (let a = 0; a < 5; a++) {
+          const frac = 0.24 + a * 0.19;
+          const aw = W * (0.22 + frac * 0.54);
+          const ah = H * (0.2 + frac * 0.38);
+          const alpha = (isStudio ? 0.14 : 0.1) + a * (isStudio ? 0.08 : 0.065);
+          ctx.strokeStyle = `${archMain} ${alpha})`;
+          ctx.lineWidth = a === 4 ? 3 : 1.6;
+          ctx.shadowColor = isStudio ? 'rgba(220,240,255,0.75)' : isRain ? 'rgba(90,196,255,0.75)' : 'rgba(229,26,46,0.85)';
+          ctx.shadowBlur = a === 4 ? 18 : 8;
+          ctx.beginPath();
+          ctx.moveTo(vpX - aw / 2, floorY);
+          ctx.lineTo(vpX - aw / 2, floorY - ah * 0.66);
+          ctx.lineTo(vpX - aw * 0.34, floorY - ah);
+          ctx.lineTo(vpX + aw * 0.34, floorY - ah);
+          ctx.lineTo(vpX + aw / 2, floorY - ah * 0.66);
+          ctx.lineTo(vpX + aw / 2, floorY);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // 2. Overhead volumetric spotlight shaft hitting the Porsche hood & roof
+        const shaftG = ctx.createRadialGradient(vpX, floorY - H * 0.28, 12, vpX, floorY - H * 0.1, W * 0.34);
+        shaftG.addColorStop(0, isStudio ? 'rgba(240, 248, 255, 0.22)' : isRain ? 'rgba(110, 208, 255, 0.16)' : 'rgba(255, 56, 76, 0.22)');
+        shaftG.addColorStop(0.55, isStudio ? 'rgba(200, 224, 255, 0.06)' : 'rgba(229, 26, 46, 0.06)');
+        shaftG.addColorStop(1, 'transparent');
+        ctx.fillStyle = shaftG;
+        ctx.fillRect(0, 0, W, H);
+
+        // 3. Wet polished concrete garage floor + perspective reflection grid lines
+        const floorGrad = ctx.createLinearGradient(0, floorY, 0, H);
+        floorGrad.addColorStop(0, isStudio ? 'rgba(22, 26, 36, 0.72)' : 'rgba(20, 10, 14, 0.72)');
+        floorGrad.addColorStop(1, 'rgba(7, 7, 10, 0.94)');
+        ctx.fillStyle = floorGrad;
+        ctx.fillRect(0, floorY, W, H - floorY);
+
+        // Horizon neon strip right under tires
+        const hLine = ctx.createLinearGradient(vpX - W * 0.4, floorY, vpX + W * 0.4, floorY);
+        hLine.addColorStop(0, 'transparent');
+        hLine.addColorStop(0.5, isStudio ? 'rgba(240, 248, 255, 0.7)' : isRain ? 'rgba(110, 208, 255, 0.7)' : 'rgba(255, 48, 70, 0.8)');
+        hLine.addColorStop(1, 'transparent');
+        ctx.fillStyle = hLine;
+        ctx.fillRect(0, floorY - 1, W, 2);
+
+        // Subtle perspective floor light-reflection lines
+        ctx.strokeStyle = `${archMain} 0.12)`;
+        ctx.lineWidth = 1;
+        for (let l = -4; l <= 4; l++) {
+          ctx.beginPath();
+          ctx.moveTo(vpX + l * 46, floorY);
+          ctx.lineTo(vpX + l * 210, H);
+          ctx.stroke();
+        }
+
+        // 4. Floating crimson/white studio mist sparks OR falling rain streaks in rain mode
+        if (isRain) {
+          ctx.strokeStyle = 'rgba(175, 228, 255, 0.38)';
+          ctx.lineWidth = 1.2;
+          for (const st of streaks) {
+            st.y += st.spd;
+            st.x -= st.spd * 0.18;
+            if (st.y > 1) { st.y = -0.04; st.x = Math.random() * 1.15; }
+            if (st.x < -0.04) st.x = 1.04;
+            const rx = st.x * W, ry = st.y * H;
+            ctx.beginPath();
+            ctx.moveTo(rx, ry);
+            ctx.lineTo(rx - 4, ry + st.len);
+            ctx.stroke();
+          }
+        } else {
+          for (const m of motes) {
+            m.x += m.vx;
+            m.y += m.vy + Math.sin(t + m.x * 8) * 0.0001;
+            if (m.x < -0.02) m.x = 1.02;
+            if (m.y < -0.02) m.y = 1.02;
+            if (m.y > 1.02) m.y = -0.02;
+            ctx.beginPath();
+            ctx.arc(m.x * W, m.y * H, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = isStudio
+              ? `rgba(235, 245, 255, ${m.a})`
+              : `rgba(255, 86, 102, ${m.a})`;
+            ctx.fill();
+          }
+        }
+      }
+      requestAnimationFrame(drawHeroShowroom);
+    }
+    drawHeroShowroom();
   }
 
   function setHotspot(i) {

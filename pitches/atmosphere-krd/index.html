@@ -50,6 +50,14 @@
 
     <!-- ==================== 01: ГЛАВНЫЙ ШОУРУМ С PORSCHE MACAN GTS ==================== -->
     <section class="screen screen-hero is-active" data-scr="0" aria-label="Атмосфера Detailing Краснодар">
+      <!-- Полноэкранный живой бокс-шоурум с LED-арками, отражением на мокром полу и туманом -->
+      <div class="hero-cinema-layer" aria-hidden="true">
+        <div class="hero-photo-wash"></div>
+        <div class="hero-giant-logo"><img src="assets/logo.svg" alt="" /></div>
+        <canvas id="heroGarageCanvas"></canvas>
+        <div class="hero-cinema-scrim"></div>
+      </div>
+
       <div class="hero-split">
         <div class="hero-left">
           <div class="trust-row">
@@ -74,56 +82,65 @@
               <span class="arr">→</span>
             </button>
             <button class="btn-carbon-line" data-go="3">
-              <span>Интерактивный прайс (от 1 200 ₽)</span>
+              <span>Прайс 4 классов (от 1 200 ₽)</span>
             </button>
           </div>
 
           <div class="hero-mini-metrics">
-            <div class="hm-box">
+            <button class="hm-box" data-go="3">
               <strong>от 1 200 ₽</strong>
               <span>Стандартная мойка 2 фазы</span>
-            </div>
-            <div class="hm-box">
+            </button>
+            <button class="hm-box" data-go="3">
               <strong>от 1 500 ₽</strong>
               <span>Трёхфазная + воск + диски</span>
-            </div>
-            <div class="hm-box">
+            </button>
+            <button class="hm-box" data-go="3">
               <strong>от 2 100 ₽</strong>
               <span>Детейлинг-мойка + арома</span>
-            </div>
+            </button>
           </div>
         </div>
 
-        <!-- Правая интерактивная сцена: реальный Porsche Macan GTS с точками осмотра -->
+        <!-- Правая открытая шоурум-сцена БЕЗ коробки: Porsche Macan GTS + зеркальное отражение на мокром полу + 3 режима света -->
         <div class="hero-stage-right">
-          <div class="macan-pedestal" id="heroPedestal">
-            <div class="pedestal-ring"></div>
-            <div class="pedestal-glow"></div>
+          <div class="hero-light-modes" role="tablist" aria-label="Режим света в боксе">
+            <button class="hl-btn is-active" data-hero-mood="neon">🔴 Бокс · Красный неон</button>
+            <button class="hl-btn" data-hero-mood="studio">⚡ Инспекция · 6500K</button>
+            <button class="hl-btn" data-hero-mood="rain">💧 Гидрофоб · Дождь</button>
+          </div>
+
+          <div class="macan-open-stage" id="heroPedestal">
+            <div class="stage-headlight-cone" id="stageHeadlight"></div>
+            <div class="stage-underglow"></div>
+            <div class="stage-floor-reflection">
+              <img src="assets/macan-gts.png" alt="" aria-hidden="true" class="macan-reflect-img" id="macanReflectImg" />
+            </div>
             <img src="assets/macan-gts.png" alt="Porsche Macan GTS — Атмосфера Detailing Краснодар" class="macan-hero-img" id="macanHeroImg" />
 
             <!-- 4 интерактивные точки ухода прямо на кузове Porsche -->
-            <button class="hotspot is-active" style="left: 22%; top: 43%;" data-hs="0" aria-label="Кузов и фары">
+            <button class="hotspot is-active" style="left: 19%; top: 44%;" data-hs="0" aria-label="Кузов и фары">
               <span class="hs-ping"></span><span class="hs-num">1</span>
             </button>
-            <button class="hotspot" style="left: 27.5%; top: 51%;" data-hs="1" aria-label="Диски и резина">
+            <button class="hotspot" style="left: 25.5%; top: 58%;" data-hs="1" aria-label="Диски и резина">
               <span class="hs-ping"></span><span class="hs-num">2</span>
             </button>
-            <button class="hotspot" style="left: 54%; top: 40%;" data-hs="2" aria-label="Салон и кожа">
+            <button class="hotspot" style="left: 55%; top: 39%;" data-hs="2" aria-label="Салон и кожа">
               <span class="hs-ping"></span><span class="hs-num">3</span>
             </button>
-            <button class="hotspot" style="left: 74%; top: 45%;" data-hs="3" aria-label="Третья фаза Кварц">
+            <button class="hotspot" style="left: 77%; top: 47%;" data-hs="3" aria-label="Третья фаза Кварц">
               <span class="hs-ping"></span><span class="hs-num">4</span>
             </button>
+          </div>
 
-            <!-- Живая карточка выбранной зоны -->
-            <div class="hotspot-card" id="hotspotCard">
-              <div class="hc-top">
-                <span class="mono-red" id="hsTag">ЗОНА 01 · КУЗОВ И ОПТИКА</span>
-                <strong class="hc-price" id="hsPrice">от 800 ₽</strong>
-              </div>
-              <h3 id="hsTitle">Двухфазная мойка кузова + бронеплёнка</h3>
-              <p id="hsDesc">Бережная бесконтактная и ручная мойка без царапин. По желанию защитим зоны риска полиуретановой бронеплёнкой PPF.</p>
+          <!-- Живая парящая карточка выбранной зоны -->
+          <div class="hotspot-card" id="hotspotCard">
+            <div class="hc-top">
+              <span class="mono-red" id="hsTag">ЗОНА 01 · КУЗОВ И ОПТИКА</span>
+              <strong class="hc-price" id="hsPrice">от 800 ₽</strong>
             </div>
+            <h3 id="hsTitle">Двухфазная мойка кузова + бронеплёнка</h3>
+            <p id="hsDesc">Бережная бесконтактная и ручная фаза с продувкой ручек и зеркал. По желанию бронируем зоны риска полиуретановой бронеплёнкой PPF.</p>
           </div>
         </div>
       </div>
@@ -148,7 +165,9 @@
         <!-- Левая часть: Porsche Macan GTS + физика пены, грязи и скатывающихся капель -->
         <div class="wash-bay-col">
           <div class="wash-bay-frame" id="washBayFrame">
+            <div class="bay-led-ribs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             <div class="bay-floor-glow"></div>
+            <div class="bay-floor-reflect" aria-hidden="true"><img src="assets/macan-gts.png" alt="" /></div>
             <img src="assets/macan-gts.png" alt="Porsche Macan GTS в моечном боксе Атмосфера" class="wash-car-img" id="washCarImg" />
             <canvas id="washCanvas"></canvas>
 
