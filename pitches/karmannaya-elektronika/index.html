@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ремонт Карманной Электроники — Сервисный центр в Краснодаре · ул. Заполярная, 37к2</title>
+  <meta name="description" content="18 лет в ремонте электроники в Краснодаре (ул. Заполярная, 37 к2, аллея с фонтаном). Рейтинг 5.0 на Яндекс Картах и 2ГИС. Бесплатная диагностика, ремонт от 15 минут, −20% на первый визит, BGA-пайка и доставка." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <canvas id="pcbCanvas" aria-hidden="true"></canvas>
+  <div class="pulse-wipe" id="pulseWipe" aria-hidden="true"></div>
+
+  <!-- Pitch Strip -->
+  <div class="pitch-top mono" id="pitchTop">
+    <span>Персональный концепт сайта + Telegram-бота для «Ремонт Карманной Электроники» (Заполярная 37к2) · Разработка: <a href="https://t.me/moloz2002" target="_blank" rel="noopener">@moloz2002</a></span>
+    <button type="button" onclick="document.getElementById('pitchTop').remove()" aria-label="Скрыть">✕</button>
+  </div>
+
+  <!-- Header -->
+  <header class="lab-header">
+    <div class="wrap head-inner">
+      <div class="brand" data-view="hero">
+        <div class="chip-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="6" y="6" width="12" height="12" rx="2.5" stroke="#38BDF8" stroke-width="1.8" />
+            <rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="#F59E0B" />
+            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <strong>КАРМАННАЯ ЭЛЕКТРОНИКА</strong>
+          <span class="mono">КРАСНОДАР · ЗАПОЛЯРНАЯ, 37К2</span>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Разделы сервиса">
+        <button type="button" class="nav-pill is-active" data-view="hero">01 X-Ray & Экран</button>
+        <button type="button" class="nav-pill" data-view="calc">02 Цены <span class="badge-hot">−20%</span></button>
+        <button type="button" class="nav-pill" data-view="bot">03 Трекер & TG-Бот</button>
+        <button type="button" class="nav-pill" data-view="contacts">04 Отзывы & Карта</button>
+      </nav>
+
+      <div class="head-right">
+        <a href="tel:+79184353222" class="head-tel mono">+7 (918) 435-32-22</a>
+        <a href="https://wa.me/79184353222" target="_blank" rel="noopener" class="btn btn--primary btn--sm">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="wrap">
+      <!-- ==================== VIEW 01: INTERACTIVE CRACK-HEAL & X-RAY SMARTPHONE ==================== -->
+      <section class="view is-active" id="view-hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="trust-pills mono">
+              <span class="t-pill">★ 5.0 ЯНДЕКС КАРТЫ (200+) & 2ГИС</span>
+              <span class="t-pill t-pill--gold">18 ЛЕТ ОПЫТА · СКИДКА −20%</span>
+            </div>
+
+            <h1 class="hero-h1">
+              Ремонт техники<br />за <span class="grad-txt">15 минут</span><br />на Заполярной.
+            </h1>
+
+            <p class="hero-desc">
+              Смартфоны Apple, Samsung, Xiaomi, Honor, планшеты, ноутбуки и сложная BGA-пайка под микроскопом. Бесплатная диагностика на месте, оригинальные запчасти и доставка после ремонта по всему Краснодару.
+            </p>
+
+            <div class="hero-acts">
+              <button type="button" class="btn btn--primary" data-view="calc">Рассчитать ремонт со скидкой −20% →</button>
+              <button type="button" class="btn btn--glass" data-view="bot">Протестировать Telegram-бота и трекер</button>
+            </div>
+
+            <div class="stat-strip">
+              <div class="stat-box"><strong>18 лет</strong><span>в ремонте электроники</span></div>
+              <div class="stat-box"><strong>0 ₽</strong><span>бесплатная диагностика</span></div>
+              <div class="stat-box"><strong>15 мин</strong><span>базовый ремонт при вас</span></div>
+              <div class="stat-box"><strong>5.0 ★</strong><span>Яндекс Карты и 2ГИС</span></div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Titanium Smartphone: Crack-Repair Laser + Internal X-Ray -->
+          <div class="phone-lab" id="phoneLab">
+            <div class="lab-mode-bar">
+              <div class="mode-switch">
+                <button type="button" class="m-btn is-active" id="btnCrackMode">💥 Почини стекло</button>
+                <button type="button" class="m-btn m-btn--xray" id="btnXrayMode">🔬 Рентген платы (X-Ray)</button>
+              </div>
+              <button type="button" class="btn btn--glass btn--sm" id="rebreakBtn">Разбить снова</button>
+            </div>
+
+            <div class="phone-rig">
+              <div class="titanium-phone" id="titaniumPhone">
+                <div class="phone-screen" id="phoneScreen">
+                  <div class="dynamic-island"></div>
+
+                  <!-- Pristine OLED Underneath -->
+                  <div class="oled-layer">
+                    <div class="oled-clock">
+                      <span class="mono">КРАСНОДАР · ЗАПОЛЯРНАЯ 37К2</span>
+                      <strong id="phoneClock">14:55</strong>
+                      <span>Диагностика 0 ₽ · Оригинальные модули</span>
+                    </div>
+                    <div class="oled-status-card">
+                      <b id="oledTitle">💥 Экран разбит — поводи пальцем/мышкой!</b>
+                      <span id="oledSub">Проведи по трещинам на стекле, чтобы увидеть ремонт за 25 минут</span>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Shattered Glass Canvas -->
+                  <canvas id="crackCanvas"></canvas>
+
+                  <!-- Internal X-Ray Motherboard Interactive Hotspots -->
+                  <div class="xray-layer" id="xrayLayer">
+                    <div class="hw-row">
+                      <button type="button" class="hw-part" data-jump-rep="camera">
+                        <span class="mono">OPTIC MODULE</span>
+                        <strong>Камера / Face ID</strong>
+                        <small>от 1 500 ₽ · 40 мин</small>
+                      </button>
+                      <button type="button" class="hw-part hw-part--copper" data-jump-rep="bga">
+                        <span class="mono">BGA · CPU / PMIC</span>
+                        <strong>Плата / Реболл ЦПУ</strong>
+                        <small>от 1 200 ₽ · микроскоп</small>
+                      </button>
+                    </div>
+                    <div class="hw-row">
+                      <button type="button" class="hw-part" data-jump-rep="battery">
+                        <span class="mono">LI-ION 100%</span>
+                        <strong>Аккумулятор АКБ</strong>
+                        <small>от 1 700 ₽ · 20 мин</small>
+                      </button>
+                      <button type="button" class="hw-part hw-part--copper" data-jump-rep="screen">
+                        <span class="mono">OLED / IPS</span>
+                        <strong>Дисплейный модуль</strong>
+                        <small>от 1 500 ₽ · 25 мин</small>
+                      </button>
+                    </div>
+                    <div class="hw-row">
+                      <button type="button" class="hw-part" data-jump-rep="port">
+                        <span class="mono">USB-C / LIGHTNING</span>
+                        <strong>Разъём зарядки</strong>
+                        <small>от 300–800 ₽ · 20 мин</small>
+                      </button>
+                      <button type="button" class="hw-part hw-part--copper" data-jump-rep="water">
+                        <span class="mono">ULTRASONIC</span>
+                        <strong>Чистка после воды</strong>
+                        <small>от 1 200 ₽ · срочно</small>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-footer-bar mono">
+              <span id="healProgress">ЦЕЛОСТНОСТЬ ЭКРАНА: 14% · ПОТРИ ТРЕЩИНЫ</span>
+              <span style="color:var(--copper)">ГАРАНТИЯ + ЧЕК</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 02: DIAGNOSTIC PRICE CALCULATOR (-20%) ==================== -->
+      <section class="view" id="view-calc">
+        <span class="eyebrow mono">ЧЕСТНЫЕ ЦЕНЫ БЕЗ СКРЫТЫХ ДОПЛАТ · ОПЛАТА КАРТОЙ И НАЛИЧНЫМИ</span>
+        <h2 style="font-size:clamp(1.45rem,2.4vw,2.15rem);margin-bottom:18px">Калькулятор ремонта + скидка −20%</h2>
+
+        <div class="dev-tabs" id="devTabs">
+          <button type="button" class="dev-tab is-active" data-dev="iphone">📱 iPhone</button>
+          <button type="button" class="dev-tab" data-dev="android">🤖 Samsung / Xiaomi / Honor</button>
+          <button type="button" class="dev-tab" data-dev="laptop">💻 Ноутбуки и ПК</button>
+          <button type="button" class="dev-tab" data-dev="tablet">📲 Планшеты / Фото / Аудио</button>
+        </div>
+
+        <div class="calc-layout">
+          <div class="repairs-grid" id="repairsGrid"></div>
+
+          <aside class="ticket-panel">
+            <span class="mono" style="font-size:0.68rem;color:var(--sapphire)">ПРЕДВАРИТЕЛЬНАЯ СМЕТА · ДИАГНОСТИКА 0 ₽</span>
+            <div class="ticket-total-row">
+              <div class="ticket-total" id="ticketTotal">2 000 ₽</div>
+              <div class="ticket-old" id="ticketOld">2 500 ₽</div>
+            </div>
+            <div class="mono" style="font-size:0.72rem;color:var(--emerald)" id="ticketEta">⏱ Ориентировочно: 25 минут при вас</div>
+
+            <label class="discount-toggle">
+              <span><strong>🎁 Скидка −20% на первый ремонт</strong><br /><small style="color:var(--muted)">При заявке через сайт или Telegram</small></span>
+              <input type="checkbox" id="chkFirst" checked />
+            </label>
+
+            <label class="discount-toggle" style="background:rgba(56,189,248,0.08);border-color:rgba(56,189,248,0.28)">
+              <span><strong>🚗 Нужна доставка после ремонта</strong><br /><small style="color:var(--muted)">Привезём готовое устройство по Краснодару</small></span>
+              <input type="checkbox" id="chkDelivery" />
+            </label>
+
+            <ul class="ticket-list mono" id="ticketList"></ul>
+
+            <input class="in-lab" id="inModel" placeholder="Модель устройства (например: iPhone 14 Pro / Redmi Note 13)" />
+            <input class="in-lab" id="inPhone" placeholder="Ваш номер телефона для уточнения запчасти" />
+
+            <div style="display:grid;gap:8px;margin-top:6px">
+              <a href="https://wa.me/79184353222" target="_blank" rel="noopener" class="btn btn--primary btn--full" id="waTicketBtn">Закрепить скидку −20% в WhatsApp →</a>
+              <a href="tel:+79184353222" class="btn btn--glass btn--full btn--sm">Позвонить мастеру: +7 (918) 435-32-22</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 03: LIVE REPAIR TRACKER + INTERACTIVE TELEGRAM BOT ==================== -->
+      <section class="view" id="view-bot">
+        <span class="eyebrow mono">АВТОМАТИЗАЦИЯ ДЛЯ СЕРВИСА · МЕНЬШЕ ЗВОНКОВ «НУ ЧТО, ГОТОВО?»</span>
+        <h2 style="font-size:clamp(1.45rem,2.4vw,2.15rem);margin-bottom:20px">Трекер заказа + живой Telegram-бот</h2>
+
+        <div class="bot-track-grid">
+          <!-- Interactive Order Status Tracker -->
+          <div class="tracker-card">
+            <span class="mono" style="font-size:0.68rem;color:var(--copper)">ПРОВЕРКА СТАТУСА РЕМОНТА ПО КВИТАНЦИИ</span>
+            <h3 class="disp" style="font-size:1.1rem;margin:6px 0 8px">Онлайн-трекер клиента</h3>
+            <p style="font-size:0.82rem;color:var(--muted);margin:0">Кликните по любому демо-заказу ниже — посмотрите, как клиент сам проверяет этап ремонта без звонков мастерам:</p>
+
+            <div class="demo-ids" id="demoIds">
+              <button type="button" class="id-chip is-active mono" data-ord="4821">#4821 · iPhone 15 (Готов)</button>
+              <button type="button" class="id-chip mono" data-ord="4825">#4825 · Samsung S23 (Пайка)</button>
+              <button type="button" class="id-chip mono" data-ord="4830">#4830 · MacBook (Диагностика)</button>
+            </div>
+
+            <div style="padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid var(--line);margin-bottom:12px">
+              <strong id="ordDevice" style="display:block;font-size:0.9rem">iPhone 15 Pro — замена дисплея OLED</strong>
+              <span id="ordMeta" class="mono" style="font-size:0.72rem;color:var(--emerald)">К оплате: 6 400 ₽ (со скидкой −20%) · можно забирать!</span>
+            </div>
+
+            <div class="steps-track" id="stepsTrack"></div>
+          </div>
+
+          <!-- Interactive Telegram Bot Simulator Built Specifically for Pocket Electronics -->
+          <div class="tg-sim">
+            <div class="tg-head">
+              <div>
+                <strong>🤖 Бот «Карманная Электроника»</strong>
+                <span class="mono">бот · отвечает за 1 сек · 24/7</span>
+              </div>
+              <span class="mono" style="font-size:0.66rem;padding:4px 9px;border-radius:99px;background:rgba(52,211,153,0.16);color:#6ee7b7">ДЕМО ДЛЯ ДИРЕКТОРА</span>
+            </div>
+
+            <div class="tg-chat" id="tgChat">
+              <div class="msg msg--bot">
+                Привет! 👋 Это бот сервисного центра <b>«Ремонт Карманной Электроники»</b> (Краснодар, ул. Заполярная, 37к2).<br /><br />
+                Нажмите любую кнопку ниже — покажу, как бот сам принимает заявки, считает цену и сообщает клиенту о готовности!
+              </div>
+            </div>
+
+            <div class="tg-btns" id="tgBtns">
+              <button type="button" class="tg-btn" data-act="price">📱 Узнать цену экрана</button>
+              <button type="button" class="tg-btn" data-act="status">🔎 Статус заказа #4821</button>
+              <button type="button" class="tg-btn" data-act="notify">🔔 Пример авто-уведомления</button>
+              <button type="button" class="tg-btn" data-act="route">📍 Как пройти к аллее?</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 04: REVIEWS 5.0 ★ + ZAPOLYARNAYA 37K2 MAP ==================== -->
+      <section class="view" id="view-contacts">
+        <span class="eyebrow mono">СЛАВЯНСКИЙ МИКРОРАЙОН · АЛЛЕЯ С ФОНТАНОМ</span>
+        <h2 style="font-size:clamp(1.45rem,2.4vw,2.15rem);margin-bottom:18px">Отзывы 5.0 ★ и адрес в Краснодаре</h2>
+
+        <div class="loc-grid">
+          <div class="loc-card">
+            <div class="l-row"><span>Сервис</span><strong>Ремонт Карманной Электроники (ИП Крюков Д.В.)</strong></div>
+            <div class="l-row"><span>Адрес</span><strong>Краснодар, ул. Заполярная, 37, корп. 2 (цоколь)</strong></div>
+            <div class="l-row"><span>График</span><strong>Пн–Пт 10:00–19:00 · Сб 11:00–18:00</strong></div>
+            <div class="l-row"><span>Мобильный / WA</span><a href="tel:+79184353222"><strong style="color:var(--sapphire)">+7 (918) 435-32-22</strong></a></div>
+            <div class="l-row"><span>Городской</span><a href="tel:+78612453222"><strong>+7 (861) 245-32-22</strong></a></div>
+            <div class="l-row" style="border-bottom:none"><span>Оплата и гарантия</span><strong>Карта / наличные · гарантия от 1 мес.</strong></div>
+
+            <div class="alley-tip">
+              <strong style="color:var(--sapphire)">⛲ Как нас найти:</strong> центр микрорайона «На Красных Партизан» (ЖК Славянка), прямо на <b>аллее с фонтаном</b>, цокольный этаж. Ближайшая остановка — «Заполярная».
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+              <a href="https://wa.me/79184353222" target="_blank" rel="noopener" class="btn btn--primary">Написать в WhatsApp</a>
+              <a href="tel:+79184353222" class="btn btn--copper">Позвонить</a>
+              <a href="mailto:remontkarmanelectronic@gmail.com" class="btn btn--glass">Почта</a>
+            </div>
+          </div>
+
+          <iframe
+            class="map-el"
+            title="Карта проезда — ул. Заполярная, 37 к2, Краснодар"
+            src="https://yandex.ru/map-widget/v1/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D0%97%D0%B0%D0%BF%D0%BE%D0%BB%D1%8F%D1%80%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2037%20%D0%BA%D0%BE%D1%80%D0%BF.%202&z=16"
+          ></iframe>
+        </div>
+
+        <div class="rev-grid">
+          <article class="rev-card">
+            <div>
+              <div style="color:var(--copper);margin-bottom:6px">★★★★★</div>
+              <p>«Обратилась в субботу с разбитым стеклом на Samsung Galaxy — забрала как новенький, и цены не завышены! Мастера вежливые, сделали прямо в день обращения.»</p>
+            </div>
+            <div class="mono" style="font-size:0.7rem;color:var(--muted)">Светлана Климова · Яндекс / 2ГИС</div>
+          </article>
+
+          <article class="rev-card">
+            <div>
+              <div style="color:var(--copper);margin-bottom:6px">★★★★★</div>
+              <p>«Отличный сервис и адекватные цены! Ребята спасли мой ноутбук, когда я уже думала, что он больше не включится. Бесплатно продиагностировали и всё объяснили по делу.»</p>
+            </div>
+            <div class="mono" style="font-size:0.7rem;color:var(--muted)">Александра Тихонова · Отзыв клиента</div>
+          </article>
+
+          <article class="rev-card">
+            <div>
+              <div style="color:var(--copper);margin-bottom:6px">★★★★★</div>
+              <p>«Уже не первый раз обращаюсь сюда с техникой. Замена аккумулятора и разъёма заняла меньше часа, всё работает идеально, гарантию дали. Рекомендую всему Славянскому!»</p>
+            </div>
+            <div class="mono" style="font-size:0.7rem;color:var(--muted)">Сергей Быков · 5.0 ★</div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
