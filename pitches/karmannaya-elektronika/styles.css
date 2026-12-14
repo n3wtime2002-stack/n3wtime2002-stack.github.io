@@ -29,14 +29,52 @@ html, body {
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 
-/* Animated PCB Copper & Sapphire Micro-Circuit Background Canvas */
+/* Layered Living Hardware Lab Backdrop (Real Repair Bench Photo + Breathing Aurora + Interactive PCB Sparks) */
+.lab-bg-photo {
+  position: fixed;
+  inset: -4%;
+  z-index: 0;
+  pointer-events: none;
+  background: url("assets/bg-2.jpg") center / cover no-repeat;
+  opacity: 0.24;
+  filter: saturate(1.25) contrast(1.12) brightness(0.68);
+  transform: scale(1.04);
+  transition: transform 0.35s ease-out;
+}
+.lab-bg-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 55% at 18% 22%, rgba(56, 189, 248, 0.24) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 52% at 84% 72%, rgba(245, 158, 11, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 62% 18%, rgba(99, 102, 241, 0.2) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(6, 9, 16, 0.72) 0%, rgba(6, 8, 13, 0.86) 100%);
+  animation: auroraBreathe 12s ease-in-out infinite alternate;
+}
+@keyframes auroraBreathe {
+  0% { filter: hue-rotate(0deg) brightness(1); }
+  100% { filter: hue-rotate(12deg) brightness(1.14); }
+}
+.lab-bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(56,189,248,0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,0.055) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 35%, transparent 100%);
+}
 #pcbCanvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 /* Oscilloscope Pulse Screen Transition */
@@ -288,16 +326,89 @@ h1, h2 { font-family: "Unbounded", sans-serif; margin: 0; letter-spacing: -0.02e
 /* Interactive 3D Titanium Smartphone Stage (Crack-Heal + X-Ray Motherboard) */
 .phone-lab {
   border-radius: 28px;
-  background: radial-gradient(circle at 50% 42%, rgba(56,189,248,0.14), rgba(11,15,24,0.94) 70%);
-  border: 1px solid rgba(255,255,255,0.12);
+  background:
+    linear-gradient(155deg, rgba(14, 22, 38, 0.78), rgba(8, 12, 22, 0.88)),
+    url("assets/bg-1.jpg") center / cover no-repeat;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
   padding: 20px 22px 18px;
-  box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+  box-shadow:
+    0 32px 75px rgba(0, 0, 0, 0.65),
+    0 0 60px rgba(56, 189, 248, 0.14) inset,
+    0 1px 0 rgba(255, 255, 255, 0.18) inset;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
   position: relative;
+  overflow: hidden;
 }
+.phone-lab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(245, 158, 11, 0.22), transparent 58%);
+  pointer-events: none;
+  transition: background 0.6s ease;
+  z-index: 0;
+}
+.phone-lab.is-healed::before {
+  background: radial-gradient(circle at 50% 48%, rgba(52, 211, 153, 0.34), rgba(56, 189, 248, 0.16) 45%, transparent 68%);
+}
+.phone-lab > * { position: relative; z-index: 2; }
+
+/* Animated Holographic Orbital Ring behind iPhone */
+.holo-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 390px;
+  height: 390px;
+  margin: -195px 0 0 -195px;
+  border-radius: 50%;
+  border: 1px dashed rgba(56, 189, 248, 0.32);
+  box-shadow: 0 0 65px rgba(56, 189, 248, 0.16), inset 0 0 55px rgba(245, 158, 11, 0.12);
+  pointer-events: none;
+  z-index: 1 !important;
+  animation: spinRing 22s linear infinite;
+}
+.holo-ring::after {
+  content: "";
+  position: absolute;
+  inset: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 158, 11, 0.26);
+  border-left-color: transparent;
+  border-right-color: transparent;
+  animation: spinRing 12s linear infinite reverse;
+}
+@keyframes spinRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Floating 3D Parallax Spec Badges flanking iPhone */
+.float-chip {
+  position: absolute !important;
+  z-index: 6 !important;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: rgba(9, 14, 24, 0.84);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  font-size: 0.66rem;
+  color: #dff4ff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  animation: chipBob 4.5s ease-in-out infinite;
+}
+.float-chip--1 { left: 16px; top: 108px; animation-delay: 0s; }
+.float-chip--2 { right: 16px; top: 158px; border-color: rgba(245,158,11,0.48); color: #fde68a; animation-delay: 1.2s; }
+.float-chip--3 { left: 16px; bottom: 96px; border-color: rgba(52,211,153,0.45); color: #a7f3d0; animation-delay: 2.1s; }
+.float-chip--4 { right: 16px; bottom: 112px; animation-delay: 0.7s; }
+@keyframes chipBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@media (max-width: 680px) { .float-chip { display: none; } }
 .lab-mode-bar {
   width: 100%;
   display: flex;

@@ -1,51 +1,75 @@
-// --- 1. Animated Copper & Sapphire PCB Circuit Board Background ---
+// --- 1. High-Energy Interactive Neural PCB + Cursor Spark Network + Workbench Parallax ---
 const pcbCv = document.getElementById("pcbCanvas");
 const pCtx = pcbCv.getContext("2d");
+const bgPhoto = document.getElementById("labBgPhoto");
 let traces = [];
+let nodes = [];
+let mouseX = window.innerWidth * 0.5;
+let mouseY = window.innerHeight * 0.45;
+
+window.addEventListener("pointermove", (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  if (bgPhoto) {
+    const px = (e.clientX / window.innerWidth - 0.5) * -18;
+    const py = (e.clientY / window.innerHeight - 0.5) * -14;
+    bgPhoto.style.transform = `scale(1.06) translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`;
+  }
+}, { passive: true });
 
 function buildPcb() {
   pcbCv.width = window.innerWidth;
   pcbCv.height = window.innerHeight;
-  traces = Array.from({ length: 18 }, (_, i) => {
+  traces = Array.from({ length: 24 }, (_, i) => {
     const startX = Math.random() * pcbCv.width;
     const startY = Math.random() * pcbCv.height;
-    const len1 = 70 + Math.random() * 140;
-    const len2 = 50 + Math.random() * 110;
+    const len1 = 80 + Math.random() * 170;
+    const len2 = 60 + Math.random() * 140;
     const dir = i % 2 === 0 ? 1 : -1;
     return {
       pts: [
         [startX, startY],
         [startX + len1 * dir, startY],
-        [startX + (len1 + 36) * dir, startY + 36],
-        [startX + (len1 + 36 + len2) * dir, startY + 36],
+        [startX + (len1 + 42) * dir, startY + 42],
+        [startX + (len1 + 42 + len2) * dir, startY + 42],
       ],
       prog: Math.random(),
-      speed: 0.002 + Math.random() * 0.0035,
+      speed: 0.0028 + Math.random() * 0.0045,
       color: i % 3 === 0 ? "245, 158, 11" : "56, 189, 248",
     };
   });
+  nodes = Array.from({ length: 42 }, (_, i) => ({
+    x: Math.random() * pcbCv.width,
+    y: Math.random() * pcbCv.height,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: (Math.random() - 0.5) * 0.45,
+    r: 1.4 + Math.random() * 1.8,
+    color: i % 3 === 0 ? "245, 158, 11" : "56, 189, 248",
+  }));
 }
 window.addEventListener("resize", buildPcb);
 buildPcb();
 
 function drawPcb() {
   pCtx.clearRect(0, 0, pcbCv.width, pcbCv.height);
+
+  // Interactive cursor energy halo
+  const mg = pCtx.createRadialGradient(mouseX, mouseY, 8, mouseX, mouseY, 260);
+  mg.addColorStop(0, "rgba(56, 189, 248, 0.16)");
+  mg.addColorStop(0.5, "rgba(245, 158, 11, 0.06)");
+  mg.addColorStop(1, "transparent");
+  pCtx.fillStyle = mg;
+  pCtx.fillRect(0, 0, pcbCv.width, pcbCv.height);
+
+  // Luminous PCB circuit pathways + racing copper/sapphire pulses
   for (const tr of traces) {
     tr.prog = (tr.prog + tr.speed) % 1;
     pCtx.beginPath();
     tr.pts.forEach(([x, y], idx) => (idx === 0 ? pCtx.moveTo(x, y) : pCtx.lineTo(x, y)));
-    pCtx.strokeStyle = `rgba(${tr.color}, 0.075)`;
-    pCtx.lineWidth = 1.2;
+    pCtx.strokeStyle = `rgba(${tr.color}, 0.14)`;
+    pCtx.lineWidth = 1.3;
     pCtx.stroke();
 
-    // Terminal pads
-    const [ex, ey] = tr.pts[tr.pts.length - 1];
-    pCtx.beginPath();
-    pCtx.arc(ex, ey, 2.5, 0, Math.PI * 2);
-    pCtx.fillStyle = `rgba(${tr.color}, 0.18)`;
-    pCtx.fill();
-
-    // Travelling signal pulse
     const seg = Math.min(2, Math.floor(tr.prog * 3));
     const localT = tr.prog * 3 - seg;
     const [x1, y1] = tr.pts[seg];
@@ -53,8 +77,33 @@ function drawPcb() {
     const sx = x1 + (x2 - x1) * localT;
     const sy = y1 + (y2 - y1) * localT;
     pCtx.beginPath();
-    pCtx.arc(sx, sy, 2.4, 0, Math.PI * 2);
-    pCtx.fillStyle = `rgba(${tr.color}, 0.65)`;
+    pCtx.arc(sx, sy, 2.8, 0, Math.PI * 2);
+    pCtx.fillStyle = `rgba(${tr.color}, 0.88)`;
+    pCtx.shadowColor = `rgba(${tr.color}, 0.9)`;
+    pCtx.shadowBlur = 10;
+    pCtx.fill();
+    pCtx.shadowBlur = 0;
+  }
+
+  // Interactive floating micro-nodes snapping laser filaments to cursor!
+  for (const n of nodes) {
+    n.x += n.vx;
+    n.y += n.vy;
+    if (n.x < 0 || n.x > pcbCv.width) n.vx *= -1;
+    if (n.y < 0 || n.y > pcbCv.height) n.vy *= -1;
+
+    const d = Math.hypot(n.x - mouseX, n.y - mouseY);
+    if (d < 190) {
+      pCtx.beginPath();
+      pCtx.moveTo(n.x, n.y);
+      pCtx.lineTo(mouseX, mouseY);
+      pCtx.strokeStyle = `rgba(${n.color}, ${((1 - d / 190) * 0.42).toFixed(2)})`;
+      pCtx.lineWidth = 1.1;
+      pCtx.stroke();
+    }
+    pCtx.beginPath();
+    pCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    pCtx.fillStyle = `rgba(${n.color}, 0.55)`;
     pCtx.fill();
   }
   requestAnimationFrame(drawPcb);
@@ -197,14 +246,17 @@ function renderCracks() {
   const oledS = document.getElementById("oledSub");
   if (xrayMode) {
     progEl.textContent = "РЕЖИМ X-RAY: КЛИКНИ ПО ЛЮБОМУ УЗЛУ ВНУТРИ СМАРТФОНА";
+    phoneLab.classList.remove("is-healed");
   } else if (pct >= 96) {
     progEl.textContent = "✓ ЭКРАН ИДЕАЛЕН (100%) · ЗАМЕНА ЗА 25 МИНУТ!";
     oledT.textContent = "✓ Как новый! Замена дисплея за 25 мин";
     oledS.textContent = "Оригинальное стекло, гарантия, бесплатная диагностика";
+    phoneLab.classList.add("is-healed");
   } else {
     progEl.textContent = `ЦЕЛОСТНОСТЬ ЭКРАНА: ${Math.max(14, pct)}% · ПРОВЕДИ ПО ТРЕЩИНАМ`;
     oledT.textContent = "💥 Экран разбит — поводи мышкой по трещинам!";
     oledS.textContent = "Лазер ремонта восстановит стекло прямо у тебя на глазах";
+    phoneLab.classList.remove("is-healed");
   }
 }
 

@@ -8,9 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
+  <div class="lab-bg-photo" id="labBgPhoto" aria-hidden="true"></div>
+  <div class="lab-bg-aurora" aria-hidden="true"></div>
+  <div class="lab-bg-grid" aria-hidden="true"></div>
   <canvas id="pcbCanvas" aria-hidden="true"></canvas>
   <div class="pulse-wipe" id="pulseWipe" aria-hidden="true"></div>
 
@@ -85,6 +88,11 @@
 
           <!-- Interactive 3D Titanium Smartphone: Crack-Repair Laser + Internal X-Ray -->
           <div class="phone-lab" id="phoneLab">
+            <div class="holo-ring" aria-hidden="true"></div>
+            <div class="float-chip float-chip--1 mono">⚡ BGA · 0.3 мм</div>
+            <div class="float-chip float-chip--2 mono">🔋 АКБ · 20 мин</div>
+            <div class="float-chip float-chip--3 mono">✓ ОРИГИНАЛ</div>
+            <div class="float-chip float-chip--4 mono">🔬 МИКРОСКОП</div>
             <div class="lab-mode-bar">
               <div class="mode-switch">
                 <button type="button" class="m-btn is-active" id="btnCrackMode">💥 Почини стекло</button>
@@ -325,6 +333,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
