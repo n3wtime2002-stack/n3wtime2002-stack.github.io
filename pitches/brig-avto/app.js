@@ -168,35 +168,123 @@ function initNav() {
   });
 }
 
-/* ==================== 2. HERO AUDI RS SHOWROOM FX CANVAS ==================== */
-function initHeroShowroom() {
-  const stage = document.getElementById('heroStage');
-  const img = document.getElementById('heroAudiImg');
-  const canvas = document.getElementById('heroFxCanvas');
-  const hudTag = document.getElementById('stageHudTag');
-  const hudTitle = document.getElementById('stageHudTitle');
+const HERO_HOTSPOTS = [
+  {
+    tag: 'ЗОНА 01 · ОПТИКА И СТЁКЛА',
+    price: 'от 1 200 ₽',
+    title: 'Антидождь + Удаление водного камня',
+    desc: 'Кристальный обзор в ливень и идеальная прозрачность фар и лобового стекла без известковых пятен.',
+    calcId: 'antidoge',
+  },
+  {
+    tag: 'ЗОНА 02 · КАПОТ И ЧЁРНЫЙ ЛАК',
+    price: 'от 18 000 ₽',
+    title: 'Восстановительная полировка + Керамика 9H',
+    desc: 'Убираем паутинку и риску, возвращаем глубокий мокрый блеск и защищаем ЛКП керамикой до 24 месяцев.',
+    calcId: 'polish_ceramic',
+  },
+  {
+    tag: 'ЗОНА 03 · РЕШЁТКА RS И БАМПЕР',
+    price: 'от 1 500 ₽',
+    title: '3-фазная мойка + Удаление битума и смолы',
+    desc: 'Деликатная бесконтактная и ручная фаза, безопасное снятие битума, клея и смолы без повреждения хрома.',
+    calcId: 'wash_3phase',
+  },
+  {
+    tag: 'ЗОНА 04 · ДИСКИ, САЛОН И ВОЗДУХ',
+    price: 'от 800 ₽',
+    title: 'Химчистка дисков, салона и Сухой туман',
+    desc: 'Снятие тормозного нагара, глубокая химчистка, кондиционер кожи, полироль пластика и аромат сухого тумана.',
+    calcId: 'wheel_clean',
+  },
+];
 
-  let mx = 0.5, my = 0.5;
-  if (stage && img) {
-    stage.addEventListener('pointermove', (e) => {
-      const r = stage.getBoundingClientRect();
+/* ==================== 2. FULL-BLEED OPEN AUDI RS SHOWROOM & LED TUNNEL CANVAS ==================== */
+function initHeroShowroom() {
+  const heroSec = document.querySelector('.screen-hero');
+  const stage = document.getElementById('heroStage');
+  const blendWrap = document.getElementById('audiBlendWrap');
+  const img = document.getElementById('heroAudiImg');
+  const mirror = document.getElementById('heroAudiMirror');
+  const flares = document.getElementById('audiLedFlares');
+  const canvas = document.getElementById('heroFxCanvas');
+
+  let mx = 0.65, my = 0.45, sx = 0.65, sy = 0.45;
+  let activeHs = 0;
+
+  function triggerWelcomeFlash() {
+    if (!flares) return;
+    flares.classList.remove('is-flashing');
+    void flares.offsetWidth;
+    flares.classList.add('is-flashing');
+  }
+
+  if (heroSec) {
+    heroSec.addEventListener('pointermove', (e) => {
+      const r = heroSec.getBoundingClientRect();
       mx = (e.clientX - r.left) / Math.max(1, r.width);
       my = (e.clientY - r.top) / Math.max(1, r.height);
-      const dx = (mx - 0.5) * -14;
-      const dy = (my - 0.5) * -8;
-      img.style.transform = `scale(1.045) translate(${dx}px, ${dy}px)`;
+      const dx = (mx - 0.5) * -18;
+      const dy = (my - 0.5) * -10;
+      const rotY = (mx - 0.5) * 6;
+      if (blendWrap) blendWrap.style.transform = `perspective(900px) rotateY(${rotY}deg) translate(${dx}px, ${dy}px) scale(1.02)`;
+      if (mirror) mirror.style.transform = `translate(${dx}px, 0)`;
     });
-    stage.addEventListener('pointerleave', () => {
-      img.style.transform = 'scale(1.01)';
+    heroSec.addEventListener('pointerleave', () => {
+      if (blendWrap) blendWrap.style.transform = 'none';
+      if (mirror) mirror.style.transform = 'none';
     });
   }
+
+  if (stage) {
+    stage.addEventListener('click', (e) => {
+      if (e.target.closest('.z-dot-btn')) return;
+      triggerWelcomeFlash();
+    });
+  }
+
+  const btnFlash = document.getElementById('btnWelcomeLights');
+  if (btnFlash) btnFlash.addEventListener('click', triggerWelcomeFlash);
+
+  function setHotspot(i) {
+    activeHs = i;
+    const h = HERO_HOTSPOTS[i] || HERO_HOTSPOTS[0];
+    document.querySelectorAll('.z-dot-btn').forEach((b, idx) => b.classList.toggle('is-active', idx === i));
+    const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setT('hsTag', h.tag);
+    setT('hsPrice', h.price);
+    setT('hsTitle', h.title);
+    setT('hsDesc', h.desc);
+  }
+
+  document.querySelectorAll('.z-dot-btn').forEach((btn) => {
+    const idx = Number(btn.dataset.hs);
+    btn.addEventListener('mouseenter', () => setHotspot(idx));
+    btn.addEventListener('click', () => {
+      setHotspot(idx);
+      triggerWelcomeFlash();
+    });
+  });
+
+  const btnHsAdd = document.getElementById('btnHsAdd');
+  if (btnHsAdd) {
+    btnHsAdd.addEventListener('click', () => {
+      const h = HERO_HOTSPOTS[activeHs];
+      if (h && h.calcId) pickedIds.add(h.calcId);
+      renderServicesMap();
+      renderCalculator();
+      goToScreen(3);
+    });
+  }
+  setHotspot(0);
 
   document.querySelectorAll('[data-mood]').forEach((btn) => {
     btn.addEventListener('click', () => {
       heroMood = btn.dataset.mood || 'rs';
       if (stage) stage.dataset.mood = heroMood;
+      if (heroSec) heroSec.dataset.mood = heroMood;
       document.querySelectorAll('[data-mood]').forEach((b) => b.classList.toggle('is-active', b === btn));
-      if (hudTag) hudTag.textContent = MOODS[heroMood] || MOODS.rs;
+      if (heroMood === 'led') triggerWelcomeFlash();
     });
   });
 
@@ -206,40 +294,40 @@ function initHeroShowroom() {
       if (!a) return;
       document.querySelectorAll('[data-angle]').forEach((b) => b.classList.toggle('is-active', b === btn));
       if (img) {
-        img.style.opacity = '0.2';
+        img.style.opacity = '0.18';
         setTimeout(() => {
           img.src = a.img;
+          if (mirror) mirror.src = a.img;
           img.style.opacity = '1';
-        }, 150);
+          triggerWelcomeFlash();
+        }, 140);
       }
-      if (hudTitle) hudTitle.textContent = a.title;
     });
   });
 
-  if (stage && canvas) {
+  // Full-bleed architectural Audi Sport LED tunnel + wet reflective concrete floor + sparks/rain!
+  if (canvas) {
     const ctx = canvas.getContext('2d');
-    let W = 680, H = 440, dpr = 1;
-    const rain = Array.from({ length: 72 }, () => ({
+    let W = 1280, H = 800, dpr = 1;
+    const rain = Array.from({ length: 84 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      len: 14 + Math.random() * 24,
-      spd: 0.018 + Math.random() * 0.022,
+      len: 18 + Math.random() * 28,
+      spd: 0.017 + Math.random() * 0.022,
     }));
-    const sparks = Array.from({ length: 34 }, () => ({
+    const sparks = Array.from({ length: 48 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: 1 + Math.random() * 2,
-      vx: (Math.random() - 0.5) * 0.0005,
-      vy: -0.0004 - Math.random() * 0.0005,
-      a: 0.25 + Math.random() * 0.5,
+      r: 1 + Math.random() * 2.1,
+      vx: -0.0002 - Math.random() * 0.00035,
+      vy: -0.00025 + (Math.random() - 0.5) * 0.0003,
+      a: 0.22 + Math.random() * 0.48,
     }));
 
     function resize() {
-      const r = stage.getBoundingClientRect();
-      if (r.width < 10 || r.height < 10) return;
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      W = r.width;
-      H = r.height;
+      W = window.innerWidth;
+      H = window.innerHeight;
       canvas.width = Math.floor(W * dpr);
       canvas.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -250,58 +338,98 @@ function initHeroShowroom() {
 
     let t = 0;
     function draw() {
-      t += 0.016;
+      t += 0.014;
+      sx += (mx - sx) * 0.06;
+      sy += (my - sy) * 0.06;
+
       if (curScreen === 0 && W > 20 && H > 20) {
         ctx.clearRect(0, 0, W, H);
+        const vpX = W * 0.68 + (sx - 0.5) * 56;
+        const floorY = H * 0.67;
+        const isLed = heroMood === 'led';
+        const isRain = heroMood === 'rain';
+        const archCol = isLed ? 'rgba(232, 244, 255,' : isRain ? 'rgba(105, 206, 255,' : 'rgba(230, 28, 44,';
 
-        if (heroMood === 'rs') {
-          // Subtle crimson RS ambient shimmer along bottom edges + drifting embers
-          const g = ctx.createRadialGradient(W * 0.5, H * 0.92, 10, W * 0.5, H * 0.92, W * 0.62);
-          g.addColorStop(0, `rgba(227, 24, 38, ${0.22 + Math.sin(t * 2) * 0.05})`);
-          g.addColorStop(1, 'transparent');
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, W, H);
+        // 1. Perspective Audi Sport Hexagonal LED Bay Arches spanning the entire viewport!
+        ctx.save();
+        for (let a = 0; a < 5; a++) {
+          const frac = 0.22 + a * 0.2;
+          const aw = W * (0.24 + frac * 0.56);
+          const ah = H * (0.2 + frac * 0.42);
+          const alpha = (isLed ? 0.14 : 0.1) + a * (isLed ? 0.08 : 0.065);
+          ctx.strokeStyle = `${archCol} ${alpha})`;
+          ctx.lineWidth = a === 4 ? 3 : 1.5;
+          ctx.shadowColor = isLed ? 'rgba(220,242,255,0.85)' : isRain ? 'rgba(92,200,255,0.8)' : 'rgba(227,24,38,0.9)';
+          ctx.shadowBlur = a === 4 ? 20 : 9;
+          ctx.beginPath();
+          ctx.moveTo(vpX - aw / 2, floorY);
+          ctx.lineTo(vpX - aw / 2, floorY - ah * 0.66);
+          ctx.lineTo(vpX - aw * 0.34, floorY - ah);
+          ctx.lineTo(vpX + aw * 0.34, floorY - ah);
+          ctx.lineTo(vpX + aw / 2, floorY - ah * 0.66);
+          ctx.lineTo(vpX + aw / 2, floorY);
+          ctx.stroke();
+        }
+        ctx.restore();
 
-          for (const s of sparks) {
-            s.x += s.vx;
-            s.y += s.vy;
-            if (s.y < -0.04) { s.y = 1.04; s.x = Math.random(); }
-            ctx.beginPath();
-            ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 72, 86, ${s.a})`;
-            ctx.fill();
-          }
-        } else if (heroMood === 'led') {
-          // Twin crisp Audi Matrix LED headlight lens flares + moving inspection sheen
-          const lx1 = W * 0.14, ly1 = H * 0.36;
-          const lx2 = W * 0.86, ly2 = H * 0.36;
-          for (const [lx, ly] of [[lx1, ly1], [lx2, ly2]]) {
-            const g = ctx.createRadialGradient(lx, ly, 2, lx, ly, W * 0.22);
-            g.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
-            g.addColorStop(0.28, 'rgba(205, 232, 255, 0.28)');
-            g.addColorStop(1, 'transparent');
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, W, H);
-          }
-          const sweepX = ((t * 0.26) % 1.6 - 0.3) * W;
-          const sg = ctx.createLinearGradient(sweepX - 70, 0, sweepX + 70, H * 0.7);
-          sg.addColorStop(0, 'transparent');
-          sg.addColorStop(0.5, 'rgba(255, 255, 255, 0.16)');
-          sg.addColorStop(1, 'transparent');
-          ctx.fillStyle = sg;
-          ctx.fillRect(0, 0, W, H);
-        } else if (heroMood === 'rain') {
-          ctx.strokeStyle = 'rgba(180, 226, 255, 0.45)';
-          ctx.lineWidth = 1.2;
+        // 2. Volumetric overhead studio beam onto the Audi hood
+        const beamG = ctx.createRadialGradient(vpX, floorY - H * 0.26, 16, vpX, floorY - H * 0.1, W * 0.36);
+        beamG.addColorStop(0, isLed ? 'rgba(240, 248, 255, 0.24)' : isRain ? 'rgba(105, 206, 255, 0.18)' : 'rgba(245, 42, 58, 0.22)');
+        beamG.addColorStop(0.55, isLed ? 'rgba(200, 224, 255, 0.06)' : 'rgba(227, 24, 38, 0.06)');
+        beamG.addColorStop(1, 'transparent');
+        ctx.fillStyle = beamG;
+        ctx.fillRect(0, 0, W, H);
+
+        // 3. Wet polished concrete garage floor + perspective light reflections
+        const fg = ctx.createLinearGradient(0, floorY, 0, H);
+        fg.addColorStop(0, isLed ? 'rgba(22, 27, 38, 0.7)' : 'rgba(22, 9, 13, 0.72)');
+        fg.addColorStop(1, 'rgba(6, 7, 10, 0.95)');
+        ctx.fillStyle = fg;
+        ctx.fillRect(0, floorY, W, H - floorY);
+
+        // Glowing horizon laser strip beneath the car
+        const hl = ctx.createLinearGradient(vpX - W * 0.42, floorY, vpX + W * 0.42, floorY);
+        hl.addColorStop(0, 'transparent');
+        hl.addColorStop(0.5, isLed ? 'rgba(240, 248, 255, 0.78)' : isRain ? 'rgba(110, 210, 255, 0.75)' : 'rgba(255, 44, 62, 0.85)');
+        hl.addColorStop(1, 'transparent');
+        ctx.fillStyle = hl;
+        ctx.fillRect(0, floorY - 1, W, 2);
+
+        ctx.strokeStyle = `${archCol} 0.13)`;
+        ctx.lineWidth = 1;
+        for (let l = -4; l <= 4; l++) {
+          ctx.beginPath();
+          ctx.moveTo(vpX + l * 46, floorY);
+          ctx.lineTo(vpX + l * 215, H);
+          ctx.stroke();
+        }
+
+        // 4. Atmospheric embers OR full-bleed rainfall in rain mode
+        if (isRain) {
+          ctx.strokeStyle = 'rgba(180, 230, 255, 0.4)';
+          ctx.lineWidth = 1.25;
           for (const d of rain) {
             d.y += d.spd;
-            d.x -= d.spd * 0.16;
+            d.x -= d.spd * 0.18;
             if (d.y > 1) { d.y = -0.05; d.x = Math.random() * 1.15; }
+            if (d.x < -0.05) d.x = 1.05;
             const rx = d.x * W, ry = d.y * H;
             ctx.beginPath();
             ctx.moveTo(rx, ry);
             ctx.lineTo(rx - 4, ry + d.len);
             ctx.stroke();
+          }
+        } else {
+          for (const s of sparks) {
+            s.x += s.vx;
+            s.y += s.vy + Math.sin(t + s.x * 8) * 0.0001;
+            if (s.x < -0.02) s.x = 1.02;
+            if (s.y < -0.02) s.y = 1.02;
+            if (s.y > 1.02) s.y = -0.02;
+            ctx.beginPath();
+            ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = isLed ? `rgba(235, 245, 255, ${s.a})` : `rgba(255, 76, 92, ${s.a})`;
+            ctx.fill();
           }
         }
       }

@@ -331,11 +331,58 @@ html, body {
 .btn-sm { padding: 8px 13px; font-size: 11.4px; }
 .btn-full { width: 100%; }
 
-/* ==================== 01: HARMONIOUS AUDI RS SHOWROOM HERO ==================== */
+/* ==================== 01: FULL-BLEED OPEN AUDI RS SHOWROOM (ZERO BOX!) ==================== */
+.screen-hero {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.hero-box-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-giant-brand {
+  position: absolute;
+  right: 2%;
+  top: 11%;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(78px, 11.5vw, 175px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.085);
+  text-shadow: 0 0 80px rgba(227, 24, 38, 0.25);
+  user-select: none;
+  white-space: nowrap;
+}
+
+#heroFxCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-scene-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6, 7, 10, 0.9) 0%, rgba(6, 7, 10, 0.56) 40%, rgba(6, 7, 10, 0.08) 76%, rgba(6, 7, 10, 0.42) 100%),
+    linear-gradient(180deg, rgba(6, 7, 10, 0.52) 0%, transparent 25%, rgba(6, 7, 10, 0.86) 100%);
+}
+
 .hero-layout {
+  position: relative;
+  z-index: 3;
   display: grid;
-  grid-template-columns: 0.94fr 1.06fr;
-  gap: 26px;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
   align-items: center;
   max-width: 1360px;
   width: 100%;
@@ -431,11 +478,12 @@ html, body {
 
 .hero-cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
-/* Right Audi Cinema Showroom */
+/* Right Open Borderless Audi Showroom */
 .hero-stage-wrap {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  position: relative;
 }
 
 .stage-controls-top {
@@ -444,13 +492,16 @@ html, body {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  position: relative;
+  z-index: 5;
 }
 .ctrl-group { display: flex; gap: 5px; }
 .st-pill {
   padding: 6px 11px;
   border-radius: 99px;
-  border: 1px solid var(--border);
-  background: rgba(15, 17, 24, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 14, 20, 0.8);
+  backdrop-filter: blur(12px);
   color: var(--muted);
   font-family: var(--font-ui);
   font-size: 11px;
@@ -460,76 +511,191 @@ html, body {
 }
 .st-pill:hover { color: #ffffff; border-color: var(--border-rs); }
 .st-pill.is-active {
-  background: linear-gradient(135deg, rgba(227, 24, 38, 0.82), rgba(128, 12, 22, 0.94));
+  background: linear-gradient(135deg, rgba(227, 24, 38, 0.85), rgba(128, 12, 22, 0.95));
   border-color: rgba(255, 150, 158, 0.65);
   color: #ffffff;
-  box-shadow: 0 5px 18px rgba(227, 24, 38, 0.35);
+  box-shadow: 0 5px 18px rgba(227, 24, 38, 0.38);
 }
 
-.audi-cinema-stage {
+.audi-open-stage {
   position: relative;
-  width: 100%;
-  height: clamp(335px, 49vh, 435px);
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid rgba(227, 24, 38, 0.42);
-  background: #050609;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 42px rgba(227, 24, 38, 0.14);
+  width: min(100%, 710px, calc(42vh * 1.92));
+  aspect-ratio: 1.92 / 1;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  cursor: pointer;
 }
 
-.audi-hero-photo {
+.audi-underglow {
+  position: absolute;
+  width: 92%;
+  height: 36%;
+  bottom: -6%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(227, 24, 38, 0.65) 0%, rgba(227, 24, 38, 0.2) 52%, transparent 76%);
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.4s ease, transform 0.3s ease;
+}
+.audi-open-stage[data-mood="led"] .audi-underglow {
+  background: radial-gradient(ellipse, rgba(225, 240, 255, 0.5) 0%, rgba(227, 24, 38, 0.2) 54%, transparent 76%);
+}
+.audi-open-stage[data-mood="rain"] .audi-underglow {
+  background: radial-gradient(ellipse, rgba(92, 198, 255, 0.48) 0%, rgba(227, 24, 38, 0.25) 52%, transparent 76%);
+}
+
+/* Twin Audi Matrix LED Headlight Flares (ignite on LED mode or Welcome Flash!) */
+.audi-led-flares {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.32;
+  transition: opacity 0.32s ease;
+}
+.audi-open-stage[data-mood="led"] .audi-led-flares { opacity: 1; }
+.audi-led-flares.is-flashing { animation: welcomeFlash 1.15s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes welcomeFlash {
+  0% { opacity: 0.35; }
+  18% { opacity: 1; transform: scale(1.06); }
+  38% { opacity: 0.5; }
+  62% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0.35; transform: scale(1); }
+}
+.flare {
+  position: absolute;
+  top: 36%;
+  width: 220px;
+  height: 110px;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.95) 0%, rgba(205, 232, 255, 0.48) 22%, rgba(160, 210, 255, 0.14) 50%, transparent 72%);
+  filter: blur(4px);
+}
+.flare::after {
+  content: '';
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(220, 242, 255, 0.9), #ffffff, rgba(220, 242, 255, 0.9), transparent);
+  box-shadow: 0 0 18px 3px rgba(210, 238, 255, 0.75);
+}
+.flare-l { left: 15%; }
+.flare-r { left: 85%; }
+
+/* Seamless feathered mask so the Audi floats inside the open LED detailing bay with ZERO rectangle box! */
+.audi-blend-wrap {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 52%, #000000 54%, rgba(0, 0, 0, 0.85) 72%, transparent 98%);
+  mask-image: radial-gradient(ellipse 68% 66% at 50% 52%, #000000 54%, rgba(0, 0, 0, 0.85) 72%, transparent 98%);
+  transition: transform 0.25s ease-out;
+}
+.audi-open-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 45%;
   display: block;
-  transition: transform 0.35s ease-out, filter 0.4s ease, opacity 0.24s ease;
+  filter: contrast(1.12) saturate(1.14) brightness(1.04);
+  transition: filter 0.35s ease, opacity 0.22s ease;
 }
-.audi-cinema-stage[data-mood="led"] .audi-hero-photo {
-  filter: contrast(1.12) brightness(1.08) saturate(1.1);
+.audi-open-stage[data-mood="led"] .audi-open-photo {
+  filter: contrast(1.18) saturate(1.18) brightness(1.14);
 }
-.audi-cinema-stage[data-mood="rain"] .audi-hero-photo {
-  filter: contrast(1.14) saturate(1.06) brightness(0.95);
+.audi-open-stage[data-mood="rain"] .audi-open-photo {
+  filter: contrast(1.14) saturate(1.08) brightness(0.98);
 }
 
-#heroFxCanvas {
+/* Wet garage floor mirror reflection right below bumper */
+.audi-floor-mirror {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  left: 6%;
+  right: 6%;
+  bottom: -24%;
+  height: 46%;
   z-index: 2;
   pointer-events: none;
+  opacity: 0.32;
+  transform: scaleY(-1);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 74%);
+  mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 74%);
+  filter: blur(3px) saturate(1.3);
+}
+.audi-floor-mirror img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.audi-stage-vignette {
+/* 4 Interactive Pulsing Care Hotspots on the Audi */
+.z-dot-btn {
   position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(6, 7, 10, 0.22) 0%, transparent 28%, rgba(6, 7, 10, 0.86) 100%),
-    radial-gradient(ellipse at center, transparent 58%, rgba(6, 7, 10, 0.55) 100%);
-}
-
-.audi-stage-hud {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
-  z-index: 4;
-  padding: 12px 15px;
-  border-radius: 14px;
-  background: rgba(10, 12, 18, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(14px);
+  z-index: 6;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: var(--rs-red);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  box-shadow: 0 0 22px rgba(227, 24, 38, 0.9);
+  transition: transform 0.2s, background 0.2s;
 }
-.audi-stage-hud strong { display: block; font-size: 13.5px; color: #ffffff; }
+.z-dot-btn:hover, .z-dot-btn.is-active {
+  transform: translate(-50%, -50%) scale(1.18);
+  background: #ffffff;
+  color: var(--rs-red);
+  border-color: var(--rs-red);
+}
+.zd-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 62, 78, 0.78);
+  animation: zdPulse 2s infinite;
+  pointer-events: none;
+}
+@keyframes zdPulse {
+  0% { transform: scale(0.9); opacity: 0.95; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+.audi-hotspot-hud {
+  position: relative;
+  z-index: 6;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: rgba(11, 13, 19, 0.84);
+  border: 1px solid rgba(227, 24, 38, 0.45);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+}
+.ahh-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+.ahh-price { font-family: var(--font-mono); font-size: 14px; color: #ffffff; }
+.ahh-body { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.ahh-body h3 { font-size: 14.5px; font-weight: 700; color: #ffffff; margin-bottom: 3px; }
+.ahh-body p { font-size: 11.6px; color: #c7cddc; line-height: 1.42; }
 .hud-action-chip {
-  padding: 8px 13px;
+  padding: 9px 13px;
   border-radius: 9px;
   border: 1px solid var(--border-rs);
   background: rgba(227, 24, 38, 0.24);
@@ -539,6 +705,7 @@ html, body {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: background 0.2s;
 }
 .hud-action-chip:hover { background: var(--rs-red); }
@@ -1142,7 +1309,8 @@ html, body {
   .brig-h2 { font-size: clamp(21px, 2.05vw, 29px); }
   .hero-sub { font-size: 12.6px; margin-bottom: 12px; }
   .complex-strip { margin-bottom: 12px; }
-  .audi-cinema-stage { height: clamp(315px, 53vh, 395px); }
+  .audi-open-stage { width: min(100%, 620px, calc(43vh * 1.92)); }
+  .audi-hotspot-hud { padding: 10px 14px; }
   .lab-grid, .services-split, .calc-layout, .visit-3col { max-height: calc(100vh - 146px); }
   .brig-ticket { padding: 12px 14px; gap: 6px; }
   .bt-items { max-height: 76px; }
@@ -1156,7 +1324,8 @@ html, body {
   .hero-layout, .lab-grid, .services-split, .calc-layout, .visit-3col { grid-template-columns: 1fr; max-height: none; }
   .core-6-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
   .core-card { min-height: 180px; }
-  .audi-cinema-stage, .lab-stage { height: 380px; }
+  .audi-open-stage { width: min(100%, 580px); }
+  .lab-stage { height: 380px; }
   .brig-bot-phone { height: 380px; }
   .brig-map-box { height: 300px; }
   .lab-modes-bar, .cls4-bar { flex-wrap: wrap; }

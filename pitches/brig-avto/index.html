@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <!-- Фирменный матово-карбоновый фон BRIG AVTO с глубокой RS-подсветкой -->
@@ -47,8 +47,15 @@
   <!-- ==================== 5 ГАРМОНИЧНЫХ ПОЛНОЭКРАННЫХ ЭКРАНОВ ==================== -->
   <main class="brig-deck">
 
-    <!-- ==================== 01: ГЛАВНЫЙ ШОУРУМ BRIG AVTO С AUDI RS7 / RS5 / A8 ==================== -->
-    <section class="screen screen-hero is-active" data-scr="0" aria-label="BRIG AVTO DETAILING Краснодар">
+    <!-- ==================== 01: ПОЛНОЭКРАННЫЙ КИНО-ШОУРУМ BRIG AVTO (БЕЗ КОРОБКИ!) ==================== -->
+    <section class="screen screen-hero is-active" data-scr="0" data-mood="rs" aria-label="BRIG AVTO DETAILING Краснодар">
+      <!-- Полноэкранная живая архитектура бокса Audi Sport: LED-арки, мокрый пол, лучи фар, дождь и бренд -->
+      <div class="hero-box-scene" aria-hidden="true">
+        <div class="hero-giant-brand">BRIG AVTO</div>
+        <canvas id="heroFxCanvas"></canvas>
+        <div class="hero-scene-scrim"></div>
+      </div>
+
       <div class="hero-layout">
         <!-- Левая часть: Бренд, слоган, комплексы 4 классов с баннера и CTA -->
         <div class="hero-left">
@@ -92,16 +99,19 @@
 
           <div class="hero-cta-row">
             <button class="btn-rs-primary" data-go="1">
-              <span>Проверить Полировку и Антидождь</span>
+              <span>Лаборатория «ДО / ПОСЛЕ»</span>
               <span class="arr">→</span>
             </button>
+            <button class="btn-steel" id="btnWelcomeLights">
+              <span>⚡ Вспышка фар LED</span>
+            </button>
             <button class="btn-steel" data-go="2">
-              <span>Все 17 услуг студии</span>
+              <span>Все 17 услуг</span>
             </button>
           </div>
         </div>
 
-        <!-- Правая часть: Живой бокс-шоурум с настоящими Audi RS7 / RS5 / A8 из бренда BRIG AVTO + свет -->
+        <!-- Правая открытая шоурум-сцена БЕЗ рамки: бесшовно растворённый Audi RS7 / RS5 / A8 + 4 интерактивные точки + отражение -->
         <div class="hero-stage-wrap">
           <div class="stage-controls-top">
             <div class="ctrl-group" role="tablist" aria-label="Режим света в боксе">
@@ -116,18 +126,48 @@
             </div>
           </div>
 
-          <div class="audi-cinema-stage" id="heroStage" data-mood="rs">
-            <img src="assets/audi-rs7-front.jpg" alt="Audi RS7 в детейлинг-боксе BRIG AVTO Краснодар" class="audi-hero-photo" id="heroAudiImg" />
-            <canvas id="heroFxCanvas"></canvas>
-            <div class="audi-stage-vignette"></div>
+          <div class="audi-open-stage" id="heroStage" data-mood="rs">
+            <div class="audi-underglow"></div>
+            <div class="audi-led-flares" id="audiLedFlares" aria-hidden="true">
+              <span class="flare flare-l"></span>
+              <span class="flare flare-r"></span>
+            </div>
 
-            <!-- Нижняя телеметрия прямо внутри кадра бокса -->
-            <div class="audi-stage-hud">
+            <div class="audi-blend-wrap" id="audiBlendWrap">
+              <img src="assets/audi-rs7-front.jpg" alt="Audi RS7 в детейлинг-боксе BRIG AVTO Краснодар" class="audi-open-photo" id="heroAudiImg" />
+            </div>
+
+            <div class="audi-floor-mirror" aria-hidden="true">
+              <img src="assets/audi-rs7-front.jpg" alt="" id="heroAudiMirror" />
+            </div>
+
+            <!-- 4 живые точки ухода прямо на кузове Audi -->
+            <button class="z-dot-btn is-active" style="left: 16%; top: 38%;" data-hs="0" aria-label="Оптика и Антидождь">
+              <span class="zd-ring"></span><b>1</b>
+            </button>
+            <button class="z-dot-btn" style="left: 50%; top: 24%;" data-hs="1" aria-label="Полировка и Керамика">
+              <span class="zd-ring"></span><b>2</b>
+            </button>
+            <button class="z-dot-btn" style="left: 50%; top: 58%;" data-hs="2" aria-label="3-фазная мойка и битум">
+              <span class="zd-ring"></span><b>3</b>
+            </button>
+            <button class="z-dot-btn" style="left: 84%; top: 38%;" data-hs="3" aria-label="Диски, салон и сухой туман">
+              <span class="zd-ring"></span><b>4</b>
+            </button>
+          </div>
+
+          <!-- Парящая карточка выбранной зоны ухода BRIG AVTO -->
+          <div class="audi-hotspot-hud" id="audiHotspotHud">
+            <div class="ahh-top">
+              <span class="mono-rs" id="hsTag">ЗОНА 01 · ОПТИКА И СТЁКЛА</span>
+              <strong class="ahh-price" id="hsPrice">от 1 200 ₽</strong>
+            </div>
+            <div class="ahh-body">
               <div>
-                <span class="mono-rs" id="stageHudTag">БОКС BRIG AVTO · RS-ПОДСВЕТКА И ЗЕРКАЛЬНЫЙ ГЛЯНЕЦ</span>
-                <strong id="stageHudTitle">Полировка кузова + Керамическое покрытие + Антидождь</strong>
+                <h3 id="hsTitle">Антидождь + Удаление водного камня</h3>
+                <p id="hsDesc">Кристальный обзор в ливень и идеальная прозрачность фар и лобового стекла без известковых пятен.</p>
               </div>
-              <button class="hud-action-chip" data-go="3">Рассчитать мой авто →</button>
+              <button class="hud-action-chip" id="btnHsAdd">+ В расчёт</button>
             </div>
           </div>
         </div>
@@ -451,6 +491,6 @@
 
   </main>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
