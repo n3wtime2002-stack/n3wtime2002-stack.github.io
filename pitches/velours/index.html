@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ВЕЛЮР — Автоцентр ухода и защиты · ТЦ М30, Боровское шоссе 30А</title>
+  <meta name="description" content="Детейлинг-центр ВЕЛЮР в Москве (ТЦ М30, -2 этаж, м. Новопеределкино): оклейка бронеплёнкой PPF от 80 000 ₽, полировка + керамика 20 000 ₽, винил, карбон, хром, химчистка салона и тормозной системы." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Живой фон: шёлковые волны бордового велюра + объёмный студийный свет -->
+  <div class="velvet-backdrop" aria-hidden="true">
+    <div class="velvet-photo-layer"></div>
+    <canvas id="velvetCanvas"></canvas>
+    <div class="velvet-aurora velvet-aurora-a"></div>
+    <div class="velvet-aurora velvet-aurora-b"></div>
+    <div class="velvet-grain"></div>
+  </div>
+
+  <!-- Бархатная вуаль-переход между экранами -->
+  <div class="iris-transition" id="irisTransition" aria-hidden="true">
+    <div class="iris-beam"></div>
+  </div>
+
+  <!-- Тонкий премиальный хедер -->
+  <header class="atelier-header">
+    <button class="brand-emblem" data-go="0" aria-label="На главную — Автоцентр Велюр">
+      <span class="brand-shield-wrap">
+        <img src="assets/logo-shield.jpg" alt="Эмблема Велюр" class="brand-shield-img" />
+      </span>
+      <span class="brand-copy">
+        <span class="brand-wordmark">ВЕЛЮР</span>
+        <span class="brand-sub">Автоцентр ухода и защиты</span>
+      </span>
+    </button>
+
+    <div class="header-location-pill">
+      <span class="pulse-gold"></span>
+      <span>ТЦ «М30» · −2 этаж · м. Новопеределкино</span>
+    </div>
+
+    <div class="header-actions">
+      <a href="tel:+79309004826" class="header-phone">+7 (930) 900-48-26</a>
+      <a href="https://wa.me/79309004826?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9%D0%BB%D0%B8%D0%BD%D0%B3-%D1%86%D0%B5%D0%BD%D1%82%D1%80%20%C2%AB%D0%92%D0%B5%D0%BB%D1%8E%D1%80%C2%BB." target="_blank" rel="noopener" class="icon-pill" title="Написать в WhatsApp">WA</a>
+      <a href="https://t.me/+79309004826" target="_blank" rel="noopener" class="icon-pill" title="Написать в Telegram">TG</a>
+      <button class="btn-champagne-sm" data-go="3">Собрать смету</button>
+    </div>
+  </header>
+
+  <!-- Правая архитектурная навигационная рейка (новый паттерн, никогда ранее не использовался!) -->
+  <nav class="chapter-rail-right" aria-label="Навигация по разделам">
+    <div class="rail-track">
+      <div class="rail-indicator" id="railIndicator"></div>
+    </div>
+    <button class="rail-btn is-active" data-go="0">
+      <span class="rail-num">01</span>
+      <span class="rail-label">Ателье</span>
+    </button>
+    <button class="rail-btn" data-go="1">
+      <span class="rail-num">02</span>
+      <span class="rail-label">Студия плёнок</span>
+    </button>
+    <button class="rail-btn" data-go="2">
+      <span class="rail-num">03</span>
+      <span class="rail-label">До / После</span>
+    </button>
+    <button class="rail-btn" data-go="3">
+      <span class="rail-num">04</span>
+      <span class="rail-label">Прайс и смета</span>
+    </button>
+    <button class="rail-btn" data-go="4">
+      <span class="rail-num">05</span>
+      <span class="rail-label">Отзывы и визит</span>
+    </button>
+  </nav>
+
+  <!-- Основной контейнер экранов -->
+  <main class="stage-deck" id="stageDeck">
+
+    <!-- ==================== ЭКРАН 01: АТЕЛЬЕ ==================== -->
+    <section class="stage is-active" data-stage="0" aria-label="Ателье Велюр">
+      <div class="hero-grid">
+        <div class="hero-editorial">
+          <div class="eyebrow-row">
+            <span class="rating-chip">★ 4.5 · Яндекс Карты &amp; 2ГИС</span>
+            <span class="divider-dot"></span>
+            <span class="eyebrow-text">Москва · Боровское шоссе, 30А</span>
+          </div>
+
+          <h1 class="hero-title">
+            Защита кузова<br />
+            и <em>зеркальный глянец</em><br />
+            уровня ателье
+          </h1>
+
+          <p class="hero-lead">
+            Бронеплёнка PPF со сроком службы до 7 лет, оклейка винилом, карбоном и хромом,
+            многоступенчатая полировка с керамикой и глубокая химчистка — от салона до тормозной системы.
+            Тёплый бокс на −2 этаже ТЦ «М30».
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn-velvet-primary" data-go="1">
+              <span>Примерить плёнки и тест гравием</span>
+              <span class="btn-arrow">→</span>
+            </button>
+            <button class="btn-platinum-ghost" data-go="3">
+              <span>Прайс и расчёт сметы</span>
+            </button>
+          </div>
+
+          <div class="hero-promo-strip">
+            <button class="promo-tile" data-jump-service="polish_ceramic">
+              <span class="promo-tag">АКЦИЯ</span>
+              <span class="promo-name">Полировка + керамика</span>
+              <span class="promo-price">20 000 ₽</span>
+            </button>
+            <button class="promo-tile" data-jump-service="ppf_risk">
+              <span class="promo-tag">АКЦИЯ</span>
+              <span class="promo-name">Бронеплёнка · зоны риска</span>
+              <span class="promo-price">80 000 ₽</span>
+            </button>
+            <button class="promo-tile" data-jump-service="ppf_full">
+              <span class="promo-tag">АКЦИЯ</span>
+              <span class="promo-name">PPF · полный кузов</span>
+              <span class="promo-price">180 000 ₽</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Правая сторона: Оптическая витрина с интерактивным рефлектором света -->
+        <div class="hero-showcase">
+          <div class="atelier-arch-frame" id="heroStageCard">
+            <div class="arch-photo-wrap">
+              <img src="assets/ppf-mercedes.jpg" alt="Оклейка Mercedes-Benz полиуретановой бронеплёнкой в центре Велюр" id="heroStageImg" class="arch-photo" />
+              <div class="specular-beam" id="heroSpecular"></div>
+              <div class="arch-vignette"></div>
+            </div>
+
+            <!-- Плавающий герб Велюр (оригинальный логотип студии с screen-наложением) -->
+            <div class="floating-crest">
+              <img src="assets/logo-full.jpg" alt="Велюр — Автоцентр ухода и защиты" class="crest-full-img" />
+            </div>
+
+            <!-- Телеметрия выбранной сцены -->
+            <div class="stage-telemetry-bar">
+              <div class="tel-metric">
+                <span class="tel-k">ПОКРЫТИЕ</span>
+                <span class="tel-v" id="heroTelCoat">PPF 200 мкм</span>
+              </div>
+              <div class="tel-metric">
+                <span class="tel-k">ГЛЯНЕЦ</span>
+                <span class="tel-v" id="heroTelGloss">98.4 GU</span>
+              </div>
+              <div class="tel-metric">
+                <span class="tel-k">РЕСУРС</span>
+                <span class="tel-v" id="heroTelLife">5–7 лет</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Переключатель сцен ателье -->
+          <div class="scene-switcher" role="tablist" aria-label="Сцены детейлинга">
+            <button class="scene-pill is-active" data-scene="ppf">
+              <span class="scene-dot"></span>
+              <span>Бронеплёнка PPF</span>
+            </button>
+            <button class="scene-pill" data-scene="ceramic">
+              <span class="scene-dot"></span>
+              <span>Полировка и керамика</span>
+            </button>
+            <button class="scene-pill" data-scene="wash">
+              <span class="scene-dot"></span>
+              <span>Детейлинг-мойка</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ЭКРАН 02: СТУДИЯ ПЛЁНОК + ТЕСТ ГРАВИЕМ ==================== -->
+    <section class="stage" data-stage="1" aria-label="Интерактивная студия плёнок и тест сколов">
+      <div class="stage-head-compact">
+        <div>
+          <span class="section-kicker">02 · ИНТЕРАКТИВНАЯ ПРИМЕРОЧНАЯ ПОКРЫТИЙ</span>
+          <h2 class="stage-title">Студия <em>винила, карбона, хрома и PPF</em></h2>
+        </div>
+        <div class="stage-head-right">
+          <div class="base-photo-toggle">
+            <button class="mini-tab is-active" data-studio-car="bugatti">Спорткупе · Глянец</button>
+            <button class="mini-tab" data-studio-car="mercedes">Mercedes · Оптика PPF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-lab-grid">
+        <!-- Левая часть: Интерактивная фото-лаборатория со шторкой и физикой сколов гравия -->
+        <div class="film-viewport-wrap">
+          <div class="film-viewport" id="filmViewport">
+            <!-- Базовый слой: исходный незащищённый кузов -->
+            <img src="assets/bugatti-studio.jpg" alt="Автомобиль в боксе Велюр" class="film-base-img" id="filmBaseImg" />
+
+            <!-- Покрытый слой: обрезается по шторке -->
+            <div class="film-coated-layer" id="filmCoatedLayer">
+              <img src="assets/bugatti-studio.jpg" alt="Автомобиль с выбранным покрытием" class="film-coated-img" id="filmCoatedImg" />
+              <div class="film-tint-overlay" id="filmTintOverlay"></div>
+              <div class="film-pattern-overlay" id="filmPatternOverlay"></div>
+              <div class="film-sheen-overlay" id="filmSheenOverlay"></div>
+            </div>
+
+            <!-- Холст физики гравия и термо-самовосстановления -->
+            <canvas id="gravelCanvas"></canvas>
+
+            <!-- Вертикальная шторка сравнения -->
+            <div class="curtain-line" id="curtainLine" style="left: 52%;">
+              <div class="curtain-handle" id="curtainHandle" title="Потяните, чтобы сравнить">
+                <span>◀</span><span>▶</span>
+              </div>
+            </div>
+
+            <!-- Подписи сторон -->
+            <div class="side-badge side-badge-left">БЕЗ ЗАЩИТЫ</div>
+            <div class="side-badge side-badge-right" id="activeFinishBadge">PPF ГЛЯНЕЦ · 200 мкм</div>
+
+            <!-- Плашка телеметрии теста гравием -->
+            <div class="gravel-status-pill" id="gravelStatus">
+              <span class="status-dot"></span>
+              <span id="gravelStatusText">Потяните шторку или запустите тест гравием 140 км/ч</span>
+            </div>
+          </div>
+
+          <!-- Панель управления физикой под сценой -->
+          <div class="lab-controls-bar">
+            <div class="slider-wrap">
+              <label for="curtainSlider" class="mono-label">Шторка покрытия</label>
+              <input type="range" id="curtainSlider" min="8" max="92" value="52" />
+              <span class="mono-val" id="curtainPct">52%</span>
+            </div>
+            <div class="gravel-btn-group">
+              <button class="btn-gravel-test" id="btnGravelTest">
+                <span class="spark-icon">✦</span>
+                <span>Тест гравием 140 км/ч</span>
+              </button>
+              <button class="btn-reset-chips" id="btnResetChips">Сбросить</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая часть: Палитра материалов + характеристики + в смету -->
+        <div class="film-palette-panel">
+          <div class="palette-head">
+            <span class="mono-label">ВЫБЕРИТЕ МАТЕРИАЛ</span>
+            <span class="palette-hint">6 фирменных фактур</span>
+          </div>
+
+          <div class="swatch-grid" id="swatchGrid">
+            <button class="swatch-card is-active" data-finish="ppf_clear">
+              <span class="swatch-orb orb-ppf"></span>
+              <span class="swatch-meta">
+                <span class="swatch-name">Прозрачный PPF</span>
+                <span class="swatch-sub">200 мкм · броня</span>
+              </span>
+            </button>
+            <button class="swatch-card" data-finish="velvet_bordeaux">
+              <span class="swatch-orb orb-bordeaux"></span>
+              <span class="swatch-meta">
+                <span class="swatch-name">Бордовый Велюр</span>
+                <span class="swatch-sub">сатин-мат</span>
+              </span>
+            </button>
+            <button class="swatch-card" data-finish="forged_carbon">
+              <span class="swatch-orb orb-carbon"></span>
+              <span class="swatch-meta">
+                <span class="swatch-name">Кованый Карбон</span>
+                <span class="swatch-sub">3D-фактура</span>
+              </span>
+            </button>
+            <button class="swatch-card" data-finish="emerald_gloss">
+              <span class="swatch-orb orb-emerald"></span>
+              <span class="swatch-meta">
+                <span class="swatch-name">Изумруд Глянец</span>
+                <span class="swatch-sub">британский лак</span>
+              </span>
+            </button>
+            <button class="swatch-card" data-finish="black_chrome">
+              <span class="swatch-orb orb-chrome"></span>
+              <span class="swatch-meta">
+                <span class="swatch-name">Чёрный Хром</span>
+                <span class="swatch-sub">антихром / стайлинг</span>
+              </span>
+            </button>
+            <button class="swatch-card" data-finish="platinum_satin">
+              <span class="swatch-orb orb-platinum"></span>
+              <span class="swatch-meta">
+                <span class="swatch-name">Платина Сатин</span>
+                <span class="swatch-sub">шелковистый мат</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="finish-spec-card">
+            <div class="spec-title-row">
+              <h3 id="specName">Антигравийная плёнка PPF 200 мкм</h3>
+              <span class="spec-price" id="specPrice">от 80 000 ₽</span>
+            </div>
+            <p class="spec-desc" id="specDesc">
+              Кристально прозрачный полиуретан без шагрени и желтизны. Самозатягивает мелкие царапины под теплом, держит удары трассового гравия и пескоструя.
+            </p>
+            <div class="spec-metrics">
+              <div class="spec-cell">
+                <span>Срок службы</span>
+                <strong id="specWarranty">5–7 лет</strong>
+              </div>
+              <div class="spec-cell">
+                <span>Самоисцеление</span>
+                <strong id="specHeal">Термо 60°C</strong>
+              </div>
+              <div class="spec-cell">
+                <span>Оклейка</span>
+                <strong id="specTime">2–4 дня</strong>
+              </div>
+            </div>
+            <button class="btn-velvet-primary btn-full" id="btnAddFinishToCalc">
+              <span>Добавить в расчёт сметы</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ЭКРАН 03: ДО / ПОСЛЕ И 19 УСЛУГ ==================== -->
+    <section class="stage" data-stage="2" aria-label="Работы До/После и полный спектр услуг">
+      <div class="stage-head-compact">
+        <div>
+          <span class="section-kicker">03 · РЕАЛЬНЫЕ НАПРАВЛЕНИЯ И СПЕКТР РАБОТ</span>
+          <h2 class="stage-title">От <em>глубокого глянца</em> до химчистки тормозов</h2>
+        </div>
+        <div class="pillar-tabs" role="tablist" aria-label="Категории услуг">
+          <button class="mini-tab is-active" data-pillar="detailing">Детейлинг (7)</button>
+          <button class="mini-tab" data-pillar="interior">Интерьер (4)</button>
+          <button class="mini-tab" data-pillar="exterior">Экстерьер (7)</button>
+        </div>
+      </div>
+
+      <div class="craft-grid">
+        <!-- Левая колонка: 4 реальных фото кейса + оптическая лупа на 50/50 полировке -->
+        <div class="craft-gallery-col">
+          <!-- Главная карточка с оптической лупой на реальном 50/50 фото -->
+          <div class="loupe-card" id="loupeCard">
+            <img src="assets/polish-split.png" alt="Полировка и керамика 50/50 до и после" class="loupe-img" id="loupeImg" />
+            <div class="loupe-lens" id="loupeLens" aria-hidden="true"></div>
+            <div class="loupe-overlay-top">
+              <span class="badge-glass">Эффект 50/50 · Наведите для оптической лупы 2.2×</span>
+              <span class="badge-gold">20 000 ₽</span>
+            </div>
+            <div class="loupe-caption">
+              <h3>Полировка ЛКП + Нанокерамика</h3>
+              <p>Снимаем паутинку и матовость, закрепляем глубокий гидрофобный блеск на 1–3 года.</p>
+            </div>
+          </div>
+
+          <!-- 3 реальные карточки работ -->
+          <div class="mini-works-row">
+            <article class="work-thumb">
+              <img src="assets/interior-velour.png" alt="Химчистка светлого салона и ковролина" />
+              <div class="work-thumb-body">
+                <h4>Химчистка салона</h4>
+                <p>Парогенераторы, озонация, 3–8 часов</p>
+              </div>
+            </article>
+            <article class="work-thumb">
+              <img src="assets/ppf-lexus.png" alt="Бронеплёнка PPF на кузов Lexus" />
+              <div class="work-thumb-body">
+                <h4>Броня PPF</h4>
+                <p>Зоны риска 80к · весь кузов 180к</p>
+              </div>
+            </article>
+            <article class="work-thumb">
+              <img src="assets/tint-levels.png" alt="Шкала тонировки по ГОСТ 5-70%" />
+              <div class="work-thumb-body">
+                <h4>Тонировка ГОСТ</h4>
+                <p>5% · 15% · 35% · 50% · 70% атермал</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Полный структурированный каталог всех услуг Велюр -->
+        <div class="craft-catalog-col">
+          <div class="catalog-header">
+            <span class="mono-label" id="pillarKicker">НАПРАВЛЕНИЕ 01 / 03</span>
+            <h3 id="pillarTitle">Детейлинг и технический уход</h3>
+            <p id="pillarLead">Комплексная забота о кузове, двигателе и ходовых узлах с безопасной химией.</p>
+          </div>
+
+          <ul class="service-ledger" id="serviceLedger"></ul>
+
+          <div class="catalog-highlight-note">
+            <div class="note-icon">◆</div>
+            <div>
+              <strong>Редкая услуга: химчистка тормозной системы</strong>
+              <span>Удаляем въевшийся металлический налёт с суппортов, арок и внутренних полок дисков без вреда для ЛКП.</span>
+            </div>
+          </div>
+
+          <button class="btn-velvet-primary btn-full" data-go="3">
+            <span>Собрать индивидуальный комплекс</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ЭКРАН 04: ПРАЙС И ИНТЕРАКТИВНАЯ СМЕТА ==================== -->
+    <section class="stage" data-stage="3" aria-label="Прайс-лист и калькулятор стоимости">
+      <div class="stage-head-compact">
+        <div>
+          <span class="section-kicker">04 · ПРОЗРАЧНЫЙ ПРАЙС И МОМЕНТАЛЬНАЯ СМЕТА</span>
+          <h2 class="stage-title">Конструктор <em>комплекса и цены</em></h2>
+        </div>
+        <div class="car-class-bar" role="radiogroup" aria-label="Класс автомобиля">
+          <button class="class-chip is-active" data-mult="1.0" data-class-name="Седан / Купе">Седан · ×1.0</button>
+          <button class="class-chip" data-mult="1.15" data-class-name="Кроссовер">Кроссовер · ×1.15</button>
+          <button class="class-chip" data-mult="1.3" data-class-name="Внедорожник / Премиум">Внедорожник · ×1.3</button>
+        </div>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Левая часть: Сетка всех тарифов -->
+        <div class="tariff-grid" id="tariffGrid"></div>
+
+        <!-- Правая часть: Итоговый чек ателье + отправка в WhatsApp / Telegram -->
+        <aside class="estimate-dossier">
+          <div class="dossier-top">
+            <span class="mono-label">ПРЕДВАРИТЕЛЬНАЯ СМЕТА</span>
+            <span class="combo-badge" id="comboBadge">Комбо −10% от 2 услуг</span>
+          </div>
+
+          <div class="dossier-list" id="dossierList"></div>
+
+          <div class="dossier-totals">
+            <div class="total-sub-row">
+              <span>Класс автомобиля</span>
+              <strong id="calcClassLabel">Седан / Купе</strong>
+            </div>
+            <div class="total-sub-row" id="discountRow" hidden>
+              <span>Выгода за комплекс (−10%)</span>
+              <strong class="gold-text" id="calcDiscount">−0 ₽</strong>
+            </div>
+            <div class="total-main-row">
+              <span>Ориентировочно</span>
+              <strong id="calcTotal">100 000 ₽</strong>
+            </div>
+            <div class="total-time-row">
+              <span>Срок в боксе ТЦ «М30»:</span>
+              <span id="calcDuration">2–3 дня</span>
+            </div>
+          </div>
+
+          <div class="dossier-input-wrap">
+            <input type="text" id="carModelInput" placeholder="Ваш авто (например, BMW X5 или Li L9)" maxlength="60" />
+          </div>
+
+          <div class="dossier-cta-stack">
+            <a href="#" id="sendWaBtn" target="_blank" rel="noopener" class="btn-velvet-primary btn-full">
+              <span>Отправить смету в WhatsApp</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <div class="dossier-secondary-row">
+              <a href="#" id="sendTgBtn" target="_blank" rel="noopener" class="btn-platinum-ghost">Telegram</a>
+              <a href="tel:+79309004826" class="btn-platinum-ghost">Позвонить</a>
+            </div>
+          </div>
+          <p class="dossier-footnote">Окончательная цена фиксируется мастером до начала работ после осмотра авто.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== ЭКРАН 05: ОТЗЫВЫ, FAQ И КАРТА ТЦ М30 ==================== -->
+    <section class="stage" data-stage="4" aria-label="Отзывы клиентов, FAQ и маршрут в ТЦ М30">
+      <div class="stage-head-compact">
+        <div>
+          <span class="section-kicker">05 · РЕПУТАЦИЯ И ВИЗИТ В АВТОЦЕНТР</span>
+          <h2 class="stage-title">Отзывы клиентов и <em>маршрут в ТЦ «М30»</em></h2>
+        </div>
+        <div class="visit-toggle-tabs">
+          <button class="mini-tab is-active" data-info-tab="reviews">Отзывы (4.5 ★)</button>
+          <button class="mini-tab" data-info-tab="faq">Частые вопросы (6)</button>
+        </div>
+      </div>
+
+      <div class="visit-grid">
+        <!-- Левая колонка: Реальные отзывы с Яндекс Карт / FAQ -->
+        <div class="visit-left-col">
+          <div class="reviews-grid" id="reviewsPanel">
+            <article class="review-card">
+              <div class="review-head">
+                <div>
+                  <strong>Александр П.</strong>
+                  <span>Знаток города 4 уровня · Яндекс Карты</span>
+                </div>
+                <span class="review-stars">★★★★★</span>
+              </div>
+              <p>«Отличное место! Созвонились, договорились по времени, на все вопросы получил грамотные ответы с рекомендациями. Ребята большие специалисты в своём деле! Машину подготовили выше всех похвал. Лучший детейлинг на районе!»</p>
+            </article>
+
+            <article class="review-card">
+              <div class="review-head">
+                <div>
+                  <strong>Алексей Коваленко</strong>
+                  <span>Знаток города 10 уровня · BMW X3</span>
+                </div>
+                <span class="review-stars">★★★★★</span>
+              </div>
+              <p>«Делал полировку БМВ X3 — 3 элемента кузова и фары. Результат порадовал, ребята подошли ответственно. Вежливое общение, исполнение всё в срок как договорились. Спасибо, рекомендую.»</p>
+            </article>
+
+            <article class="review-card">
+              <div class="review-head">
+                <div>
+                  <strong>Саша Калининская</strong>
+                  <span>Знаток города 3 уровня · Яндекс Карты</span>
+                </div>
+                <span class="review-stars">★★★★★</span>
+              </div>
+              <p>«Очень крутые ребята, делают свою работу качественно, прислушиваются к каждому клиенту под их запросы, делают всё вовремя. Очень рекомендую эту детейлинг-студию, особенно плёнки!»</p>
+            </article>
+
+            <article class="review-card">
+              <div class="review-head">
+                <div>
+                  <strong>Алексей Чугаев</strong>
+                  <span>Знаток города 2 уровня · Химчистка</span>
+                </div>
+                <span class="review-stars">★★★★★</span>
+              </div>
+              <p>«Ребята — мастера своего дела, очень понравилось отношение с первого разговора. Подстроились под мои планы, заранее согласовали цену. Сделали полную химчистку салона и убрали наружную рекламу.»</p>
+            </article>
+          </div>
+
+          <div class="faq-accordion" id="faqPanel" hidden></div>
+        </div>
+
+        <!-- Правая колонка: Карта ТЦ М30 + проверенные живые контакты -->
+        <div class="visit-map-col">
+          <div class="map-frame-box">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?ll=37.355201%2C55.640548&z=16&pt=37.355201%2C55.640548%2Cpm2rdm"
+              title="Автоцентр Велюр на карте — Москва, Боровское шоссе, 30А, ТЦ М30"
+              frameborder="0"
+              allowfullscreen="true"
+            ></iframe>
+          </div>
+
+          <div class="contact-card-luxury">
+            <div class="contact-row-main">
+              <div>
+                <span class="mono-label">АДРЕС БОКСА</span>
+                <h3>Москва, Боровское шоссе, 30А</h3>
+                <p>ТЦ «М30», −2 этаж подземного паркинга · 3 мин пешком от м. Новопеределкино</p>
+              </div>
+              <a href="https://yandex.ru/maps/?pt=37.355201,55.640548&z=16&l=map" target="_blank" rel="noopener" class="route-pill">Маршрут ↗</a>
+            </div>
+
+            <div class="contact-phones-grid">
+              <a href="tel:+79309004826" class="phone-tile">
+                <span>Основной · WhatsApp / Telegram</span>
+                <strong>+7 (930) 900-48-26</strong>
+              </a>
+              <a href="tel:+79932554151" class="phone-tile">
+                <span>Дополнительная линия</span>
+                <strong>+7 (993) 255-41-51</strong>
+              </a>
+            </div>
+
+            <div class="contact-cta-row">
+              <a href="https://wa.me/79309004826?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9%D0%BB%D0%B8%D0%BD%D0%B3%20%D0%B2%20%D0%A2%D0%A6%20%D0%9C30." target="_blank" rel="noopener" class="btn-velvet-primary">
+                <span>Написать в WhatsApp</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <a href="https://t.me/+79309004826" target="_blank" rel="noopener" class="btn-platinum-ghost">
+                <span>Открыть Telegram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
