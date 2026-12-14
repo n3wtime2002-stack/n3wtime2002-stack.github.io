@@ -443,6 +443,9 @@ document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
 // --- 5. Fullscreen Live Projects Browser Modal ---
 const LIVE_PROJECTS = {
+  topcar: "pitches/top-car/index.html",
+  erika: "pitches/erika-griva/index.html",
+  moscow: "pitches/moscow-detailing/index.html",
   apex: "demos/apex-detailing/index.html?v=2",
   kova: "demos/kova-coffee/index.html?v=2",
   nord: "demos/nord-barber/index.html?v=2",
@@ -454,7 +457,7 @@ const projStage = document.getElementById("projStage");
 const projExternalLink = document.getElementById("projExternalLink");
 
 function selectLiveProject(key) {
-  const url = LIVE_PROJECTS[key] || LIVE_PROJECTS.apex;
+  const url = LIVE_PROJECTS[key] || LIVE_PROJECTS.topcar;
   projFrame.src = url;
   projExternalLink.href = url;
   document.querySelectorAll(".proj-tab").forEach((t) => {
@@ -464,7 +467,7 @@ function selectLiveProject(key) {
 
 document.querySelectorAll("[data-open-projects]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    selectLiveProject(btn.dataset.openProjects || "apex");
+    selectLiveProject(btn.dataset.openProjects || "topcar");
     projectsModal.showModal();
   });
 });
@@ -545,61 +548,6 @@ document.querySelectorAll(".trust-tab").forEach((tab) => {
       )
       .join("");
     bindSpotlights();
-
-// --- 8. Scroll-Driven Live Developer Typing Workspace ---
-const LIVE_CODE_SNIPPET = `from studio import TelegramBot, SQLiteDB
-
-bot = TelegramBot(token=ENV["BOT_TOKEN"])
-db  = SQLiteDB("clients.sqlite3")
-
-@bot.on_booking
-def confirm_client(lead):
-    slot = db.reserve_slot(lead.service, lead.time)
-    bot.notify_admin(
-        f"🔥 Новая заявка: {lead.name} · {lead.phone}",
-        buttons=["✅ Подтвердить", "📅 Перенести"]
-    )
-    return f"Готово! Ждём вас {slot.label}."
-
-# Запуск без конструкторов и абонентки -> 0.3s
-bot.run_forever()`;
-
-const CODE_STATUSES = [
-  "▸ Инициализация Telegram-бота и базы SQLite...",
-  "▸ Подключение сценария онлайн-записи и слотов...",
-  "▸ Настройка мгновенных админ-уведомлений...",
-  "✓ Сборка завершена — бот и сайт онлайн (0.3s)",
-];
-
-const wsFrame = document.getElementById("workspaceFrame");
-const wsImg = document.getElementById("workspaceImg");
-const liveCodeOut = document.getElementById("liveCodeOut");
-const codePct = document.getElementById("codePct");
-const codeStatus = document.getElementById("codeStatus");
-const buildSteps = [...document.querySelectorAll("#buildSteps .b-step")];
-
-let autoDrift = 0.28;
-function renderWorkspace(pRaw) {
-  const p = Math.max(0.18, Math.min(1, pRaw));
-  const chars = Math.floor(p * LIVE_CODE_SNIPPET.length);
-  if (liveCodeOut) liveCodeOut.textContent = LIVE_CODE_SNIPPET.slice(0, chars);
-  if (codePct) codePct.textContent = `${Math.round(p * 100)}%`;
-  const stageIdx = Math.min(3, Math.floor(p * 3.99));
-  if (codeStatus) codeStatus.textContent = CODE_STATUSES[stageIdx];
-  buildSteps.forEach((el, i) => el.classList.toggle("is-done", i <= stageIdx));
-  if (wsImg) wsImg.style.transform = `scale(${(1.02 + p * 0.08).toFixed(3)})`;
-}
-
-function onWorkspaceScroll() {
-  if (!wsFrame) return;
-  const r = wsFrame.getBoundingClientRect();
-  const vh = window.innerHeight || 800;
-  const scrollP = (vh - r.top) / (vh + r.height * 0.55);
-  renderWorkspace(Math.max(autoDrift, scrollP));
-}
-
-window.addEventListener("scroll", onWorkspaceScroll, { passive: true });
-onWorkspaceScroll();
   });
 });
 
