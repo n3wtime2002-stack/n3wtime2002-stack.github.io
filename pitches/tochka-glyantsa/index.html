@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТОЧКА ГЛЯНЦА — Детейлинг, оптика и автостёкла в Зеленограде · пр. № 4807, 2с5</title>
+  <meta name="description" content="Детейлинг-студия Точка Глянца в Зеленограде (пр. № 4807, 2с5): оклейка PPF, реставрация фар, замена автостёкол, тонировка, полировка, керамика, химчистка. Запись в @TochkaGlyantsa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Арктический ксеноново-графитовый фон с оптическими призмами -->
+  <div class="optics-backdrop" aria-hidden="true">
+    <canvas id="prismCanvas"></canvas>
+    <div class="arctic-glow glow-cyan"></div>
+    <div class="arctic-glow glow-cobalt"></div>
+    <div class="grid-micro"></div>
+  </div>
+
+  <!-- Ксеноновая оптическая вспышка при переключении экранов -->
+  <div class="xenon-wipe" id="xenonWipe" aria-hidden="true">
+    <div class="xenon-flare"></div>
+  </div>
+
+  <!-- Верхний плавающий хедер с центральной оптической капсулой навигации -->
+  <header class="prism-header">
+    <button class="tg-brand" data-go="0" aria-label="На главную — Точка Глянца">
+      <span class="brand-dot-mark">
+        <span class="dot-core"></span>
+      </span>
+      <span class="brand-words">
+        <strong>ТОЧКА ГЛЯНЦА</strong>
+        <small>ЗЕЛЕНОГРАД · ПР. № 4807, 2С5</small>
+      </span>
+    </button>
+
+    <!-- Центральная капсула переключения экранов (новый паттерн навигации!) -->
+    <nav class="center-capsule-nav" aria-label="Навигация по разделам">
+      <button class="cap-btn is-active" data-go="0"><span>01</span>Бокс</button>
+      <button class="cap-btn" data-go="1"><span>02</span>Оптика и стёкла</button>
+      <button class="cap-btn" data-go="2"><span>03</span>Кейсы бокса</button>
+      <button class="cap-btn" data-go="3"><span>04</span>Прайс</button>
+      <button class="cap-btn" data-go="4"><span>05</span>Визит</button>
+    </nav>
+
+    <div class="header-right">
+      <a href="tel:+79161183055" class="hdr-phone">+7 (916) 118-30-55</a>
+      <a href="https://t.me/TochkaGlyantsa" target="_blank" rel="noopener" class="hdr-tg-pill">
+        <span class="tg-online-dot"></span>
+        <span>@TochkaGlyantsa</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Левый минималистичный индикатор прогресса экранов -->
+  <aside class="left-ticker" aria-hidden="true">
+    <button class="tick-dot is-active" data-go="0" title="01 · Бокс"></button>
+    <button class="tick-dot" data-go="1" title="02 · Оптика и стёкла"></button>
+    <button class="tick-dot" data-go="2" title="03 · Кейсы бокса"></button>
+    <button class="tick-dot" data-go="3" title="04 · Прайс"></button>
+    <button class="tick-dot" data-go="4" title="05 · Визит"></button>
+  </aside>
+
+  <!-- ==================== 5 ПОЛНОЭКРАННЫХ СЦЕН ==================== -->
+  <main class="stage-stack">
+
+    <!-- ==================== 01: ПОЛНОЭКРАННЫЙ БОКС ЗЕЛЕНОГРАД ==================== -->
+    <section class="panel panel-hero is-active" data-panel="0" aria-label="Бокс Точка Глянца в Зеленограде">
+      <!-- Полноэкранный фон с реальными автомобилями из их бокса -->
+      <div class="hero-media-stage" id="heroMediaStage">
+        <img src="assets/zeekr-hero.jpg" alt="Zeekr 001 в матовом полиуретане PPF — Точка Глянца Зеленоград" class="hero-car-img is-shown" id="hCar0" />
+        <img src="assets/bmw-m3.jpg" alt="BMW E46 M3 в боксе Точка Глянца Зеленоград" class="hero-car-img" id="hCar1" />
+        <img src="assets/toyota-gt86.jpg" alt="Toyota GT86 после полировки и керамики в Зеленограде" class="hero-car-img" id="hCar2" />
+        <img src="assets/audi-s8.jpg" alt="Audi S8 V10 тонировка и оптика — Точка Глянца" class="hero-car-img" id="hCar3" />
+        <div class="hero-xenon-beam" id="heroXenonBeam"></div>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-content-wrap">
+        <div class="hero-top-meta">
+          <div class="geo-badge">
+            <span class="geo-pulse"></span>
+            <span>ЗЕЛЕНОГРАД · САВЁЛКИ · ЕЖЕДНЕВНО 09:00 – 19:00</span>
+          </div>
+
+          <div class="active-car-chip">
+            <span class="chip-tag">РЕАЛЬНОЕ АВТО ИЗ НАШЕГО БОКСА</span>
+            <strong id="heroCarName">Zeekr 001 · Матовый полиуретан PPF</strong>
+            <span id="heroCarSpec">Полная защита кузова + броня оптики</span>
+          </div>
+        </div>
+
+        <div class="hero-lower-grid">
+          <div class="hero-headline-col">
+            <h1 class="display-h1">
+              ТОЧКА<br />
+              <span class="xenon-gradient">ГЛЯНЦА</span>
+            </h1>
+            <p class="hero-subtitle">
+              Детейлинг полного цикла, реставрация фар и замена автостёкол в Зеленограде.
+              Работаем со спорткарами, электромобилями и повседневными авто — от матовой брони PPF до глубокой химчистки салона.
+            </p>
+            <div class="hero-actions-row">
+              <button class="btn-xenon-primary" data-go="1">
+                <span>Тест реставрации фар на ночной трассе</span>
+                <span class="ic">→</span>
+              </button>
+              <button class="btn-frost-glass" data-go="3">
+                <span>Рассчитать стоимость</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Живая витрина 4 реальных автомобилей из бокса Зеленограда -->
+          <div class="garage-switcher-col">
+            <div class="garage-label">ПЕРЕКЛЮЧИТЬ РЕАЛЬНОЕ АВТО ИЗ БОКСА:</div>
+            <div class="garage-thumbs">
+              <button class="g-thumb is-active" data-hero-car="0">
+                <img src="assets/zeekr-hero.jpg" alt="Zeekr 001" />
+                <span><strong>Zeekr 001</strong><small>Матовый PPF</small></span>
+              </button>
+              <button class="g-thumb" data-hero-car="1">
+                <img src="assets/bmw-m3.jpg" alt="BMW E46 M3" />
+                <span><strong>BMW M3 E46</strong><small>Полировка + 9H</small></span>
+              </button>
+              <button class="g-thumb" data-hero-car="2">
+                <img src="assets/toyota-gt86.jpg" alt="Toyota GT86" />
+                <span><strong>Toyota GT86</strong><small>Глубокий глянец</small></span>
+              </button>
+              <button class="g-thumb" data-hero-car="3">
+                <img src="assets/audi-s8.jpg" alt="Audi S8 V10" />
+                <span><strong>Audi S8 V10</strong><small>Тонировка + фары</small></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02: ЛАБОРАТОРИЯ ОПТИКИ И АВТОСТЁКОЛ ==================== -->
+    <section class="panel panel-optics" data-panel="1" aria-label="Симулятор реставрации фар и замены автостёкол">
+      <div class="panel-top-row">
+        <div>
+          <span class="mono-kicker">02 · НАША ФИРМЕННАЯ СПЕЦИАЛИЗАЦИЯ В ЗЕЛЕНОГРАДЕ</span>
+          <h2 class="panel-h2">Симулятор <em>реставрации фар</em> и автостёкол</h2>
+        </div>
+        <div class="optics-mode-pills">
+          <button class="mode-pill" id="btnCrackToggle">🪨 Трещина на лобовом: ВЫКЛ</button>
+          <button class="mode-pill is-active" id="btnRainToggle">🌧 Ночной дождь: ВКЛ</button>
+        </div>
+      </div>
+
+      <div class="optics-grid">
+        <!-- Левая часть: Живой ночной симулятор дальности и чёткости света фар -->
+        <div class="highway-col">
+          <div class="highway-shell" id="highwayShell">
+            <canvas id="opticsCanvas"></canvas>
+
+            <div class="optics-hud-top">
+              <div class="beam-readout">
+                <span>СВЕТОВОЙ ПОТОК</span>
+                <strong id="lumenVal">2 420 лм</strong>
+              </div>
+              <div class="beam-readout">
+                <span>ВИДИМОСТЬ ТРАССЫ</span>
+                <strong id="distVal">112 м</strong>
+              </div>
+              <div class="beam-readout">
+                <span>СОСТОЯНИЕ СТЁКОЛ ФАР</span>
+                <strong id="clarityVal" class="val-cyan">Кристалл + PPF</strong>
+              </div>
+            </div>
+
+            <div class="optics-hud-bottom">
+              <div class="slider-block">
+                <div class="slider-top-labels">
+                  <span>0% · Мутный жёлтый пластик (До)</span>
+                  <strong id="restorePctLabel">92% — После реставрации</strong>
+                  <span>100% · Кристалл + броня PPF</span>
+                </div>
+                <input type="range" id="headlightSlider" min="0" max="100" value="92" />
+              </div>
+              <div class="quick-preset-btns">
+                <button class="preset-mini" data-hl="8">Показать ДО</button>
+                <button class="preset-mini is-cyan" data-hl="100">После реставрации</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая часть: Их реальные фото реставрации фар 50/50 + Camry + Замена стёкол -->
+        <aside class="optics-proof-aside">
+          <div class="real-optics-card">
+            <div class="proof-img-wrap">
+              <img src="assets/headlight-split.jpg" alt="Реальное фото 50/50 реставрации фары в Точке Глянца" />
+              <span class="proof-badge">РЕАЛЬНАЯ РАБОТА · 50 / 50</span>
+            </div>
+            <div class="proof-text">
+              <h3>Реставрация и бронирование фар</h3>
+              <p>Снимаем жёлтый окисленный слой многоступенчатой шлифовкой, полируем в кристалл и закрываем полиуретаном PPF — свет возвращается до +280%.</p>
+            </div>
+          </div>
+
+          <div class="real-optics-mini">
+            <img src="assets/camry-lights.jpg" alt="Toyota Camry: левая фара мутная, правая после реставрации" />
+            <div>
+              <strong>Toyota Camry · До / После</strong>
+              <span>Левая — до работы · Правая — прозрачный хрусталь</span>
+            </div>
+          </div>
+
+          <div class="glass-replace-box">
+            <div class="gr-head">
+              <strong>Замена и тонировка автостёкол</strong>
+              <span>от 6 500 ₽</span>
+            </div>
+            <p>Аккуратная замена лобовых и боковых стёкол, атермальная тонировка по ГОСТ и защита лобового плёнкой ClearPlex / PPF.</p>
+          </div>
+
+          <button class="btn-xenon-primary btn-block" id="btnAddOpticsToCalc">
+            <span>Добавить оптику / стекло в расчёт</span>
+            <span class="ic">→</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 03: РЕАЛЬНЫЕ КЕЙСЫ БОКСА + ЛУПА 2.4× ==================== -->
+    <section class="panel panel-cases" data-panel="2" aria-label="Реальные работы студии Точка Глянца">
+      <div class="panel-top-row">
+        <div>
+          <span class="mono-kicker">03 · 100% НАСТОЯЩИЕ ФОТО ИЗ НАШЕГО БОКСА</span>
+          <h2 class="panel-h2">Галерея работ с <em>оптической лупой 2.4×</em></h2>
+        </div>
+        <div class="case-filter-row">
+          <span class="mono-hint">Наведите курсор на фото, чтобы рассмотреть детали в увеличении</span>
+        </div>
+      </div>
+
+      <div class="cases-grid">
+        <!-- Большое инспекционное окно с оптической лупой -->
+        <div class="case-inspector-col">
+          <div class="inspector-frame" id="inspectorFrame">
+            <img src="assets/headlight-split.jpg" alt="Реальный кейс Точка Глянца" id="inspectorImg" />
+            <div class="inspector-loupe" id="inspectorLoupe" aria-hidden="true"></div>
+            <div class="inspector-top-tag" id="caseTag">ОПТИКА · 50 / 50</div>
+            <div class="inspector-caption">
+              <h3 id="caseTitle">Реставрация фары 50/50: жёлтый пластик → хрусталь</h3>
+              <p id="caseDesc">Многоэтапная шлифовка с удалением выгоревшего лака, полировка и закрепление прозрачной антигравийной плёнкой PPF.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая сетка выбора из 7 реальных фото бокса -->
+        <aside class="cases-list-col">
+          <div class="cases-cards-grid" id="casesGrid"></div>
+
+          <div class="case-cta-bar">
+            <div>
+              <strong id="caseEstLabel">Ориентир по этой услуге:</strong>
+              <span id="caseEstPrice">от 6 000 ₽ · 2–3 часа</span>
+            </div>
+            <button class="btn-xenon-primary" id="btnCaseToCalc">Рассчитать →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 04: ПРОЗРАЧНЫЙ ПРАЙС И КАЛЬКУЛЯТОР ==================== -->
+    <section class="panel panel-calc" data-panel="3" aria-label="Прайс-лист и калькулятор Точка Глянца">
+      <div class="panel-top-row">
+        <div>
+          <span class="mono-kicker">04 · ПРОЗРАЧНЫЙ ПРАЙС И РАСЧЁТ ЗА 30 СЕКУНД</span>
+          <h2 class="panel-h2">Соберите комплекс для <em>вашего автомобиля</em></h2>
+        </div>
+        <div class="class-switch-row" role="radiogroup" aria-label="Класс автомобиля">
+          <button class="mode-pill is-active" data-mult="1.0" data-cls="Седан / Хэтчбек">Седан · ×1.0</button>
+          <button class="mode-pill" data-mult="1.15" data-cls="Кроссовер">Кроссовер · ×1.15</button>
+          <button class="mode-pill" data-mult="1.3" data-cls="Внедорожник / Премиум">Внедорожник · ×1.3</button>
+        </div>
+      </div>
+
+      <div class="calc-split">
+        <div class="tariff-cards" id="tariffCards"></div>
+
+        <aside class="calc-sidebar">
+          <div class="cs-head">
+            <span class="mono-kicker">ПРЕДВАРИТЕЛЬНАЯ СМЕТА</span>
+            <span class="combo-tag" id="comboTag">−10% при выборе от 2 услуг</span>
+          </div>
+
+          <div class="cs-list" id="csList"></div>
+
+          <div class="cs-totals">
+            <div class="cs-row"><span>Класс автомобиля</span><strong id="csClass">Седан / Хэтчбек</strong></div>
+            <div class="cs-row" id="csDiscRow" hidden><span>Комбо-скидка (−10%)</span><strong class="cyan-txt" id="csDisc">−0 ₽</strong></div>
+            <div class="cs-main-row"><span>Ориентировочно</span><strong id="csTotal">25 200 ₽</strong></div>
+            <div class="cs-row"><span>Время в боксе</span><span id="csTime">1 день</span></div>
+          </div>
+
+          <input type="text" id="carInput" class="tg-input" placeholder="Ваш автомобиль (например, Zeekr 001 или Camry)" maxlength="60" />
+
+          <div class="tg-msg-preview">
+            <span class="pre-lbl">Смета сразу откроется в Telegram / WhatsApp:</span>
+            <p id="msgPreview"></p>
+          </div>
+
+          <div class="cs-buttons">
+            <a href="https://t.me/TochkaGlyantsa" id="btnSendTg" target="_blank" rel="noopener" class="btn-xenon-primary btn-block">
+              <span>Написать в @TochkaGlyantsa</span>
+              <span class="ic">→</span>
+            </a>
+            <div class="cs-sub-row">
+              <a href="#" id="btnSendWa" target="_blank" rel="noopener" class="btn-frost-glass">WhatsApp</a>
+              <a href="https://max.ru/u/f9LHodD0cOIoQl5UxeckA27I-JblXxKkyemSlCja6jxCOiT5wCyFiwRIC7w" target="_blank" rel="noopener" class="btn-frost-glass">MAX</a>
+            </div>
+          </div>
+          <p class="cs-note">Точную стоимость подтвердим по фото в @TochkaGlyantsa за 5 минут.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 05: ВИЗИТ В ЗЕЛЕНОГРАД, КАРТА И FAQ ==================== -->
+    <section class="panel panel-visit" data-panel="4" aria-label="Контакты и маршрут в Зеленоград">
+      <div class="panel-top-row">
+        <div>
+          <span class="mono-kicker">05 · ЗЕЛЕНОГРАД · САВЁЛКИ · РЯДОМ С М-11</span>
+          <h2 class="panel-h2">Запись в <em>@TochkaGlyantsa</em> и маршрут в бокс</h2>
+        </div>
+        <div class="visit-switch">
+          <button class="mode-pill is-active" data-tab="why">Почему мы</button>
+          <button class="mode-pill" data-tab="faq">Вопросы и ответы (5)</button>
+        </div>
+      </div>
+
+      <div class="visit-split">
+        <div class="visit-left-pane">
+          <div class="advantages-col" id="whyPane">
+            <div class="adv-card">
+              <span class="adv-num">01</span>
+              <div>
+                <h3>Опыт со сложными автомобилями</h3>
+                <p>В нашем боксе регулярно проходят Zeekr 001, BMW M3, Toyota GT86, Audi S8 V10 и городские авто — бережно работаем с любым ЛКП и электроникой.</p>
+              </div>
+            </div>
+            <div class="adv-card">
+              <span class="adv-num">02</span>
+              <div>
+                <h3>Проверенные плёнки и составы</h3>
+                <p>Используем профессиональную автохимию Shine Systems, долговечный полиуретан PPF без желтизны и керамику 9H с реальным гидрофобом.</p>
+              </div>
+            </div>
+            <div class="adv-card">
+              <span class="adv-num">03</span>
+              <div>
+                <h3>Всё в одном боксе без разъездов</h3>
+                <p>Не нужно ездить в 3 разных сервиса: одновременно сделаем замену лобового стекла, реставрацию фар, броню PPF, тонировку и химчистку салона.</p>
+              </div>
+            </div>
+            <div class="adv-card adv-highlight">
+              <span class="adv-num">★</span>
+              <div>
+                <h3>Быстрая оценка по фото в Telegram</h3>
+                <p>Пришлите фото сколов, фар или кузова в <strong>@TochkaGlyantsa</strong> — назовём точную цену и ближайшее свободное окно без навязывания лишних работ.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-list" id="faqPane" hidden></div>
+        </div>
+
+        <div class="visit-right-pane">
+          <div class="ymap-wrap">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?ll=37.254410%2C55.979692&z=16&pt=37.254410%2C55.979692%2Cpm2blm"
+              title="Точка Глянца — Зеленоград, проезд № 4807, д. 2, стр. 5"
+              frameborder="0"
+              allowfullscreen="true"
+            ></iframe>
+          </div>
+
+          <div class="contact-slab">
+            <div class="slab-head">
+              <div>
+                <span class="mono-kicker">АДРЕС СТУДИИ</span>
+                <h3>Зеленоград, проезд № 4807, 2с5</h3>
+                <p>Ежедневно 09:00 – 19:00 (по предварительной записи) · рядом Восточная коммунальная зона и М-11</p>
+              </div>
+              <a href="https://yandex.ru/maps/?pt=37.254410,55.979692&z=16&l=map" target="_blank" rel="noopener" class="nav-link-pill">Навигатор ↗</a>
+            </div>
+
+            <div class="contact-numbers">
+              <a href="tel:+79161183055" class="num-box"><span>Основной · WhatsApp</span><strong>+7 (916) 118-30-55</strong></a>
+              <a href="tel:+79774974977" class="num-box"><span>Вторая линия</span><strong>+7 (977) 497-49-77</strong></a>
+            </div>
+
+            <div class="contact-btns">
+              <a href="https://t.me/TochkaGlyantsa" target="_blank" rel="noopener" class="btn-xenon-primary">
+                <span>Написать в @TochkaGlyantsa</span>
+                <span class="ic">→</span>
+              </a>
+              <a href="https://wa.me/79161183055" target="_blank" rel="noopener" class="btn-frost-glass">WhatsApp</a>
+              <a href="https://max.ru/u/f9LHodD0cOIoQl5UxeckA27I-JblXxKkyemSlCja6jxCOiT5wCyFiwRIC7w" target="_blank" rel="noopener" class="btn-frost-glass">MAX</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
