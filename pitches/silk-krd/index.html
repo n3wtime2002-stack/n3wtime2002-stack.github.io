@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ШЁЛК — Студия лазерной эпиляции и сфера-массажа в Краснодаре · Западный Обход, 45сБ</title>
+  <meta name="description" content="Студия «Шёлк» в Краснодаре (Западный Обход, 45сБ, ТЦ «Гастромаркет», 2 этаж): женская и мужская лазерная эпиляция, лимфодренажный сфера-массаж (RSL / Эндосфера). Скидка новичкам −50% / −30%. Рейтинг 5.0 ★." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <!-- Живой перламутровый шёлковый фон с мягкими волнами -->
+  <div class="silk-backdrop" aria-hidden="true">
+    <canvas id="silkWaveCanvas"></canvas>
+    <div class="silk-orb silk-orb-1"></div>
+    <div class="silk-orb silk-orb-2"></div>
+    <div class="silk-grain"></div>
+  </div>
+
+  <!-- Вертикальный переливающийся шёлковый занавес между экранами -->
+  <div class="silk-curtain" id="silkCurtain" aria-hidden="true">
+    <div class="curtain-shimmer"></div>
+  </div>
+
+  <!-- Верхняя кутюрная панель навигации (уникальный паттерн: центр — 5 римских шелковых вкладок) -->
+  <header class="couture-header">
+    <button class="brand-lockup" data-go="0" aria-label="Шёлк — на главную">
+      <img src="assets/logo-plum.png" alt="ШЁЛК · место красивого тела" class="brand-png" />
+    </button>
+
+    <nav class="silk-nav-pills" aria-label="Разделы студии">
+      <button class="s-tab is-active" data-go="0"><i>I</i><span>Студия</span></button>
+      <button class="s-tab" data-go="1"><i>II</i><span>Карта зон</span></button>
+      <button class="s-tab" data-go="2"><i>III</i><span>Сфера-массаж</span></button>
+      <button class="s-tab" data-go="3"><i>IV</i><span>Прайс и курс</span></button>
+      <button class="s-tab" data-go="4"><i>V</i><span>Отзывы и бот</span></button>
+    </nav>
+
+    <div class="hdr-right">
+      <a href="tel:+79000010825" class="hdr-phone">+7 (900) 001-08-25</a>
+      <button class="btn-rose-pill" data-go="3">
+        <span>Новичкам −50%</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 5 КУТЮРНЫХ ПОЛНОЭКРАННЫХ ЭКРАНОВ ==================== -->
+  <main class="silk-deck">
+
+    <!-- ==================== I: ЭДИТОРИАЛ-ШОУРУМ С АРКОЙ И 3 НАПРАВЛЕНИЯМИ ==================== -->
+    <section class="screen screen-hero is-active" data-scr="0" aria-label="Студия Шёлк Краснодар">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow-row">
+            <span class="star-badge">★ 5.0 · Яндекс Карты и 2ГИС</span>
+            <span class="geo-badge">Западный Обход, 45сБ · ТЦ «Гастромаркет», 2 этаж</span>
+          </div>
+
+          <h1 class="couture-h1">
+            Место <em>красивого</em><br />
+            и гладкого тела<br />
+            <span class="rose-italic">в Краснодаре</span>
+          </h1>
+
+          <p class="hero-lead">
+            Более <strong>5 лет</strong> соединяем сертифицированные диодные лазеры и лимфодренажный сфера-массаж
+            с бережным сервисом, мягкими анатомическими кушетками и чёткими медицинскими протоколами.
+          </p>
+
+          <!-- Живой переключатель 3 направлений — меняет главную сцену и оффер -->
+          <div class="dir-tabs" role="tablist" aria-label="Направления студии">
+            <button class="dir-chip is-active" data-dir="women">
+              <strong>Женская эпиляция</strong>
+              <span>от 700 ₽ · −50% первый визит</span>
+            </button>
+            <button class="dir-chip" data-dir="men">
+              <strong>Мужская эпиляция</strong>
+              <span>без раздражения · −30%</span>
+            </button>
+            <button class="dir-chip" data-dir="sphere">
+              <strong>Сфера-массаж RSL</strong>
+              <span>от 1 000 ₽ · −2 кг с 1 сеанса</span>
+            </button>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-velvet" data-go="1">
+              <span>Выбрать зоны на карте тела</span>
+              <span class="arr">→</span>
+            </button>
+            <button class="btn-outline-plum" data-go="3">
+              <span>Рассчитать курс со скидкой</span>
+            </button>
+          </div>
+
+          <div class="hero-trust-strip">
+            <div><strong>5+ лет</strong><span>опыта в эстетике</span></div>
+            <div><strong>−50% / −30%</strong><span>знакомство с мастером</span></div>
+            <div><strong>100%</strong><span>сертификаты и протоколы</span></div>
+          </div>
+        </div>
+
+        <!-- Правая парижская арка с реальной фотографией направления + парящая карточка оффера -->
+        <div class="hero-visual">
+          <div class="arch-stage">
+            <div class="arch-halo"></div>
+            <div class="arch-frame">
+              <img src="assets/hero-laser-legs.jpg" alt="Лазерная эпиляция в студии Шёлк Краснодар" id="heroArchImg" />
+              <div class="arch-vignette"></div>
+            </div>
+
+            <!-- Парящая карточка активного направления -->
+            <div class="arch-float-top" id="heroFloatBadge">
+              <span class="pulse-rose"></span>
+              <span id="heroFloatTag">АКЦИЯ НОВИЧКАМ · ЗНАКОМСТВО С МАСТЕРОМ −50%</span>
+            </div>
+
+            <div class="arch-float-card">
+              <div class="afc-meta">
+                <span class="mono-rose" id="heroCardLabel">НАПРАВЛЕНИЕ 01 · ЖЕНСКАЯ ЛАЗЕРНАЯ ЭПИЛЯЦИЯ</span>
+                <strong class="afc-price" id="heroCardPrice">от 700 ₽</strong>
+              </div>
+              <h3 id="heroCardTitle">Нежная гладкая кожа без вросших волос и боли</h3>
+              <p id="heroCardDesc">Подмышки 700 ₽ · Комплекс «Подмышки + Тотальное бикини» 3 000 ₽. На первый визит действует спеццена −50%.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== II: ИНТЕРАКТИВНАЯ КАРТА ЗОН ТЕЛА (ЖЕНСКАЯ / МУЖСКАЯ) ==================== -->
+    <section class="screen screen-bodymap" data-scr="1" aria-label="Интерактивная карта зон лазерной эпиляции">
+      <div class="scr-top">
+        <div>
+          <span class="mono-rose">II · ИНТЕРАКТИВНАЯ СТУДИЯ ЗОН</span>
+          <h2 class="couture-h2">Выберите зоны <em>на карте тела</em> — цена пересчитается сразу</h2>
+        </div>
+
+        <div class="gender-switch" role="tablist" aria-label="Пол клиента">
+          <button class="g-btn is-active" data-gender="women">Женская эпиляция (−50%)</button>
+          <button class="g-btn" data-gender="men">Мужская эпиляция (−30%)</button>
+        </div>
+      </div>
+
+      <div class="bodymap-grid">
+        <!-- Левая часть: Изящный силуэт с кликабельными точками и лазерным охлаждением -->
+        <div class="silhouette-studio">
+          <div class="sil-hud-top">
+            <span class="sil-pill" id="silModePill">РЕЖИМ: ЖЕНСКАЯ ЭПИЛЯЦИЯ · САПФИРОВОЕ ОХЛАЖДЕНИЕ −4°C</span>
+            <span class="sil-hint">Нажимайте на зоны на силуэте или кнопки справа</span>
+          </div>
+
+          <div class="sil-stage" id="silStage">
+            <!-- Живой лазерный скан-луч при клике по зоне -->
+            <div class="laser-scan-beam" id="laserScanBeam"></div>
+
+            <!-- Кутюрный линейный SVG-силуэт (в стиле фирменного логотипа «Шёлк») -->
+            <svg class="couture-body-svg" id="bodySvgWomen" viewBox="0 0 260 440" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="silkStroke" x1="0" y1="0" x2="260" y2="440" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#c95d7e" />
+                  <stop offset="50%" stop-color="#8b2e4d" />
+                  <stop offset="100%" stop-color="#c7966b" />
+                </linearGradient>
+                <radialGradient id="bodySoftGlow" cx="50%" cy="46%" r="48%">
+                  <stop offset="0%" stop-color="rgba(222,168,186,0.34)" />
+                  <stop offset="100%" stop-color="rgba(222,168,186,0)" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="130" cy="215" rx="108" ry="185" fill="url(#bodySoftGlow)" />
+              <!-- Head & neck -->
+              <ellipse cx="130" cy="48" rx="23" ry="29" stroke="url(#silkStroke)" stroke-width="2" />
+              <path d="M119 75 C119 88, 114 95, 92 103" stroke="url(#silkStroke)" stroke-width="2" stroke-linecap="round" />
+              <path d="M141 75 C141 88, 146 95, 168 103" stroke="url(#silkStroke)" stroke-width="2" stroke-linecap="round" />
+              <!-- Shoulders & graceful arms -->
+              <path d="M92 103 C76 110, 68 134, 62 178 C58 206, 54 226, 48 248" stroke="url(#silkStroke)" stroke-width="2" stroke-linecap="round" />
+              <path d="M168 103 C184 110, 192 134, 198 178 C202 206, 206 226, 212 248" stroke="url(#silkStroke)" stroke-width="2" stroke-linecap="round" />
+              <path d="M94 134 C86 164, 82 198, 76 238" stroke="url(#silkStroke)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+              <path d="M166 134 C174 164, 178 198, 184 238" stroke="url(#silkStroke)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+              <!-- Torso hourglass contour -->
+              <path d="M94 134 C99 156, 106 176, 102 196 C94 218, 86 236, 90 264" stroke="url(#silkStroke)" stroke-width="2" stroke-linecap="round" />
+              <path d="M166 134 C161 156, 154 176, 158 196 C166 218, 174 236, 170 264" stroke="url(#silkStroke)" stroke-width="2" stroke-linecap="round" />
+              <!-- Delicate bikini & waist line -->
+              <path d="M104 192 Q130 198 156 192" stroke="url(#silkStroke)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55" />
+              <path d="M94 238 Q130 274 166 238" stroke="url(#silkStroke)" stroke-width="1.5" opacity="0.7" />
+              <!-- Legs -->
+              <path d="M90 264 C92 310, 96 355, 102 418" stroke="url(#silkStroke)" stroke-width="2" stroke-linecap="round" />
+              <path d="M170 264 C168 310, 164 355, 158 418" stroke="url(#silkStroke)" stroke-width="2" stroke-linecap="round" />
+              <path d="M126 270 C123 316, 121 360, 118 418" stroke="url(#silkStroke)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M134 270 C137 316, 139 360, 142 418" stroke="url(#silkStroke)" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+
+            <svg class="couture-body-svg" id="bodySvgMen" viewBox="0 0 260 440" fill="none" aria-hidden="true" style="display: none;">
+              <defs>
+                <linearGradient id="menStroke" x1="0" y1="0" x2="260" y2="440" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3c2230" />
+                  <stop offset="55%" stop-color="#a83b60" />
+                  <stop offset="100%" stop-color="#c7966b" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="130" cy="215" rx="112" ry="185" fill="rgba(199,150,107,0.14)" />
+              <!-- Athletic male head & neck -->
+              <rect x="108" y="20" width="44" height="56" rx="22" stroke="url(#menStroke)" stroke-width="2.1" />
+              <path d="M116 74 L112 94 L76 104" stroke="url(#menStroke)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M144 74 L148 94 L184 104" stroke="url(#menStroke)" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Broad shoulders & arms -->
+              <path d="M76 104 C62 114, 56 144, 52 188 C49 216, 46 238, 42 260" stroke="url(#menStroke)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M184 104 C198 114, 204 144, 208 188 C211 216, 214 238, 218 260" stroke="url(#menStroke)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M84 140 C78 175, 74 210, 70 250" stroke="url(#menStroke)" stroke-width="1.5" opacity="0.65" />
+              <path d="M176 140 C182 175, 186 210, 190 250" stroke="url(#menStroke)" stroke-width="1.5" opacity="0.65" />
+              <!-- V-taper torso & chest -->
+              <path d="M84 140 C88 174, 94 204, 96 254" stroke="url(#menStroke)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M176 140 C172 174, 166 204, 164 254" stroke="url(#menStroke)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M96 154 Q130 166 164 154" stroke="url(#menStroke)" stroke-width="1.4" opacity="0.6" />
+              <path d="M100 202 Q130 208 160 202" stroke="url(#menStroke)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5" />
+              <!-- Legs -->
+              <path d="M96 254 C96 306, 98 358, 102 418" stroke="url(#menStroke)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M164 254 C164 306, 162 358, 158 418" stroke="url(#menStroke)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M126 266 L121 418" stroke="url(#menStroke)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M134 266 L139 418" stroke="url(#menStroke)" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+
+            <!-- Контейнер для живых точек зон (рендерится из JS под Ж / М) -->
+            <div class="zone-pins-layer" id="zonePinsLayer"></div>
+          </div>
+
+          <!-- Нижний ползунок прогноза гладкости по курсу (1 → 10 сеансов) -->
+          <div class="course-slider-bar">
+            <div class="csb-top">
+              <span>ПРОГНОЗ ГЛАДКОСТИ ПО КУРСУ · <strong id="sessionNumLabel">Сеанс 4 из 10</strong></span>
+              <strong class="rose-val" id="smoothnessPctLabel">−72% волос · кожа мягкая как шёлк</strong>
+            </div>
+            <input type="range" id="courseSlider" min="1" max="10" value="4" class="silk-range" aria-label="Номер процедуры курса" />
+            <div class="csb-note" id="sessionNoteText">После 4-го визита волосы становятся тонкими, исчезает раздражение и вросшие волоски.</div>
+          </div>
+        </div>
+
+        <!-- Правая часть: список кликабельных зон + мгновенный расчёт скидки новичка -->
+        <aside class="bodymap-panel">
+          <div class="bp-head">
+            <span class="mono-rose" id="bpTitleTag">ВЫБРАНО НА КАРТЕ ТЕЛА</span>
+            <button class="btn-tiny-clear" id="btnResetZones">Сбросить</button>
+          </div>
+
+          <div class="zone-chip-list" id="zoneChipList"></div>
+
+          <div class="bp-summary-box">
+            <div class="bps-row"><span>Обычная цена</span><s id="bmRegularTotal">3 000 ₽</s></div>
+            <div class="bps-row"><span>Длительность сеанса</span><strong id="bmDuration">~30 мин</strong></div>
+            <div class="bps-main">
+              <div>
+                <span id="bmDiscountLabel">Первый визит (−50%)</span>
+                <small>Знакомство с мастером</small>
+              </div>
+              <strong id="bmFinalTotal">1 500 ₽</strong>
+            </div>
+          </div>
+
+          <button class="btn-velvet btn-full" id="btnSendZonesToCalc">
+            <span>Перенести выбранные зоны в запись</span>
+            <span class="arr">→</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== III: СФЕРА-МАССАЖ (RSL / ЭНДОСФЕРА) + МАСТЕР И ПАМЯТКА ==================== -->
+    <section class="screen screen-sphere" data-scr="2" aria-label="Лимфодренажный сфера-массаж и протоколы">
+      <div class="scr-top">
+        <div>
+          <span class="mono-rose">III · ЛИМФОДРЕНАЖНЫЙ ВИБРО-КОМПРЕССИОННЫЙ МАССАЖ</span>
+          <h2 class="couture-h2"><em>Сфера-массаж</em> (Эндосфера / RSL) — до −2 кг уже с 1 сеанса</h2>
+        </div>
+        <span class="top-note">Курс 10–14 процедур · 2–3 раза в неделю · Скидка новичкам −30%</span>
+      </div>
+
+      <div class="sphere-grid">
+        <!-- Левая интерактивная карточка Сфера-массажа с золотыми роллерами и живыми волнами -->
+        <div class="sphere-interactive-card" id="sphereStage">
+          <img src="assets/sphere-handpiece.png" alt="Манипула золотых сфер RSL / Эндосфера в студии Шёлк" class="sphere-bg-img" />
+          <div class="sphere-scrim"></div>
+          <canvas id="sphereCanvas"></canvas>
+
+          <div class="sphere-hud-top">
+            <span class="glass-pill-light">✨ Ведите курсором по кадру — тест-драйв микровибрации золотых сфер</span>
+            <span class="gold-pill">−30% НА ПЕРВЫЙ СЕАНС</span>
+          </div>
+
+          <div class="sphere-goals-bar" role="tablist" aria-label="Эффекты сфера-массажа">
+            <button class="sg-btn is-active" data-sgoal="0">Антицеллюлит и объёмы</button>
+            <button class="sg-btn" data-sgoal="1">Снятие отёков и тяжести</button>
+            <button class="sg-btn" data-sgoal="2">Лифтинг лица и шеи</button>
+            <button class="sg-btn" data-sgoal="3">Абонемент 10 процедур</button>
+          </div>
+
+          <div class="sphere-bottom-panel">
+            <div class="sbp-copy">
+              <strong id="sgTitle">Моделирование силуэта и сглаживание целлюлита</strong>
+              <p id="sgDesc">Золотые вращающиеся сферы работают не только с кожей, но и с глубокими мышцами: разгоняют лимфу, убирают «ушки» на бёдрах и подтягивают тонус без синяков и боли.</p>
+            </div>
+            <div class="sbp-price-col">
+              <span id="sgPriceTag">Разово от 1 000 ₽ · 10 сеансов от 15 000 ₽</span>
+              <button class="btn-velvet btn-sm" id="btnGoSpherePrice">Выбрать программу →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Реальный мастер в кабинете + Аккордеон «До / После / Противопоказания» -->
+        <div class="studio-protocol-col">
+          <div class="master-card">
+            <img src="assets/master-studio.jpg" alt="Мастер студии Шёлк в кабинете, Краснодар" class="master-photo" />
+            <div class="master-info">
+              <span class="mono-rose">КАБИНЕТ В ТЦ «ГАСТРОМАРКЕТ»</span>
+              <h3>Заботливые мастера с дипломами и опытом от 3 лет</h3>
+              <p>Перед каждым визитом мастер проводит личную консультацию, подбирает мощность под фототип кожи и работает строго по пошаговому протоколу.</p>
+              <div class="master-tags">
+                <span>Мягкие кушетки</span>
+                <span>Сертификаты</span>
+                <span>Без боли</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Интерактивная памятка (вместо 7 нечитаемых картинок со старой Тильды!) -->
+          <div class="protocol-box">
+            <div class="pb-tabs" role="tablist" aria-label="Памятка клиента">
+              <button class="pb-tab is-active" data-proto="0">До процедуры</button>
+              <button class="pb-tab" data-proto="1">После и бритьё</button>
+              <button class="pb-tab" data-proto="2">Показания RSL</button>
+              <button class="pb-tab" data-proto="3">Противопоказания</button>
+            </div>
+            <ul class="pb-list" id="protocolList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== IV: ТОЧНЫЙ ПРАЙС-КАЛЬКУЛЯТОР И АБОНЕМЕНТЫ ==================== -->
+    <section class="screen screen-price" data-scr="3" aria-label="Прайс-лист и калькулятор абонементов">
+      <div class="scr-top">
+        <div>
+          <span class="mono-rose">IV · ПРОЗРАЧНЫЙ ПРАЙС И АБОНЕМЕНТЫ</span>
+          <h2 class="couture-h2">Соберите свой визит или <em>выгодный абонемент</em></h2>
+        </div>
+
+        <label class="first-visit-toggle" for="firstVisitChk">
+          <input type="checkbox" id="firstVisitChk" checked />
+          <span class="fv-track"><span class="fv-thumb"></span></span>
+          <span class="fv-label">Я впервые в «Шёлк» <b>(−50% лазер / −30% сфера)</b></span>
+        </label>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-catalog">
+          <div class="cat-pills" role="tablist" aria-label="Категории прайса">
+            <button class="cp-btn is-active" data-pcat="women">Женский лазер</button>
+            <button class="cp-btn" data-pcat="men">Мужской лазер</button>
+            <button class="cp-btn" data-pcat="sphere_single">Сфера-массаж (разово)</button>
+            <button class="cp-btn" data-pcat="sphere_sub">Абонементы 10 процедур</button>
+          </div>
+
+          <div class="catalog-cards" id="catalogCards"></div>
+        </div>
+
+        <!-- Правый чек записи (фиксирует выгоду + живое сообщение сразу в WhatsApp студии!) -->
+        <aside class="booking-ticket">
+          <div class="bt-head">
+            <span class="mono-rose">ВАША ПРОГРАММА · ЗАПАДНЫЙ ОБХОД, 45сБ</span>
+            <span class="bt-badge" id="btSaveBadge">Выгода 1 500 ₽</span>
+          </div>
+
+          <div class="bt-list" id="btItemsList"></div>
+
+          <div class="bt-totals">
+            <div class="btt-sub"><span>Базовая стоимость</span><s id="btBasePrice">3 000 ₽</s></div>
+            <div class="btt-main"><span>Итого к оплате</span><strong id="btFinalPrice">1 500 ₽</strong></div>
+          </div>
+
+          <input type="text" id="silkClientInput" class="silk-input" placeholder="Ваше имя и удобный день (например, Ольга, завтра после 17:00)" maxlength="70" />
+
+          <div class="bt-preview">
+            <span>Готовое сообщение администратору в WhatsApp:</span>
+            <p id="btMsgPreview"></p>
+          </div>
+
+          <div class="bt-actions">
+            <a href="#" id="silkWaBtn" target="_blank" rel="noopener" class="btn-velvet btn-full">
+              <span>Записаться в WhatsApp · +7 (900) 001-08-25</span>
+              <span class="arr">→</span>
+            </a>
+            <div class="bt-sub-row">
+              <a href="tel:+79000010825" class="btn-outline-plum btn-sm">Позвонить</a>
+              <button class="btn-outline-plum btn-sm" data-go="4">Проверить TG-бота записи</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== V: ОТЗЫВЫ 5.0★ + ЖИВОЙ ДЕМО TELEGRAM-БОТ + КАРТА ==================== -->
+    <section class="screen screen-visit" data-scr="4" aria-label="Отзывы клиентов, Telegram-бот и карта проезда">
+      <div class="scr-top">
+        <div>
+          <span class="mono-rose">V · РЕЙТИНГ 5.0 ★ · ЗАПИСЬ 24/7 И ЛОКАЦИЯ</span>
+          <h2 class="couture-h2">Отзывы клиентов, <em>демо Telegram-бота</em> и карта</h2>
+        </div>
+        <span class="top-note">Краснодар · Западный Обход, 45сБ · ТЦ «Гастромаркет», 2 этаж</span>
+      </div>
+
+      <div class="visit-layout">
+        <!-- Левая колонка: Реальные отзывы клиентов студии -->
+        <div class="reviews-col">
+          <div class="reviews-grid-2">
+            <article class="rev-card">
+              <div class="rc-top"><strong>Мария</strong><span>★★★★★ · Лазерная эпиляция</span></div>
+              <p>«Огромная благодарность Светлане — мастер своего дела с большой буквы! Приятный человек, процедура прошла быстро и совершенно безболезненно. Буду рекомендовать всем знакомым!»</p>
+            </article>
+            <article class="rev-card">
+              <div class="rc-top"><strong>Анна</strong><span>★★★★★ · Сфера-массаж</span></div>
+              <p>«После 1 процедуры сфера-массажа уже заметный результат −2 кг! Кожа подтянулась, ушла тяжесть в ногах, по одежде сразу ощущается лёгкость.»</p>
+            </article>
+            <article class="rev-card">
+              <div class="rc-top"><strong>Алексей</strong><span>★★★★★ · Мужской лазер</span></div>
+              <p>«Здравствуйте, всё отлично — волос совсем нет! Очень хочу прийти на процедуру, но волосы не растут совсем, спасибо Вам огромное!»</p>
+            </article>
+            <article class="rev-card">
+              <div class="rc-top"><strong>Елена</strong><span>★★★★★ · Уход в студии</span></div>
+              <p>«Всё замечательно, результат отличный, никаких минусов. Уютный чистый кабинет, мягкая кушетка и внимательное отношение. Спасибо за заботу!»</p>
+            </article>
+          </div>
+
+          <div class="contact-strip-card">
+            <div class="csc-info">
+              <span class="mono-rose">ПРЯМЫЕ КОНТАКТЫ КРАСНОДАРА</span>
+              <h3>Западный Обход, 45, стр. Б · 2 этаж</h3>
+              <p>ТЦ «Гастромаркет» (ЖК «Самолёт») · Удобная парковка у входа · Работаем по предварительной записи.</p>
+            </div>
+            <div class="csc-btns">
+              <a href="https://wa.me/79000010825" target="_blank" rel="noopener" class="btn-velvet btn-sm">WhatsApp</a>
+              <a href="tel:+79000010825" class="btn-outline-plum btn-sm">+7 (900) 001-08-25</a>
+              <a href="https://www.instagram.com/silk.lazer.krd" target="_blank" rel="noopener" class="btn-outline-plum btn-sm">@silk.lazer.krd</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Центр: Интерактивное демо Telegram-бота записи 24/7 (продаёт двойной чек: сайт + бот!) -->
+        <div class="tg-bot-demo">
+          <div class="tg-phone-head">
+            <div class="tg-ava">Ш</div>
+            <div>
+              <strong>Шёлк · Запись 24/7</strong>
+              <span>бот-администратор · интерактивное демо</span>
+            </div>
+            <span class="tg-live-dot">ONLINE</span>
+          </div>
+
+          <div class="tg-chat-log" id="tgChatLog"></div>
+
+          <div class="tg-quick-kb" id="tgQuickKb">
+            <button class="tg-kbtn" data-tga="laser">✨ Записаться на лазер (−50%)</button>
+            <button class="tg-kbtn" data-tga="sphere">💫 Выбрать Сфера-массаж (−30%)</button>
+            <button class="tg-kbtn" data-tga="slots">📅 Свободные окна к Светлане</button>
+            <button class="tg-kbtn" data-tga="remind">🔔 Пример авто-напоминания за 24 ч</button>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Живая Яндекс Карта с точной точкой ТЦ «Гастромаркет» -->
+        <div class="map-col">
+          <div class="silk-map-frame">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?ll=38.906412%2C45.096833&z=16&pt=38.906412%2C45.096833%2Cpm2rdm"
+              title="Студия Шёлк — Краснодар, ул. Западный Обход, 45сБ"
+              frameborder="0"
+              allowfullscreen="true"
+            ></iframe>
+          </div>
+          <a href="https://yandex.ru/maps/?pt=38.906412,45.096833&z=16&l=map" target="_blank" rel="noopener" class="btn-outline-plum btn-full btn-sm">
+            Построить маршрут в Яндекс Навигаторе ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
