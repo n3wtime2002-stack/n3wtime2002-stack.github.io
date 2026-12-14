@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GENTLEMEN'S BARBER SHOP — Сеть из 4 барбершопов в Краснодаре · Немецкая деревня</title>
+  <meta name="description" content="Сеть барбершопов «Джентелеменс» (GENTLEMEN'S) в Краснодаре: 4 филиала (Немецкая деревня, Венецианская 8, Византийская 7, Шоссе Нефтяников 17, Яблоновский). Рейтинг 5.0 ★ · 192 отзыва · Хорошее место. Стрижки, борода, Morgan's 1873." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <!-- Изумрудный вельветовый фон в точном цвете реального зала GENTLEMEN'S -->
+  <div class="club-backdrop" aria-hidden="true">
+    <div class="emerald-vignette"></div>
+    <div class="brass-glow brass-glow-1"></div>
+    <div class="brass-glow brass-glow-2"></div>
+    <canvas id="clubEmbersCanvas"></canvas>
+  </div>
+
+  <!-- Золотой переход опасной бритвы между экранами -->
+  <div class="razor-wipe" id="razorWipe" aria-hidden="true">
+    <div class="razor-blade"></div>
+  </div>
+
+  <!-- ЛЕВАЯ ВЕРТИКАЛЬНАЯ ЛАТУННАЯ РЕЙКА SAVILE CLUB (уникальная навигация!) -->
+  <aside class="savile-rail" aria-label="Навигация клуба Джентелеменс">
+    <button class="rail-crest-btn" data-go="0" aria-label="GENTLEMEN'S BARBER SHOP — на главную">
+      <!-- Точный векторный герб с их настоящей вывески -->
+      <svg class="crest-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" stroke="#d9ad6a" stroke-width="2.5" />
+        <circle cx="60" cy="60" r="46" stroke="rgba(217,173,106,0.45)" stroke-width="1" />
+        <line x1="34" y1="34" x2="86" y2="86" stroke="#f5efe4" stroke-width="2" stroke-linecap="round" />
+        <line x1="86" y1="34" x2="34" y2="86" stroke="#f5efe4" stroke-width="2" stroke-linecap="round" />
+        <path d="M46 31 C52 24, 58 29, 60 32 C62 29, 68 24, 74 31 C70 36, 63 36, 60 33 C57 36, 50 36, 46 31 Z" fill="#d9ad6a" />
+        <rect x="47" y="84" width="26" height="7" rx="2" fill="#d9ad6a" />
+        <circle cx="33" cy="60" r="5" stroke="#d9ad6a" stroke-width="2" />
+        <circle cx="87" cy="60" r="5" stroke="#c62834" stroke-width="2" />
+      </svg>
+    </button>
+
+    <nav class="rail-nav">
+      <button class="r-tab is-active" data-go="0"><b>01</b><span>Клуб</span></button>
+      <button class="r-tab" data-go="1"><b>02</b><span>Стиль</span></button>
+      <button class="r-tab" data-go="2"><b>03</b><span>4 Точки</span></button>
+      <button class="r-tab" data-go="3"><b>04</b><span>Прайс</span></button>
+      <button class="r-tab" data-go="4"><b>05</b><span>Бот</span></button>
+    </nav>
+
+    <div class="rail-bottom">
+      <div class="mini-barber-pole" title="Ежедневно 10:00 – 21:00"></div>
+      <span class="rail-hours">10–21</span>
+    </div>
+  </aside>
+
+  <!-- Компактная верхняя строка контактов сети -->
+  <header class="club-topbar">
+    <div class="tb-brand">
+      <strong>GENTLEMEN'S</strong>
+      <span class="tb-ribbon">СТРИЖКА · БРИТЬЁ · ДЕТСКАЯ СТРИЖКА</span>
+    </div>
+    <div class="tb-contacts">
+      <a href="tel:+79189612020" class="tb-tel">+7 (918) 961-20-20</a>
+      <a href="https://t.me/gentelemens_barbershop" target="_blank" rel="noopener" class="tb-tg">@gentelemens_barbershop</a>
+      <a href="https://dikidi.ru/896646" target="_blank" rel="noopener" class="btn-brass-xs">Запись Dikidi ↗</a>
+    </div>
+  </header>
+
+  <!-- ==================== 5 ПОЛНОЭКРАННЫХ ЭКРАНОВ БРИТАНСКОГО КЛУБА ==================== -->
+  <main class="club-deck">
+
+    <!-- ==================== 01: ПОЛНОЭКРАННЫЙ ИЗУМРУДНЫЙ БАРБЕР-КЛУБ (БЕЗ РАМОК!) ==================== -->
+    <section class="screen screen-hero is-active" data-scr="0" aria-label="Барбершоп Джентелеменс Краснодар">
+      <!-- Полноэкранная живая сцена зала во всю ширину без зажатой коробки -->
+      <div class="hero-hall-layer" aria-hidden="true">
+        <img src="assets/interior-emerald.jpg" alt="" class="hero-hall-bg" id="heroBgPhoto" />
+        <div class="hero-hall-scrim"></div>
+      </div>
+
+      <div class="hero-split">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <span class="award-pill">★ 5.0 · 192 отзыва · «Хорошее место»</span>
+            <span class="chain-pill">4 ФИЛИАЛА В КРАСНОДАРЕ</span>
+          </div>
+
+          <h1 class="club-h1">
+            <em>GENTLEMEN'S</em><br />
+            BARBER SHOP<br />
+            <span>НЕМЕЦКАЯ ДЕРЕВНЯ</span>
+          </h1>
+
+          <p class="hero-lead">
+            Британская классика и точные фейды на оригинальной косметике <strong>Morgan's (Since 1873)</strong>.
+            Вкусный кофе, горячие полотенца, 10+ опытных барберов и безупречный подход к взрослым и детским стрижкам.
+          </p>
+
+          <!-- Интерактивный выбор любого из 4 филиалов сети прямо на главном экране -->
+          <div class="hero-branches-row" role="group" aria-label="4 филиала сети Джентелеменс">
+            <button class="hb-pill is-active" data-hbranch="0">
+              <strong>Венецианская, 8</strong>
+              <span>Немецкая деревня · 5.0 ★</span>
+            </button>
+            <button class="hb-pill" data-hbranch="1">
+              <strong>Византийская, 7</strong>
+              <span>Европея · 10:00–21:00</span>
+            </button>
+            <button class="hb-pill" data-hbranch="2">
+              <strong>Шоссе Нефтяников, 17</strong>
+              <span>ФМР / Центр</span>
+            </button>
+            <button class="hb-pill" data-hbranch="3">
+              <strong>Яблоновский</strong>
+              <span>ул. Гагарина, 93</span>
+            </button>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-brass" data-go="1">
+              <span>Подобрать стиль и барбера</span>
+              <span class="arr">→</span>
+            </button>
+            <button class="btn-emerald-line" data-go="3">
+              <span>Прайс и запись (от 700 ₽)</span>
+            </button>
+          </div>
+
+          <div class="hero-stats-3">
+            <div><strong>от 1 000 ₽</strong><span>мужская и детская стрижка</span></div>
+            <div><strong>от 1 100 ₽</strong><span>оформление бороды</span></div>
+            <div><strong>от 2 400 ₽</strong><span>комплекс стрижка + борода</span></div>
+          </div>
+        </div>
+
+        <!-- Правая открытая парящая витрина с переключением живых фото клуба -->
+        <div class="hero-showcase">
+          <div class="showcase-tabs" role="tablist" aria-label="Сцены клуба">
+            <button class="sc-pill is-active" data-scene="emerald">Изумрудный зал</button>
+            <button class="sc-pill" data-scene="fade">Skin Fade + Борода</button>
+            <button class="sc-pill" data-scene="classic">Классика в кресле</button>
+            <button class="sc-pill" data-scene="morgans">Morgan's 1873</button>
+          </div>
+
+          <div class="floating-emblem-card">
+            <div class="fec-photo-wrap">
+              <img src="assets/interior-emerald.jpg" alt="Изумрудный зал GENTLEMEN'S BARBER SHOP в Немецкой деревне" id="heroFocusImg" />
+              <div class="fec-scrim"></div>
+              <div class="fec-badge" id="heroSceneTag">ИЗУМРУДНЫЙ ЗАЛ · НЕМЕЦКАЯ ДЕРЕВНЯ</div>
+            </div>
+            <div class="fec-info">
+              <div>
+                <span class="mono-brass" id="heroSceneSub">АТМОСФЕРА БРИТАНСКОГО КЛУБА · 10:00 – 21:00</span>
+                <h3 id="heroSceneTitle">Комфортные кресла, зеркальный свет, кофе и 10+ мастеров</h3>
+              </div>
+              <button class="btn-brass btn-sm" data-go="2">Все 4 адреса →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02: ИНТЕРАКТИВНЫЙ ПОДБОР ОБРАЗА, MORGAN'S И БАРБЕРА ==================== -->
+    <section class="screen screen-style" data-scr="1" aria-label="Подбор стрижки, стайлинга Morgan's и барбера">
+      <div class="scr-top">
+        <div>
+          <span class="mono-brass">02 · КЛУБНЫЙ КОНСТРУКТОР ОБРАЗА</span>
+          <h2 class="club-h2">Соберите свой стиль и выберите <em>барбера</em></h2>
+        </div>
+        <span class="top-note">Косметика Morgan's (Англия, с 1873 года) · Горячее полотенце и кофе включены</span>
+      </div>
+
+      <div class="style-grid">
+        <!-- Левая визуальная карточка выбранного стиля -->
+        <div class="style-stage">
+          <img src="assets/fade-beard.jpg" alt="Выбранный стиль в GENTLEMEN'S" id="styleMainImg" />
+          <div class="style-stage-scrim"></div>
+
+          <div class="style-hud-top">
+            <span class="brass-badge-dark" id="styleTimeBadge">ВРЕМЯ В КРЕСЛЕ: ~60 МИН</span>
+            <span class="crimson-badge" id="stylePriceBadge">2 400 ₽</span>
+          </div>
+
+          <div class="style-selector-bar" role="tablist" aria-label="Выбор стиля">
+            <button class="st-btn is-active" data-st="0">Skin Fade + Борода</button>
+            <button class="st-btn" data-st="1">Классика + Пробор</button>
+            <button class="st-btn" data-st="2">Королевское бритьё</button>
+            <button class="st-btn" data-st="3">Отец + Сын (детская)</button>
+          </div>
+
+          <div class="style-bottom-glass">
+            <h3 id="styleTitle">Skin Fade + Чёткая архитектура бороды</h3>
+            <p id="styleDesc">Чистый переход в ноль, работа с макушкой по форме головы, распаривание горячим полотенцем Okiro, контур опасной бритвой и финишная укладка матовой пастой Morgan's.</p>
+          </div>
+        </div>
+
+        <!-- Правая панель: Стайлинг Morgan's 1873 + Реальные барберы сети с цитатами клиентов -->
+        <aside class="barber-picker-aside">
+          <div>
+            <span class="mono-brass">ФИНИШ-СТАЙЛИНГ · MORGAN'S ENGLAND 1873</span>
+            <div class="morgans-row" id="morgansRow">
+              <button class="mg-chip is-active" data-mg="0">Матовая паста Matt Paste</button>
+              <button class="mg-chip" data-mg="1">Масло для бороды Luxury Oil</button>
+              <button class="mg-chip" data-mg="2">Горячее полотенце + ментол</button>
+            </div>
+          </div>
+
+          <div class="barbers-block">
+            <span class="mono-brass">РЕАЛЬНЫЕ МАСТЕРА КЛУБА · НАЖМИТЕ ДЛЯ ВЫБОРА</span>
+            <div class="barbers-list" id="barbersList"></div>
+          </div>
+
+          <div class="barber-quote-box">
+            <span class="mono-brass" id="bqAuthor">ОТЗЫВ КЛИЕНТА С ЯНДЕКС КАРТ</span>
+            <p id="bqText">«Приходим уже второй раз к Родиону. Мастер учитывает все пожелания, уточняет и скрупулёзно подходит к работе — огромный плюс!»</p>
+          </div>
+
+          <button class="btn-brass btn-full" id="btnStyleToPrice">
+            <span>Записаться с этим образом к барберу</span>
+            <span class="arr">→</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 03: ЕДИНЫЙ ХАБ ВСЕХ 4 ФИЛИАЛОВ СЕТИ GENTLEMEN'S ==================== -->
+    <section class="screen screen-branches" data-scr="2" aria-label="4 филиала барбершопа Джентелеменс в Краснодаре">
+      <div class="scr-top">
+        <div>
+          <span class="mono-brass">03 · ЕДИНАЯ СЕТЬ ИЗ 4 БАРБЕРШОПОВ В КРАСНОДАРЕ</span>
+          <h2 class="club-h2">Выберите удобный <em>филиал</em> на карте</h2>
+        </div>
+        <span class="top-note">Единый телефон сети: +7 (918) 961-20-20 · Ежедневно 10:00 – 21:00</span>
+      </div>
+
+      <div class="branches-grid">
+        <div class="branches-cards-col" id="branchesCardsCol"></div>
+
+        <div class="branch-viewer-col">
+          <div class="branch-map-wrap">
+            <iframe
+              id="branchMapIframe"
+              src="https://yandex.ru/map-widget/v1/?ll=38.927481%2C45.114450&z=16&pt=38.927481%2C45.114450%2Cpm2gnm"
+              title="Филиал GENTLEMEN'S на карте Краснодара"
+              loading="lazy"
+              frameborder="0"
+              allowfullscreen="true"
+            ></iframe>
+          </div>
+
+          <div class="branch-detail-bar">
+            <div>
+              <span class="mono-brass" id="bdTag">ФИЛИАЛ 01 · ФЛАГМАН В НЕМЕЦКОЙ ДЕРЕВНЕ</span>
+              <h3 id="bdAddress">Краснодар, ул. Венецианская, 8 (1 этаж)</h3>
+              <p id="bdNote">Рядом бесплатная парковка · 192 отзыва (5.0 ★) · Мастера: Родион, Артём, Наталья, Виолетта · Вкусный кофе и уютная зона ожидания.</p>
+            </div>
+            <div class="bd-btns">
+              <a href="https://dikidi.ru/896646" target="_blank" rel="noopener" class="btn-brass btn-sm">Онлайн Dikidi ↗</a>
+              <button class="btn-emerald-line btn-sm" id="btnBranchToCalc">Расчёт визита</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04: КЛУБНЫЙ ПРАЙС-КАЛЬКУЛЯТОР И КОСМЕТИКА MORGAN'S ==================== -->
+    <section class="screen screen-price" data-scr="3" aria-label="Прайс-лист и запись в Джентелеменс">
+      <div class="scr-top">
+        <div>
+          <span class="mono-brass">04 · ПРОЗРАЧНЫЙ ПРАЙС И ПОДАРОЧНЫЕ НАБОРЫ MORGAN'S</span>
+          <h2 class="club-h2">Соберите визит и <em>забронируйте кресло</em></h2>
+        </div>
+
+        <div class="p-branch-select" role="radiogroup" aria-label="Филиал для записи">
+          <button class="pb-chip is-active" data-pbr="0">Венецианская, 8</button>
+          <button class="pb-chip" data-pbr="1">Византийская, 7</button>
+          <button class="pb-chip" data-pbr="2">Шоссе Нефтяников, 17</button>
+          <button class="pb-chip" data-pbr="3">Гагарина, 93</button>
+        </div>
+      </div>
+
+      <div class="price-layout">
+        <div class="price-left">
+          <div class="pcat-row">
+            <button class="pc-tab is-active" data-pcat="all">Все услуги (12)</button>
+            <button class="pc-tab" data-pcat="cut">Стрижки и Борода</button>
+            <button class="pc-tab" data-pcat="combo">Комплексы</button>
+            <button class="pc-tab" data-pcat="shop">Morgan's 1873</button>
+          </div>
+          <div class="price-grid-2" id="priceGrid2"></div>
+        </div>
+
+        <!-- Правый клубный талон записи -->
+        <aside class="club-ticket">
+          <div class="ct-head">
+            <span class="mono-brass" id="ctBranchLbl">КЛУБНЫЙ ТАЛОН · ВЕНЕЦИАНСКАЯ, 8</span>
+            <span class="ct-master-pill" id="ctMasterPill">Барбер: Родион</span>
+          </div>
+
+          <div class="ct-items" id="ctItems"></div>
+
+          <div class="ct-totals">
+            <div class="ctt-row"><span>Ориентир времени</span><strong id="ctTime">~60 мин</strong></div>
+            <div class="ctt-main"><span>Итого к визиту</span><strong id="ctTotal">2 400 ₽</strong></div>
+          </div>
+
+          <input type="text" id="clubClientInput" class="club-input" placeholder="Ваше имя и удобное время (например, Дмитрий, завтра в 18:00)" maxlength="70" />
+
+          <div class="ct-msg">
+            <span>Готовое сообщение в @gentelemens_barbershop / WhatsApp:</span>
+            <p id="ctMsgPreview"></p>
+          </div>
+
+          <div class="ct-actions">
+            <a href="#" id="ctTgLink" target="_blank" rel="noopener" class="btn-brass btn-full">
+              <span>Записаться в Telegram · @gentelemens_barbershop</span>
+              <span class="arr">→</span>
+            </a>
+            <div class="ct-sub-2">
+              <a href="#" id="ctWaLink" target="_blank" rel="noopener" class="btn-emerald-line btn-sm">WhatsApp</a>
+              <a href="https://dikidi.ru/896646" target="_blank" rel="noopener" class="btn-emerald-line btn-sm">Dikidi 24/7 ↗</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 05: ОТЗЫВЫ 5.0★ + ДЕМО TELEGRAM-БОТА СЕТИ + КОНТАКТЫ ==================== -->
+    <section class="screen screen-visit" data-scr="4" aria-label="Отзывы клиентов, Telegram-бот и контакты Джентелеменс">
+      <div class="scr-top">
+        <div>
+          <span class="mono-brass">05 · РЕЙТИНГ 5.0 ★ · 192 ОТЗЫВА · УМНЫЙ БОТ СЕТИ</span>
+          <h2 class="club-h2">Отзывы гостей, <em>демо Telegram-бота</em> и визит</h2>
+        </div>
+        <span class="top-note">Флагман: Краснодар, Немецкая деревня, ул. Венецианская, 8</span>
+      </div>
+
+      <div class="visit-3col">
+        <!-- Левая колонка: Реальные отзывы с Яндекс Карт -->
+        <div class="v-rev-col">
+          <div class="v-rev-cards">
+            <article class="vrc">
+              <div class="vrc-top"><strong>Юлия Сидорчук</strong><span>★★★★★ · Мастер Родион</span></div>
+              <p>«Приходим уже второй раз к Родиону. Всё замечательно, мастер учитывает все пожелания, уточняет и скрупулёзно подходит к работе, что в данной сфере огромный плюс.»</p>
+            </article>
+            <article class="vrc">
+              <div class="vrc-top"><strong>Даниил Пацкевич</strong><span>★★★★★ · Мастер Артём</span></div>
+              <p>«Посетил сегодня мастера Артёма — и это просто вау, надо сделать его старшим барбером! Человек явно знает своё дело.»</p>
+            </article>
+            <article class="vrc">
+              <div class="vrc-top"><strong>Денис Котов</strong><span>★★★★★ · Мастер Наталья</span></div>
+              <p>«Всё круто, я остался очень доволен. Спасибо большое Наташе за проведённое время, атмосферу и отличную работу.»</p>
+            </article>
+            <article class="vrc">
+              <div class="vrc-top"><strong>Тёма Логинов</strong><span>★★★★★ · Барбершоп</span></div>
+              <p>«Супер барбершоп! Спасибо персоналу и мастеру Артёму за чёткую стрижку, вкусный кофе и классный сервис!»</p>
+            </article>
+          </div>
+
+          <div class="v-club-card">
+            <div>
+              <span class="mono-brass">GENTLEMEN'S BARBER SHOP · 4 ФИЛИАЛА</span>
+              <h3>Ежедневно с 10:00 до 21:00</h3>
+              <p>Венецианская, 8 · Византийская, 7 · Шоссе Нефтяников, 17 · Яблоновский, Гагарина, 93.</p>
+            </div>
+            <div class="vcc-btns">
+              <a href="https://t.me/gentelemens_barbershop" target="_blank" rel="noopener" class="btn-brass btn-sm">Telegram</a>
+              <a href="https://wa.me/79189612020" target="_blank" rel="noopener" class="btn-emerald-line btn-sm">WhatsApp</a>
+              <a href="tel:+79189612020" class="btn-emerald-line btn-sm">+7 (918) 961-20-20</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Центр: Интерактивное демо Telegram-бота сети из 4 филиалов + возврат каждые 21 день! -->
+        <div class="gent-bot-phone">
+          <div class="gb-head">
+            <div class="gb-ava">G</div>
+            <div>
+              <strong>GENTLEMEN'S · Бот сети</strong>
+              <span>4 филиала · запись и возврат 24/7</span>
+            </div>
+            <span class="gb-live">ONLINE</span>
+          </div>
+
+          <div class="gb-chat" id="gentBotChat"></div>
+
+          <div class="gb-kb">
+            <button class="gb-btn" data-gb="branch">📍 Выбрать из 4 филиалов</button>
+            <button class="gb-btn" data-gb="master">✂️ Окна к Родиону / Артёму</button>
+            <button class="gb-btn" data-gb="gift">🎁 Бокс Morgan's 1873</button>
+            <button class="gb-btn" data-gb="rebook">🔁 Авто-возврат через 21 день</button>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Яндекс Карта флагмана на Венецианской, 8 -->
+        <div class="v-map-col">
+          <div class="club-map-frame">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?ll=38.927481%2C45.114450&z=16&pt=38.927481%2C45.114450%2Cpm2gnm"
+              title="GENTLEMEN'S — Немецкая деревня, ул. Венецианская, 8"
+              loading="lazy"
+              frameborder="0"
+              allowfullscreen="true"
+            ></iframe>
+          </div>
+          <a href="https://yandex.ru/maps/?pt=38.927481,45.114450&z=16&l=map" target="_blank" rel="noopener" class="btn-emerald-line btn-full btn-sm">
+            Маршрут на Венецианскую, 8 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
