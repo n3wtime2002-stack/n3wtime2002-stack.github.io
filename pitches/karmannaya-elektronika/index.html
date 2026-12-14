@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div class="lab-bg-photo" id="labBgPhoto" aria-hidden="true"></div>
@@ -258,15 +258,18 @@
             <div class="tg-chat" id="tgChat">
               <div class="msg msg--bot">
                 Привет! 👋 Это бот сервисного центра <b>«Ремонт Карманной Электроники»</b> (Краснодар, ул. Заполярная, 37к2).<br /><br />
-                Нажмите любую кнопку ниже — покажу, как бот сам принимает заявки, считает цену и сообщает клиенту о готовности!
+                Кликайте по <b>любому заказу слева (#4821 / #4825 / #4830)</b> или по кнопкам ниже — бот вживую покажет статус и авто-пуши для каждой стадии ремонта!
               </div>
             </div>
 
             <div class="tg-btns" id="tgBtns">
-              <button type="button" class="tg-btn" data-act="price">📱 Узнать цену экрана</button>
-              <button type="button" class="tg-btn" data-act="status">🔎 Статус заказа #4821</button>
-              <button type="button" class="tg-btn" data-act="notify">🔔 Пример авто-уведомления</button>
-              <button type="button" class="tg-btn" data-act="route">📍 Как пройти к аллее?</button>
+              <button type="button" class="tg-btn" data-act="status_4821">✅ Статус #4821 (iPhone)</button>
+              <button type="button" class="tg-btn" data-act="status_4825">🔧 Статус #4825 (Samsung)</button>
+              <button type="button" class="tg-btn" data-act="status_4830">🔍 Статус #4830 (MacBook)</button>
+              <button type="button" class="tg-btn" data-act="push_active" id="btnPushActive" style="border-color:rgba(245,158,11,0.5);color:#fde68a">🔔 Пуш по #4821</button>
+              <button type="button" class="tg-btn" data-act="push_all" style="grid-column:1/-1;background:rgba(245,158,11,0.14);border-color:rgba(245,158,11,0.45);color:#fde68a">⚡ Прогнать все 3 авто-пуша (Диагностика → Пайка → Готов)</button>
+              <button type="button" class="tg-btn" data-act="price">📱 Цены ремонта −20%</button>
+              <button type="button" class="tg-btn" data-act="route">📍 Аллея с фонтаном</button>
             </div>
           </div>
         </div>
@@ -333,6 +336,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

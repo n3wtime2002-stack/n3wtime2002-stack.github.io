@@ -771,11 +771,31 @@ h1, h2 { font-family: "Unbounded", sans-serif; margin: 0; letter-spacing: -0.02e
 .tg-head span { font-size: 0.68rem; color: var(--sapphire); }
 .tg-chat {
   padding: 16px;
-  height: 310px;
+  height: 325px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56,189,248,0.35) transparent;
+}
+.tg-chat::-webkit-scrollbar { width: 6px; }
+.tg-chat::-webkit-scrollbar-track { background: transparent; }
+.tg-chat::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.3); border-radius: 99px; }
+.msg--push {
+  background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(24,37,51,0.96));
+  border: 1px solid rgba(245,158,11,0.42);
+  color: #f8fafc;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+.msg--push-ok {
+  background: linear-gradient(135deg, rgba(52,211,153,0.16), rgba(24,37,51,0.96));
+  border: 1px solid rgba(52,211,153,0.45);
+}
+.msg--push-blue {
+  background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(24,37,51,0.96));
+  border: 1px solid rgba(56,189,248,0.45);
 }
 .msg {
   max-width: 88%;

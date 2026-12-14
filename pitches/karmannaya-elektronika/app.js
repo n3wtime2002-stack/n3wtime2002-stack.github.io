@@ -426,22 +426,34 @@ document.querySelectorAll("#devTabs .dev-tab").forEach((b) => {
 ["inModel", "inPhone"].forEach((id) => document.getElementById(id).addEventListener("input", renderCalc));
 renderCalc();
 
-// --- 5. Live Repair Order Tracker + Interactive Telegram Bot Simulator (View 03) ---
+// --- 5. Live Repair Order Tracker + Synchronized Multi-Stage Telegram Bot Simulator (View 03) ---
 const ORDERS = {
   "4821": {
+    short: "iPhone 15 Pro",
     dev: "iPhone 15 Pro — замена дисплея OLED + проверка True Tone",
     meta: "К оплате: 6 400 ₽ (со скидкой −20%) · готов к выдаче на Заполярной 37к2!",
     stage: 4,
+    statusBot: "📋 <b>Заказ #4821 · iPhone 15 Pro</b><br>Этап 4/4: ✅ <b>ГОТОВ К ВЫДАЧЕ</b><br>Выполнено: замена оригинального OLED-модуля + калибровка True Tone.<br>К оплате: <b>6 400 ₽</b> (со скидкой −20%, карта или наличные).<br><br>Ждём на ул. Заполярная, 37к2 до 19:00 — или оформить доставку курьером?",
+    pushClass: "msg--push msg--push-ok",
+    pushText: "🔔 <b>АВТО-ПУШ · Заказ #4821 (iPhone 15 Pro)</b><br>✅ <b>Ваш телефон готов и прошёл проверку!</b><br>Забирайте на ул. Заполярная, 37к2 (аллея с фонтаном) или нажмите «Доставка по Краснодару». К оплате 6 400 ₽.",
   },
   "4825": {
+    short: "Samsung S23",
     dev: "Samsung Galaxy S23 — замена контроллера питания (BGA-пайка)",
-    meta: "Мастер проверяет токи потребления под микроскопом · готовность сегодня до 18:30",
+    meta: "Этап 3/4: активный ремонт под микроскопом · готовность сегодня до 18:30",
     stage: 3,
+    statusBot: "📋 <b>Заказ #4825 · Samsung Galaxy S23</b><br>Этап 3/4: 🔧 <b>В АКТИВНОМ РЕМОНТЕ (BGA-ПАЙКА)</b><br>Мастер заменил контроллер питания под микроскопом и сейчас тестирует токи зарядки под нагрузкой.<br>Ориентир готовности: <b>сегодня до 18:30</b>. Как только закончим — сразу придёт пуш!",
+    pushClass: "msg--push msg--push-blue",
+    pushText: "🔔 <b>АВТО-ПУШ · Заказ #4825 (Samsung Galaxy S23)</b><br>🔧 <b>Обновление статуса: приступили к BGA-пайке!</b><br>Оригинальный контроллер питания установлен, идёт тест зарядки. Ориентир выдачи — сегодня до 18:30. Звонить не нужно — бот сам напишет о готовности.",
   },
   "4830": {
+    short: "MacBook Air M2",
     dev: "MacBook Air M2 — чистка после пролития кофе (УЗ-ванна)",
-    meta: "Идёт бесплатная диагностика платы · скоро напишем точную смету в WhatsApp/TG",
+    meta: "Этап 2/4: идёт бесплатная диагностика платы (0 ₽) · скоро пришлём смету",
     stage: 2,
+    statusBot: "📋 <b>Заказ #4830 · MacBook Air M2</b><br>Этап 2/4: 🔍 <b>БЕСПЛАТНАЯ ДИАГНОСТИКА (0 ₽)</b><br>Мастер вскрыл корпус, снял следы влаги и проверяет цепи питания под микроскопом.<br>Через ~20 минут бот пришлёт точную цену — ремонт начнём <b>только после вашего «Ок»</b>!",
+    pushClass: "msg--push",
+    pushText: "🔔 <b>АВТО-ПУШ · Заказ #4830 (MacBook Air M2)</b><br>🔍 <b>Бесплатная диагностика завершена!</b><br>Окислы на разъёме питания: ультразвуковая чистка + восстановление цепи — <b>2 400 ₽</b> (с учётом −20%).<br>Нажмите в чате <b>«Согласовать ремонт»</b>, и мастер сразу возьмёт в работу!",
   },
 };
 const STEP_LABELS = [
@@ -451,11 +463,22 @@ const STEP_LABELS = [
   ["Готов к выдаче / Доставка", "Можно забирать на аллее с фонтаном или вызвать курьера"],
 ];
 
-function renderOrder(id) {
+let activeOrdId = "4821";
+const tgChat = document.getElementById("tgChat");
+
+function appendMsg(cls, html) {
+  tgChat.insertAdjacentHTML("beforeend", `<div class="msg ${cls}">${html}</div>`);
+  tgChat.scrollTop = tgChat.scrollHeight;
+}
+
+function renderOrder(id, syncBot = false) {
+  activeOrdId = id;
   const o = ORDERS[id];
   document.querySelectorAll("#demoIds .id-chip").forEach((c) => c.classList.toggle("is-active", c.dataset.ord === id));
   document.getElementById("ordDevice").textContent = o.dev;
   document.getElementById("ordMeta").textContent = o.meta;
+  document.getElementById("btnPushActive").textContent = `🔔 Пуш по #${id} (${o.short.split(" ")[0]})`;
+
   document.getElementById("stepsTrack").innerHTML = STEP_LABELS.map(([title, sub], idx) => {
     const stepNum = idx + 1;
     const cls = stepNum < o.stage ? "is-done" : stepNum === o.stage ? (o.stage === 4 ? "is-done" : "is-now") : "";
@@ -466,37 +489,57 @@ function renderOrder(id) {
         <div><strong style="display:block;font-size:0.84rem">${title}</strong><span style="font-size:0.72rem;color:var(--muted)">${sub}</span></div>
       </div>`;
   }).join("");
-}
-document.querySelectorAll("#demoIds .id-chip").forEach((c) => c.addEventListener("click", () => renderOrder(c.dataset.ord)));
-renderOrder("4821");
 
-const TG_REPLIES = {
-  price: {
-    user: "📱 Узнать цену экрана",
-    bot: "Ориентировочно замена дисплея:<br>• iPhone — от <b>1 500–2 500 ₽</b> (25 мин)<br>• Samsung / Xiaomi / Honor — от <b>2 000 ₽</b><br><br>🎁 При записи через бота — <b>скидка −20% на первый ремонт</b> и бесплатная диагностика! Напишите модель — сразу проверим наличие детали на складе.",
-  },
-  status: {
-    user: "🔎 Статус заказа #4821",
-    bot: "Заказ <b>#4821 (iPhone 15 Pro)</b>:<br>✅ <b>Статус: ГОТОВ К ВЫДАЧЕ!</b><br>Сумма со скидкой −20%: <b>6 400 ₽</b> (карта или наличные).<br><br>Ждём на ул. Заполярная, 37к2 до 19:00 — или оформить доставку по Краснодару?",
-  },
-  notify: {
-    user: "🔔 Пример авто-уведомления",
-    bot: "🔔 <b>Авто-уведомление клиенту (без звонка мастера!):</b><br><i>«Никита, ваш телефон готов и прошёл проверку! Квитанция #4821. Забирайте на Заполярной 37к2 (аллея с фонтаном) или нажмите кнопку «Доставка».»</i><br><br>💡 Мастера не тратят по 2 часа в день на звонки «ну что, готово?»!",
-  },
-  route: {
-    user: "📍 Как пройти к аллее?",
-    bot: "📍 <b>г. Краснодар, ул. Заполярная, 37, корп. 2</b> (цокольный этаж).<br>Остановка «Заполярная», центр микрорайона «На Красных Партизан» — прямо на <b>аллее с фонтаном</b> ⛲<br>Пн–Пт 10:00–19:00 · Сб 11:00–18:00 · +7 (918) 435-32-22",
-  },
-};
-const tgChat = document.getElementById("tgChat");
+  if (syncBot) {
+    appendMsg("msg--user", `🔎 Проверить заказ #${id} (${o.short})`);
+    setTimeout(() => appendMsg("msg--bot", o.statusBot), 200);
+  }
+}
+
+document.querySelectorAll("#demoIds .id-chip").forEach((c) => {
+  c.addEventListener("click", () => renderOrder(c.dataset.ord, true));
+});
+renderOrder("4821", false);
+
+let pushCascadeBusy = false;
+
 document.querySelectorAll("#tgBtns .tg-btn").forEach((b) => {
   b.addEventListener("click", () => {
-    const r = TG_REPLIES[b.dataset.act];
-    tgChat.insertAdjacentHTML("beforeend", `<div class="msg msg--user">${r.user}</div>`);
-    setTimeout(() => {
-      tgChat.insertAdjacentHTML("beforeend", `<div class="msg msg--bot">${r.bot}</div>`);
-      tgChat.scrollTop = tgChat.scrollHeight;
-    }, 240);
-    tgChat.scrollTop = tgChat.scrollHeight;
+    const act = b.dataset.act;
+    if (act === "status_4821") return renderOrder("4821", true);
+    if (act === "status_4825") return renderOrder("4825", true);
+    if (act === "status_4830") return renderOrder("4830", true);
+
+    if (act === "push_active") {
+      const o = ORDERS[activeOrdId];
+      appendMsg(o.pushClass, o.pushText);
+      return;
+    }
+
+    if (act === "push_all") {
+      if (pushCascadeBusy) return;
+      pushCascadeBusy = true;
+      appendMsg("msg--user", "⚡ Показать авто-пуши по всем 3 стадиям");
+      const seq = ["4830", "4825", "4821"];
+      seq.forEach((oid, idx) => {
+        setTimeout(() => {
+          renderOrder(oid, false);
+          appendMsg(ORDERS[oid].pushClass, ORDERS[oid].pushText);
+          if (idx === seq.length - 1) pushCascadeBusy = false;
+        }, 350 + idx * 850);
+      });
+      return;
+    }
+
+    if (act === "price") {
+      appendMsg("msg--user", "📱 Цены ремонта −20%");
+      setTimeout(() => appendMsg("msg--bot", "Ориентировочные цены (диагностика 0 ₽):<br>• Дисплей iPhone / Samsung — от <b>1 500–2 500 ₽</b><br>• Аккумулятор — от <b>1 700 ₽</b> (20 мин)<br>• Разъём зарядки — от <b>300–800 ₽</b><br>• BGA-пайка / реболл ЦПУ — от <b>1 200–1 500 ₽</b><br><br>🎁 При записи через бота — <b>скидка −20% на первый визит!</b>"), 220);
+      return;
+    }
+
+    if (act === "route") {
+      appendMsg("msg--user", "📍 Аллея с фонтаном");
+      setTimeout(() => appendMsg("msg--bot", "📍 <b>г. Краснодар, ул. Заполярная, 37, корп. 2</b> (цокольный этаж).<br>Остановка «Заполярная», центр микрорайона «На Красных Партизан» — прямо на <b>аллее с фонтаном</b> ⛲<br>Пн–Пт 10:00–19:00 · Сб 11:00–18:00 · +7 (918) 435-32-22"), 220);
+    }
   });
 });
