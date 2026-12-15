@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Forum&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <!-- Royal Golden Palace Curtain Preloader (Auto-clears in 1.05s) -->
@@ -207,29 +207,36 @@
   </section>
 
   <!-- ========================================================================
-       CHAPTER 2: PHOTOREALISTIC INTERACTIVE SMILE TRANSFORMATION STUDIO
-       REALISTIC ANATOMICAL PORCELAIN ENAMEL CANVAS + DRAG BEFORE/AFTER CURTAIN
-       + STUDIO RING-LIGHT SPECULAR REFLECTION + VITA NATURAL SHADES!
+       CHAPTER 2: CARTIER-STYLE CERAMIC VENEER & VITA PORCELAIN ATELIER
+       DELICATE JEWELRY-GRADE E-MAX PORCELAIN SPECIMEN + LIGHT REFLECTION LAB
        ======================================================================== -->
   <section class="sec-smile-studio" id="smile-studio">
     <div class="wrap">
       <div class="studio-head js-reveal">
         <div>
-          <span class="gold-kicker">✦ ИНТЕРАКТИВНОЕ АТЕЛЬЕ ЭСТЕТИКИ · ПОТЯНИТЕ ШТОРКУ И ПОДВИГАЙТЕ КУРСОРОМ</span>
-          <h2 class="royal-h2">Реалистичная примерка <em class="gold-italic">фарфоровой улыбки</em></h2>
+          <span class="gold-kicker">✦ ЮВЕЛИРНАЯ ЭСТЕТИКА E-MAX · ПОТЯНИТЕ ШТОРКУ И ПОДВИГАЙТЕ КУРСОРОМ</span>
+          <h2 class="royal-h2">Ателье оттенков <em class="gold-italic">фарфоровой керамики</em></h2>
         </div>
         <p class="studio-lead">
-          Сравните естественную потемневшую эмаль «ДО» и полупрозрачную керамику E-Max «ПОСЛЕ DUBAI DENT». Наведите курсор на улыбку — студийный свет отражается на живой глазури эмали, а кнопки ниже меняют оттенок по профессиональной шкале VITA.
+          Вместо грубой белизны мы подбираем живую полупрозрачную керамику E-Max по швейцарской шкале VITA. Сдвиньте золотую линию, чтобы сравнить природный тон и выбранный фарфор, и оцените игру света на глазури при разном освещении.
         </p>
       </div>
 
       <div class="studio-shell js-reveal">
-        <!-- Left Photorealistic High-DPI Canvas Smile Before/After Stage -->
-        <div class="smile-viewport" id="smileViewport" data-cursor="ТЯНИТЕ ↔">
-          <canvas id="smileCanvas" class="smile-canvas" width="960" height="480"></canvas>
+        <!-- Left Delicate Jewelry-Grade E-Max Ceramic Specimen Showcase -->
+        <div class="smile-viewport" id="smileViewport" data-cursor="СВЕТ ↔">
+          <canvas id="smileCanvas" class="smile-canvas" width="960" height="500"></canvas>
 
-          <span class="sv-badge sv-before">ДО · ПОТЕМНЕНИЕ И СКОЛЫ (A3.5)</span>
-          <span class="sv-badge sv-after" id="afterShadeBadge">ПОСЛЕ DUBAI DENT · OM3 НАТУРАЛЬНЫЙ ГОЛЛИВУД</span>
+          <span class="sv-badge sv-before">ПРИРОДНЫЙ ТОН · A2 НАТУРАЛ</span>
+          <span class="sv-badge sv-after" id="afterShadeBadge">КЕРАМИКА E-MAX · OM3 НАТУРАЛЬНЫЙ ГОЛЛИВУД</span>
+
+          <!-- Technical Porcelain Micro-Specs Overlay at Bottom of Showcase -->
+          <div class="ceramic-specs-bar">
+            <div><span>ТОЛЩИНА ВИНИРА</span><strong id="specThick">0.3 мм</strong></div>
+            <div><span>ПРОЧНОСТЬ</span><strong id="specStrength">460 МПа</strong></div>
+            <div><span>ПРОЗРАЧНОСТЬ</span><strong id="specTrans">Живая опалесценция</strong></div>
+            <div><span>ГАРАНТИЯ ЦВЕТА</span><strong>15+ лет</strong></div>
+          </div>
 
           <!-- Vertical Molten-Gold Drag Curtain Divider -->
           <div class="sv-divider" id="svDivider">
@@ -239,12 +246,12 @@
           </div>
           <input
             type="range"
-            min="8"
-            max="92"
+            min="10"
+            max="90"
             value="48"
             class="sv-range"
             id="svRange"
-            aria-label="Сравнение улыбки до и после в DUBAI DENT"
+            aria-label="Сравнение природного оттенка и керамики E-Max"
           >
         </div>
 
@@ -720,6 +727,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
 </body>
 </html>

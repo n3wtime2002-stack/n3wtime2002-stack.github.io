@@ -10,48 +10,60 @@
 
   const SHADES = {
     A2: {
-      badge: 'ПОСЛЕ DUBAI DENT · A2 СЛОНОВАЯ КОСТЬ',
+      badge: 'КЕРАМИКА E-MAX · A2 СЛОНОВАЯ КОСТЬ',
       tag: 'A2 · Слоновая кость',
       method: 'Профгигиена + бережная реставрация',
       price: 'от 4 500 ₽',
       planId: 'hygiene-pro',
-      cervical: '#E2CEAA',
-      body: '#F4E8D1',
-      incisal: '#FAF4E7',
-      halo: 'rgba(210, 224, 240, 0.28)'
+      thick: '0.4 мм',
+      strength: '420 МПа',
+      trans: 'Тёплая природная',
+      cervical: '#E7D5B6',
+      body: '#F4E9D4',
+      incisal: '#FBF5E9',
+      halo: 'rgba(220, 232, 246, 0.28)'
     },
     A1: {
-      badge: 'ПОСЛЕ DUBAI DENT · A1 СВЕЖИЙ ЖЕМЧУГ',
+      badge: 'КЕРАМИКА E-MAX · A1 СВЕЖИЙ ЖЕМЧУГ',
       tag: 'A1 · Свежий жемчуг',
-      method: 'Гигиена + эстетическое отбеливание / виниры',
+      method: 'Гигиена + отбеливание / виниры',
       price: 'от 14 500 ₽',
       planId: 'hygiene-pro',
-      cervical: '#ECE0C9',
-      body: '#FAF4E8',
+      thick: '0.35 мм',
+      strength: '440 МПа',
+      trans: 'Жемчужный блеск',
+      cervical: '#EFE5D1',
+      body: '#FAF5EB',
       incisal: '#FFFDF8',
-      halo: 'rgba(205, 226, 248, 0.34)'
+      halo: 'rgba(210, 230, 250, 0.36)'
     },
     OM3: {
-      badge: 'ПОСЛЕ DUBAI DENT · OM3 НАТУРАЛЬНЫЙ ГОЛЛИВУД',
+      badge: 'КЕРАМИКА E-MAX · OM3 НАТУРАЛЬНЫЙ ГОЛЛИВУД',
       tag: 'OM3 · Натуральный Голливуд',
       method: 'Керамические виниры E-Max',
       price: 'от 22 000 ₽',
       planId: 'veneers-emax',
-      cervical: '#F2EBE0',
-      body: '#FCFBF7',
+      thick: '0.3 мм',
+      strength: '460 МПа',
+      trans: 'Живая опалесценция',
+      cervical: '#F4EFE6',
+      body: '#FDFCFA',
       incisal: '#FFFFFF',
-      halo: 'rgba(196, 224, 255, 0.42)'
+      halo: 'rgba(196, 224, 255, 0.45)'
     },
     OM1: {
-      badge: 'ПОСЛЕ DUBAI DENT · OM1 ДУБАЙСКИЙ ФАРФОР',
+      badge: 'КЕРАМИКА E-MAX · OM1 ДУБАЙСКИЙ ФАРФОР',
       tag: 'OM1 · Дубайский фарфор E-Max',
       method: 'Премиум-виниры E-Max / Цирконий',
       price: 'от 24 000 ₽',
       planId: 'veneers-emax',
-      cervical: '#F2F5FA',
-      body: '#FDFEFF',
+      thick: '0.25 мм',
+      strength: '470 МПа',
+      trans: 'Кристальная эмаль',
+      cervical: '#F3F6FB',
+      body: '#FEFFFF',
       incisal: '#FFFFFF',
-      halo: 'rgba(186, 222, 255, 0.52)'
+      halo: 'rgba(186, 224, 255, 0.56)'
     }
   };
 
@@ -335,52 +347,54 @@
   }
 
   // =========================================================================
-  // 4. PHOTOREALISTIC MACRO PORCELAIN SMILE BEFORE/AFTER CANVAS RENDERER
-  //    Multi-layer realistic enamel optics + Studio Ring-Light Specular Glare
+  // 4. CARTIER-STYLE E-MAX PORCELAIN CERAMIC TABLET SHOWCASE (DELICATE LUXURY)
+  //    Zero cartoon mouth — pure jewelry-grade ceramic prism specimens on
+  //    mirrored obsidian velvet with interactive studio softbox reflection!
   // =========================================================================
   const smileCanvas = document.getElementById('smileCanvas');
   const smileViewport = document.getElementById('smileViewport');
   const svRange = document.getElementById('svRange');
   const svDivider = document.getElementById('svDivider');
 
-  function drawAnatomicalTooth(ctx, x, y, w, h, opts) {
-    const { isUpper, isBefore, shade, light, lx, ly, chip, indexFromCenter } = opts;
+  function drawCeramicLamella(ctx, cx, cy, w, h, tiltDeg, opts) {
+    const { isNatural, shade, light, lx, ly, scale = 1, isReflection = false } = opts;
 
     ctx.save();
-    // Realistic anatomical crown contour (narrower cervical neck, fuller contact points, sculpted incisal corners)
-    ctx.beginPath();
-    if (isUpper) {
-      const neckInset = w * 0.11;
-      const cornerR = w * 0.18;
-      ctx.moveTo(x + neckInset, y);
-      ctx.quadraticCurveTo(x + w * 0.5, y - h * 0.12, x + w - neckInset, y);
-      ctx.bezierCurveTo(x + w + w * 0.03, y + h * 0.35, x + w + w * 0.02, y + h * 0.78, x + w - cornerR, y + h);
-      if (isBefore && chip) {
-        // Realistic slight natural incisal wear / micro-chip on "before" side
-        ctx.lineTo(x + w * 0.62, y + h - 5);
-        ctx.lineTo(x + w * 0.44, y + h - 1);
-        ctx.lineTo(x + cornerR, y + h - 4);
-      } else {
-        ctx.quadraticCurveTo(x + w * 0.5, y + h + 3.5, x + cornerR, y + h);
-      }
-      ctx.bezierCurveTo(x - w * 0.02, y + h * 0.78, x - w * 0.03, y + h * 0.35, x + neckInset, y);
-    } else {
-      const neckInset = w * 0.1;
-      ctx.moveTo(x + neckInset, y + h);
-      ctx.quadraticCurveTo(x + w * 0.5, y + h + h * 0.1, x + w - neckInset, y + h);
-      ctx.bezierCurveTo(x + w, y + h * 0.6, x + w, y + h * 0.22, x + w - w * 0.14, y);
-      ctx.quadraticCurveTo(x + w * 0.5, y - 2, x + w * 0.14, y);
-      ctx.bezierCurveTo(x, y + h * 0.22, x, y + h * 0.6, x + neckInset, y + h);
+    ctx.translate(cx, cy);
+    if (isReflection) {
+      ctx.scale(1, -0.52);
+      ctx.globalAlpha = 0.22;
     }
+    ctx.rotate((tiltDeg * Math.PI) / 180);
+    ctx.scale(scale, scale);
+
+    const hw = w / 2;
+    const hh = h / 2;
+
+    // Delicate sculptural E-Max ceramic veneer lamella silhouette (refined organic shield, zero cartoon features)
+    ctx.beginPath();
+    ctx.moveTo(-hw * 0.78, -hh);
+    ctx.quadraticCurveTo(0, -hh - h * 0.08, hw * 0.78, -hh);
+    ctx.bezierCurveTo(hw * 1.04, -hh * 0.4, hw * 1.02, hh * 0.52, hw * 0.72, hh);
+    ctx.quadraticCurveTo(0, hh + h * 0.05, -hw * 0.72, hh);
+    ctx.bezierCurveTo(-hw * 1.02, hh * 0.52, -hw * 1.04, -hh * 0.4, -hw * 0.78, -hh);
     ctx.closePath();
 
-    // Base Enamel Vertical Gradient (Cervical Dentin -> Body -> Translucent Incisal Edge)
-    const g = ctx.createLinearGradient(x, isUpper ? y : y + h, x, isUpper ? y + h : y);
-    if (isBefore) {
-      g.addColorStop(0, '#AE956B');
-      g.addColorStop(0.32, '#C8B38A');
-      g.addColorStop(0.78, '#D5C39F');
-      g.addColorStop(1, '#B8A582');
+    // Soft luxury drop shadow behind floating specimen
+    if (!isReflection) {
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.62)';
+      ctx.shadowBlur = 26;
+      ctx.shadowOffsetY = 14;
+    }
+
+    // Refined porcelain enamel vertical luster gradient
+    const g = ctx.createLinearGradient(0, -hh, 0, hh);
+    if (isNatural) {
+      // Clean, tasteful, natural satin A2 ivory tone (never dirty or sick!)
+      g.addColorStop(0, '#DCC9A8');
+      g.addColorStop(0.42, '#ECE0C9');
+      g.addColorStop(0.84, '#F4ECDC');
+      g.addColorStop(1, '#E6D8BE');
     } else {
       g.addColorStop(0, shade.cervical);
       g.addColorStop(0.38, shade.body);
@@ -389,209 +403,168 @@
     }
     ctx.fillStyle = g;
     ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
 
-    // Clip inner tooth optics
+    // Inner optical glazing effects
     ctx.save();
     ctx.clip();
 
-    // Realistic Buccal Corridor Depth Shading (teeth further back softly darken into shadow)
-    if (indexFromCenter > 0) {
-      const depthAlpha = Math.min(0.46, indexFromCenter * 0.11);
-      ctx.fillStyle = `rgba(18, 12, 16, ${depthAlpha})`;
-      ctx.fillRect(x - 4, y - 10, w + 8, h + 20);
-    }
-
-    // Lateral cylindrical 3D curvature shading (makes teeth round & sculptural, NOT flat!)
-    const cyl = ctx.createLinearGradient(x, y, x + w, y);
-    cyl.addColorStop(0, 'rgba(34, 24, 18, 0.2)');
-    cyl.addColorStop(0.22, 'rgba(255, 255, 255, 0.05)');
-    cyl.addColorStop(0.5, 'rgba(255, 255, 255, 0.12)');
-    cyl.addColorStop(0.82, 'rgba(255, 255, 255, 0.04)');
-    cyl.addColorStop(1, 'rgba(34, 24, 18, 0.22)');
+    // Sculpted 3D cylindrical studio curvature lighting
+    const cyl = ctx.createLinearGradient(-hw, 0, hw, 0);
+    cyl.addColorStop(0, 'rgba(18, 22, 30, 0.22)');
+    cyl.addColorStop(0.24, 'rgba(255, 255, 255, 0.06)');
+    cyl.addColorStop(0.5, 'rgba(255, 255, 255, 0.16)');
+    cyl.addColorStop(0.78, 'rgba(255, 255, 255, 0.05)');
+    cyl.addColorStop(1, 'rgba(18, 22, 30, 0.24)');
     ctx.fillStyle = cyl;
-    ctx.fillRect(x - 2, y - 6, w + 4, h + 12);
+    ctx.fillRect(-hw - 6, -hh - 14, w + 12, h + 28);
 
-    if (isBefore) {
-      // Natural tea/coffee cervical stain near gumline on BEFORE side
-      const stain = ctx.createLinearGradient(x, isUpper ? y : y + h, x, isUpper ? y + h * 0.45 : y + h * 0.55);
-      stain.addColorStop(0, 'rgba(110, 74, 34, 0.36)');
-      stain.addColorStop(1, 'rgba(110, 74, 34, 0)');
-      ctx.fillStyle = stain;
-      ctx.fillRect(x, y, w, h);
-    } else {
-      // Translucent Opalescent Incisal Edge Halo (Signature E-Max Porcelain realism!)
-      const haloH = h * 0.22;
-      const haloY = isUpper ? y + h - haloH : y;
-      const haloG = ctx.createLinearGradient(x, isUpper ? haloY : haloY + haloH, x, isUpper ? y + h : y);
-      haloG.addColorStop(0, 'rgba(200, 224, 255, 0)');
-      haloG.addColorStop(1, shade.halo);
-      ctx.fillStyle = haloG;
-      ctx.fillRect(x, haloY, w, haloH);
+    // Delicate translucent opalescent edge (stronger & luminous on E-Max side)
+    const opH = h * 0.22;
+    const opG = ctx.createLinearGradient(0, hh - opH, 0, hh);
+    opG.addColorStop(0, 'rgba(200, 225, 255, 0)');
+    opG.addColorStop(1, isNatural ? 'rgba(220, 210, 195, 0.18)' : shade.halo);
+    ctx.fillStyle = opG;
+    ctx.fillRect(-hw, hh - opH, w, opH + 8);
 
-      // Interactive Studio Ring-Light Wet Specular Highlight Following Cursor!
-      const cx = x + w * (0.28 + lx * 0.44);
-      const cy = y + h * (isUpper ? (0.26 + ly * 0.32) : (0.38 + ly * 0.24));
-      const specG = ctx.createRadialGradient(cx, cy, 1, cx, cy, w * 0.58 * light.glow);
-      specG.addColorStop(0, light.spec);
-      specG.addColorStop(0.45, 'rgba(255, 255, 255, 0.18)');
-      specG.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = specG;
-      ctx.fillRect(x, y, w, h);
+    // Diagonal silky studio softbox sweep reacting smoothly to cursor X/Y!
+    const sx = -hw + w * (0.2 + lx * 0.62);
+    const sy = -hh + h * (0.18 + ly * 0.45);
+    const sheenR = w * (isNatural ? 0.48 : 0.72) * light.glow;
+    const spec = ctx.createRadialGradient(sx, sy, 2, sx, sy, sheenR);
+    spec.addColorStop(0, isNatural ? 'rgba(255, 250, 240, 0.34)' : light.spec);
+    spec.addColorStop(0.5, isNatural ? 'rgba(255, 250, 240, 0.08)' : 'rgba(255, 255, 255, 0.2)');
+    spec.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = spec;
+    ctx.fillRect(-hw, -hh, w, h);
 
-      // Subtle vertical porcelain micro-texture flute reflection
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
+    // Crisp glazed porcelain vertical light streak on E-Max
+    if (!isNatural) {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
       ctx.beginPath();
-      ctx.ellipse(x + w * (0.34 + (lx - 0.5) * 0.18), y + h * 0.42, w * 0.09, h * 0.24, -0.06, 0, Math.PI * 2);
+      ctx.ellipse(-hw * 0.32 + (lx - 0.5) * w * 0.34, -hh * 0.06, w * 0.075, h * 0.32, -0.08, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Lighting ambient tint
+    // Ambient lighting color wash
     ctx.fillStyle = light.tint;
-    ctx.fillRect(x, y, w, h);
-
+    ctx.fillRect(-hw, -hh, w, h);
     ctx.restore();
 
-    // Ultra-fine realistic enamel contact border
-    ctx.strokeStyle = isBefore ? 'rgba(92, 68, 42, 0.4)' : 'rgba(164, 152, 134, 0.32)';
-    ctx.lineWidth = 1;
+    // Ultra-delicate champagne-gold specular rim edge
+    ctx.strokeStyle = isNatural ? 'rgba(217, 169, 68, 0.25)' : 'rgba(255, 244, 212, 0.62)';
+    ctx.lineWidth = isNatural ? 1 : 1.3;
     ctx.stroke();
+
     ctx.restore();
   }
 
-  function renderSmileHalf(ctx, cw, ch, isBefore) {
+  function renderGalleryHalf(ctx, cw, ch, isNatural) {
     const shade = SHADES[state.shade] || SHADES.OM3;
     const light = LIGHTING[state.light] || LIGHTING.day;
 
-    // 1. Luxury Obsidian Velvet Studio Backdrop
-    const bg = ctx.createRadialGradient(cw * 0.5, ch * 0.5, 40, cw * 0.5, ch * 0.5, cw * 0.65);
-    bg.addColorStop(0, isBefore ? '#1C1718' : '#211A1E');
-    bg.addColorStop(0.65, '#0F0D12');
-    bg.addColorStop(1, '#07090F');
+    // 1. Deep Royal Obsidian Velvet Background with Overhead Spotlight Cone
+    const bg = ctx.createRadialGradient(cw * (0.45 + (state.lightX - 0.5) * 0.16), ch * 0.26, 20, cw * 0.5, ch * 0.48, cw * 0.68);
+    bg.addColorStop(0, isNatural ? '#181A22' : '#1E2433');
+    bg.addColorStop(0.55, '#0C1018');
+    bg.addColorStop(1, '#06080E');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, cw, ch);
 
-    // 2. Outer Sculpted Soft Studio-Lit Lips Silhouette Framing the Smile
-    const lipGrad = ctx.createRadialGradient(cw * 0.5, ch * 0.52, 120, cw * 0.5, ch * 0.52, 410);
-    lipGrad.addColorStop(0, isBefore ? '#8E494D' : '#B45B62');
-    lipGrad.addColorStop(0.58, isBefore ? '#6A3136' : '#8A3E46');
-    lipGrad.addColorStop(1, 'rgba(18, 12, 16, 0)');
-    ctx.fillStyle = lipGrad;
-    ctx.beginPath();
-    ctx.ellipse(cw * 0.5, ch * 0.52, 430, 195, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 3. Natural Open Smile Aperture Clipping Path (Cupid's bow upper lip + smooth lower lip curve)
+    // 2. Delicate Cartier Architectural Orbital Gold Rings Behind Ceramic Specimens
     ctx.save();
+    ctx.strokeStyle = isNatural ? 'rgba(217, 169, 68, 0.12)' : 'rgba(217, 169, 68, 0.26)';
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(cw * 0.1, ch * 0.5);
-    // Upper lip arch curving gracefully over incisors
-    ctx.bezierCurveTo(cw * 0.24, ch * 0.25, cw * 0.38, ch * 0.27, cw * 0.5, ch * 0.3);
-    ctx.bezierCurveTo(cw * 0.62, ch * 0.27, cw * 0.76, ch * 0.25, cw * 0.9, ch * 0.5);
-    // Lower lip smiling sweep
-    ctx.bezierCurveTo(cw * 0.76, ch * 0.78, cw * 0.24, ch * 0.78, cw * 0.1, ch * 0.5);
-    ctx.closePath();
+    ctx.arc(cw * 0.5, ch * 0.44, 178, 0, Math.PI * 2);
+    ctx.stroke();
 
-    // Inner oral dark cavity depth
-    const cav = ctx.createRadialGradient(cw * 0.5, ch * 0.54, 40, cw * 0.5, ch * 0.54, 380);
-    cav.addColorStop(0, '#2B1015');
-    cav.addColorStop(0.7, '#14070A');
-    cav.addColorStop(1, '#080305');
-    ctx.fillStyle = cav;
-    ctx.fill();
-    ctx.clip();
-
-    // 4. Healthy Coral-Rose Upper Gingiva (Gums)
-    const gumUpper = ctx.createLinearGradient(0, ch * 0.22, 0, ch * 0.42);
-    gumUpper.addColorStop(0, isBefore ? '#9A545B' : '#C97B84');
-    gumUpper.addColorStop(0.65, isBefore ? '#B66A72' : '#DF959E');
-    gumUpper.addColorStop(1, isBefore ? '#8E4A52' : '#BA6B75');
-    ctx.fillStyle = gumUpper;
-    ctx.fillRect(cw * 0.08, ch * 0.2, cw * 0.84, ch * 0.2);
-
-    // Lower Gingiva
-    const gumLower = ctx.createLinearGradient(0, ch * 0.62, 0, ch * 0.8);
-    gumLower.addColorStop(0, isBefore ? '#8E4A52' : '#C2747D');
-    gumLower.addColorStop(1, isBefore ? '#753940' : '#A65B64');
-    ctx.fillStyle = gumLower;
-    ctx.fillRect(cw * 0.12, ch * 0.64, cw * 0.76, ch * 0.18);
-
-    // 5. Lower Arch Teeth (8 realistic smaller incisors/canines sitting slightly behind upper arch)
-    const lowerWidths = [42, 46, 48, 52, 52, 48, 46, 42];
-    const totalLowerW = lowerWidths.reduce((a, b) => a + b, 0);
-    let lxPos = (cw - totalLowerW) / 2;
-    lowerWidths.forEach((tw, i) => {
-      const dist = Math.abs(i - 3.5);
-      const th = 72 - dist * 4;
-      const ty = ch * 0.54 + dist * 2.5 + (isBefore && i === 2 ? 4 : 0);
-      drawAnatomicalTooth(ctx, lxPos + 1, ty, tw - 2, th, {
-        isUpper: false,
-        isBefore,
-        shade,
-        light,
-        lx: state.lightX,
-        ly: state.lightY,
-        chip: false,
-        indexFromCenter: Math.floor(dist) + 1
-      });
-      lxPos += tw;
-    });
-
-    // Subtle shadow cast by upper teeth onto lower teeth
-    const castG = ctx.createLinearGradient(0, ch * 0.5, 0, ch * 0.62);
-    castG.addColorStop(0, 'rgba(12, 4, 7, 0.55)');
-    castG.addColorStop(1, 'rgba(12, 4, 7, 0)');
-    ctx.fillStyle = castG;
-    ctx.fillRect(0, ch * 0.5, cw, ch * 0.12);
-
-    // 6. Upper Hero Arch — 10 Anatomically Proportioned Teeth (Premolars -> Canines -> Laterals -> Centrals)
-    const upperSpec = [
-      { w: 46, h: 86, yOff: 8, chip: false },
-      { w: 54, h: 94, yOff: 5, chip: false },
-      { w: 62, h: 108, yOff: 2, chip: false },
-      { w: 60, h: 102, yOff: 4, chip: true },
-      { w: 78, h: 118, yOff: 0, chip: true },
-      { w: 78, h: 118, yOff: 0, chip: false },
-      { w: 60, h: 102, yOff: 4, chip: false },
-      { w: 62, h: 108, yOff: 2, chip: false },
-      { w: 54, h: 94, yOff: 5, chip: false },
-      { w: 46, h: 86, yOff: 8, chip: false }
-    ];
-    const totalUpperW = upperSpec.reduce((a, b) => a + b.w, 0);
-    let uxPos = (cw - totalUpperW) / 2;
-    upperSpec.forEach((spec, idx) => {
-      const dist = Math.abs(idx - 4.5);
-      const slightGap = isBefore && idx === 5 ? 3 : 0;
-      const ty = ch * 0.31 + spec.yOff + (isBefore && idx === 3 ? -4 : 0);
-      drawAnatomicalTooth(ctx, uxPos + 1 + slightGap, ty, spec.w - 2, spec.h, {
-        isUpper: true,
-        isBefore,
-        shade,
-        light,
-        lx: state.lightX,
-        ly: state.lightY,
-        chip: spec.chip,
-        indexFromCenter: Math.floor(dist)
-      });
-      uxPos += spec.w;
-    });
-
-    // Soft upper lip ambient shadow across top of gums/teeth
-    const lipShad = ctx.createLinearGradient(0, ch * 0.25, 0, ch * 0.39);
-    lipShad.addColorStop(0, 'rgba(12, 4, 8, 0.72)');
-    lipShad.addColorStop(0.55, 'rgba(12, 4, 8, 0.18)');
-    lipShad.addColorStop(1, 'rgba(12, 4, 8, 0)');
-    ctx.fillStyle = lipShad;
-    ctx.fillRect(0, ch * 0.24, cw, ch * 0.16);
-
+    ctx.setLineDash([4, 8]);
+    ctx.strokeStyle = isNatural ? 'rgba(217, 169, 68, 0.08)' : 'rgba(255, 242, 194, 0.22)';
+    ctx.beginPath();
+    ctx.arc(cw * 0.5, ch * 0.44, 224, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
     ctx.restore();
 
-    // 7. Glossy Natural Lip Specular Rim Highlight
-    ctx.strokeStyle = isBefore ? 'rgba(220, 155, 160, 0.18)' : 'rgba(255, 224, 210, 0.32)';
-    ctx.lineWidth = 3;
+    // 3. Glossy Mirrored Obsidian Jewelry Pedestal Floor Line
+    const floorY = ch * 0.69;
+    const pedGrad = ctx.createLinearGradient(cw * 0.12, floorY, cw * 0.88, floorY);
+    pedGrad.addColorStop(0, 'rgba(217, 169, 68, 0)');
+    pedGrad.addColorStop(0.5, isNatural ? 'rgba(217, 169, 68, 0.28)' : 'rgba(255, 242, 194, 0.65)');
+    pedGrad.addColorStop(1, 'rgba(217, 169, 68, 0)');
+    ctx.strokeStyle = pedGrad;
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.moveTo(cw * 0.22, ch * 0.67);
-    ctx.quadraticCurveTo(cw * 0.5, ch * 0.78, cw * 0.78, ch * 0.67);
+    ctx.moveTo(cw * 0.1, floorY);
+    ctx.lineTo(cw * 0.9, floorY);
     ctx.stroke();
+
+    // 4. Five Sculpted Luxury Ceramic Veneer Lamellas Arranged in a Graceful Crown Arc
+    const specimens = [
+      { cx: cw * 0.22, cy: ch * 0.46, w: 84, h: 120, tilt: -7, scale: 0.9 },
+      { cx: cw * 0.355, cy: ch * 0.44, w: 94, h: 136, tilt: -3.5, scale: 0.96 },
+      { cx: cw * 0.5, cy: ch * 0.425, w: 112, h: 158, tilt: 0, scale: 1.04 },
+      { cx: cw * 0.645, cy: ch * 0.44, w: 94, h: 136, tilt: 3.5, scale: 0.96 },
+      { cx: cw * 0.78, cy: ch * 0.46, w: 84, h: 120, tilt: 7, scale: 0.9 }
+    ];
+
+    // Mirrored reflections cast onto black glass pedestal
+    specimens.forEach((sp) => {
+      drawCeramicLamella(ctx, sp.cx, floorY + (floorY - sp.cy) * 0.44, sp.w, sp.h, -sp.tilt, {
+        isNatural,
+        shade,
+        light,
+        lx: state.lightX,
+        ly: state.lightY,
+        scale: sp.scale,
+        isReflection: true
+      });
+    });
+
+    // Subtle dark floor fade over reflection
+    const fadeG = ctx.createLinearGradient(0, floorY, 0, ch);
+    fadeG.addColorStop(0, 'rgba(6, 8, 14, 0.15)');
+    fadeG.addColorStop(0.45, 'rgba(6, 8, 14, 0.88)');
+    fadeG.addColorStop(1, 'rgba(6, 8, 14, 1)');
+    ctx.fillStyle = fadeG;
+    ctx.fillRect(0, floorY, cw, ch - floorY);
+
+    // Subtle delicate golden micro-pins holding specimens in museum showcase
+    specimens.forEach((sp) => {
+      ctx.beginPath();
+      ctx.moveTo(sp.cx, sp.cy + sp.h * sp.scale * 0.5);
+      ctx.lineTo(sp.cx, floorY);
+      ctx.strokeStyle = 'rgba(217, 169, 68, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(sp.cx, floorY, 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#DFB150';
+      ctx.fill();
+    });
+
+    // Foreground Floating Porcelain Specimens (Outer -> Center Hero)
+    [0, 4, 1, 3, 2].forEach((idx) => {
+      const sp = specimens[idx];
+      drawCeramicLamella(ctx, sp.cx, sp.cy, sp.w, sp.h, sp.tilt, {
+        isNatural,
+        shade,
+        light,
+        lx: state.lightX,
+        ly: state.lightY,
+        scale: sp.scale,
+        isReflection: false
+      });
+    });
+
+    // Crisp micro typography etched inside showcase
+    ctx.font = '600 10px Onest, sans-serif';
+    ctx.fillStyle = isNatural ? 'rgba(217, 169, 68, 0.42)' : 'rgba(255, 242, 194, 0.65)';
+    ctx.textAlign = 'center';
+    ctx.fillText(isNatural ? 'VITA CLASSIC · A2 SATIN' : `IVOCLAR E-MAX · ${state.shade} GLAZED PORCELAIN`, cw * 0.5, ch * 0.18);
   }
 
   function renderSmileCanvas() {
@@ -604,20 +577,20 @@
 
     ctx.clearRect(0, 0, cw, ch);
 
-    // Draw AFTER (Dubai Dent E-Max Porcelain) full canvas
-    renderSmileHalf(ctx, cw, ch, false);
+    // Draw Glazed E-Max Porcelain on full canvas (right side visible)
+    renderGalleryHalf(ctx, cw, ch, false);
 
-    // Draw BEFORE clipped to left of golden curtain
+    // Draw Natural Clean Satin Tone clipped to left of golden line
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, 0, splitX, ch);
     ctx.clip();
-    renderSmileHalf(ctx, cw, ch, true);
+    renderGalleryHalf(ctx, cw, ch, true);
     ctx.restore();
   }
 
   function updateSplit(val) {
-    state.splitPct = Math.min(92, Math.max(8, Number(val)));
+    state.splitPct = Math.min(90, Math.max(10, Number(val)));
     if (svDivider) svDivider.style.left = `${state.splitPct}%`;
     renderSmileCanvas();
   }
@@ -647,6 +620,9 @@
       document.getElementById('shadeMethod').textContent = sh.method;
       document.getElementById('shadePrice').textContent = sh.price;
       document.getElementById('psShadeTag').textContent = `Оттенок VITA: ${sh.tag}`;
+      document.getElementById('specThick').textContent = sh.thick;
+      document.getElementById('specStrength').textContent = sh.strength;
+      document.getElementById('specTrans').textContent = sh.trans;
       renderSmileCanvas();
       renderSummary();
     });
