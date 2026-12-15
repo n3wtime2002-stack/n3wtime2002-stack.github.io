@@ -7,651 +7,813 @@
   <meta name="description" content="Мультибрендовый автосервис PROCAR'S (ПроКарс) в Краснодаре на ул. Средней, 57. Рейтинг 5.0 на Яндекс Картах. Диагностика ходовой 0 ₽ при ТО, 3D развал-схождение, мойка радиаторов, компьютерная диагностика ЭБУ.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Russo+One&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
-  <!-- Ambient Motorsport Carbon & Live Embers Layer -->
-  <div class="stage-bg" aria-hidden="true">
-    <canvas id="emberCanvas" class="ember-canvas"></canvas>
-    <div class="bg-grid"></div>
-    <div class="bg-glow bg-glow-red"></div>
-    <div class="bg-glow bg-glow-cobalt"></div>
-  </div>
+  <!-- Right-Edge Vertical Scroll Telemetry Rail -->
+  <aside class="scroll-rail" aria-hidden="true">
+    <span class="rail-tag mono">01</span>
+    <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
+    <span class="rail-pct mono" id="railPct">00%</span>
+  </aside>
 
-  <!-- GSAP Turbo Speed-Streak Screen Transition -->
-  <div class="turbo-wipe" id="turboWipe" aria-hidden="true">
-    <div class="turbo-streak" id="turboStreak"></div>
-  </div>
+  <!-- Minimal Floating Top Cinema Bar (NOT a generic 4-tab SaaS navbar) -->
+  <header class="cinema-bar" id="cinemaBar">
+    <a href="#hero" class="turbo-brand" id="brandTurbo" aria-label="PROCAR'S — наверх">
+      <!-- Razor-Sharp 4K Custom Vector SVG Recreation of PROCAR'S Emblem with Spinning Turbo Impeller -->
+      <svg class="brand-svg" viewBox="0 0 340 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип PROCAR'S">
+        <defs>
+          <linearGradient id="metalBar" x1="62" y1="16" x2="264" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1E2430"/>
+            <stop offset="32%" stop-color="#5E687B"/>
+            <stop offset="72%" stop-color="#C9D2E0"/>
+            <stop offset="100%" stop-color="#EFF4FA"/>
+          </linearGradient>
+          <linearGradient id="turboRim" x1="36" y1="8" x2="72" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F8FAFC"/>
+            <stop offset="45%" stop-color="#8A96AA"/>
+            <stop offset="100%" stop-color="#222A38"/>
+          </linearGradient>
+          <linearGradient id="redStreak" x1="92" y1="0" x2="338" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E61E32"/>
+            <stop offset="75%" stop-color="#FF3347"/>
+            <stop offset="100%" stop-color="rgba(230,30,50,0)"/>
+          </linearGradient>
+          <linearGradient id="redStreakL" x1="50" y1="0" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E61E32"/>
+            <stop offset="100%" stop-color="rgba(230,30,50,0)"/>
+          </linearGradient>
+        </defs>
 
-  <div class="app-shell">
-    <!-- Top Motorsport Telemetry Header -->
-    <header class="hud-header">
-      <button type="button" class="brand-plate" data-go="bay" aria-label="На главную PROCAR'S">
-        <span class="brand-glow" aria-hidden="true"></span>
-        <img src="assets/logo-procars.png" alt="PROCAR'S Автосервис Краснодар" class="brand-logo" width="223" height="42">
+        <!-- Left Speed Streaks -->
+        <rect x="6" y="49" width="44" height="2.4" rx="1.2" fill="url(#redStreakL)"/>
+        <rect x="14" y="42" width="34" height="2" rx="1" fill="url(#redStreakL)"/>
+        <rect x="22" y="35" width="24" height="1.8" rx="0.9" fill="url(#redStreakL)"/>
+
+        <!-- Right Aerodynamic Crimson Speed Streaks -->
+        <path d="M 118 11 L 336 11 L 320 15.5 L 118 15.5 Z" fill="url(#redStreak)"/>
+        <path d="M 244 21 L 322 21 L 308 24 L 244 24 Z" fill="url(#redStreak)"/>
+        <path d="M 254 29 L 308 29 L 296 31.8 L 254 31.8 Z" fill="url(#redStreak)"/>
+        <path d="M 256 37 L 294 37 L 284 39.5 L 256 39.5 Z" fill="url(#redStreak)"/>
+
+        <!-- 4 Iconic Turbo Intake Vents -->
+        <rect x="78" y="10.5" width="8" height="6.5" rx="1" fill="#0B0F17" stroke="#E61E32" stroke-width="1.3"/>
+        <rect x="89" y="10.5" width="8" height="6.5" rx="1" fill="#0B0F17" stroke="#E61E32" stroke-width="1.3"/>
+        <rect x="100" y="10.5" width="8" height="6.5" rx="1" fill="#0B0F17" stroke="#E61E32" stroke-width="1.3"/>
+        <rect x="111" y="10.5" width="8" height="6.5" rx="1" fill="#0B0F17" stroke="#E61E32" stroke-width="1.3"/>
+
+        <!-- Brushed Titanium Pill Plate -->
+        <path d="M 68 20 L 236 20 C 254 20 264 29 264 38 C 264 47 254 56 236 56 L 68 56 Z" fill="url(#metalBar)" stroke="#111622" stroke-width="1.4"/>
+
+        <!-- Turbocharger Scroll Housing -->
+        <circle cx="56" cy="36" r="23" fill="#0B0F17" stroke="url(#turboRim)" stroke-width="3.2"/>
+        <circle cx="56" cy="36" r="14.5" fill="#131926" stroke="#CBD5E1" stroke-width="1.8"/>
+
+        <!-- SPINNING 8-Blade Turbo Impeller -->
+        <g class="turbo-impeller" id="brandImpeller" transform-origin="56px 36px">
+          <path d="M56 36 Q61 27 56 23 Q53 29 56 36 Z" fill="#E2E8F0"/>
+          <path d="M56 36 Q65 31 67 27 Q60 30 56 36 Z" fill="#94A3B8"/>
+          <path d="M56 36 Q65 41 69 36 Q63 33 56 36 Z" fill="#E2E8F0"/>
+          <path d="M56 36 Q61 45 65 47 Q62 40 56 36 Z" fill="#94A3B8"/>
+          <path d="M56 36 Q51 45 56 49 Q59 43 56 36 Z" fill="#E2E8F0"/>
+          <path d="M56 36 Q47 41 45 45 Q52 42 56 36 Z" fill="#94A3B8"/>
+          <path d="M56 36 Q47 31 43 36 Q49 39 56 36 Z" fill="#E2E8F0"/>
+          <path d="M56 36 Q51 27 47 25 Q50 32 56 36 Z" fill="#94A3B8"/>
+          <circle cx="56" cy="36" r="3.6" fill="#E61E32" stroke="#F8FAFC" stroke-width="1"/>
+        </g>
+
+        <!-- Sharp Aggressive Motorsport Wordmark -->
+        <text x="90" y="46.5" font-family="Russo One, sans-serif" font-size="25" letter-spacing="1.2" font-style="italic" fill="#0B0F17">PROCAR'S</text>
+        <path d="M 218 24 L 213 33 L 217 33 L 212 40" stroke="#E61E32" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <div class="bar-meta">
+      <span class="meta-pulse"><i></i> Краснодар · ул. Средняя, 57 · Пн–Сб 09:00–19:00</span>
+    </div>
+
+    <div class="bar-right">
+      <a href="tel:+79586090443" class="bar-phone mono">+7 (958) 609-04-43</a>
+      <a href="#configurator" class="btn-chamfer btn-chamfer-red magnetic" data-magnetic>
+        <span>Запись в бокс</span>
+        <i class="btn-sheen" aria-hidden="true"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- Floating Bottom Pill Navigation Dock (Smooth Scroll Between Chapters) -->
+  <nav class="floating-dock" aria-label="Быстрые переходы по разделам">
+    <a href="#hero" class="dock-link is-active" data-sec="hero">Бокс</a>
+    <a href="#metrics" class="dock-link" data-sec="metrics">Цифры</a>
+    <a href="#obd" class="dock-link" data-sec="obd">OBD-II Стенд</a>
+    <a href="#configurator" class="dock-link" data-sec="configurator">
+      Прайс <em class="dock-cnt mono" id="dockOrderCount">2</em>
+    </a>
+    <a href="#thermal" class="dock-link" data-sec="thermal">Радиатор ДО/ПОСЛЕ</a>
+    <a href="#hub" class="dock-link" data-sec="hub">Бот и Карта</a>
+  </nav>
+
+  <!-- ========================================================================
+       CHAPTER 1: KINETIC FULL-SCREEN HERO + LIVE BOOST REV PEDAL
+       ======================================================================== -->
+  <section class="chapter-hero" id="hero">
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Parallax Full-Bleed Real Workshop Photo (VW Golf R Revo + Lifts) -->
+    <div class="hero-media-layer" id="heroParallax">
+      <img
+        src="assets/hero-bay.jpg"
+        alt="Реальный ремонтный бокс PROCAR'S на ул. Средней, 57: синий VW Golf R на подъёмнике и Toyota Land Cruiser 200"
+        class="hero-bg-img"
+        width="2400"
+        height="1350"
+      >
+      <div class="hero-vignette"></div>
+      <div class="hero-boost-flare" id="boostFlare" aria-hidden="true"></div>
+    </div>
+
+    <!-- Giant Kinetic Watermark Scrolling Behind Foreground -->
+    <div class="hero-watermark" id="heroWatermark" aria-hidden="true">PROCAR'S · VAG · TOYOTA</div>
+
+    <!-- Interactive Hexagonal Bolt Hotspots Over Real Cars -->
+    <div class="hex-pins" aria-label="Посты сервиса в боксе">
+      <button type="button" class="hex-pin is-active" data-lift="golf" style="left: 24%; top: 29%;">
+        <span class="hex-bolt mono">01</span>
+        <span class="hex-card">
+          <strong>VW Golf R · Пост 1</strong>
+          <span>Чтение ЭБУ, ABS, EBD · от 500 ₽</span>
+        </span>
       </button>
 
-      <nav class="hud-nav" aria-label="Навигация по сервису">
-        <div class="hud-nav-pill" id="navPill" aria-hidden="true"></div>
-        <button type="button" class="hud-tab is-active" data-tab="bay" aria-current="page">Бокс и посты</button>
-        <button type="button" class="hud-tab" data-tab="diag">OBD-II диагностика</button>
-        <button type="button" class="hud-tab" data-tab="price">
-          <span>Заказ-наряд</span>
-          <span class="tab-badge mono" id="navOrderCount">2</span>
-        </button>
-        <button type="button" class="hud-tab" data-tab="hub">Отзывы, бот и адрес</button>
-      </nav>
+      <button type="button" class="hex-pin" data-lift="lift" style="left: 48%; top: 24%;">
+        <span class="hex-bolt mono">02</span>
+        <span class="hex-card">
+          <strong>Ravaglioli 4.2 т · 3D стенд</strong>
+          <span>Ходовая 0 ₽ при ТО · Развал 1 400 ₽</span>
+        </span>
+      </button>
 
-      <div class="hud-right">
-        <div class="hud-live">
-          <span class="live-dot" aria-hidden="true"></span>
-          <div class="hud-phone-wrap">
-            <a href="tel:+79586090443" class="hud-phone mono">+7 (958) 609-04-43</a>
-            <span class="hud-hours">Пн–Сб 09:00–19:00 · Сады Калинина</span>
-          </div>
+      <button type="button" class="hex-pin" data-lift="lc200" style="left: 69%; top: 47%;">
+        <span class="hex-bolt mono">03</span>
+        <span class="hex-card">
+          <strong>Toyota LC 200 · Пост 3</strong>
+          <span>ТО, антифриз и мойка радиаторов</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-top-row">
+        <!-- Skewed Racing Ribbon Badge -->
+        <div class="ribbon-badge js-h-in">
+          <span>РЕЙТИНГ 5.0 ★ НА ЯНДЕКС КАРТАХ · 65 ОТЗЫВОВ · ХОРОШЕЕ МЕСТО</span>
         </div>
-        <button type="button" class="btn-turbo" data-go="price">Записаться в бокс</button>
+
+        <!-- Rotating Circular Verification Stamp -->
+        <div class="orbital-stamp js-h-in" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="stamp-ring">
+            <defs>
+              <path id="stampCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
+            </defs>
+            <text font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700" fill="#E2E8F0" letter-spacing="2.2">
+              <textPath href="#stampCircle">PROCAR'S · КРАСНОДАР · СРЕДНЯЯ 57 · 5.0 ★ · </textPath>
+            </text>
+          </svg>
+          <span class="stamp-core mono">5.0★</span>
+        </div>
       </div>
-    </header>
 
-    <!-- Main Full-Viewport Interactive Stage -->
-    <main class="viewport-stage">
+      <div class="hero-bottom-grid">
+        <div class="hero-headline-col">
+          <h1 class="giant-h1 js-h-in">
+            <span class="h1-line-1">АВТОСЕРВИС,</span>
+            <span class="h1-line-2">ГДЕ <mark class="h1-outline">ВИДЯТ</mark> ПРИЧИНУ</span>
+            <span class="h1-line-3">С ПЕРВОГО РАЗА</span>
+          </h1>
 
-      <!-- ============================================================
-           SCREEN 1: FULL-BLEED CINEMATIC GARAGE SHOWROOM + LIVE RPM GAUGE
-           ============================================================ -->
-      <section class="screen is-active" id="screen-bay" data-screen="bay" aria-label="Бокс автосервиса PROCAR'S">
-        <!-- Full-Bleed Real Sunlit-to-Cinema Graded Workshop Photo -->
-        <div class="hero-backdrop">
-          <img
-            src="assets/hero-bay.jpg"
-            alt="Реальный ремонтный бокс PROCAR'S на ул. Средней, 57: VW Golf R Revo на подъёмнике и Toyota Land Cruiser 200"
-            class="hero-photo"
-            id="heroPhoto"
-            width="2400"
-            height="1350"
-          >
-          <div class="hero-scrim-left"></div>
-          <div class="hero-scrim-bottom"></div>
-          <div class="hero-scanlines"></div>
+          <p class="hero-sub js-h-in">
+            4 подъёмника в чистом боксе на Садах Калинина. Обслуживаем VAG, Toyota, Kia, Hyundai, Mazda, Opel и Audi — сначала показываем износ на подъёмнике и согласуем честную смету, потом крутим гайки.
+          </p>
+
+          <div class="hero-btn-cluster js-h-in">
+            <a href="#obd" class="btn-chamfer btn-chamfer-red btn-big magnetic" data-magnetic>
+              <span>Запустить OBD-II стенд</span>
+              <i class="btn-sheen" aria-hidden="true"></i>
+            </a>
+            <a href="#configurator" class="btn-split magnetic" data-magnetic>
+              <span class="btn-split-ico mono">0 ₽</span>
+              <span class="btn-split-txt">Собрать заказ-наряд</span>
+            </a>
+          </div>
         </div>
 
-        <!-- Interactive Glowing Lift Hotspots Over Unobstructed Cobalt VW Golf R & Lift on Left Stage -->
-        <div class="bay-hotspots" aria-label="Посты в боксе">
-          <button type="button" class="bay-pin is-active" data-mode="ecu" style="left: 25%; top: 27%;">
-            <span class="pin-ring" aria-hidden="true"></span>
-            <span class="pin-num mono">01</span>
-            <span class="pin-text">
-              <strong>VW Golf R · Пост 1</strong>
-              <span>Диагностика ЭБУ · от 500 ₽</span>
-            </span>
-          </button>
+        <!-- Interactive Live Turbo Boost & Rev Pedal Widget -->
+        <div class="boost-console js-h-in" id="boostConsole">
+          <div class="boost-top">
+            <span class="mono boost-lbl">ИНТЕРАКТИВНЫЙ ТЕСТ НАДДУВА</span>
+            <span class="mono boost-bar" id="boostBarVal">0.6 BAR</span>
+          </div>
 
-          <button type="button" class="bay-pin" data-mode="chassis" style="left: 14%; top: 53%;">
-            <span class="pin-ring" aria-hidden="true"></span>
-            <span class="pin-num mono">02</span>
-            <span class="pin-text">
-              <strong>Ходовая и тормоза ABS</strong>
-              <span>Осмотр 0 ₽ при ТО · 3D стенд</span>
-            </span>
-          </button>
+          <div class="boost-meter">
+            <div class="boost-rpm-wrap">
+              <strong class="boost-rpm mono" id="boostRpmVal">2 400</strong>
+              <span class="mono">RPM</span>
+            </div>
+            <div class="boost-bars" id="boostBars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
 
-          <button type="button" class="bay-pin" data-mode="radiator" style="left: 44%; top: 44%;">
-            <span class="pin-ring" aria-hidden="true"></span>
-            <span class="pin-num mono">03</span>
-            <span class="pin-text">
-              <strong>Ravaglioli 4.2 т · ТО</strong>
-              <span>Антифриз и мойка радиаторов</span>
-            </span>
-          </button>
+          <div class="boost-controls">
+            <button type="button" class="rev-pedal" id="revPedalBtn">
+              <span class="pedal-ribs" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pedal-copy">
+                <strong>НАЖМИ И УДЕРЖИВАЙ — ДАТЬ ГАЗУ</strong>
+                <span>Раскрути турбину PROCAR'S до 7 000 RPM</span>
+              </span>
+            </button>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Foreground Cinematic Content Overlay -->
-        <div class="hero-foreground">
-          <div class="hero-left">
-            <div class="rating-chip js-hero">
-              <svg class="star-ico" viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M10 1.6l2.5 5.1 5.6.8-4.1 3.9 1 5.6-5-2.6-5 2.6 1-5.6-4.1-3.9 5.6-.8L10 1.6z" fill="currentColor"/>
+  <!-- ========================================================================
+       CHAPTER 2: DUAL-DIRECTION KINETIC MARQUEE + ASYMMETRIC BENTO COUNTERS
+       ======================================================================== -->
+  <section class="chapter-metrics" id="metrics">
+    <!-- Opposing Angled Infinite Ticker Ribbons -->
+    <div class="marquee-band marquee-cobalt" aria-hidden="true">
+      <div class="marquee-track">
+        <span>VOLKSWAGEN</span><i>//</i><span>AUDI</span><i>//</i><span>SKODA</span><i>//</i><span>TOYOTA</span><i>//</i><span>HYUNDAI</span><i>//</i><span>KIA</span><i>//</i><span>MAZDA</span><i>//</i><span>OPEL</span><i>//</i><span>RENAULT</span><i>//</i><span>CHEVROLET</span><i>//</i>
+        <span>VOLKSWAGEN</span><i>//</i><span>AUDI</span><i>//</i><span>SKODA</span><i>//</i><span>TOYOTA</span><i>//</i><span>HYUNDAI</span><i>//</i><span>KIA</span><i>//</i><span>MAZDA</span><i>//</i><span>OPEL</span><i>//</i><span>RENAULT</span><i>//</i><span>CHEVROLET</span><i>//</i>
+      </div>
+    </div>
+    <div class="marquee-band marquee-crimson" aria-hidden="true">
+      <div class="marquee-track marquee-rev">
+        <span>ДИАГНОСТИКА ХОДОВОЙ 0 ₽ ПРИ ТО</span><i>◆</i><span>3D РАЗВАЛ-СХОЖДЕНИЕ ОТ 1 400 ₽</span><i>◆</i><span>МОЙКА РАДИАТОРОВ ОТ 4 000 ₽</span><i>◆</i><span>РЕМОНТ ABS / EBD / EBA</span><i>◆</i>
+        <span>ДИАГНОСТИКА ХОДОВОЙ 0 ₽ ПРИ ТО</span><i>◆</i><span>3D РАЗВАЛ-СХОЖДЕНИЕ ОТ 1 400 ₽</span><i>◆</i><span>МОЙКА РАДИАТОРОВ ОТ 4 000 ₽</span><i>◆</i><span>РЕМОНТ ABS / EBD / EBA</span><i>◆</i>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="section-intro js-reveal">
+        <span class="skew-tag skew-cobalt mono">ФАКТЫ О БОКСЕ НА СРЕДНЕЙ, 57</span>
+        <h2 class="display-h2">Не «гараж на коленке», а <span class="txt-cobalt">чистый техцентр</span> с новым оборудованием</h2>
+      </div>
+
+      <!-- Asymmetric Bento Grid with 3D Tilt Cards & Rolling Counters -->
+      <div class="bento-grid">
+        <article class="bento-card bento-tall tilt-card js-reveal" data-tilt>
+          <img src="assets/post-chassis.jpg" alt="Акция PROCAR'S: диагностика ходовой бесплатно при прохождении ТО" class="bento-bg">
+          <div class="bento-scrim"></div>
+          <div class="bento-inner">
+            <span class="skew-tag skew-lime mono">АКЦИЯ ДО КОНЦА ГОДА</span>
+            <div class="bento-stat-huge mono" data-count="0" data-suffix=" ₽">0 ₽</div>
+            <h3>Диагностика ходовой при прохождении ТО</h3>
+            <p>Приезжаете на замену масла — поднимаем машину и проверяем всю подвеску на люфты полностью бесплатно.</p>
+            <button type="button" class="btn-chamfer btn-chamfer-lime" id="bentoPromoBtn">
+              <span>Активировать в смете</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="bento-card bento-metric tilt-card js-reveal" data-tilt>
+          <span class="hex-mini mono">★</span>
+          <div class="metric-num mono" data-count="5.0" data-decimals="1">5.0</div>
+          <h3>Рейтинг на Яндекс Картах</h3>
+          <p>65 подтверждённых отзывов владельцев и награда «Хорошее место» без единого накрученного комментария.</p>
+        </article>
+
+        <article class="bento-card bento-metric bento-metric-cobalt tilt-card js-reveal" data-tilt>
+          <span class="hex-mini mono">04</span>
+          <div class="metric-num mono" data-count="4">4</div>
+          <h3>Подъёмника Ravaglioli & Atis</h3>
+          <p>Минимальное время ожидания: работаем по чёткой записи, запчасти подбираем со склада прямо в день визита.</p>
+        </article>
+
+        <article class="bento-card bento-wide tilt-card js-reveal" data-tilt>
+          <img src="assets/post-radiator.jpg" alt="Мойка радиатора со снятием в PROCAR'S" class="bento-bg">
+          <div class="bento-scrim bento-scrim-wide"></div>
+          <div class="bento-inner bento-inner-row">
+            <div>
+              <span class="skew-tag skew-red mono">ХИТ СЕЗОНА В КРАСНОДАРЕ</span>
+              <h3>Мойка радиаторов со снятием — от 4 000 ₽</h3>
+              <p>Снимаем кассету и бережно вымываем пух, реагенты и грязь между сотами ДВС и кондиционера.</p>
+            </div>
+            <a href="#thermal" class="btn-chamfer btn-chamfer-white">
+              <span>Смотреть ДО / ПОСЛЕ</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CHAPTER 3: INTERACTIVE OBD-II LIVE OSCILLOSCOPE & 4 RADIAL GAUGES
+       ======================================================================== -->
+  <section class="chapter-obd" id="obd">
+    <div class="obd-watermark" id="obdWatermark" aria-hidden="true">DIAGNOSTICS · OBD-II</div>
+
+    <div class="container">
+      <div class="obd-header-row js-reveal">
+        <div>
+          <span class="skew-tag skew-red mono">ИНТЕРАКТИВНЫЙ СТЕНД PROCAR'S</span>
+          <h2 class="display-h2">Проверь свой симптом <span class="txt-red">прямо сейчас</span></h2>
+        </div>
+        <div class="obd-live-badge mono" id="obdStatusPill">
+          <span class="led-dot" id="obdLed"></span>
+          <span id="obdStatusTxt">ОБНАРУЖЕН СБОЙ · ТРЕБУЕТСЯ ПРОТОКОЛ</span>
+        </div>
+      </div>
+
+      <div class="obd-layout">
+        <!-- Left Interactive Oscilloscope + 4 Circular Radial Gauges -->
+        <div class="obd-console js-reveal">
+          <div class="symptom-tabs" role="tablist" aria-label="Выберите симптом автомобиля">
+            <button type="button" class="sym-pill is-active" data-node="ecu">
+              <span class="mono">P0300 / ABS</span>
+              <strong>Горит Check, ABS, EBD</strong>
+            </button>
+            <button type="button" class="sym-pill" data-node="radiator">
+              <span class="mono">112°C OVERHEAT</span>
+              <strong>Греется / уходит антифриз</strong>
+            </button>
+            <button type="button" class="sym-pill" data-node="chassis">
+              <span class="mono">3D ALIGN</span>
+              <strong>Тянет руль / стук подвески</strong>
+            </button>
+            <button type="button" class="sym-pill" data-node="ac">
+              <span class="mono">R134a LOW</span>
+              <strong>Кондиционер дует тёплым</strong>
+            </button>
+            <button type="button" class="sym-pill" data-node="brakes">
+              <span class="mono">BRAKE / ESP</span>
+              <strong>Биение или скрип тормозов</strong>
+            </button>
+            <button type="button" class="sym-pill" data-node="prebuy">
+              <span class="mono">PRE-BUY</span>
+              <strong>Проверка авто перед покупкой</strong>
+            </button>
+          </div>
+
+          <!-- 60fps Live Telemetry Waveform -->
+          <div class="scope-frame" id="scopeFrame">
+            <div class="scope-laser" id="scopeLaser" aria-hidden="true"></div>
+            <div class="scope-meta mono">
+              <span id="scopeChannel">CH-1 · ECU / ABS, EBD, EBA, HDC</span>
+              <span id="scopeState" class="st-bad">FAULT DETECTED</span>
+            </div>
+            <canvas id="scopeCanvas" class="scope-canvas" width="760" height="164"></canvas>
+          </div>
+
+          <!-- 4 Animated Circular SVG Radial Gauges -->
+          <div class="radial-row">
+            <div class="radial-card" id="radTemp">
+              <svg viewBox="0 0 84 84" class="rad-svg">
+                <circle cx="42" cy="42" r="34" class="rad-track"/>
+                <circle cx="42" cy="42" r="34" class="rad-arc" id="arcTemp" stroke-dasharray="214" stroke-dashoffset="90"/>
               </svg>
-              <strong>5.0</strong>
-              <span>Яндекс Карты · 65 отзывов</span>
-              <span class="chip-sep"></span>
-              <span class="mono">СРЕДНЯЯ, 57</span>
+              <div class="rad-val mono" id="valTemp">94°C</div>
+              <span class="rad-lbl mono">ТЕМП. ОЖ</span>
             </div>
 
-            <h1 class="hero-title js-hero">
-              <span class="title-chrome">PROCAR'S</span>
-              <span class="title-sub">ТОЧНЫЙ РЕМОНТ И ДИАГНОСТИКА В КРАСНОДАРЕ</span>
-            </h1>
-
-            <p class="hero-lead js-hero">
-              Четыре подъёмника в чистом боксе на Садах Калинина. Обслуживаем VAG, Toyota, Kia, Hyundai, Mazda, Opel и Audi — сначала показываем реальную причину на сканере и подъёмнике, согласуем смету и только потом берём в работу.
-            </p>
-
-            <!-- Interactive Motorsport Tachometer & Mode Selector -->
-            <div class="tach-deck js-hero">
-              <div class="tach-gauge-box" aria-hidden="true">
-                <svg class="tach-svg" viewBox="0 0 180 116">
-                  <defs>
-                    <linearGradient id="tachGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#3B82F6"/>
-                      <stop offset="55%" stop-color="#F59E0B"/>
-                      <stop offset="100%" stop-color="#E11D2E"/>
-                    </linearGradient>
-                  </defs>
-                  <!-- Outer Track Arc -->
-                  <path d="M 22 98 A 68 68 0 0 1 158 98" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10" stroke-linecap="round"/>
-                  <!-- Active Boost Arc -->
-                  <path id="tachArc" d="M 22 98 A 68 68 0 0 1 158 98" fill="none" stroke="url(#tachGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="214" stroke-dashoffset="72"/>
-                  <!-- Tick Marks -->
-                  <g stroke="rgba(255,255,255,0.35)" stroke-width="1.5">
-                    <line x1="22" y1="98" x2="31" y2="98"/>
-                    <line x1="36" y1="54" x2="43" y2="60"/>
-                    <line x1="90" y1="30" x2="90" y2="39"/>
-                    <line x1="144" y1="54" x2="137" y2="60"/>
-                    <line x1="158" y1="98" x2="149" y2="98"/>
-                  </g>
-                  <!-- Rotating Needle -->
-                  <g id="tachNeedle" transform="rotate(18 90 98)">
-                    <line x1="90" y1="98" x2="90" y2="38" stroke="#E11D2E" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="90" cy="98" r="7" fill="#141821" stroke="#E11D2E" stroke-width="2.5"/>
-                  </g>
-                </svg>
-                <div class="tach-readout">
-                  <strong class="mono" id="tachRpm">4 800</strong>
-                  <span class="mono" id="tachUnit">RPM / BOOST</span>
-                </div>
-              </div>
-
-              <div class="tach-info">
-                <span class="tach-kicker mono" id="heroModeTag">РЕЖИМ 01 · СКАНЕР VAG / OBD-II</span>
-                <strong class="tach-headline" id="heroModeTitle">Чтение блоков ABS, EBD, EBA, HDC и ДВС</strong>
-                <p class="tach-desc" id="heroModeDesc">Находим скрытые ошибки и первопричину сбоя, а не просто гасим Check Engine.</p>
-                <div class="tach-modes">
-                  <button type="button" class="mode-pill is-active" data-mode="ecu">OBD-II · 500 ₽</button>
-                  <button type="button" class="mode-pill" data-mode="chassis">Ходовая · 0 ₽</button>
-                  <button type="button" class="mode-pill" data-mode="radiator">Радиатор · 4 000 ₽</button>
-                  <button type="button" class="mode-pill" data-mode="align">3D развал · 1 400 ₽</button>
-                </div>
-              </div>
+            <div class="radial-card is-alert" id="radErr">
+              <svg viewBox="0 0 84 84" class="rad-svg">
+                <circle cx="42" cy="42" r="34" class="rad-track"/>
+                <circle cx="42" cy="42" r="34" class="rad-arc" id="arcErr" stroke-dasharray="214" stroke-dashoffset="36"/>
+              </svg>
+              <div class="rad-val mono" id="valErr">4 ERR</div>
+              <span class="rad-lbl mono">ОШИБКИ ЭБУ</span>
             </div>
 
-            <div class="hero-actions js-hero">
-              <button type="button" class="btn-turbo btn-xl" data-go="diag">Запустить OBD-II стенд</button>
-              <button type="button" class="btn-steel btn-xl" data-go="price">Рассчитать заказ-наряд</button>
+            <div class="radial-card" id="radAlign">
+              <svg viewBox="0 0 84 84" class="rad-svg">
+                <circle cx="42" cy="42" r="34" class="rad-track"/>
+                <circle cx="42" cy="42" r="34" class="rad-arc" id="arcAlign" stroke-dasharray="214" stroke-dashoffset="130"/>
+              </svg>
+              <div class="rad-val mono" id="valAlign">+0°02'</div>
+              <span class="rad-lbl mono">3D РАЗВАЛ</span>
+            </div>
+
+            <div class="radial-card" id="radAc">
+              <svg viewBox="0 0 84 84" class="rad-svg">
+                <circle cx="42" cy="42" r="34" class="rad-track"/>
+                <circle cx="42" cy="42" r="34" class="rad-arc" id="arcAc" stroke-dasharray="214" stroke-dashoffset="105"/>
+              </svg>
+              <div class="rad-val mono" id="valAc">6.0°C</div>
+              <span class="rad-lbl mono">КЛИМАТ</span>
             </div>
           </div>
 
-          <!-- Bottom Floating Pit-Wall Promo & Brand Dock -->
-          <div class="pit-dock js-hero">
-            <button type="button" class="dock-promo dock-promo-red" id="promoChassisBtn">
-              <span class="dock-price mono">0 ₽</span>
-              <span class="dock-copy">
-                <strong>Диагностика ходовой при ТО</strong>
-                <span>Осмотр подвески на подъёмнике бесплатно при замене масла</span>
-              </span>
-              <span class="dock-go mono">АКТИВИРОВАТЬ</span>
+          <div class="obd-action-bar">
+            <button type="button" class="btn-chamfer btn-chamfer-lime magnetic" id="runProtocolBtn" data-magnetic>
+              <span>Запустить протокол PROCAR'S (сброс и тест)</span>
+              <i class="btn-sheen" aria-hidden="true"></i>
             </button>
-
-            <button type="button" class="dock-promo dock-promo-blue" id="promoRadiatorBtn">
-              <span class="dock-price mono">от 4 000 ₽</span>
-              <span class="dock-copy">
-                <strong>Мойка радиаторов со снятием</strong>
-                <span>Промываем соты от пуха и грязи — спасаем мотор и АКПП от перегрева</span>
-              </span>
-              <span class="dock-go mono">В ЗАКАЗ-НАРЯД</span>
-            </button>
-
-            <div class="dock-brands">
-              <span class="dock-brands-label mono">МУЛЬТИБРЕНД</span>
-              <div class="dock-brands-list">
-                <span>VW</span><span>Audi</span><span>Skoda</span><span>Toyota</span><span>Kia</span><span>Hyundai</span><span>Mazda</span><span>Opel</span><span>Renault</span>
-              </div>
-            </div>
+            <span class="obd-hint">Посмотрите, как сканер стабилизирует все 4 показателя в заводскую норму</span>
           </div>
         </div>
-      </section>
 
-      <!-- ============================================================
-           SCREEN 2: LIVE OBD-II TELEMETRY COCKPIT & OSCILLOSCOPE
-           ============================================================ -->
-      <section class="screen" id="screen-diag" data-screen="diag" aria-label="Интерактивный диагностический стенд PROCAR'S">
-        <div class="diag-grid">
-          <!-- Left Live Telemetry Cockpit -->
-          <div class="cockpit-panel">
-            <div class="cockpit-top">
-              <div>
-                <span class="kicker-red mono">PIWIS / BOSCH KTS SIMULATOR</span>
-                <h2 class="sec-title">Интерактивный OBD-II стенд</h2>
-              </div>
-              <div class="cockpit-state mono" id="cockpitState">
-                <span class="state-led" id="stateLed"></span>
-                <span id="stateLabel">ОБНАРУЖЕН СИМПТОМ · ЖДЁТ ПРОВЕРКИ</span>
-              </div>
-            </div>
+        <!-- Right Diagnostic Protocol Sheet -->
+        <aside class="obd-report js-reveal" id="obdReport">
+          <div class="rep-head mono">
+            <span id="repCode">OBD-II · ABS / EBD / EBA / HDC</span>
+            <span id="repTime">30–40 МИН</span>
+          </div>
+          <h3 class="rep-title" id="repTitle">Компьютерная диагностика двигателя и ЭБУ</h3>
+          <p class="rep-desc" id="repDesc">Подключаем мультимарочный сканер, считываем все блоки и параметры в реальном времени — находим точную причину, а не просто «гасим чек».</p>
 
-            <!-- Symptom Selector Bar -->
-            <div class="symptom-strip" role="tablist" aria-label="Выберите симптом автомобиля">
-              <button type="button" class="sym-btn is-active" data-node="ecu">
-                <span class="sym-code mono">P0300 / ABS</span>
-                <strong>Горит Check, ABS или EBD</strong>
-              </button>
-              <button type="button" class="sym-btn" data-node="radiator">
-                <span class="sym-code mono">TEMP 112°C</span>
-                <strong>Греется / уходит антифриз</strong>
-              </button>
-              <button type="button" class="sym-btn" data-node="chassis">
-                <span class="sym-code mono">3D ALIGN</span>
-                <strong>Тянет руль или стук подвески</strong>
-              </button>
-              <button type="button" class="sym-btn" data-node="ac">
-                <span class="sym-code mono">R134a LOW</span>
-                <strong>Кондиционер дует тёплым</strong>
-              </button>
-              <button type="button" class="sym-btn" data-node="brakes">
-                <span class="sym-code mono">BRAKE / ESP</span>
-                <strong>Биение или скрип тормозов</strong>
-              </button>
-              <button type="button" class="sym-btn" data-node="prebuy">
-                <span class="sym-code mono">EXPERT CHECK</span>
-                <strong>Проверка авто перед покупкой</strong>
-              </button>
-            </div>
-
-            <!-- Live 60fps Oscilloscope Canvas + 4 Telemetry Dials -->
-            <div class="scope-box" id="scopeBox">
-              <div class="scope-scan-beam" id="scopeBeam" aria-hidden="true"></div>
-              <div class="scope-header mono">
-                <span id="scopeChannel">CH-1: ECU / ABS WHEEL SENSORS · LIVE STREAM</span>
-                <span id="scopeAlert" class="is-warn">FAULT DETECTED</span>
-              </div>
-              <canvas id="scopeCanvas" class="scope-canvas" width="760" height="170"></canvas>
-
-              <!-- 4 Live Animated Sensor Telemetry Readouts -->
-              <div class="dials-row">
-                <div class="dial-card" id="dialTempCard">
-                  <span class="dial-k mono">ТЕМП. ОЖ</span>
-                  <strong class="dial-v mono" id="dialTemp">92 °C</strong>
-                  <div class="dial-bar"><span id="dialTempFill" style="width: 58%;"></span></div>
-                </div>
-                <div class="dial-card" id="dialCodesCard">
-                  <span class="dial-k mono">КОДЫ ЭБУ</span>
-                  <strong class="dial-v mono" id="dialCodes">4 ERR</strong>
-                  <div class="dial-bar"><span id="dialCodesFill" style="width: 82%;"></span></div>
-                </div>
-                <div class="dial-card" id="dialAlignCard">
-                  <span class="dial-k mono">СХОЖДЕНИЕ 3D</span>
-                  <strong class="dial-v mono" id="dialAlign">+0°04'</strong>
-                  <div class="dial-bar"><span id="dialAlignFill" style="width: 45%;"></span></div>
-                </div>
-                <div class="dial-card" id="dialAcCard">
-                  <span class="dial-k mono">КЛИМАТ R134a</span>
-                  <strong class="dial-v mono" id="dialAc">5.8 °C</strong>
-                  <div class="dial-bar"><span id="dialAcFill" style="width: 66%;"></span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="cockpit-footer">
-              <button type="button" class="btn-turbo" id="runFixBtn">Запустить протокол PROCAR'S (сброс и тест)</button>
-              <span class="cockpit-hint">Нажмите, чтобы увидеть, как показатели возвращаются в норму</span>
-            </div>
+          <div class="rep-photo-wrap">
+            <img id="repImg" src="assets/hero-bay.jpg" alt="Диагностика в боксе PROCAR'S">
+            <span class="rep-photo-cap mono" id="repCap">БОКС PROCAR'S · VAG / TOYOTA / KIA</span>
           </div>
 
-          <!-- Right Workshop Protocol & Real Media Card -->
-          <aside class="protocol-panel" id="protocolPanel">
-            <div class="protocol-head">
-              <span class="proto-code mono" id="diagCode">OBD-II / ABS, EBD, EBA, HDC</span>
-              <span class="proto-time mono" id="diagTime">30–40 мин</span>
-            </div>
+          <ol class="rep-list" id="repSteps">
+            <li>Чтение ошибок ЭБУ ДВС, АКПП, ABS, EBD, EBA, HDC и подушек</li>
+            <li>Контроль live-параметров датчиков, смеси, наддува и пропусков</li>
+            <li>Честная смета и рекомендации до начала любых работ</li>
+          </ol>
 
-            <h3 class="proto-title" id="diagTitle">Компьютерная диагностика двигателя и ЭБУ</h3>
-            <p class="proto-desc" id="diagSummary">
-              Подключаем мультимарочный сканер, считываем коды всех блоков и параметры в реальном времени — находим точную первопричину, а не просто «стираем ошибку».
-            </p>
+          <div class="rep-case" id="repCase">
+            Реальный кейс из отзывов PROCAR'S: устранили пакет ошибок ABS, EBD, EBA и HDC за один визит.
+          </div>
 
-            <!-- Real Workshop Media Frame -->
-            <div class="proto-media">
-              <img id="diagPhoto" src="assets/hero-bay.jpg" alt="Работа на посту PROCAR'S">
-              <div class="proto-media-overlay">
-                <span class="mono" id="diagPhotoTag">РЕАЛЬНЫЙ БОКС PROCAR'S</span>
-                <strong id="diagPhotoCap">Диагностика VAG, Toyota, Kia, Hyundai на 4 подъёмниках</strong>
-              </div>
+          <div class="rep-foot">
+            <div>
+              <span class="rep-price-lbl">Стоимость в PROCAR'S</span>
+              <strong class="rep-price mono" id="repPrice">от 500 ₽</strong>
             </div>
+            <button type="button" class="btn-chamfer btn-chamfer-red" id="addDiagToOrderBtn">
+              <span>+ В заказ-наряд</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-            <div class="proto-steps-wrap">
-              <span class="proto-sub mono">ЧТО ДЕЛАЕТ МАСТЕР В БОКСЕ</span>
-              <ol class="proto-steps" id="diagSteps">
-                <li>Чтение ошибок ЭБУ двигателя, АКПП, ABS, EBD, EBA, HDC и подушек</li>
-                <li>Проверка live-данных датчиков, наддува, смеси и пропусков зажигания</li>
-                <li>Письменный список рекомендаций и точная смета до начала ремонта</li>
-              </ol>
-            </div>
+  <!-- ========================================================================
+       CHAPTER 4: BRUSHED TITANIUM-SILVER INDUSTRIAL CONFIGURATOR (LIGHT CONTRAST!)
+       ======================================================================== -->
+  <section class="chapter-price" id="configurator">
+    <div class="slash-divider slash-to-silver" aria-hidden="true"></div>
 
-            <div class="proto-bonus" id="diagBonus">
-              Реальный кейс PROCAR'S: устранили комплекс ошибок ABS, EBD, EBA и HDC за один визит.
-            </div>
-
-            <div class="proto-cta">
-              <div class="proto-price-block">
-                <span class="proto-price-label">Стоимость работ</span>
-                <strong class="proto-price mono" id="diagPrice">от 500 ₽</strong>
-              </div>
-              <div class="proto-btn-group">
-                <button type="button" class="btn-turbo" id="diagAddOrderBtn">+ В заказ-наряд</button>
-                <button type="button" class="btn-steel" data-go="price">К расчёту</button>
-              </div>
-            </div>
-          </aside>
+    <div class="container">
+      <div class="price-head-row js-reveal">
+        <div>
+          <span class="skew-tag skew-dark mono">ПРОЗРАЧНЫЙ ПРАЙС-ЛИСТ</span>
+          <h2 class="display-h2 display-dark">Соберите свой <span class="txt-red">заказ-наряд</span> за 30 секунд</h2>
         </div>
-      </section>
+        <div class="filter-pills" role="tablist" aria-label="Категории работ">
+          <button type="button" class="f-pill is-active" data-cat="all">Все работы</button>
+          <button type="button" class="f-pill" data-cat="to">ТО и жидкости</button>
+          <button type="button" class="f-pill" data-cat="diag">Диагностика</button>
+          <button type="button" class="f-pill" data-cat="chassis">Ходовая и климат</button>
+        </div>
+      </div>
 
-      <!-- ============================================================
-           SCREEN 3: PERFORMANCE PRICE CONFIGURATOR + LIVE ORDER PASS
-           ============================================================ -->
-      <section class="screen" id="screen-price" data-screen="price" aria-label="Прайс-лист и заказ-наряд PROCAR'S">
-        <div class="price-grid">
-          <!-- Left Machined Carbon Service Grid -->
-          <div class="catalog-panel">
-            <div class="catalog-head">
-              <div>
-                <span class="kicker-red mono">ЧЕСТНЫЙ ПРАЙС БЕЗ НАВЯЗЫВАНИЯ</span>
-                <h2 class="sec-title">Выберите нужные работы</h2>
-              </div>
-              <div class="cat-filters" role="tablist" aria-label="Фильтр услуг">
-                <button type="button" class="cat-btn is-active" data-cat="all">Все (12)</button>
-                <button type="button" class="cat-btn" data-cat="to">ТО и жидкости</button>
-                <button type="button" class="cat-btn" data-cat="diag">Диагностика</button>
-                <button type="button" class="cat-btn" data-cat="chassis">Ходовая / Климат</button>
-              </div>
+      <div class="price-split">
+        <!-- Left Brushed Metal Service Cards -->
+        <div class="metal-grid" id="serviceGrid" role="list">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Right Sticky Dark Carbon Ticket Pass -->
+        <aside class="carbon-ticket js-reveal" aria-label="Живой расчёт заказ-наряда">
+          <div class="ticket-notch" aria-hidden="true"></div>
+
+          <div class="tk-head">
+            <div>
+              <span class="mono tk-kicker">ЗАКАЗ-НАРЯД · УЛ. СРЕДНЯЯ, 57</span>
+              <h3>Предварительная смета</h3>
+            </div>
+            <span class="hex-mini mono">КРД</span>
+          </div>
+
+          <div class="tk-form">
+            <label class="tk-lbl" for="carInput">Марка, модель и год авто</label>
+            <input type="text" id="carInput" class="tk-input" placeholder="Например: VW Tiguan 2019, Toyota Camry..." autocomplete="off">
+            <div class="tk-brand-chips">
+              <button type="button" class="tk-chip" data-car="VW / Audi / Skoda">VAG</button>
+              <button type="button" class="tk-chip" data-car="Toyota / Mazda">Toyota / Mazda</button>
+              <button type="button" class="tk-chip" data-car="Kia / Hyundai">Kia / Hyundai</button>
+              <button type="button" class="tk-chip" data-car="Opel / Renault">Opel / Renault</button>
             </div>
 
-            <div class="service-cards-grid" id="serviceGrid" role="list">
-              <!-- Populated by app.js -->
-            </div>
-
-            <!-- Real Radiator Wash Spotlight Banner -->
-            <div class="radiator-banner">
-              <img src="assets/post-radiator.jpg" alt="Мойка радиатора со снятием в PROCAR'S" width="800" height="427">
-              <div class="rad-copy">
-                <span class="mono rad-tag">ХИТ СЕЗОНА В КРАСНОДАРЕ</span>
-                <strong>Мойка радиаторов со снятием — от 4 000 ₽</strong>
-                <span>Вымываем пух, реагенты и масло между сотами ДВС и кондиционера без замятия ламелей.</span>
+            <div class="tk-day-row">
+              <span class="tk-lbl">Когда заехать</span>
+              <div class="tk-days">
+                <button type="button" class="day-chip is-active" data-day="Сегодня">Сегодня</button>
+                <button type="button" class="day-chip" data-day="Завтра">Завтра</button>
+                <button type="button" class="day-chip" data-day="На этой неделе">На неделе</button>
               </div>
-              <button type="button" class="btn-steel btn-sm" id="quickAddRadiatorBtn">+ Добавить</button>
             </div>
           </div>
 
-          <!-- Right Machined Titanium Live Order Ticket -->
-          <aside class="ticket-panel" aria-label="Заказ-наряд PROCAR'S">
-            <div class="ticket-stripe" aria-hidden="true"></div>
-
-            <div class="ticket-top">
-              <div>
-                <span class="mono ticket-kicker">ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ</span>
-                <h3 class="ticket-title">Заказ-наряд PROCAR'S</h3>
-              </div>
-              <span class="mono ticket-num">КРД · 57</span>
+          <div class="tk-list-box">
+            <div class="tk-list-top mono">
+              <span>ВЫБРАННЫЕ РАБОТЫ</span>
+              <button type="button" class="tk-clear" id="clearOrderBtn">Очистить</button>
             </div>
+            <ul class="tk-items" id="ticketItems"></ul>
 
-            <div class="ticket-inputs">
-              <label class="t-label" for="carInput">Ваш автомобиль</label>
-              <input
-                type="text"
-                id="carInput"
-                class="t-input"
-                placeholder="Например: VW Tiguan, Toyota Camry, Kia Rio..."
-                autocomplete="off"
-              >
-              <div class="t-chips">
-                <button type="button" class="t-chip" data-car="VW / Audi / Skoda">VAG</button>
-                <button type="button" class="t-chip" data-car="Toyota / Mazda">Toyota / Mazda</button>
-                <button type="button" class="t-chip" data-car="Kia / Hyundai">Kia / Hyundai</button>
-                <button type="button" class="t-chip" data-car="Opel / Renault">Opel / Renault</button>
-              </div>
-
-              <div class="t-day-row">
-                <span class="t-label">Когда удобно заехать</span>
-                <div class="t-days">
-                  <button type="button" class="day-btn is-active" data-day="Сегодня">Сегодня</button>
-                  <button type="button" class="day-btn" data-day="Завтра">Завтра</button>
-                  <button type="button" class="day-btn" data-day="На этой неделе">На неделе</button>
-                </div>
-              </div>
+            <div class="tk-promo-stamp" id="ticketBonus" hidden>
+              <span class="mono">АКЦИЯ 0 ₽</span>
+              <strong>Диагностика ходовой при ТО — бесплатно!</strong>
             </div>
+          </div>
 
-            <div class="ticket-list-wrap">
-              <div class="ticket-list-head">
-                <span class="mono">ВЫБРАННЫЕ ПОЗИЦИИ</span>
-                <button type="button" class="clear-btn" id="clearOrderBtn">Сбросить</button>
-              </div>
-              <ul class="ticket-items" id="ticketItems"></ul>
-
-              <div class="ticket-bonus" id="ticketBonus" hidden>
-                <span class="bonus-dot" aria-hidden="true"></span>
-                <span>Акция сработала: диагностика ходовой при ТО — <strong>0 ₽</strong></span>
-              </div>
+          <div class="tk-total">
+            <div>
+              <span class="tk-total-lbl">Ориентир по работам</span>
+              <span class="tk-total-sub">Запчасти и итог согласуем до ремонта</span>
             </div>
+            <strong class="tk-total-sum mono" id="orderTotal">от 800 ₽</strong>
+          </div>
 
-            <div class="ticket-total-box">
-              <div>
-                <span class="total-label">Ориентир по работам</span>
-                <span class="total-sub">Запчасти и итог согласуем до ремонта</span>
-              </div>
-              <strong class="total-val mono" id="orderTotal">от 800 ₽</strong>
-            </div>
-
-            <div class="ticket-cta-stack">
-              <a
-                href="https://wa.me/79184401118"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-turbo btn-full"
-                id="sendWhatsAppBtn"
-              >
-                Отправить заказ-наряд в WhatsApp
+          <div class="tk-actions">
+            <a href="https://wa.me/79184401118" target="_blank" rel="noopener noreferrer" class="btn-chamfer btn-chamfer-red btn-full magnetic" id="sendWhatsAppBtn" data-magnetic>
+              <span>Отправить расчёт в WhatsApp</span>
+              <i class="btn-sheen" aria-hidden="true"></i>
+            </a>
+            <div class="tk-sub-btns">
+              <a href="https://t.me/+79284401118" target="_blank" rel="noopener noreferrer" class="btn-split btn-split-cobalt" id="sendTelegramBtn">
+                <span class="btn-split-ico mono">TG</span>
+                <span class="btn-split-txt">В Telegram</span>
               </a>
-              <div class="ticket-cta-row">
-                <a
-                  href="https://t.me/+79284401118"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-cobalt"
-                  id="sendTelegramBtn"
-                >
-                  Написать в Telegram
-                </a>
-                <a href="tel:+79586090443" class="btn-steel">Позвонить</a>
-              </div>
+              <a href="tel:+79586090443" class="btn-split">
+                <span class="btn-split-ico mono">☎</span>
+                <span class="btn-split-txt">Позвонить</span>
+              </a>
             </div>
-          </aside>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="slash-divider slash-to-dark" aria-hidden="true"></div>
+  </section>
+
+  <!-- ========================================================================
+       CHAPTER 5: INTERACTIVE THERMAL RADIATOR DRAG CURTAIN + REVIEWS 5.0 ★
+       ======================================================================== -->
+  <section class="chapter-thermal" id="thermal">
+    <div class="container">
+      <div class="thermal-grid">
+        <!-- Left Interactive Before/After Thermal Drag Curtain -->
+        <div class="thermal-col js-reveal">
+          <span class="skew-tag skew-amber mono">ПОТЯНИ ПОЛЗУНОК · РЕАЛЬНОЕ ФОТО БОКСА</span>
+          <h2 class="display-h2">Мойка радиаторов <span class="txt-amber">ДО и ПОСЛЕ</span></h2>
+          <p class="thermal-lead">
+            За 2–3 лета в Краснодаре между радиаторами скапливается «шуба» из пуха и масла. Снимаем кассету и бережно вымываем каждую соту — температура мотора и АКПП падает на 18–22 °C.
+          </p>
+
+          <div class="thermal-stage" id="thermalStage">
+            <!-- Clean AFTER Base Layer -->
+            <div class="thermal-layer thermal-after">
+              <img src="assets/post-radiator.jpg" alt="Чистый промытый радиатор на посту PROCAR'S">
+              <span class="t-tag t-tag-after mono">ПОСЛЕ PROCAR'S · 90 °C НОРМА</span>
+            </div>
+
+            <!-- Overheated BEFORE Clipped Layer -->
+            <div class="thermal-layer thermal-before" id="thermalBefore">
+              <img src="assets/post-radiator.jpg" alt="Перегретый забитый радиатор до промывки">
+              <div class="thermal-heat-tint"></div>
+              <span class="t-tag t-tag-before mono">ДО ПРОМЫВКИ · 112 °C ПЕРЕГРЕВ</span>
+            </div>
+
+            <!-- Draggable Thermal Handle -->
+            <div class="thermal-divider" id="thermalDivider">
+              <button type="button" class="thermal-knob mono" id="thermalKnob" aria-label="Сдвинуть шторку до и после">↔</button>
+            </div>
+            <input type="range" min="8" max="92" value="50" class="thermal-range" id="thermalRange" aria-label="Сравнение радиатора до и после промывки">
+          </div>
+
+          <div class="thermal-cta-bar">
+            <strong class="mono">от 4 000 ₽</strong>
+            <span>Снятие, промывка сот ДВС + кондиционера и сборка</span>
+            <button type="button" class="btn-chamfer btn-chamfer-red" id="thermalAddBtn">
+              <span>Добавить в расчёт</span>
+            </button>
+          </div>
         </div>
-      </section>
 
-      <!-- ============================================================
-           SCREEN 4: REVIEWS 5.0 + LIVE TELEGRAM BOT + TACTICAL RADAR MAP
-           ============================================================ -->
-      <section class="screen" id="screen-hub" data-screen="hub" aria-label="Отзывы клиентов, Telegram-бот и схема проезда">
-        <div class="hub-grid">
-          <!-- Column 1: 5.0 Verified Yandex Reviews -->
-          <div class="hub-col">
-            <div class="hub-head">
-              <div>
-                <span class="kicker-red mono">РЕЙТИНГ 5.0 · ХОРОШЕЕ МЕСТО</span>
-                <h2 class="sec-title">Отзывы с Яндекс Карт</h2>
-              </div>
-              <span class="score-badge mono">5.0 ★ · 65</span>
-            </div>
+        <!-- Right Staggered Editorial Yandex Reviews (5.0 ★) -->
+        <div class="reviews-col js-reveal">
+          <div class="reviews-top-bar">
+            <span class="skew-tag skew-lime mono">5.0 ★ · 65 ОТЗЫВОВ НА ЯНДЕКС КАРТАХ</span>
+            <h3>Что пишут водители</h3>
+          </div>
 
-            <div class="reviews-stack">
-              <article class="rev-card">
-                <div class="rev-top">
+          <div class="reviews-stagger">
+            <article class="quote-card tilt-card" data-tilt>
+              <div class="q-head">
+                <span class="q-ava mono">АБ</span>
+                <div>
                   <strong>Александр Б.</strong>
-                  <span class="mono rev-stars">★★★★★ · 10 дек</span>
+                  <span class="mono q-date">10 декабря · ★★★★★ 5.0</span>
                 </div>
-                <p>«Делал диагностику, устранение ошибок в системах ABS, EBD, EBA, HDC и др. Быстро разобрались, всё скинули, всё заработало!! 5 баллов!»</p>
-              </article>
+              </div>
+              <p>«Делал диагностику, устранение ошибок в системах ABS, EBD, EBA, HDC и др. Быстро разобрались, всё скинули, всё заработало!! 5 баллов!»</p>
+            </article>
 
-              <article class="rev-card">
-                <div class="rev-top">
+            <article class="quote-card quote-shift tilt-card" data-tilt>
+              <div class="q-head">
+                <span class="q-ava q-ava-cobalt mono">Ф</span>
+                <div>
                   <strong>Фёдор</strong>
-                  <span class="mono rev-stars">★★★★★ · 8 дек</span>
+                  <span class="mono q-date">8 декабря · ★★★★★ 5.0</span>
                 </div>
-                <p>«Крутой автосервис, грамотные мастера, адекватные цены и честный подход. Потёк антифриз — ребята быстро устранили поломку, сделали диагностику и дали рекомендации.»</p>
-              </article>
+              </div>
+              <p>«Крутой автосервис, грамотные мастера, адекватные цены и честный подход. Потёк антифриз — ребята быстро устранили поломку, выполнили качественно, сделали диагностику авто и дали рекомендации.»</p>
+            </article>
 
-              <article class="rev-card">
-                <div class="rev-top">
+            <article class="quote-card tilt-card" data-tilt>
+              <div class="q-head">
+                <span class="q-ava q-ava-amber mono">М</span>
+                <div>
                   <strong>Михаил</strong>
-                  <span class="mono rev-stars">★★★★★ · Яндекс</span>
+                  <span class="mono q-date">Яндекс Карты · ★★★★★ 5.0</span>
                 </div>
-                <p>«Делал здесь на свою машину развал-схождение после замены рулевых наконечников. Хорошее и новое оборудование и мастера со знанием дела. Отличная оценка!»</p>
-              </article>
+              </div>
+              <p>«Делал здесь на свою машину развал-схождение после замены рулевых наконечников. Хорошее и новое оборудование и мастера со знанием дела. Отличная оценка!»</p>
+            </article>
 
-              <article class="rev-card">
-                <div class="rev-top">
+            <article class="quote-card quote-shift tilt-card" data-tilt>
+              <div class="q-head">
+                <span class="q-ava mono">АШ</span>
+                <div>
                   <strong>Андрей Ш.</strong>
-                  <span class="mono rev-stars">★★★★★ · 28 ноя</span>
+                  <span class="mono q-date">28 ноября · ★★★★★ 5.0</span>
                 </div>
-                <p>«Удобно, рядом, грамотные специалисты, минимальное время ожидания. Всем рекомендую.»</p>
-              </article>
-            </div>
+              </div>
+              <p>«Удобно, рядом, грамотные специалисты, минимальное время ожидания. Всем рекомендую.»</p>
+            </article>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <!-- Column 2: Interactive Telegram Service Bot in Dark Titanium Phone -->
-          <div class="hub-col">
-            <div class="hub-head">
+  <!-- ========================================================================
+       CHAPTER 6: LIVE TELEGRAM SERVICE BOT + DARK TACTICAL RADAR MAP
+       ======================================================================== -->
+  <section class="chapter-hub" id="hub">
+    <div class="container">
+      <div class="hub-split">
+        <!-- Left Interactive Phone with Live Typing Telegram Service Bot -->
+        <div class="bot-showcase js-reveal">
+          <span class="skew-tag skew-cobalt mono">АВТОЗАПИСЬ 24/7 + ПУШ-СТАТУСЫ</span>
+          <h2 class="display-h2">Telegram-бот <span class="txt-cobalt">для вашего СТО</span></h2>
+          <p class="hub-lead">
+            Клиент записывается на подъёмник за 20 секунд даже ночью, получает уведомления о готовности машины в ремзоне и напоминание о замене масла через 8 000 км — потыкайте кнопки прямо в телефоне:
+          </p>
+
+          <div class="phone-device">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-head">
+              <span class="phone-ava mono">PC</span>
               <div>
-                <span class="kicker-cobalt mono">АВТОЗАПИСЬ И СТАТУС РЕМОНТА</span>
-                <h2 class="sec-title">Telegram-бот СТО 24/7</h2>
-              </div>
-              <span class="bot-live-pill mono">LIVE ДЕМО</span>
-            </div>
-
-            <div class="phone-shell">
-              <div class="phone-top">
-                <div class="tg-ava mono">PC</div>
-                <div class="tg-title">
-                  <strong>PROCAR'S · Сервис-бот</strong>
-                  <span>запись без звонка · пуш о готовности</span>
-                </div>
-              </div>
-
-              <div class="tg-feed" id="tgFeed" aria-live="polite">
-                <div class="tg-bubble is-bot">
-                  Привет! Это бот автосервиса PROCAR'S (ул. Средняя, 57). Нажмите кнопку ниже — запишу на свободный подъёмник или покажу статус машины в ремзоне.
-                  <span class="tg-t mono">09:15</span>
-                </div>
-              </div>
-
-              <div class="tg-pad" id="tgPad">
-                <button type="button" class="tg-btn" data-bot="to">ТО + ходовая 0 ₽</button>
-                <button type="button" class="tg-btn" data-bot="align">3D развал-схождение</button>
-                <button type="button" class="tg-btn" data-bot="status">Статус авто №742</button>
-                <button type="button" class="tg-btn" data-bot="remind">Напомнить о масле</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Column 3: Contacts + Dark Tactical Radar Map -->
-          <div class="hub-col">
-            <div class="hub-head">
-              <div>
-                <span class="kicker-red mono">САДЫ КАЛИНИНА · ЗАПАДНЫЙ ОБХОД</span>
-                <h2 class="sec-title">Как доехать</h2>
-              </div>
-              <span class="coord-chip mono">45.1074, 38.9340</span>
-            </div>
-
-            <div class="addr-card">
-              <div class="addr-row">
-                <span class="addr-k">Адрес бокса</span>
-                <strong>Краснодар, мкр. Сады Калинина, ул. Средняя, 57</strong>
-              </div>
-              <div class="addr-split">
-                <div class="addr-row">
-                  <span class="addr-k">График</span>
-                  <strong>Пн–Сб 09:00–19:00</strong>
-                </div>
-                <div class="addr-row">
-                  <span class="addr-k">Телефон</span>
-                  <a href="tel:+79586090443" class="addr-phone mono">+7 (958) 609-04-43</a>
-                </div>
-              </div>
-              <div class="addr-btns">
-                <a href="https://wa.me/79184401118" target="_blank" rel="noopener noreferrer" class="btn-turbo btn-sm">WhatsApp</a>
-                <a href="https://t.me/+79284401118" target="_blank" rel="noopener noreferrer" class="btn-cobalt btn-sm">Telegram</a>
-                <a href="https://yandex.ru/maps/?rtext=~45.107355,38.933991&rtt=auto" target="_blank" rel="noopener noreferrer" class="btn-steel btn-sm">Навигатор</a>
+                <strong>PROCAR'S · Сервис-бот</strong>
+                <span>бот · онлайн 24/7</span>
               </div>
             </div>
 
-            <div class="radar-map" id="radarMap">
-              <div class="radar-blueprint" id="radarBlueprint">
-                <svg class="radar-svg" viewBox="0 0 380 260" role="img" aria-label="Схема проезда PROCAR'S, ул. Средняя, 57">
-                  <defs>
-                    <pattern id="darkMapGrid" width="22" height="22" patternUnits="userSpaceOnUse">
-                      <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
-                    </pattern>
-                    <radialGradient id="pinHalo" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="rgba(225,29,46,0.52)"/>
-                      <stop offset="100%" stop-color="rgba(225,29,46,0)"/>
-                    </radialGradient>
-                  </defs>
-                  <rect width="380" height="260" fill="#0B0E14"/>
-                  <rect width="380" height="260" fill="url(#darkMapGrid)"/>
-
-                  <!-- Западный Обход -->
-                  <path d="M 54 0 L 92 260" stroke="#1E2635" stroke-width="15"/>
-                  <path d="M 54 0 L 92 260" stroke="rgba(59,130,246,0.55)" stroke-width="1.5" stroke-dasharray="6 5"/>
-
-                  <!-- ул. Средняя -->
-                  <path d="M 0 128 L 380 112" stroke="#232B3C" stroke-width="12"/>
-                  <path d="M 0 128 L 380 112" stroke="rgba(225,29,46,0.7)" stroke-width="2"/>
-
-                  <!-- Пересечения Сады Калинина -->
-                  <path d="M 204 0 L 222 260" stroke="#19202D" stroke-width="8"/>
-                  <path d="M 110 194 L 380 184" stroke="#171D29" stroke-width="7"/>
-
-                  <!-- Labels -->
-                  <text x="18" y="44" font-family="Manrope, sans-serif" font-size="9.5" font-weight="700" fill="#8C99B0" transform="rotate(81 48 44)">ЗАПАДНЫЙ ОБХОД</text>
-                  <text x="276" y="133" font-family="Manrope, sans-serif" font-size="10" font-weight="700" fill="#F1F5F9">ул. Средняя</text>
-                  <text x="228" y="176" font-family="JetBrains Mono, monospace" font-size="9" fill="#64748B">мкр. Сады Калинина</text>
-
-                  <!-- Pulsing Target Pin -->
-                  <circle cx="212" cy="119" r="38" fill="url(#pinHalo)"/>
-                  <circle cx="212" cy="119" r="16" fill="none" stroke="rgba(225,29,46,0.65)" stroke-width="1.5" stroke-dasharray="4 3"/>
-                  <circle cx="212" cy="119" r="6.5" fill="#E11D2E" stroke="#FFFFFF" stroke-width="2"/>
-
-                  <rect x="128" y="64" width="168" height="28" rx="6" fill="rgba(16,20,29,0.95)" stroke="#E11D2E" stroke-width="1.2"/>
-                  <text x="212" y="82" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">PROCAR'S · СРЕДНЯЯ, 57</text>
-                </svg>
-
-                <div class="radar-actions">
-                  <button type="button" class="btn-turbo btn-sm" id="loadYandexMapBtn">Открыть живую Яндекс Карту</button>
-                  <a href="https://yandex.ru/maps/?pt=38.933991,45.107355&z=16&l=map" target="_blank" rel="noopener noreferrer" class="btn-steel btn-sm">На карте</a>
-                </div>
+            <div class="phone-messages" id="tgFeed" aria-live="polite">
+              <div class="msg-bub is-bot">
+                Привет! Это сервис-бот PROCAR'S (ул. Средняя, 57). Нажмите кнопку ниже — запишу на свободный пост или покажу, на каком этапе ваш автомобиль.
+                <em class="mono">09:15</em>
               </div>
+            </div>
 
-              <iframe
-                id="yandexMapFrame"
-                title="PROCAR'S на Яндекс Картах, ул. Средняя, 57"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                data-src="https://yandex.ru/map-widget/v1/?ll=38.933991%2C45.107355&z=16&pt=38.933991,45.107355,pm2rdm"
-                hidden
-              ></iframe>
+            <div class="phone-keys" id="tgPad">
+              <button type="button" class="pk-btn" data-bot="to">ТО + ходовая 0 ₽</button>
+              <button type="button" class="pk-btn" data-bot="align">3D развал-схождение</button>
+              <button type="button" class="pk-btn" data-bot="status">Статус авто №742</button>
+              <button type="button" class="pk-btn" data-bot="remind">Напомнить о масле</button>
             </div>
           </div>
         </div>
-      </section>
-    </main>
-  </div>
 
-  <!-- Notification Toast -->
+        <!-- Right Contacts & Dark Radar Street Schematic -->
+        <div class="map-showcase js-reveal">
+          <span class="skew-tag skew-red mono">КРАСНОДАР · САДЫ КАЛИНИНА</span>
+          <h2 class="display-h2">Ждём в боксе на <span class="txt-red">Средней, 57</span></h2>
+
+          <div class="contact-plate">
+            <div class="cp-grid">
+              <div>
+                <span class="cp-k mono">АДРЕС</span>
+                <strong>г. Краснодар, мкр. Сады Калинина, ул. Средняя, 57</strong>
+              </div>
+              <div>
+                <span class="cp-k mono">РЕЖИМ РАБОТЫ</span>
+                <strong>Пн–Сб 09:00 – 19:00</strong>
+              </div>
+              <div>
+                <span class="cp-k mono">ТЕЛЕФОН МАСТЕРА</span>
+                <a href="tel:+79586090443" class="cp-phone mono">+7 (958) 609-04-43</a>
+              </div>
+              <div>
+                <span class="cp-k mono">ЮРИДИЧЕСКОЕ ЛИЦО</span>
+                <strong>ИП Миллер С. Н.</strong>
+              </div>
+            </div>
+
+            <div class="cp-btns">
+              <a href="https://wa.me/79184401118" target="_blank" rel="noopener noreferrer" class="btn-chamfer btn-chamfer-red">
+                <span>WhatsApp</span>
+              </a>
+              <a href="https://t.me/+79284401118" target="_blank" rel="noopener noreferrer" class="btn-split btn-split-cobalt">
+                <span class="btn-split-ico mono">TG</span>
+                <span class="btn-split-txt">Telegram</span>
+              </a>
+              <a href="https://yandex.ru/maps/?rtext=~45.107355,38.933991&rtt=auto" target="_blank" rel="noopener noreferrer" class="btn-split">
+                <span class="btn-split-ico mono">↗</span>
+                <span class="btn-split-txt">Маршрут</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="radar-box" id="radarBox">
+            <div class="radar-scene" id="radarBlueprint">
+              <svg viewBox="0 0 540 310" class="radar-svg" role="img" aria-label="Схема проезда PROCAR'S, Краснодар, ул. Средняя, 57">
+                <defs>
+                  <pattern id="rGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+                  </pattern>
+                  <radialGradient id="rHalo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="rgba(230,30,50,0.58)"/>
+                    <stop offset="100%" stop-color="rgba(230,30,50,0)"/>
+                  </radialGradient>
+                </defs>
+                <rect width="540" height="310" fill="#0B0F17"/>
+                <rect width="540" height="310" fill="url(#rGrid)"/>
+
+                <!-- Западный Обход -->
+                <path d="M 78 0 L 128 310" stroke="#1E2738" stroke-width="18"/>
+                <path d="M 78 0 L 128 310" stroke="rgba(56,189,248,0.62)" stroke-width="1.8" stroke-dasharray="7 6"/>
+
+                <!-- ул. Средняя -->
+                <path d="M 0 156 L 540 136" stroke="#242E42" stroke-width="14"/>
+                <path d="M 0 156 L 540 136" stroke="rgba(230,30,50,0.8)" stroke-width="2.2"/>
+
+                <!-- Улицы мкр. Сады Калинина -->
+                <path d="M 296 0 L 318 310" stroke="#182030" stroke-width="9"/>
+                <path d="M 155 232 L 540 220" stroke="#161E2C" stroke-width="8"/>
+
+                <text x="28" y="64" font-family="Golos Text, sans-serif" font-size="11" font-weight="700" fill="#94A3B8" transform="rotate(81 66 64)">ЗАПАДНЫЙ ОБХОД</text>
+                <text x="394" y="162" font-family="Golos Text, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">ул. Средняя</text>
+                <text x="332" y="212" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748B">мкр. Сады Калинина</text>
+
+                <!-- Pulsing Radar Beacon -->
+                <circle cx="305" cy="145" r="52" fill="url(#rHalo)"/>
+                <circle cx="305" cy="145" r="24" fill="none" stroke="rgba(230,30,50,0.68)" stroke-width="1.5" stroke-dasharray="5 4" class="radar-spin"/>
+                <circle cx="305" cy="145" r="7.5" fill="#E61E32" stroke="#FFFFFF" stroke-width="2.5"/>
+
+                <rect x="204" y="76" width="202" height="32" rx="4" fill="#111622" stroke="#E61E32" stroke-width="1.4"/>
+                <text x="305" y="96" text-anchor="middle" font-family="Russo One, sans-serif" font-size="12.5" fill="#FFFFFF">PROCAR'S · СРЕДНЯЯ, 57</text>
+              </svg>
+
+              <div class="radar-bar">
+                <span class="mono">45.107355, 38.933991</span>
+                <button type="button" class="btn-chamfer btn-chamfer-white" id="loadYandexMapBtn">
+                  <span>Открыть живую Яндекс Карту</span>
+                </button>
+              </div>
+            </div>
+
+            <iframe
+              id="yandexMapFrame"
+              title="PROCAR'S на Яндекс Картах, ул. Средняя, 57"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              data-src="https://yandex.ru/map-widget/v1/?ll=38.933991%2C45.107355&z=16&pt=38.933991,45.107355,pm2rdm"
+              hidden
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span class="mono">PROCAR'S (ПРОКАРС) · КРАСНОДАР · УЛ. СРЕДНЯЯ, 57 · +7 (958) 609-04-43</span>
+        <span>Мультибрендовый автосервис · Рейтинг 5.0 ★ на Яндекс Картах</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Toast Feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <!-- GSAP 3.12 + ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>
