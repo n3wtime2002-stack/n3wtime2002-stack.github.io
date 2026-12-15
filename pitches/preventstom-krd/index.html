@@ -3,535 +3,563 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Превентстом. — Клиника превентивной стоматологии в Краснодаре · мкр. Любимово, 2</title>
-  <meta name="description" content="Клиника превентивной стоматологии и интегративной нутрициологии «Превентстом» (ООО «АВИЦЕННА») в Краснодаре, мкр. Любимово, 2. Рейтинг 5.0 на Яндекс Картах, 59 отзывов. Лечим причину, а не следствие. Тел. +7 (989) 821-77-00.">
+  <title>Превентстом. — Превентивная стоматология и эстетика улыбки · Краснодар, мкр. Любимово, 2</title>
+  <meta name="description" content="Клиника превентивной стоматологии, гнатологии и интегративной нутрициологии «Превентстом.» (ООО «АВИЦЕННА») в Краснодаре, мкр. Любимово, 2. Рейтинг 5.0 на Яндекс Картах, 59 отзывов. Врачи со стажем 19–20+ лет. Тел. +7 (989) 821-77-00.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
+  <!-- Custom Magnetic Optical Cursor (Desktop Only) -->
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
   <!-- ========================================================================
-       SWISS LEFT VERTICAL INDEX RAIL (UNIQUE NAVIGATION ARCHITECTURE!)
+       FRAMELESS ZOOM-PORTAL INTRO (EXACT PREVENT.STOM MARK DRAWS & ZOOMS IN)
        ======================================================================== -->
-  <aside class="swiss-rail" id="swissRail" aria-label="Навигация по разделам клиники">
-    <a href="#prevent-hero" class="rail-brand" title="Превентстом — наверх">
-      <!-- Exact 4K Vector Recreation of Prevent.stom Brand Mark -->
-      <svg class="rail-mark" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип Превентстом">
+  <div class="cinema-intro" id="cinemaIntro" aria-hidden="true">
+    <div class="ci-inner">
+      <svg class="ci-mark" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="introChampagne" x1="10" y1="10" x2="110" y2="66" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F5E6CA"/>
+            <stop offset="50%" stop-color="#DFC8A2"/>
+            <stop offset="100%" stop-color="#B0895B"/>
+          </linearGradient>
+        </defs>
+        <path class="ci-path" d="M 14 40 C 20 62, 46 66, 48 44 C 50 32, 34 26, 38 16 C 42 8, 55 12, 60 21 C 65 12, 78 8, 82 16 C 86 26, 70 32, 72 44 C 74 66, 100 62, 106 40" stroke="url(#introChampagne)" stroke-width="9.5" stroke-linecap="butt" stroke-linejoin="round"/>
+      </svg>
+      <div class="ci-word">Превентстом<span>.</span></div>
+      <div class="ci-line">ПРОФИЛАКТИКА · ЗАБОТА · ВОССТАНОВЛЕНИЕ</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING ALPINE GLASS NAVIGATION HEADER
+       ======================================================================== -->
+  <header class="lux-nav" id="luxNav">
+    <a href="#hero-cinema" class="ln-brand" aria-label="Превентстом — наверх">
+      <svg class="ln-mark" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M 14 40 C 20 62, 46 66, 48 44 C 50 32, 34 26, 38 16 C 42 8, 55 12, 60 21 C 65 12, 78 8, 82 16 C 86 26, 70 32, 72 44 C 74 66, 100 62, 106 40" stroke="currentColor" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="round"/>
       </svg>
+      <span>Превентстом<b>.</b></span>
     </a>
 
-    <nav class="rail-steps" id="railSteps">
-      <a href="#prevent-hero" class="rail-step is-active" data-sec="prevent-hero"><span>01</span><em>Обзор</em></a>
-      <a href="#bio-matrix" class="rail-step" data-sec="bio-matrix"><span>02</span><em>Био-тест</em></a>
-      <a href="#protocols-lab" class="rail-step" data-sec="protocols-lab"><span>03</span><em>Технологии</em></a>
-      <a href="#pricing-ledger" class="rail-step" data-sec="pricing-ledger"><span>04</span><em>Прайс</em></a>
-      <a href="#team-space" class="rail-step" data-sec="team-space"><span>05</span><em>Врачи</em></a>
-      <a href="#visit-lubimovo" class="rail-step" data-sec="visit-lubimovo"><span>06</span><em>Любимово</em></a>
+    <nav class="ln-links" aria-label="Разделы клиники">
+      <a href="#portal-reveal">Философия</a>
+      <a href="#bio-orb">Био-сканер</a>
+      <a href="#tech-gallery">Технологии</a>
+      <a href="#doctors-house">Врачи</a>
+      <a href="#vip-pricing">Прайс</a>
+      <a href="#visit-clinic">Контакты</a>
     </nav>
 
-    <div class="rail-progress" aria-hidden="true">
-      <div class="rail-progress-fill" id="railProgressFill"></div>
+    <div class="ln-right">
+      <a href="tel:+79898217700" class="ln-phone">+7 (989) 821-77-00</a>
+      <a href="https://wa.me/79898217700?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B2%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D1%83%20%D0%9F%D1%80%D0%B5%D0%B2%D0%B5%D0%BD%D1%82%D1%81%D1%82%D0%BE%D0%BC." target="_blank" rel="noopener noreferrer" class="btn-champagne btn-nav-cta" data-mag>
+        <span>Запись в WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SCENE 1: FULL-BLEED ALPINE VELVET CINEMA HERO + LIVE 3D BIO-WAVE CANVAS
+       ======================================================================== -->
+  <section class="scene-hero" id="hero-cinema">
+    <canvas id="bioSilkCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+    <div class="wrap hero-layout">
+      <div class="hero-editorial">
+        <div class="hero-meta js-mask">
+          <span class="meta-star">★ 5.0</span>
+          <span>Яндекс Карты · 59 отзывов · Хорошее место</span>
+          <i aria-hidden="true"></i>
+          <span>мкр. Любимово, 2</span>
+        </div>
+
+        <h1 class="cinema-h1">
+          <span class="line-mask"><span class="js-line">Стоматология,</span></span>
+          <span class="line-mask"><span class="js-line">где берегут <em>природу</em></span></span>
+          <span class="line-mask"><span class="js-line">вашей улыбки<b class="dot-gold">.</b></span></span>
+        </h1>
+
+        <p class="hero-sub js-fade">
+          Клиника превентивной стоматологии, гнатологии и интегративной нутрициологии в Краснодаре. Врачи с опытом <strong>19–20+ лет</strong> лечат первопричину, а не последствия — с цифровой точностью до 0.1 мм, без боли и навязывания.
+        </p>
+
+        <div class="hero-actions js-fade">
+          <a href="https://wa.me/79898217700?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B2%20%D0%9F%D1%80%D0%B5%D0%B2%D0%B5%D0%BD%D1%82%D1%81%D1%82%D0%BE%D0%BC." target="_blank" rel="noopener noreferrer" class="btn-champagne btn-lg" data-mag>
+            <span>Записаться в WhatsApp</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#bio-orb" class="btn-glass btn-lg" data-mag>
+            <span>3D Био-диагностика улыбки</span>
+          </a>
+          <a href="https://t.me/preventstom" target="_blank" rel="noopener noreferrer" class="btn-glass-min" data-mag>
+            <span>@preventstom</span>
+          </a>
+        </div>
+
+        <div class="hero-triad js-fade">
+          <div><b>01</b><span>Профилактика и нутрициология</span></div>
+          <div><b>02</b><span>Гнатология и эстетика керамики</span></div>
+          <div><b>03</b><span>Имплантация и микроэндодонтия</span></div>
+        </div>
+      </div>
+
+      <!-- Right 3D Optical Tilt Lens Showcase with Real Clinic Art Poster & Floating Details -->
+      <div class="hero-showcase js-fade">
+        <div class="lens-card" id="heroLensCard" data-tilt-3d>
+          <div class="lens-glare" aria-hidden="true"></div>
+          <img src="assets/poster-rose.jpg" alt="Превентстом — профилактика, забота, восстановление" class="lens-img" width="680" height="900">
+          <div class="lens-overlay">
+            <span class="lo-kicker">PREVENT.STOM · ООО «АВИЦЕННА»</span>
+            <strong>профилактика · забота · восстановление</strong>
+          </div>
+        </div>
+
+        <!-- Floating Glass Telemetry Chip -->
+        <div class="float-glass-chip fg-top" id="floatChipTop">
+          <span class="fg-num">20+</span>
+          <span class="fg-txt">лет клинического стажа основателей</span>
+        </div>
+
+        <div class="float-glass-chip fg-bottom" id="floatChipBot">
+          <img src="assets/chair-terracotta.jpg" alt="Кресло кабинета Превентстом">
+          <div>
+            <strong>Пн–Сб 10:00–20:30</strong>
+            <span>Вс 10:00–19:00 · Первичный от 0 ₽</span>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <a href="https://wa.me/79898217700" target="_blank" rel="noopener noreferrer" class="rail-wa" title="Написать в WhatsApp">WA</a>
-  </aside>
+    <a href="#portal-reveal" class="scroll-cue" aria-label="Листайте вниз">
+      <span>ЛИСТАЙТЕ ВНИЗ</span>
+      <i class="cue-line"></i>
+    </a>
+  </section>
 
-  <!-- Main Offset Canvas (Right of the Swiss Index Rail) -->
-  <main class="clinic-canvas">
-
-    <!-- Clean Clinical Status Ribbon -->
-    <header class="clinical-bar">
-      <a href="#prevent-hero" class="cb-wordmark">
-        <svg class="cb-logo-svg" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M 14 40 C 20 62, 46 66, 48 44 C 50 32, 34 26, 38 16 C 42 8, 55 12, 60 21 C 65 12, 78 8, 82 16 C 86 26, 70 32, 72 44 C 74 66, 100 62, 106 40" stroke="currentColor" stroke-width="11" stroke-linecap="butt" stroke-linejoin="round"/>
-        </svg>
-        <strong>Превентстом<span>.</span></strong>
-        <small>Клиника превентивной стоматологии</small>
-      </a>
-
-      <div class="cb-right">
-        <span class="cb-loc">мкр. Любимово, 2 · Пн–Сб 10:00–20:30</span>
-        <a href="tel:+79898217700" class="cb-phone">+7 (989) 821-77-00</a>
-        <a href="https://wa.me/79898217700?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B2%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D1%83%20%D0%9F%D1%80%D0%B5%D0%B2%D0%B5%D0%BD%D1%82%D1%81%D1%82%D0%BE%D0%BC." target="_blank" rel="noopener noreferrer" class="btn-moss btn-sm">Запись в WhatsApp</a>
-      </div>
-    </header>
-
-    <!-- ======================================================================
-         BLOCK 1: SWISS ARCHITECTURAL BENTO HERO (4-CELL LIVE MOSAIC!)
-         ====================================================================== -->
-    <section class="sec-bento-hero" id="prevent-hero">
-      <div class="container">
-        <div class="hero-bento">
-          <!-- Cell A: Main Manifest Card (Left, spans 2 rows) -->
-          <div class="bento-cell cell-manifest js-in">
-            <div class="manifest-top">
-              <span class="mono-pill">5.0 ★ ЯНДЕКС КАРТЫ · 59 ОТЗЫВОВ · ХОРОШЕЕ МЕСТО</span>
-              <span class="mono-code">PREVENT.STOM / KRD</span>
-            </div>
-
-            <div class="manifest-mid">
-              <h1 class="swiss-h1">
-                Превентивная стоматология,<br>
-                где лечат <em>причину</em>,<br>
-                а не следствие<span class="dot-terra">.</span>
-              </h1>
-              <p class="manifest-lead">
-                Объединяем точную цифровую стоматологию, гнатологию и интегративную нутрициологию — чтобы сохранить ваши родные зубы здоровыми на десятилетия без лишних процедур и навязывания.
-              </p>
-
-              <!-- Exact Brand Triplet from Clinic Poster -->
-              <div class="brand-triplet">
-                <span>профилактика</span>
-                <i>|</i>
-                <span>забота</span>
-                <i>|</i>
-                <span>восстановление</span>
-              </div>
-            </div>
-
-            <div class="manifest-actions">
-              <a href="https://wa.me/79898217700?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B2%20%D0%9F%D1%80%D0%B5%D0%B2%D0%B5%D0%BD%D1%82%D1%81%D1%82%D0%BE%D0%BC%20(%D0%BC%D0%BA%D1%80.%20%D0%9B%D1%8E%D0%B1%D0%B8%D0%BC%D0%BE%D0%B2%D0%BE%2C%202)." target="_blank" rel="noopener noreferrer" class="btn-moss">
-                <span>Записаться в WhatsApp</span>
-              </a>
-              <a href="#bio-matrix" class="btn-terra-outline">
-                <span>Пройти био-чек за 30 сек →</span>
-              </a>
-              <a href="https://t.me/preventstom" target="_blank" rel="noopener noreferrer" class="btn-ghost-moss">
-                <span>Telegram @preventstom</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Cell B: Iconic Real Poster Photo (Olive Scrubs + Mirror + Rose!) -->
-          <figure class="bento-cell cell-poster js-in">
-            <img src="assets/poster-rose.jpg" alt="Превентстом — профилактика, забота, восстановление" width="600" height="800">
-            <figcaption>
-              <strong>19–20+ лет</strong>
-              <span>стажа ведущих врачей клиники</span>
-            </figcaption>
-          </figure>
-
-          <!-- Cell C: Real Cognac Terracotta Chair Detail -->
-          <figure class="bento-cell cell-chair js-in">
-            <img src="assets/chair-terracotta.jpg" alt="Дизайнерское стоматологическое кресло терракотового цвета в Превентстом" width="520" height="620">
-            <figcaption>Светлые кабинеты без страха и больничного запаха</figcaption>
-          </figure>
-
-          <!-- Cell D: Deep Moss Live Clinical Pulse & Schedule Card -->
-          <div class="bento-cell cell-moss-meta js-in">
-            <div class="mm-top">
-              <span class="pulse-ring" aria-hidden="true"></span>
-              <span>ПРИЁМ ПО ЗАПИСИ</span>
-            </div>
-            <div class="mm-hours">
-              <div><span>Пн–Сб</span><strong>10:00 – 20:30</strong></div>
-              <div><span>Воскресенье</span><strong>10:00 – 19:00</strong></div>
-            </div>
-            <p class="mm-addr">Краснодар, мкр. Любимово, д. 2, помещ. 220 · 1 этаж</p>
-            <a href="#pricing-ledger" class="mm-link">Первичный осмотр от 0 ₽ →</a>
-          </div>
+  <!-- ========================================================================
+       SCENE 2: SCROLL-DRIVEN CINEMA PORTAL EXPANSION (APPLE / LA PRAIRIE STYLE!)
+       CAPSULE EXPANDS TO FULLSCREEN ON SCROLL + 3 INTERACTIVE DIMENSIONS!
+       ======================================================================== -->
+  <section class="scene-portal" id="portal-reveal">
+    <div class="portal-sticky">
+      <div class="portal-frame" id="portalFrame">
+        <!-- 3 Crossfading Real Clinic Fullscreen Scenes -->
+        <div class="pf-slides" id="portalSlides">
+          <img src="assets/reception.jpg" alt="Светлый холл клиники Превентстом" class="pf-img is-active" data-dim="0">
+          <img src="assets/lounge-velvet.jpg" alt="Бархатные зелёные кресла зоны отдыха Превентстом" class="pf-img" data-dim="1">
+          <img src="assets/doc-facebow.jpg" alt="Точная гнатологическая диагностика с лицевой дугой в Превентстом" class="pf-img" data-dim="2">
         </div>
-      </div>
-    </section>
+        <div class="pf-vignette" aria-hidden="true"></div>
 
-    <!-- ======================================================================
-         BLOCK 2: INTERACTIVE PREVENTIVE BIO-MATRIX RADAR (CANVAS 5-AXIS SCANNER!)
-         TAILORED EXCLUSIVELY TO PREVENTIVE DENTISTRY + NUTRICIOLOGY!
-         ====================================================================== -->
-    <section class="sec-bio-matrix" id="bio-matrix">
-      <div class="container">
-        <div class="sec-head js-reveal">
-          <div>
-            <span class="mono-kicker">02 · ИНТЕРАКТИВНЫЙ ПРЕВЕНТИВНЫЙ ЧЕК-АП</span>
-            <h2 class="swiss-h2">Индекс защиты вашей улыбки: <em>проверьте 5 био-маркеров</em></h2>
-          </div>
-          <p class="sec-lead">
-            В отличие от обычных клиник, мы оцениваем зубы в связке с дёснами, суставом ВНЧС и нутриентным балансом организма. Подвигайте 5 ползунков — живая био-матрица соберёт персональный маршрут и врача.
-          </p>
-        </div>
-
-        <div class="bio-workspace js-reveal">
-          <!-- Left: 5 Tactile Biomarker Sliders -->
-          <div class="bio-controls">
-            <div class="bio-slider-item">
-              <div class="bs-head">
-                <label for="sEnamel">01 · Реакция эмали на холодное / сладкое</label>
-                <output id="oEnamel">Спокойно</output>
-              </div>
-              <input type="range" id="sEnamel" min="1" max="5" step="1" value="2" class="bio-range">
-              <div class="bs-scale"><span>Нет реакции</span><span>Лёгкая</span><span>Выраженная</span></div>
-            </div>
-
-            <div class="bio-slider-item">
-              <div class="bs-head">
-                <label for="sGums">02 · Состояние дёсен при чистке</label>
-                <output id="oGums">Иногда дискомфорт</output>
-              </div>
-              <input type="range" id="sGums" min="1" max="5" step="1" value="3" class="bio-range">
-              <div class="bs-scale"><span>Здоровые</span><span>Чувствительные</span><span>Кровоточивость</span></div>
-            </div>
-
-            <div class="bio-slider-item">
-              <div class="bs-head">
-                <label for="sTmj">03 · Сустав ВНЧС, щелчки, напряжение челюсти</label>
-                <output id="oTmj">Лёгкое напряжение</output>
-              </div>
-              <input type="range" id="sTmj" min="1" max="5" step="1" value="3" class="bio-range">
-              <div class="bs-scale"><span>Без симптомов</span><span>Усталость</span><span>Щелчки / бруксизм</span></div>
-            </div>
-
-            <div class="bio-slider-item">
-              <div class="bs-head">
-                <label for="sHygiene">04 · Как давно была профгигиена?</label>
-                <output id="oHygiene">6–12 мес назад</output>
-              </div>
-              <input type="range" id="sHygiene" min="1" max="5" step="1" value="3" class="bio-range">
-              <div class="bs-scale"><span>До 6 мес</span><span>6–12 мес</span><span>Более 1.5 лет</span></div>
-            </div>
-
-            <div class="bio-slider-item">
-              <div class="bs-head">
-                <label for="sNutri">05 · Дефициты (D3, K2, Ca, Mg), утомляемость</label>
-                <output id="oNutri">Не проверял(а)</output>
-              </div>
-              <input type="range" id="sNutri" min="1" max="5" step="1" value="4" class="bio-range">
-              <div class="bs-scale"><span>В норме</span><span>Не проверял</span><span>Есть дефициты</span></div>
-            </div>
-          </div>
-
-          <!-- Center: Live 5-Axis Radar Canvas -->
-          <div class="bio-radar-box">
-            <canvas id="bioRadarCanvas" width="380" height="380" aria-label="Пятиосевая био-диаграмма превентивной защиты зубов"></canvas>
-            <div class="radar-score">
-              <span class="rs-label">ИНДЕКС ПРЕВЕНТИВНОЙ ЗАЩИТЫ</span>
-              <strong id="bioScoreNum">68%</strong>
-              <em id="bioScoreZone">Зона внимания — лучше предупредить сейчас</em>
-            </div>
-          </div>
-
-          <!-- Right: Dynamic Personalized Clinical Route & Doctor Match -->
-          <aside class="bio-verdict" id="bioVerdict">
-            <span class="mono-pill pill-moss" id="bioFocusBadge">ПРИОРИТЕТ: ГНАТОЛОГИЯ + НУТРИЦИОЛОГИЯ</span>
-            <h3 id="bioVerdictTitle">Комплексный превентивный старт</h3>
-            <p class="bv-text" id="bioVerdictDesc">
-              По вашим маркерам оптимально начать с бережной профгигиены, диагностики прикуса и разбора нутриентных дефицитов — это остановит разрушение эмали на ранней стадии.
+        <div class="wrap pf-content">
+          <div class="pf-left">
+            <span class="mono-gold" id="pfCounter">ИЗМЕРЕНИЕ 01 / 03</span>
+            <h2 class="cinema-h2 h2-white" id="pfTitle">Светлая клиника, <em>куда приходят без страха</em></h2>
+            <p class="pf-desc" id="pfDesc">
+              Вместо холодного запаха лекарств и спешки — мягкие бархатные кресла, живые цветы, аромаподдержка натуральными маслами и спокойная беседа с врачом о первопричинах вашего состояния.
             </p>
+          </div>
 
-            <div class="bv-steps" id="bioStepsList"></div>
+          <div class="pf-switcher" id="portalSwitcher" role="tablist" aria-label="Три измерения Превентстом">
+            <button type="button" class="pfs-btn is-active" data-dim="0">
+              <span>01</span><strong>Профилактика</strong><em>Светлый ресепшн и превентивный старт</em>
+            </button>
+            <button type="button" class="pfs-btn" data-dim="1">
+              <span>02</span><strong>Забота</strong><em>Бархатный лаунж без больничного стресса</em>
+            </button>
+            <button type="button" class="pfs-btn" data-dim="2">
+              <span>03</span><strong>Восстановление</strong><em>Лицевая дуга и эстетика на 20+ лет</em>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <div class="bv-doctor">
-              <img src="assets/doc-ekaterina.jpg" alt="Рекомендуемый врач" id="bioDocPhoto">
+  <!-- ========================================================================
+       SCENE 3: 3D OPTICAL BIO-SCANNER ORB (INTERACTIVE CANVAS RING + TACTILE CARDS!)
+       ZERO BORING BROWSER SLIDERS — PURE LUXURY BIOTECH EXPERIENCE!
+       ======================================================================== -->
+  <section class="scene-bio" id="bio-orb">
+    <div class="wrap">
+      <div class="section-header js-reveal">
+        <div>
+          <span class="mono-gold">02 · ИНТЕРАКТИВНЫЙ 3D БИО-СКАНЕР УЛЫБКИ</span>
+          <h2 class="cinema-h2 h2-white">Отметьте, что для вас <em>важно сейчас</em></h2>
+        </div>
+        <p class="sh-sub sh-sub-light">
+          Коснитесь одной или нескольких сфер ниже — живое био-кольцо пересчитает индекс защиты улыбки, подберёт протокол и порекомендует ведущего врача клиники.
+        </p>
+      </div>
+
+      <div class="bio-stage js-reveal">
+        <!-- Left Tactile Luxury Glass Cards (6 Concerns) -->
+        <div class="bio-cards" id="bioCards">
+          <button type="button" class="bio-tile is-selected" data-concern="aesthetics">
+            <span class="bt-idx">01</span>
+            <strong>Идеальная эстетика и виниры</strong>
+            <em>Керамика E-Max, диоксид циркония, естественный свет эмали</em>
+          </button>
+
+          <button type="button" class="bio-tile" data-concern="tmj">
+            <span class="bt-idx">02</span>
+            <strong>Прикус, сустав ВНЧС, стираемость</strong>
+            <em>Щелчки челюсти, бруксизм, диагностика лицевой дугой</em>
+          </button>
+
+          <button type="button" class="bio-tile is-selected" data-concern="nutri">
+            <span class="bt-idx">03</span>
+            <strong>Превенция и нутрициология</strong>
+            <em>Дефициты D3 / K2 / Ca / Mg, укрепление эмали изнутри</em>
+          </button>
+
+          <button type="button" class="bio-tile" data-concern="hygiene">
+            <span class="bt-idx">04</span>
+            <strong>Профгигиена и защита дёсен</strong>
+            <em>Ультразвук, реминерализация, снятие налёта и кровоточивости</em>
+          </button>
+
+          <button type="button" class="bio-tile" data-concern="implant">
+            <span class="bt-idx">05</span>
+            <strong>Имплантация и сложная хирургия</strong>
+            <em>Восстановление утраченных зубов под ключ, без боли</em>
+          </button>
+
+          <button type="button" class="bio-tile" data-concern="therapy">
+            <span class="bt-idx">06</span>
+            <strong>Бережное лечение и спасение зубов</strong>
+            <em>Цифровой рентген PORT-X II, каналы DTE DPEX III</em>
+          </button>
+        </div>
+
+        <!-- Right Live 3D Orbital Bio-Scanner Canvas + Tailored Doctor Verdict -->
+        <div class="bio-holo-panel">
+          <div class="holo-orb-wrap">
+            <canvas id="bioOrbCanvas" width="340" height="340" aria-label="Живое 3D био-кольцо диагностики улыбки"></canvas>
+            <div class="holo-center-readout">
+              <span class="hcr-lbl">ТОЧНОСТЬ ПЛАНА</span>
+              <strong id="holoScore">94%</strong>
+              <em id="holoMode">ЭСТЕТИКА + ПРЕВЕНЦИЯ</em>
+            </div>
+          </div>
+
+          <div class="holo-verdict">
+            <h3 id="holoTitle">Эстетическая реабилитация и защита эмали</h3>
+            <div class="hv-steps" id="holoSteps"></div>
+
+            <div class="hv-doc-strip">
+              <img src="assets/doc-ekaterina.jpg" alt="Рекомендуемый врач" id="holoDocImg">
               <div>
-                <span>Рекомендуемый специалист</span>
-                <strong id="bioDocName">Жукова Екатерина Сергеевна</strong>
-                <em id="bioDocRole">Ортопед · терапевт · нутрициолог (19 лет)</em>
+                <span>Ваш профильный врач</span>
+                <strong id="holoDocName">Жукова Екатерина Сергеевна</strong>
+                <em id="holoDocRole">Ортопед · терапевт · нутрициолог · стаж 19 лет</em>
               </div>
             </div>
 
-            <div class="bv-btns">
-              <a href="https://wa.me/79898217700" target="_blank" rel="noopener noreferrer" class="btn-moss btn-full" id="bioWaBtn">Отправить результат в WhatsApp</a>
-              <a href="https://t.me/preventstom" target="_blank" rel="noopener noreferrer" class="btn-ghost-moss btn-full" id="bioTgBtn">Обсудить в Telegram @preventstom</a>
+            <div class="hv-actions">
+              <a href="https://wa.me/79898217700" target="_blank" rel="noopener noreferrer" class="btn-champagne btn-full" id="holoWaBtn" data-mag>
+                <span>Получить расчёт и окна в WhatsApp</span>
+              </a>
+              <a href="https://t.me/preventstom" target="_blank" rel="noopener noreferrer" class="btn-glass btn-full" id="holoTgBtn" data-mag>
+                <span>Отправить маршрут в Telegram @preventstom</span>
+              </a>
             </div>
-          </aside>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ======================================================================
-         BLOCK 3: DEEP MOSS CLINICAL DOSSIER — REAL EQUIPMENT & PROTOCOLS
-         (SWISS CLINICAL FILE CARDS WITH REAL CLINIC PHOTOS!)
-         ====================================================================== -->
-    <section class="sec-protocols" id="protocols-lab">
-      <div class="container">
-        <div class="sec-head head-light js-reveal">
-          <div>
-            <span class="mono-kicker kicker-sage">03 · КЛИНИЧЕСКАЯ ЛАБОРАТОРИЯ · ОБОРУДОВАНИЕ</span>
-            <h2 class="swiss-h2 h2-light">Точность до долей миллиметра — <em>без боли и спешки</em></h2>
-          </div>
-          <div class="dossier-tabs" id="dossierTabs" role="tablist" aria-label="Клинические протоколы">
-            <button type="button" class="d-tab is-active" data-doc="facebow">01 · Лицевая дуга</button>
-            <button type="button" class="d-tab" data-doc="portx">02 · Рентген PORT-X II</button>
-            <button type="button" class="d-tab" data-doc="apex">03 · DTE DPEX III</button>
-            <button type="button" class="d-tab" data-doc="nutri">04 · Нутрициология</button>
-          </div>
+  <!-- ========================================================================
+       SCENE 4: WARM SWISS MARBLE — 3D GLASS TECHNOLOGY SHOWCASE (REAL EQUIPMENT!)
+       ======================================================================== -->
+  <section class="scene-tech" id="tech-gallery">
+    <div class="wrap">
+      <div class="section-header js-reveal">
+        <div>
+          <span class="mono-terra">03 · ЦИФРОВОЕ ОСНАЩЕНИЕ КЛИНИКИ</span>
+          <h2 class="cinema-h2">Оборудование, которое <em>исключает ошибки</em></h2>
         </div>
+        <p class="sh-sub">
+          Каждый кабинет оснащён современной диагностикой и терапией — вы видите каждый этап лечения на экране вместе с врачом, без «лечения вслепую».
+        </p>
+      </div>
 
-        <div class="dossier-stage js-reveal" id="dossierStage">
-          <figure class="ds-photo">
-            <img src="assets/doc-facebow.jpg" alt="Диагностика прикуса лицевой дугой в клинике Превентстом" id="dsImg">
-            <span class="ds-badge" id="dsBadge">ПРОТОКОЛ 01 / ГНАТОЛОГИЯ</span>
+      <div class="tech-grid">
+        <article class="tech-card js-clip-reveal" data-tilt-3d>
+          <div class="tc-media">
+            <img src="assets/doc-facebow.jpg" alt="Лицевая дуга для гнатологии в Превентстом" loading="lazy">
+            <span class="tc-num">01</span>
+          </div>
+          <div class="tc-body">
+            <span class="tc-tag">ГНАТОЛОГИЯ · СУСТАВ ВНЧС</span>
+            <h3>Лицевая дуга и артикулятор</h3>
+            <p>Снимаем точные анатомические координаты челюстей, чтобы виниры и коронки не перегружали сустав, не скалывались и ощущались абсолютно естественно.</p>
+          </div>
+        </article>
+
+        <article class="tech-card js-clip-reveal" data-tilt-3d>
+          <div class="tc-media">
+            <img src="assets/xray-portx.jpg" alt="Портативный цифровой рентген PORT-X II" loading="lazy">
+            <span class="tc-num">02</span>
+          </div>
+          <div class="tc-body">
+            <span class="tc-tag">PORT-X II · СНИМОК ЗА 2 СЕКУНДЫ</span>
+            <h3>Цифровой рентген прямо в кресле</h3>
+            <p>Минимальная лучевая нагрузка, мгновенная визуализация скрытого кариеса и контроль герметичности каналов без походов по кабинетам.</p>
+          </div>
+        </article>
+
+        <article class="tech-card js-clip-reveal" data-tilt-3d>
+          <div class="tc-media">
+            <img src="assets/endo-apex.jpg" alt="Апекслокатор DTE DPEX III" loading="lazy">
+            <span class="tc-num">03</span>
+          </div>
+          <div class="tc-body">
+            <span class="tc-tag">DTE DPEX III · ТОЧНОСТЬ 0.1 ММ</span>
+            <h3>Спасение сложных зубов</h3>
+            <p>Цифровой апекслокатор точно определяет глубину корневых каналов, позволяя сохранить родные зубы, которые в других местах предлагают удалить.</p>
+          </div>
+        </article>
+
+        <article class="tech-card js-clip-reveal" data-tilt-3d>
+          <div class="tc-media">
+            <img src="assets/cabinet-full.jpg" alt="Светлый стерильный кабинет Превентстом с коньячным креслом" loading="lazy">
+            <span class="tc-num">04</span>
+          </div>
+          <div class="tc-body">
+            <span class="tc-tag">ЭРГОНОМИКА · АНТИСТРЕСС</span>
+            <h3>Коньячные кресла и аромаподдержка</h3>
+            <p>Светлые просторные кабинеты, анатомическая поддержка спины на длительных приёмах и мягкие эфирные масла для полного спокойствия.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 5: VOGUE-GRADE DOCTORS PORTRAITS (19–20+ YEARS EXPERIENCE!)
+       ======================================================================== -->
+  <section class="scene-doctors" id="doctors-house">
+    <div class="wrap">
+      <div class="section-header js-reveal">
+        <div>
+          <span class="mono-gold">04 · ВРАЧИ-ЭКСПЕРТЫ КЛИНИКИ</span>
+          <h2 class="cinema-h2 h2-white">Руки, которым <em>доверяют семьями</em></h2>
+        </div>
+        <p class="sh-sub sh-sub-light">
+          Нас выбирают не по рекламе, а по рекомендациям близких. Опыт ведущих специалистов клиники — от 19 до 20+ лет непрерывной практики.
+        </p>
+      </div>
+
+      <div class="doctors-stage">
+        <article class="doctor-monolith js-reveal" data-tilt-3d>
+          <div class="dm-portrait">
+            <img src="assets/doc-ekaterina.jpg" alt="Жукова Екатерина Сергеевна — стоматолог-ортопед, терапевт, нутрициолог" loading="lazy">
+            <span class="dm-years">19 лет практики</span>
+          </div>
+          <div class="dm-info">
+            <span class="dm-role">ОРТОПЕД · ТЕРАПЕВТ · НУТРИЦИОЛОГ</span>
+            <h3>Жукова Екатерина Сергеевна</h3>
+            <p>Эстетическое восстановление улыбки, виниры и безметалловые коронки с калибровкой лицевой дугой, бережная терапия и интегративная нутрициология для долгой защиты эмали.</p>
+            <a href="https://wa.me/79898217700?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%96%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B5%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%BD%D0%B5." target="_blank" rel="noopener noreferrer" class="dm-cta" data-mag>Записаться на приём →</a>
+          </div>
+        </article>
+
+        <article class="doctor-monolith js-reveal" data-tilt-3d>
+          <div class="dm-portrait">
+            <img src="assets/doc-mikhail.jpg" alt="Семыкин Михаил Владимирович — хирург, имплантолог, ортопед" loading="lazy">
+            <span class="dm-years">20+ лет практики</span>
+          </div>
+          <div class="dm-info">
+            <span class="dm-role">ХИРУРГ · ИМПЛАНТОЛОГ · ОРТОПЕД</span>
+            <h3>Семыкин Михаил Владимирович</h3>
+            <p>Ведущий хирург-имплантолог и ортопед. Сложная реабилитация на имплантах, тотальное протезирование и деликатное атравматичное удаление без боли и страха.</p>
+            <a href="https://wa.me/79898217700?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%A1%D0%B5%D0%BC%D1%8B%D0%BA%D0%B8%D0%BD%D1%83%20%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%D1%83%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D1%87%D1%83." target="_blank" rel="noopener noreferrer" class="dm-cta" data-mag>Записаться на приём →</a>
+          </div>
+        </article>
+
+        <article class="doctor-monolith js-reveal" data-tilt-3d>
+          <div class="dm-portrait">
+            <img src="assets/nature-philosophy.jpg" alt="Хирургическое направление Превентстом" loading="lazy">
+            <span class="dm-years">Бережная хирургия</span>
+          </div>
+          <div class="dm-info">
+            <span class="dm-role">СТОМАТОЛОГ-ХИРУРГ</span>
+            <h3>Маклаков Максим Александрович</h3>
+            <p>Деликатное удаление зубов мудрости, подготовка костной ткани и мягкая амбулаторная хирургия с прогнозируемым и спокойным восстановлением.</p>
+            <a href="https://wa.me/79898217700?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%9C%D0%B0%D0%BA%D0%BB%D0%B0%D0%BA%D0%BE%D0%B2%D1%83%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%D1%83%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87%D1%83." target="_blank" rel="noopener noreferrer" class="dm-cta" data-mag>Записаться на приём →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 6: INTERACTIVE VIP TREATMENT MENU + FLOATING ESTIMATE BAR
+       ======================================================================== -->
+  <section class="scene-pricing" id="vip-pricing">
+    <div class="wrap">
+      <div class="section-header js-reveal">
+        <div>
+          <span class="mono-terra">05 · ПРОЗРАЧНАЯ СТОИМОСТЬ ЛЕЧЕНИЯ</span>
+          <h2 class="cinema-h2">Честные цены — <em>без скрытых доплат</em></h2>
+        </div>
+        <div class="price-tabs" id="priceTabs" role="tablist" aria-label="Направления прайса">
+          <button type="button" class="pt-btn is-active" data-pcat="est">Эстетика и керамика</button>
+          <button type="button" class="pt-btn" data-pcat="prev">Диагностика и гигиена</button>
+          <button type="button" class="pt-btn" data-pcat="ther">Терапия и каналы</button>
+          <button type="button" class="pt-btn" data-pcat="surg">Хирургия и прикус</button>
+        </div>
+      </div>
+
+      <!-- Tactile Selectable Luxury Treatment Cards -->
+      <div class="treatment-deck js-reveal" id="treatmentDeck"></div>
+
+      <!-- Integrated Floating Estimate Bar -->
+      <div class="estimate-ribbon js-reveal" id="estimateRibbon">
+        <div class="er-left">
+          <span class="er-label">ВЫБРАНО В ПЛАН (<b id="erCount">2</b>)</span>
+          <div class="er-picked" id="erPicked">Первичная консультация · Цельнокерамический винир</div>
+        </div>
+        <div class="er-right">
+          <div class="er-sum-box">
+            <span>Ориентир «от»</span>
+            <strong id="erTotal">25 000 ₽</strong>
+          </div>
+          <a href="https://wa.me/79898217700" target="_blank" rel="noopener noreferrer" class="btn-champagne" id="erWaBtn" data-mag>Обсудить план в WhatsApp</a>
+          <a href="https://t.me/preventstom" target="_blank" rel="noopener noreferrer" class="btn-glass" id="erTgBtn" data-mag>В @preventstom</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 7: CONTINUOUS 5.0 ★ MARQUEE REVIEWS + LUBIMOVO 2 FINALE
+       ======================================================================== -->
+  <section class="scene-finale" id="visit-clinic">
+    <!-- Infinite Smooth Marquee of Verified 5.0 ★ Patient Reviews -->
+    <div class="marquee-header wrap js-reveal">
+      <span class="mono-gold">06 · РЕЙТИНГ 5.0 ★ · 59 ЖИВЫХ ОТЗЫВОВ НА ЯНДЕКС КАРТАХ</span>
+      <h2 class="cinema-h2 h2-white">Слова пациентов, ради которых <em>мы работаем</em></h2>
+    </div>
+
+    <div class="marquee-viewport" aria-label="Отзывы пациентов клиники Превентстом">
+      <div class="marquee-track" id="marqueeTrack">
+        <article class="mq-card">
+          <p>«Очень хорошая клиника, сделали всё отлично. Особенно хочу отметить работу Екатерины Сергеевны и Михаила Владимировича. Рекомендую!»</p>
+          <footer><strong>Антон Сбытов</strong><span>4 ноября · ★★★★★</span></footer>
+        </article>
+        <article class="mq-card">
+          <p>«Долго выбирала клинику и очень рада, что нашла именно эту! Теперь не только я, но и вся моя семья — пациенты Превентстом!»</p>
+          <footer><strong>Галина П.</strong><span>10 октября · ★★★★★</span></footer>
+        </article>
+        <article class="mq-card">
+          <p>«Всё культурно, вежливо, чисто, без навязывания лишних услуг. Демократичные цены. Грамотный, опытный персонал.»</p>
+          <footer><strong>Dimas</strong><span>19 мая · ★★★★★</span></footer>
+        </article>
+        <article class="mq-card">
+          <p>«Зуб вырвал — и не почувствовала, и после не болел. Очень внимательный и обходительный врач, профессионал своего дела!»</p>
+          <footer><strong>Gala-2810</strong><span>18 июня · ★★★★★</span></footer>
+        </article>
+        <article class="mq-card">
+          <p>«Благодарим специалистов за работу с нашим ребёнком: наращивали выбитые зубы — результатом полностью довольны!»</p>
+          <footer><strong>Родители пациента</strong><span>31 мая · ★★★★★</span></footer>
+        </article>
+        <article class="mq-card">
+          <p>«Самая лучшая клиника: новое оборудование, вежливый персонал. Делал чистку и менял пломбу — буду ходить только сюда.»</p>
+          <footer><strong>Игорь Мезенов</strong><span>4 ноября · ★★★★★</span></footer>
+        </article>
+      </div>
+    </div>
+
+    <!-- Architectural Visit Hub: Real Winter & Evening Facade + Full Channels (WA + TG + VK) -->
+    <div class="wrap">
+      <div class="visit-monolith js-reveal">
+        <div class="vm-photos">
+          <figure class="vmp-card">
+            <img src="assets/facade-winter.jpg" alt="Клиника Превентстом в мкр. Любимово, 2" loading="lazy">
+            <figcaption>мкр. Любимово, д. 2 · 1-й этаж, помещ. 220</figcaption>
           </figure>
-
-          <div class="ds-info">
-            <span class="ds-code" id="dsCode">BIOMECHANICS · ARTICULATOR CALIBRATION</span>
-            <h3 id="dsTitle">Лицевая дуга и точная диагностика прикуса</h3>
-            <p class="ds-lead" id="dsLead">
-              Перед установкой коронок, виниров или комплексной реабилитацией мы снимаем индивидуальные параметры положения челюстей лицевой дугой — чтобы новые реставрации не перегружали сустав ВНЧС и служили десятилетиями.
-            </p>
-            <ul class="ds-specs" id="dsSpecs"></ul>
-            <div class="ds-foot">
-              <a href="https://wa.me/79898217700" target="_blank" rel="noopener noreferrer" class="btn-terra" id="dsWaBtn">Записаться на диагностику в WhatsApp</a>
-            </div>
-          </div>
+          <figure class="vmp-card">
+            <img src="assets/facade-evening.jpg" alt="Светящийся логотип Превентстом вечером" loading="lazy">
+            <figcaption>Пн–Сб 10:00–20:30 · Вс 10:00–19:00</figcaption>
+          </figure>
         </div>
-      </div>
-    </section>
 
-    <!-- ======================================================================
-         BLOCK 4: SWISS CLINICAL ACCORDION PRICING LEDGER + PLAN ESTIMATOR
-         ====================================================================== -->
-    <section class="sec-pricing" id="pricing-ledger">
-      <div class="container">
-        <div class="sec-head js-reveal">
-          <div>
-            <span class="mono-kicker">04 · ЧЕСТНЫЙ ПРАЙС БЕЗ СКРЫТЫХ ДОПЛАТ</span>
-            <h2 class="swiss-h2">Прозрачная стоимость — <em>составьте предварительный план</em></h2>
-          </div>
-          <p class="sec-lead">
-            Пациенты в отзывах отдельно отмечают «демократичные цены и отсутствие навязывания лишних услуг». Отметьте нужные позиции ниже, чтобы увидеть ориентир и обсудить план с врачом.
+        <div class="vm-copy">
+          <span class="mono-gold">КРАСНОДАР · МКР. ЛЮБИМОВО, Д. 2</span>
+          <h2 class="cinema-h2 h2-white">Начните с честного <em>плана здоровья улыбки</em></h2>
+          <p class="vm-sub">
+            Напишите в WhatsApp или Telegram — подберём удобное окно на первичный приём (от 0 ₽ по акции), ответим по этапам и срокам без ожидания звонка.
           </p>
-        </div>
 
-        <div class="ledger-layout js-reveal">
-          <!-- Left Expandable Clinical Folders -->
-          <div class="accordion-folders" id="accordionFolders">
-            <!-- Populated by app.js -->
+          <a href="tel:+79898217700" class="vm-phone">+7 (989) 821-77-00</a>
+
+          <div class="vm-buttons">
+            <a href="https://wa.me/79898217700?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D1%83%20%D0%9F%D1%80%D0%B5%D0%B2%D0%B5%D0%BD%D1%82%D1%81%D1%82%D0%BE%D0%BC." target="_blank" rel="noopener noreferrer" class="btn-champagne" data-mag>WhatsApp (запись)</a>
+            <a href="https://t.me/preventstom" target="_blank" rel="noopener noreferrer" class="btn-glass" data-mag>Telegram @preventstom</a>
+            <a href="https://vk.ru/prevent.stom" target="_blank" rel="noopener noreferrer" class="btn-glass" data-mag>ВКонтакте</a>
+            <button type="button" class="btn-glass" id="toggleClinicMap" data-mag>Яндекс Карта</button>
           </div>
 
-          <!-- Right Sticky Plan Summary Slip -->
-          <aside class="plan-slip" id="planSlip">
-            <div class="ps-head">
-              <span class="mono-code">CLINICAL PLAN SLIP</span>
-              <strong>Ваш предварительный план</strong>
+          <div class="vm-map" id="clinicMapBox" hidden>
+            <iframe
+              id="clinicMapIframe"
+              title="Превентстом на Яндекс Картах — мкр. Любимово, 2"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              data-src="https://yandex.ru/map-widget/v1/?ll=39.039377%2C45.087289&z=16&pt=39.039377,45.087289,pm2gnm"
+            ></iframe>
+            <div class="vm-map-foot">
+              <span>45.087289, 39.039377 · мкр. Любимово, 2</span>
+              <a href="https://yandex.ru/maps/?rtext=~45.087289,39.039377&rtt=auto" target="_blank" rel="noopener noreferrer">Построить маршрут →</a>
             </div>
-
-            <div class="ps-items" id="psItems">
-              <p class="ps-empty">Отметьте галочкой любые процедуры в списке слева — здесь появится понятный расчёт.</p>
-            </div>
-
-            <div class="ps-total-row">
-              <span>Ориентир «от»</span>
-              <strong id="psTotal">0 ₽</strong>
-            </div>
-            <p class="ps-note">Точный план и фиксированная смета составляются после очного осмотра врача. Первичная консультация по акции — от 0 ₽.</p>
-
-            <div class="ps-btns">
-              <a href="https://wa.me/79898217700" target="_blank" rel="noopener noreferrer" class="btn-moss btn-full" id="psWaBtn">Уточнить смету в WhatsApp</a>
-              <a href="https://t.me/preventstom" target="_blank" rel="noopener noreferrer" class="btn-ghost-moss btn-full" id="psTgBtn">Отправить в @preventstom</a>
-            </div>
-          </aside>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- ======================================================================
-         BLOCK 5: REAL DOCTORS TEAM + REAL SCANDINAVIAN CLINIC SPACE
-         ====================================================================== -->
-    <section class="sec-team" id="team-space">
-      <div class="container">
-        <div class="sec-head js-reveal">
-          <div>
-            <span class="mono-kicker">05 · ВРАЧИ, КОТОРЫМ ДОВЕРЯЮТ СЕМЬЯМИ</span>
-            <h2 class="swiss-h2">Команда с опытом <em>более 19–20 лет</em></h2>
-          </div>
-          <p class="sec-lead">
-            К нам приходят по рекомендациям и приводят близких и детей. Каждый специалист ведёт пациента бережно, объясняя каждый шаг простым человеческим языком.
-          </p>
+      <footer class="lux-footer">
+        <div>
+          <strong>ООО «АВИЦЕННА» · Клиника превентивной стоматологии «Превентстом.»</strong>
+          <span>ИНН 2311357688 · КПП 231101001 · ОГРН 1232300070067 · avicenna123@bk.ru</span>
         </div>
+        <span>350073, Краснодар, мкр. Любимово, д. 2, помещ. 220 · +7 (989) 821-77-00</span>
+      </footer>
+    </div>
+  </section>
 
-        <div class="doctors-trio js-reveal">
-          <article class="doc-card">
-            <div class="dc-photo">
-              <img src="assets/doc-ekaterina.jpg" alt="Жукова Екатерина Сергеевна — стоматолог-ортопед, терапевт, нутрициолог" loading="lazy">
-              <span class="dc-exp">Стаж 19 лет</span>
-            </div>
-            <div class="dc-body">
-              <span class="dc-spec">ОРТОПЕД · ТЕРАПЕВТ · НУТРИЦИОЛОГ</span>
-              <h3>Жукова Екатерина Сергеевна</h3>
-              <p>Превентивный подход к здоровью улыбки: эстетическое протезирование, терапия, гнатологическая диагностика с лицевой дугой и интегративная нутрициология.</p>
-              <a href="https://wa.me/79898217700?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%96%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B5%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%BD%D0%B5%20%D0%B2%20%D0%9F%D1%80%D0%B5%D0%B2%D0%B5%D0%BD%D1%82%D1%81%D1%82%D0%BE%D0%BC." target="_blank" rel="noopener noreferrer" class="dc-link">Записаться к Екатерине Сергеевне →</a>
-            </div>
-          </article>
-
-          <article class="doc-card">
-            <div class="dc-photo">
-              <img src="assets/doc-mikhail.jpg" alt="Семыкин Михаил Владимирович — хирург, имплантолог, ортопед" loading="lazy">
-              <span class="dc-exp">Стаж 20+ лет</span>
-            </div>
-            <div class="dc-body">
-              <span class="dc-spec">ХИРУРГ · ИМПЛАНТОЛОГ · ОРТОПЕД</span>
-              <h3>Семыкин Михаил Владимирович</h3>
-              <p>Ведущий хирург-имплантолог и ортопед клиники. Атравматичное удаление без боли, имплантация и сложные клинические случаи с бережным восстановлением функции.</p>
-              <a href="https://wa.me/79898217700?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%A1%D0%B5%D0%BC%D1%8B%D0%BA%D0%B8%D0%BD%D1%83%20%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%D1%83%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D1%87%D1%83%20%D0%B2%20%D0%9F%D1%80%D0%B5%D0%B2%D0%B5%D0%BD%D1%82%D1%81%D1%82%D0%BE%D0%BC." target="_blank" rel="noopener noreferrer" class="dc-link">Записаться к Михаилу Владимировичу →</a>
-            </div>
-          </article>
-
-          <article class="doc-card">
-            <div class="dc-photo">
-              <img src="assets/cabinet-full.jpg" alt="Хирургический и терапевтический кабинет клиники Превентстом" loading="lazy">
-              <span class="dc-exp">Бережная хирургия</span>
-            </div>
-            <div class="dc-body">
-              <span class="dc-spec">СТОМАТОЛОГ-ХИРУРГ</span>
-              <h3>Маклаков Максим Александрович</h3>
-              <p>Комфортная амбулаторная хирургия, деликатное удаление зубов мудрости и подготовка к имплантации с быстрым и спокойным заживлением без отёка и боли.</p>
-              <a href="https://wa.me/79898217700?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D1%85%D0%B8%D1%80%D1%83%D1%80%D0%B3%D1%83%20%D0%9C%D0%B0%D0%BA%D0%BB%D0%B0%D0%BA%D0%BE%D0%B2%D1%83%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%D1%83%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87%D1%83." target="_blank" rel="noopener noreferrer" class="dc-link">Записаться к Максиму Александровичу →</a>
-            </div>
-          </article>
-        </div>
-
-        <!-- Panoramic Real Scandinavian Interior Strip -->
-        <div class="space-strip js-reveal">
-          <figure class="ss-item ss-wide">
-            <img src="assets/reception.jpg" alt="Ресепшн клиники Превентстом с фирменным знаком" loading="lazy">
-            <figcaption>Светлый холл без суеты и очередей</figcaption>
-          </figure>
-          <figure class="ss-item">
-            <img src="assets/lounge-velvet.jpg" alt="Зелёные бархатные кресла ожидания и живые цветы" loading="lazy">
-            <figcaption>Мягкая зона отдыха</figcaption>
-          </figure>
-          <figure class="ss-item">
-            <img src="assets/nature-philosophy.jpg" alt="Философия Превентстом: профилактика, забота, восстановление" loading="lazy">
-            <figcaption>Экологичный подход</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         BLOCK 6: REAL 5.0 ★ REVIEWS + LUBIMOVO 2 LOCATION + FULL CONTACTS (WA + TG + VK!)
-         ====================================================================== -->
-    <section class="sec-visit" id="visit-lubimovo">
-      <div class="container">
-        <!-- Verified 5.0 ★ Patient Voices -->
-        <div class="reviews-band js-reveal">
-          <div class="rb-top">
-            <div>
-              <span class="mono-kicker">06 · 5.0 ★ НА ЯНДЕКС КАРТАХ · 59 ОТЗЫВОВ · ХОРОШЕЕ МЕСТО</span>
-              <h2 class="swiss-h2">Что говорят пациенты <em>после приёма</em></h2>
-            </div>
-            <div class="rb-rating-pill">
-              <strong>5.0</strong>
-              <span>★★★★★ · 59 отзывов</span>
-            </div>
-          </div>
-
-          <div class="reviews-mosaic">
-            <article class="rv-card">
-              <p>«Очень хорошая клиника, сделали всё отлично. Особенно хочу отметить работу Екатерины Сергеевны и Михаила Владимировича. Рекомендую!»</p>
-              <footer><strong>Антон Сбытов</strong><span>4 ноября · ★★★★★</span></footer>
-            </article>
-            <article class="rv-card">
-              <p>«Я долго выбирала стоматологическую клинику и очень рада, что нашла именно эту! Теперь не только я, но и вся моя семья — пациенты Превентстом!»</p>
-              <footer><strong>Галина П.</strong><span>10 октября · ★★★★★</span></footer>
-            </article>
-            <article class="rv-card">
-              <p>«Обращаюсь не в первый раз. Всё культурно, вежливо, чисто, без навязывания лишних услуг. Демократичные цены. Грамотный, опытный персонал.»</p>
-              <footer><strong>Dimas</strong><span>19 мая · ★★★★★</span></footer>
-            </article>
-            <article class="rv-card">
-              <p>«Зуб вырвал — и не почувствовала, и после не болел. Очень внимательный и обходительный врач, профессионал своего дела!»</p>
-              <footer><strong>Gala-2810</strong><span>18 июня · ★★★★★</span></footer>
-            </article>
-            <article class="rv-card">
-              <p>«Хотим поблагодарить специалистов за проделанную работу с нашим ребёнком. Наращивали выбитые зубы — результатом довольны, профессиональная работа.»</p>
-              <footer><strong>Родители пациента</strong><span>31 мая · ★★★★★</span></footer>
-            </article>
-            <article class="rv-card">
-              <p>«Самая лучшая клиника: вежливый персонал, хорошее новое оборудование, всё необходимое есть на месте. Делал чистку и пломбу — буду ходить только сюда.»</p>
-              <footer><strong>Игорь Мезенов</strong><span>4 ноября · ★★★★★</span></footer>
-            </article>
-          </div>
-        </div>
-
-        <!-- Lubimovo 2 Location Card with Real Winter & Evening Facade -->
-        <div class="lubimovo-card js-reveal">
-          <div class="lc-visuals">
-            <figure class="lc-img-big">
-              <img src="assets/facade-winter.jpg" alt="Зимний вход в клинику Превентстом в мкр. Любимово, 2" loading="lazy">
-              <figcaption>Вход с 1-го этажа · мкр. Любимово, д. 2</figcaption>
-            </figure>
-            <figure class="lc-img-sub">
-              <img src="assets/facade-evening.jpg" alt="Вечерняя вывеска и светящийся логотип Превентстом" loading="lazy">
-              <figcaption>Тёплый свет каждый вечер до 20:30</figcaption>
-            </figure>
-          </div>
-
-          <div class="lc-info">
-            <span class="mono-kicker">ЖДЁМ ВАС В МКР. ЛЮБИМОВО</span>
-            <h3>Краснодар, мкр. Любимово, д. 2</h3>
-            <p class="lc-desc">
-              Помещение 220, 1-й этаж, удобная парковка прямо у входа. Запишитесь в удобный мессенджер — администратор подберёт ближайшее комфортное окно без ожидания в очереди.
-            </p>
-
-            <div class="lc-schedule">
-              <div><span>Пн – Сб</span><strong>10:00 – 20:30</strong></div>
-              <div><span>Воскресенье</span><strong>10:00 – 19:00</strong></div>
-              <div><span>Телефон</span><a href="tel:+79898217700">+7 (989) 821-77-00</a></div>
-            </div>
-
-            <div class="lc-actions">
-              <a href="https://wa.me/79898217700" target="_blank" rel="noopener noreferrer" class="btn-moss">WhatsApp (быстрая запись)</a>
-              <a href="https://t.me/preventstom" target="_blank" rel="noopener noreferrer" class="btn-terra-outline">Telegram @preventstom</a>
-              <a href="https://vk.ru/prevent.stom" target="_blank" rel="noopener noreferrer" class="btn-ghost-moss">ВКонтакте</a>
-              <button type="button" class="btn-ghost-moss" id="openMapBtn">Открыть Яндекс Карту</button>
-            </div>
-
-            <div class="lc-map-wrap" id="lcMapWrap" hidden>
-              <iframe
-                id="lubimovoMapFrame"
-                title="Клиника Превентстом на Яндекс Картах, мкр. Любимово, 2"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                data-src="https://yandex.ru/map-widget/v1/?ll=39.039377%2C45.087289&z=16&pt=39.039377,45.087289,pm2gnm"
-              ></iframe>
-              <div class="lc-map-bar">
-                <span>45.087289, 39.039377 · мкр. Любимово, 2</span>
-                <a href="https://yandex.ru/maps/?rtext=~45.087289,39.039377&rtt=auto" target="_blank" rel="noopener noreferrer">Маршрут в Навигаторе →</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <footer class="clinic-footer">
-          <div>
-            <strong>ООО «АВИЦЕННА» · Клиника превентивной стоматологии «Превентстом.»</strong>
-            <span>ИНН 2311357688 · КПП 231101001 · ОГРН 1232300070067 · avicenna123@bk.ru</span>
-          </div>
-          <span>350073, Краснодар, мкр. Любимово, д. 2, помещ. 220 · +7 (989) 821-77-00</span>
-        </footer>
-      </div>
-    </section>
-  </main>
-
-  <!-- Compact Floating Smart Assistant Launcher (Scandinavian Pill, Non-Intrusive) -->
-  <button type="button" class="assist-fab" id="assistFab" aria-label="Открыть умного помощника записи Превентстом">
-    <span class="af-dot" aria-hidden="true"></span>
-    <span>Бот-помощник 24/7</span>
+  <!-- Compact Floating Luxury AI-Assistant Pill (@preventstom) -->
+  <button type="button" class="bot-pill" id="botPill" aria-label="Открыть умного консьержа клиники Превентстом">
+    <span class="bp-pulse" aria-hidden="true"></span>
+    <span>Консьерж 24/7</span>
   </button>
 
-  <aside class="assist-panel" id="assistPanel" hidden aria-label="Демо-бот записи Превентстом">
-    <div class="ap-head">
+  <aside class="bot-drawer" id="botDrawer" hidden aria-label="Онлайн-консьерж Превентстом">
+    <div class="bd-head">
       <div>
-        <strong>Превентстом · Запись 24/7</strong>
-        <span>@preventstom · мгновенный подбор окна</span>
+        <strong>Превентстом · Консьерж 24/7</strong>
+        <span>@preventstom · запись и цены мгновенно</span>
       </div>
-      <button type="button" class="ap-close" id="assistClose" aria-label="Закрыть помощника">✕</button>
+      <button type="button" class="bd-x" id="botClose" aria-label="Закрыть">✕</button>
     </div>
-    <div class="ap-feed" id="assistFeed" aria-live="polite">
-      <div class="ap-msg is-bot">
-        Здравствуйте! Я умный ассистент клиники «Превентстом» (мкр. Любимово, 2). Подберу удобное окно к нужному врачу, напомню о визите и отвечу по ценам без ожидания ответа администратора.
+    <div class="bd-feed" id="botFeed" aria-live="polite">
+      <div class="bd-msg is-bot">
+        Здравствуйте! Я цифровой консьерж клиники «Превентстом.» (мкр. Любимово, 2). Помогу выбрать профильного врача, подскажу порядок стоимости и закреплю удобное окно без ожидания ответа.
         <em>10:00</em>
       </div>
     </div>
-    <div class="ap-keys" id="assistKeys">
-      <button type="button" class="ap-key" data-cmd="consult">Бесплатный первичный осмотр</button>
-      <button type="button" class="ap-key" data-cmd="hygiene">Профгигиена и реминерализация</button>
-      <button type="button" class="ap-key" data-cmd="ekaterina">К Жуковой Е.С. (нутрициолог)</button>
-      <button type="button" class="ap-key" data-cmd="mikhail">К Семыкину М.В. (имплантация)</button>
+    <div class="bd-keys" id="botKeys">
+      <button type="button" class="bd-key" data-k="veneers">Виниры и керамика</button>
+      <button type="button" class="bd-key" data-k="implant">Имплантация (20+ лет)</button>
+      <button type="button" class="bd-key" data-k="nutri">Приём нутрициолога</button>
+      <button type="button" class="bd-key" data-k="free">Первичный осмотр 0 ₽</button>
     </div>
   </aside>
 
@@ -539,6 +567,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="app.js?v=1" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>

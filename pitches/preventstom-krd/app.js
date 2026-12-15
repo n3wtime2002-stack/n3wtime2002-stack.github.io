@@ -1,7 +1,8 @@
 /* ==========================================================================
-   PREVENT.STOM — Swiss Bio-Medical Preventive Dentistry Interactive Engine
-   Vertical Index Rail · 5-Axis Preventive Bio-Radar Canvas · Clinical Dossiers
-   Accordion Pricing Plan Estimator · Lubimovo Map · Floating Assistant · GSAP
+   ПРЕВЕНТСТОМ. v2 — Zurich Longevity & Swiss Bio-Esthetics Cinema Engine
+   Frameless Zoom Intro · Magnetic Optical Cursor · 3D Silk-Wave Hero Canvas
+   ScrollTrigger Portal Expansion · 3D Orbital Bio-Scanner Canvas · 3D Tilt
+   VIP Treatment Deck · Infinite 5.0 ★ Review Marquee · Concierge 24/7
    ========================================================================== */
 
 (() => {
@@ -9,9 +10,10 @@
 
   const WA_BASE = 'https://wa.me/79898217700';
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
   /* ------------------------------------------------------------------------
-     1. Toast & Clipboard Helpers
+     1. Toast & Clipboard
      ------------------------------------------------------------------------ */
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -31,644 +33,763 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Swiss Left Vertical Index Rail Progress & Active Section Sync
+     2. Frameless Zoom-Portal Intro
      ------------------------------------------------------------------------ */
-  const railFill = document.getElementById('railProgressFill');
-  const railLinks = Array.from(document.querySelectorAll('#railSteps .rail-step'));
-  const railTargets = railLinks.map((a) => document.getElementById(a.dataset.sec)).filter(Boolean);
-
-  function syncRail() {
-    const scrollTop = window.scrollY || 0;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const pct = Math.min(100, Math.max(8, (scrollTop / maxScroll) * 100));
-    if (railFill) railFill.style.height = `${pct.toFixed(1)}%`;
-
-    const probe = scrollTop + window.innerHeight * 0.36;
-    let activeId = railTargets[0] ? railTargets[0].id : 'prevent-hero';
-    for (let i = 0; i < railTargets.length; i++) {
-      if (railTargets[i].offsetTop <= probe) activeId = railTargets[i].id;
-    }
-    railLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.sec === activeId));
+  const introEl = document.getElementById('cinemaIntro');
+  function closeIntro() {
+    if (!introEl || introEl.classList.contains('is-exit')) return;
+    introEl.classList.add('is-exit');
+    setTimeout(() => { introEl.hidden = true; }, 880);
   }
-  window.addEventListener('scroll', syncRail, { passive: true });
-  syncRail();
+  if (introEl) {
+    if (prefersReduced) {
+      introEl.hidden = true;
+    } else {
+      introEl.addEventListener('click', closeIntro);
+      setTimeout(closeIntro, 1380);
+    }
+  }
 
   /* ------------------------------------------------------------------------
-     3. BLOCK 2: 5-Axis Preventive Bio-Matrix Radar (<canvas>) + Doctor Match
+     3. Floating Nav Scroll State + Parallax Floating Hero Chips
      ------------------------------------------------------------------------ */
-  const SLIDER_LABELS = {
-    sEnamel: ['Нет реакции', 'Редко', 'На ледяное', 'Чувствительна', 'Сильная реакция'],
-    sGums:   ['Идеально', 'Спокойно', 'Дискомфорт', 'Чувствительны', 'Кровоточивость'],
-    sTmj:    ['Без симптомов', 'Редко', 'Напряжение', 'Усталость ВНЧС', 'Щелчки / скрежет'],
-    sHygiene:['До 3 мес', '3–6 мес', '6–12 мес', '1–1.5 года', 'Более 1.5 лет'],
-    sNutri:  ['В норме', 'Почти норма', 'Давно сдавал', 'Не проверял(а)', 'Есть дефициты']
-  };
+  const luxNav = document.getElementById('luxNav');
+  const chipTop = document.getElementById('floatChipTop');
+  const chipBot = document.getElementById('floatChipBot');
 
-  const sEnamel = document.getElementById('sEnamel');
-  const sGums = document.getElementById('sGums');
-  const sTmj = document.getElementById('sTmj');
-  const sHygiene = document.getElementById('sHygiene');
-  const sNutri = document.getElementById('sNutri');
+  function onScroll() {
+    const y = window.scrollY || 0;
+    if (luxNav) luxNav.classList.toggle('is-scrolled', y > 36);
+    if (!prefersReduced && y < window.innerHeight * 1.4) {
+      if (chipTop) chipTop.style.transform = `translate3d(0, ${(-y * 0.08).toFixed(1)}px, 0)`;
+      if (chipBot) chipBot.style.transform = `translate3d(0, ${(y * 0.06).toFixed(1)}px, 0)`;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  const oEnamel = document.getElementById('oEnamel');
-  const oGums = document.getElementById('oGums');
-  const oTmj = document.getElementById('oTmj');
-  const oHygiene = document.getElementById('oHygiene');
-  const oNutri = document.getElementById('oNutri');
+  /* ------------------------------------------------------------------------
+     4. Custom Magnetic Optical Cursor + 3D Tilt with Live Glass Glare
+     ------------------------------------------------------------------------ */
+  if (!isTouch && !prefersReduced) {
+    const ring = document.getElementById('cursorRing');
+    const dot = document.getElementById('cursorDot');
+    let mx = -100, my = -100, rx = -100, ry = -100;
 
-  const bioRadarCanvas = document.getElementById('bioRadarCanvas');
-  const bioScoreNum = document.getElementById('bioScoreNum');
-  const bioScoreZone = document.getElementById('bioScoreZone');
-  const bioFocusBadge = document.getElementById('bioFocusBadge');
-  const bioVerdictTitle = document.getElementById('bioVerdictTitle');
-  const bioVerdictDesc = document.getElementById('bioVerdictDesc');
-  const bioStepsList = document.getElementById('bioStepsList');
-  const bioDocPhoto = document.getElementById('bioDocPhoto');
-  const bioDocName = document.getElementById('bioDocName');
-  const bioDocRole = document.getElementById('bioDocRole');
-  const bioWaBtn = document.getElementById('bioWaBtn');
-  const bioTgBtn = document.getElementById('bioTgBtn');
+    window.addEventListener('pointermove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (ring && !ring.classList.contains('is-visible')) {
+        ring.classList.add('is-visible');
+        if (dot) dot.classList.add('is-visible');
+      }
+      if (dot) {
+        dot.style.left = `${mx}px`;
+        dot.style.top = `${my}px`;
+      }
+    });
 
-  // Animated values for smooth canvas pentagon interpolation
-  let currentAxes = [0.8, 0.6, 0.6, 0.6, 0.4];
-  let targetAxes = [0.8, 0.6, 0.6, 0.6, 0.4];
-  let bioShareMsg = '';
+    function followCursor() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      if (ring) {
+        ring.style.left = `${rx.toFixed(1)}px`;
+        ring.style.top = `${ry.toFixed(1)}px`;
+      }
+      requestAnimationFrame(followCursor);
+    }
+    requestAnimationFrame(followCursor);
 
-  function drawBioRadar() {
-    if (!bioRadarCanvas) return;
-    const ctx = bioRadarCanvas.getContext('2d');
+    const interactiveSel = 'a, button, [data-mag], .bio-tile, .tr-card';
+    document.addEventListener('pointerover', (e) => {
+      if (ring && e.target.closest(interactiveSel)) ring.classList.add('is-hover');
+    });
+    document.addEventListener('pointerout', (e) => {
+      if (ring && e.target.closest(interactiveSel)) ring.classList.remove('is-hover');
+    });
+
+    // Subtle Magnetic Pull on [data-mag] CTA buttons
+    document.querySelectorAll('[data-mag]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+        el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transform = '';
+      });
+    });
+
+    // 3D Tilt + Dynamic Optical Glass Reflection on [data-tilt-3d]
+    document.querySelectorAll('[data-tilt-3d]').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        const rxDeg = (0.5 - py) * 10;
+        const ryDeg = (px - 0.5) * 11;
+        card.style.transform = `perspective(1000px) rotateX(${rxDeg.toFixed(2)}deg) rotateY(${ryDeg.toFixed(2)}deg) translateY(-4px)`;
+        card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. SCENE 1: 3D Bio-Silk Light Waves & Micro-Element Particles (#bioSilkCanvas)
+     ------------------------------------------------------------------------ */
+  (function initHeroSilkCanvas() {
+    const canvas = document.getElementById('bioSilkCanvas');
+    if (!canvas || prefersReduced) return;
+    const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const size = 380;
-    const cx = size / 2;
-    const cy = size / 2 + 6;
-    const maxR = 118;
-    const axisLabels = ['Эмаль', 'Дёсны', 'Прикус ВНЧС', 'Гигиена', 'Нутриенты'];
+    let w = 0, h = 0, visible = true;
+    let pointerX = 0.5, pointerY = 0.5;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const particles = [];
 
-    ctx.clearRect(0, 0, size, size);
-
-    // Draw 4 concentric pentagons (Swiss precision grid)
-    for (let ring = 1; ring <= 4; ring++) {
-      const r = (maxR / 4) * ring;
-      ctx.beginPath();
-      for (let i = 0; i < 5; i++) {
-        const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
-        const x = cx + Math.cos(ang) * r;
-        const y = cy + Math.sin(ang) * r;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.strokeStyle = ring === 4 ? 'rgba(35, 44, 29, 0.24)' : 'rgba(35, 44, 29, 0.11)';
-      ctx.lineWidth = ring === 4 ? 1.4 : 1;
-      ctx.stroke();
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      w = Math.max(1, r.width);
+      h = Math.max(1, r.height);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-
-    // Draw radial axes and crisp labels
-    ctx.font = '600 11px "IBM Plex Mono", monospace';
-    ctx.fillStyle = '#3B4730';
-    for (let i = 0; i < 5; i++) {
-      const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
-      const x = cx + Math.cos(ang) * maxR;
-      const y = cy + Math.sin(ang) * maxR;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(x, y);
-      ctx.strokeStyle = 'rgba(35, 44, 29, 0.12)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      const lx = cx + Math.cos(ang) * (maxR + 28);
-      const ly = cy + Math.sin(ang) * (maxR + 24);
-      ctx.textAlign = Math.abs(Math.cos(ang)) < 0.2 ? 'center' : Math.cos(ang) > 0 ? 'left' : 'right';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(axisLabels[i], lx, ly);
-    }
-
-    // Draw live health protection polygon
-    ctx.beginPath();
-    for (let i = 0; i < 5; i++) {
-      const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
-      const val = Math.max(0.18, currentAxes[i]);
-      const x = cx + Math.cos(ang) * (maxR * val);
-      const y = cy + Math.sin(ang) * (maxR * val);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, maxR);
-    grad.addColorStop(0, 'rgba(110, 135, 95, 0.45)');
-    grad.addColorStop(1, 'rgba(168, 84, 53, 0.28)');
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.strokeStyle = '#3B4730';
-    ctx.lineWidth = 2.4;
-    ctx.stroke();
-
-    // Draw glowing vertex dots
-    for (let i = 0; i < 5; i++) {
-      const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
-      const val = Math.max(0.18, currentAxes[i]);
-      const x = cx + Math.cos(ang) * (maxR * val);
-      const y = cy + Math.sin(ang) * (maxR * val);
-      ctx.beginPath();
-      ctx.arc(x, y, 5, 0, Math.PI * 2);
-      ctx.fillStyle = val < 0.5 ? '#A85435' : '#232C1D';
-      ctx.fill();
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-  }
-
-  let radarRaf = null;
-  function animateRadar() {
-    let moving = false;
-    for (let i = 0; i < 5; i++) {
-      const diff = targetAxes[i] - currentAxes[i];
-      if (Math.abs(diff) > 0.004) {
-        currentAxes[i] += diff * 0.16;
-        moving = true;
-      } else {
-        currentAxes[i] = targetAxes[i];
+    function seed() {
+      particles.length = 0;
+      const n = w < 700 ? 22 : 44;
+      for (let i = 0; i < n; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1 + Math.random() * 2.2,
+          vy: 0.14 + Math.random() * 0.28,
+          phase: Math.random() * Math.PI * 2,
+          gold: Math.random() > 0.28
+        });
       }
     }
-    drawBioRadar();
-    if (moving) {
-      radarRaf = requestAnimationFrame(animateRadar);
-    } else {
-      radarRaf = null;
-    }
-  }
-
-  function evaluateBioMatrix() {
-    const vE = Number(sEnamel ? sEnamel.value : 2);
-    const vG = Number(sGums ? sGums.value : 3);
-    const vT = Number(sTmj ? sTmj.value : 3);
-    const vH = Number(sHygiene ? sHygiene.value : 3);
-    const vN = Number(sNutri ? sNutri.value : 4);
-
-    if (oEnamel) oEnamel.textContent = SLIDER_LABELS.sEnamel[vE - 1];
-    if (oGums) oGums.textContent = SLIDER_LABELS.sGums[vG - 1];
-    if (oTmj) oTmj.textContent = SLIDER_LABELS.sTmj[vT - 1];
-    if (oHygiene) oHygiene.textContent = SLIDER_LABELS.sHygiene[vH - 1];
-    if (oNutri) oNutri.textContent = SLIDER_LABELS.sNutri[vN - 1];
-
-    // Higher health protection when slider value is lower (1 = 100%, 5 = 20%)
-    targetAxes = [vE, vG, vT, vH, vN].map((v) => 1.2 - v * 0.2);
-    const score = Math.round((targetAxes.reduce((a, b) => a + b, 0) / 5) * 100);
-
-    if (bioScoreNum) bioScoreNum.textContent = `${score}%`;
-    if (bioScoreZone) {
-      if (score >= 78) bioScoreZone.textContent = 'Отличная база — достаточно профилактики раз в полгода';
-      else if (score >= 54) bioScoreZone.textContent = 'Зона внимания — лучше предупредить сейчас без сложного лечения';
-      else bioScoreZone.textContent = 'Высокая нагрузка — нужен комплексный превентивный план';
-    }
-
-    // Choose tailored protocol and specialist based on dominant risk factors
-    let badge = 'ПРИОРИТЕТ: ПРЕВЕНТИВНАЯ ПРОФИЛАКТИКА';
-    let title = 'Бережный чек-ап и реминерализация';
-    let desc = 'Отличная отправная точка: мягкая комплексная профгигиена, проверка эмали и персональный план сохранения здоровья зубов на 12 месяцев вперёд.';
-    let steps = [
-      ['01', 'Первичный осмотр врача и фотопротокол (от 0 ₽ по акции)'],
-      ['02', 'Комплексная профгигиена и реминерализация эмали'],
-      ['03', 'Подбор домашнего ухода без агрессивных абразивов']
-    ];
-    let doc = {
-      photo: 'assets/doc-ekaterina.jpg',
-      name: 'Жукова Екатерина Сергеевна',
-      role: 'Ортопед · терапевт · нутрициолог (19 лет)'
-    };
-
-    if (vT >= 4 && vT >= vE) {
-      badge = 'ПРИОРИТЕТ: ГНАТОЛОГИЯ И ПРИКУС ВНЧС';
-      title = 'Диагностика сустава с лицевой дугой';
-      desc = 'Напряжение челюсти и щелчки со временем приводят к стираемости эмали и сколам. Проверим биомеханику прикуса и защитим сустав без лишних вмешательств.';
-      steps = [
-        ['01', 'Осмотр ортопеда-гнатолога и снятие параметров лицевой дугой'],
-        ['02', 'Прицельная диагностика на цифровом аппарате PORT-X II'],
-        ['03', 'План разгрузки сустава и укрепления эмали (нутри-поддержка)']
-      ];
-    } else if (vE >= 4 && vG >= 4) {
-      badge = 'ПРИОРИТЕТ: ВОССТАНОВЛЕНИЕ И ЗАЩИТА';
-      title = 'Диагностика скрытого кариеса и дёсен';
-      desc = 'Повышенная чувствительность вместе с реакцией дёсен часто указывает на поддесневой налёт или ранний кариес. Чем раньше посмотреть на PORT-X II — тем бережнее лечение.';
-      steps = [
-        ['01', 'Цифровой снимок PORT-X II прямо в кресле за 2 секунды'],
-        ['02', 'Деликатная санация и лечение с точностью DTE DPEX III'],
-        ['03', 'Укрепляющая терапия дёсен + план превентивной поддержки']
-      ];
-      doc = {
-        photo: 'assets/doc-mikhail.jpg',
-        name: 'Семыкин Михаил Владимирович',
-        role: 'Хирург · имплантолог · ортопед (20+ лет)'
-      };
-    } else if (vN >= 4 || vH >= 4) {
-      badge = 'ПРИОРИТЕТ: ПРЕВЕНЦИЯ + НУТРИЦИОЛОГИЯ';
-      title = 'Комплексный превентивный старт';
-      desc = 'Дефициты витаминов D3, K2, кальция и магния напрямую ослабляют эмаль и дёсны. Объединим бережную профгигиену и разбор нутриентов, чтобы устранить саму причину проблем.';
-      steps = [
-        ['01', 'Первичный осмотр + оценка состояния эмали и дёсен'],
-        ['02', 'Ультразвуковая профгигиена и реминерализация'],
-        ['03', 'Консультация стоматолога-нутрициолога по дефицитам']
-      ];
-    }
-
-    if (bioFocusBadge) bioFocusBadge.textContent = badge;
-    if (bioVerdictTitle) bioVerdictTitle.textContent = title;
-    if (bioVerdictDesc) bioVerdictDesc.textContent = desc;
-    if (bioStepsList) {
-      bioStepsList.innerHTML = steps.map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
-    }
-    if (bioDocPhoto) bioDocPhoto.src = doc.photo;
-    if (bioDocName) bioDocName.textContent = doc.name;
-    if (bioDocRole) bioDocRole.textContent = doc.role;
-
-    bioShareMsg =
-      `Здравствуйте! Прошёл(ла) превентивный био-чек на сайте «Превентстом»:\n` +
-      `• Индекс защиты: ${score}%\n` +
-      `• Рекомендуемый маршрут: ${title}\n` +
-      `• Врач: ${doc.name}\n` +
-      `Подскажите ближайшие свободные окна на первичный приём (мкр. Любимово, 2)?`;
-
-    if (bioWaBtn) bioWaBtn.href = `${WA_BASE}?text=${encodeURIComponent(bioShareMsg)}`;
-
-    if (prefersReduced) {
-      currentAxes = targetAxes.slice();
-      drawBioRadar();
-    } else if (!radarRaf) {
-      radarRaf = requestAnimationFrame(animateRadar);
-    }
-  }
-
-  [sEnamel, sGums, sTmj, sHygiene, sNutri].forEach((el) => {
-    if (el) el.addEventListener('input', evaluateBioMatrix);
-  });
-
-  if (bioTgBtn) {
-    bioTgBtn.addEventListener('click', () => {
-      copyQuietly(bioShareMsg);
-      showToast('Результат био-чека скопирован — вставьте его в чат @preventstom');
-    });
-  }
-
-  evaluateBioMatrix();
-
-  /* ------------------------------------------------------------------------
-     4. BLOCK 3: Deep Moss Clinical Dossiers (4 Real Equipment Protocols)
-     ------------------------------------------------------------------------ */
-  const DOSSIERS = {
-    facebow: {
-      img: 'assets/doc-facebow.jpg',
-      badge: 'ПРОТОКОЛ 01 / ГНАТОЛОГИЯ',
-      code: 'BIOMECHANICS · ARTICULATOR CALIBRATION',
-      title: 'Лицевая дуга и точная диагностика прикуса',
-      lead: 'Перед установкой коронок, виниров или комплексной реабилитацией мы снимаем индивидуальные параметры положения челюстей лицевой дугой — чтобы новые реставрации не перегружали сустав ВНЧС и ощущались как родные зубы.',
-      specs: [
-        ['ЗАЩИТА СУСТАВА ВНЧС', 'Исключает щелчки, сколы керамики и головные боли от завышения прикуса'],
-        ['ИНДИВИДУАЛЬНАЯ ОСЬ', 'Точный перенос анатомии в артикулятор для идеального смыкания'],
-        ['СРОК СЛУЖБЫ', 'Увеличивает ресурс коронок и виниров до 15–20+ лет'],
-        ['КОМФОРТ', 'Безболезненная 5-минутная настройка прямо в кресле']
-      ],
-      wa: 'Здравствуйте! Интересует диагностика прикуса с лицевой дугой и консультация ортопеда в Превентстом.'
-    },
-    portx: {
-      img: 'assets/xray-portx.jpg',
-      badge: 'ПРОТОКОЛ 02 / ЦИФРОВОЙ РЕНТГЕН',
-      code: 'PORT-X II · LOW-DOSE CHAIRSIDE IMAGING',
-      title: 'Портативный рентген PORT-X II прямо в кресле',
-      lead: 'Вам не нужно вставать из кресла и идти в отдельный рентген-кабинет. Компактный цифровой аппарат PORT-X II делает чёткий прицельный снимок за 2 секунды со сверхнизкой лучевой нагрузкой.',
-      specs: [
-        ['МИНИМАЛЬНАЯ ДОЗА', 'Безопасен для контрольных снимков на этапах лечения каналов'],
-        ['СРАЗУ НА ЭКРАНЕ', 'Врач показывает снимок на мониторе и наглядно объясняет каждый зуб'],
-        ['СКРЫТЫЙ КАРИЕС', 'Выявляет очаги между зубами до появления боли'],
-        ['ЭКОНОМИЯ ВРЕМЕНИ', 'Диагностика и контроль качества за 1 визит']
-      ],
-      wa: 'Здравствуйте! Хочу записаться на диагностику и цифровой снимок в Превентстом (Любимово, 2).'
-    },
-    apex: {
-      img: 'assets/endo-apex.jpg',
-      badge: 'ПРОТОКОЛ 03 / ЭНДОДОНТИЯ',
-      code: 'DTE DPEX III · PRECISION ROOT CANAL',
-      title: 'Цифровой апекслокатор DTE DPEX III',
-      lead: 'Сохраняем живые и сложные зубы, которые в других местах предлагают удалить. Электронный апекслокатор с высокой точностью определяет верхушку корневого канала до десятых долей миллиметра.',
-      specs: [
-        ['ТОЧНОСТЬ ДО 0.1 ММ', 'Исключает недопломбировку и повторное воспаление'],
-        ['БЕРЕЖНОЕ ЛЕЧЕНИЕ', 'Сохраняем максимум собственных здоровых тканей зуба'],
-        ['БЕЗ БОЛИ', 'Современная компьютерная и местная анестезия без дискомфорта'],
-        ['ПРОЗРАЧНЫЙ КОНТРОЛЬ', 'Обязательная проверка герметичности канала']
-      ],
-      wa: 'Здравствуйте! Хочу записаться на бережное лечение зуба / каналов в клинику Превентстом.'
-    },
-    nutri: {
-      img: 'assets/doc-ekaterina.jpg',
-      badge: 'ПРОТОКОЛ 04 / ПРЕВЕНТИВНАЯ МЕДИЦИНА',
-      code: 'INTEGRATIVE NUTRITION · ANTI-STRESS CARE',
-      title: 'Интегративная нутрициология и приём без страха',
-      lead: 'Здоровье эмали и дёсен напрямую зависит от уровня витамина D3, кальция, магния и микробиома. В «Превентстом» врач-нутрициолог помогает устранить дефициты изнутри, а спокойная аромаподдержка убирает тревогу перед креслом.',
-      specs: [
-        ['ЛЕЧИМ ПРИЧИНУ', 'Останавливаем рецидивы кариеса и воспаления дёсен изнутри'],
-        ['СЕМЕЙНЫЙ ФОРМАТ', 'Спокойная, светлая клиника — приходят взрослые и дети'],
-        ['АРОМАПОДДЕРЖКА', 'Натуральные эфирные масла вместо резкого больничного запаха'],
-        ['ЧЕСТНЫЙ ПЛАН', 'Никакого навязывания лишних процедур — только необходимое']
-      ],
-      wa: 'Здравствуйте! Интересует превентивный приём и консультация стоматолога-нутрициолога в Превентстом.'
-    }
-  };
-
-  const dsImg = document.getElementById('dsImg');
-  const dsBadge = document.getElementById('dsBadge');
-  const dsCode = document.getElementById('dsCode');
-  const dsTitle = document.getElementById('dsTitle');
-  const dsLead = document.getElementById('dsLead');
-  const dsSpecs = document.getElementById('dsSpecs');
-  const dsWaBtn = document.getElementById('dsWaBtn');
-  const dossierStage = document.getElementById('dossierStage');
-
-  function showDossier(key, animate) {
-    const d = DOSSIERS[key];
-    if (!d) return;
-
-    document.querySelectorAll('#dossierTabs .d-tab').forEach((b) => {
-      b.classList.toggle('is-active', b.dataset.doc === key);
+    resize();
+    seed();
+    window.addEventListener('resize', () => { resize(); seed(); });
+    window.addEventListener('pointermove', (e) => {
+      pointerX = e.clientX / Math.max(1, window.innerWidth);
+      pointerY = e.clientY / Math.max(1, window.innerHeight);
     });
 
-    if (dsImg) { dsImg.src = d.img; dsImg.alt = d.title; }
-    if (dsBadge) dsBadge.textContent = d.badge;
-    if (dsCode) dsCode.textContent = d.code;
-    if (dsTitle) dsTitle.textContent = d.title;
-    if (dsLead) dsLead.textContent = d.lead;
-    if (dsSpecs) {
-      dsSpecs.innerHTML = d.specs.map(([k, v]) => `<li><strong>${k}</strong>${v}</li>`).join('');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.02 }).observe(canvas);
     }
-    if (dsWaBtn) dsWaBtn.href = `${WA_BASE}?text=${encodeURIComponent(d.wa)}`;
 
-    if (animate && dossierStage && window.gsap && !prefersReduced) {
-      window.gsap.fromTo(dossierStage, { opacity: 0.72, y: 10 }, { opacity: 1, y: 0, duration: 0.42, ease: 'power2.out' });
+    let t = 0;
+    function frame() {
+      if (visible) {
+        t += 0.0085;
+        ctx.clearRect(0, 0, w, h);
+
+        // Luminous organic silk ribbons (enamel mineral light refraction)
+        for (let ribbon = 0; ribbon < 4; ribbon++) {
+          ctx.beginPath();
+          const baseY = h * (0.28 + ribbon * 0.17) + (pointerY - 0.5) * 32;
+          const amp = 34 + ribbon * 14;
+          for (let x = 0; x <= w; x += 28) {
+            const nx = x / w;
+            const y = baseY
+              + Math.sin(nx * 4.2 + t * (1 + ribbon * 0.22) + ribbon) * amp
+              + Math.cos(nx * 2.1 - t * 0.7 + pointerX * 2.4) * (amp * 0.45);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          const grad = ctx.createLinearGradient(0, baseY - 60, w, baseY + 60);
+          grad.addColorStop(0, 'rgba(223, 200, 162, 0)');
+          grad.addColorStop(0.35, ribbon % 2 === 0 ? 'rgba(223, 200, 162, 0.16)' : 'rgba(201, 106, 70, 0.12)');
+          grad.addColorStop(0.7, 'rgba(138, 174, 120, 0.14)');
+          grad.addColorStop(1, 'rgba(223, 200, 162, 0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.4 + ribbon * 0.35;
+          ctx.stroke();
+        }
+
+        // Floating bio-mineral champagne particles
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y -= p.vy;
+          p.x += Math.sin(t * 2 + p.phase) * 0.35 + (pointerX - 0.5) * 0.2;
+          if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
+          if (p.x < -12) p.x = w + 12;
+          if (p.x > w + 12) p.x = -12;
+          const a = 0.22 + 0.45 * (0.5 + 0.5 * Math.sin(t * 3.2 + p.phase));
+          ctx.fillStyle = p.gold
+            ? `rgba(244, 230, 204, ${a.toFixed(3)})`
+            : `rgba(201, 106, 70, ${(a * 0.85).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(frame);
     }
-  }
-
-  document.querySelectorAll('#dossierTabs .d-tab').forEach((btn) => {
-    btn.addEventListener('click', () => showDossier(btn.dataset.doc, true));
-  });
-  showDossier('facebow', false);
+    requestAnimationFrame(frame);
+  })();
 
   /* ------------------------------------------------------------------------
-     5. BLOCK 4: Swiss Clinical Accordion Pricing Ledger + Plan Slip Estimator
+     6. SCENE 2: Scroll-Driven Cinema Portal Dimensions
      ------------------------------------------------------------------------ */
-  const PRICING_FOLDERS = [
+  const DIMENSIONS = [
     {
-      num: '01',
-      name: 'Диагностика и превентивный чек-ап',
-      open: true,
-      items: [
-        { id: 'consult', title: 'Первичная консультация и осмотр врача', note: 'По акции клиники · составление понятного плана', price: 0, label: 'от 0 ₽' },
-        { id: 'portx_shot', title: 'Прицельный цифровой снимок PORT-X II', note: 'Прямо в кресле за 2 секунды', price: 600, label: 'от 600 ₽' },
-        { id: 'nutri_plan', title: 'Превентивный разбор с врачом-нутрициологом', note: 'Оценка дефицитов, влияющих на эмаль и дёсны', price: 2500, label: 'от 2 500 ₽' }
-      ]
+      counter: 'ИЗМЕРЕНИЕ 01 / 03 · ПРОФИЛАКТИКА',
+      title: 'Светлая клиника, <em>куда приходят без страха</em>',
+      desc: 'Вместо холодного запаха лекарств и спешки — тихий светлый холл, бархатные кресла, живые цветы и глубокая беседа с врачом о первопричинах состояния ваших зубов и организма.'
     },
     {
-      num: '02',
-      name: 'Профессиональная гигиена и профилактика',
-      open: true,
-      items: [
-        { id: 'hygiene_base', title: 'Ультразвуковая чистка полости рта', note: 'Бережное удаление налёта и зубного камня', price: 3000, label: 'от 3 000 ₽' },
-        { id: 'hygiene_full', title: 'Комплексная профгигиена + реминерализация', note: 'Полная защита эмали и профилактика кариеса', price: 6000, label: 'от 6 000 ₽' }
-      ]
+      counter: 'ИЗМЕРЕНИЕ 02 / 03 · ЗАБОТА',
+      title: 'Превентивный подход <em>и нутрициология</em>',
+      desc: 'Сохраняем родные зубы на десятилетия, оценивая дефициты витамина D3, K2, кальция и магния. Никакого навязывания лишних процедур — только научно обоснованный план.'
     },
     {
-      num: '03',
-      name: 'Бережная терапия и восстановление зубов',
-      open: false,
-      items: [
-        { id: 'caries', title: 'Лечение кариеса (в зависимости от сложности)', note: 'Сохранение живых тканей под бережной анестезией', price: 3500, label: 'от 1 700 – 3 500 ₽' },
-        { id: 'filling', title: 'Эстетическая фотополимерная реставрация (пломба)', note: 'Точный подбор оттенка и анатомии бугров', price: 5000, label: 'от 5 000 ₽' },
-        { id: 'pulpitis', title: 'Лечение пульпита / периодонтита (DTE DPEX III)', note: 'Высокоточная эндодонтия и герметизация каналов', price: 10500, label: 'от 10 500 ₽' }
-      ]
-    },
-    {
-      num: '04',
-      name: 'Ортопедия, безметалловые коронки и виниры',
-      open: false,
-      items: [
-        { id: 'mk_crown', title: 'Металлокерамическая коронка', note: 'Прочное и надёжное восстановление жевательных зубов', price: 16000, label: 'от 16 000 ₽' },
-        { id: 'zirc_crown', title: 'Безметалловая коронка из диоксида циркония', note: 'Идеальная эстетика, биосовместимость и прочность', price: 18000, label: 'от 18 000 ₽' },
-        { id: 'veneer', title: 'Цельнокерамический винир (с учётом прикуса)', note: 'Естественная полупрозрачность и калибровка лицевой дугой', price: 25000, label: 'от 25 000 ₽' }
-      ]
-    },
-    {
-      num: '05',
-      name: 'Бережная хирургия, имплантация и ортодонтия',
-      open: false,
-      items: [
-        { id: 'extract', title: 'Атравматичное удаление зуба без боли', note: 'Аккуратная работа хирурга и быстрое заживление', price: 3500, label: 'от 3 500 ₽' },
-        { id: 'implant_plan', title: 'Консультация по имплантации (Семыкин М.В.)', note: 'Стаж 20+ лет · расчёт оптимальной системы импланта', price: 0, label: 'по плану' },
-        { id: 'ortho_plan', title: 'Исправление прикуса: брекеты или элайнеры', note: 'Индивидуальный расчёт сроков и этапов', price: 0, label: 'по плану' }
-      ]
+      counter: 'ИЗМЕРЕНИЕ 03 / 03 · ВОССТАНОВЛЕНИЕ',
+      title: 'Точность 0.1 мм — <em>эстетика на 20+ лет</em>',
+      desc: 'Лицевая дуга для идеального прикуса и сустава ВНЧС, мгновенный цифровой рентген PORT-X II прямо в кресле, апекслокатор DTE DPEX III и безметалловая керамика премиум-класса.'
     }
   ];
 
-  const ALL_ITEMS = {};
-  PRICING_FOLDERS.forEach((f) => f.items.forEach((it) => { ALL_ITEMS[it.id] = it; }));
+  const pfCounter = document.getElementById('pfCounter');
+  const pfTitle = document.getElementById('pfTitle');
+  const pfDesc = document.getElementById('pfDesc');
+  const portalSlides = document.getElementById('portalSlides');
+  const portalSwitcher = document.getElementById('portalSwitcher');
+  let activeDim = 0;
 
-  const accordionEl = document.getElementById('accordionFolders');
-  const psItemsEl = document.getElementById('psItems');
-  const psTotalEl = document.getElementById('psTotal');
-  const psWaBtn = document.getElementById('psWaBtn');
-  const psTgBtn = document.getElementById('psTgBtn');
+  function setDimension(idx) {
+    const safe = Math.max(0, Math.min(DIMENSIONS.length - 1, idx));
+    if (safe === activeDim && pfTitle && pfTitle.dataset.init === '1') return;
+    activeDim = safe;
+    const d = DIMENSIONS[safe];
 
-  const selectedIds = new Set(['consult', 'hygiene_full']);
-  let planShareMsg = '';
+    if (pfCounter) pfCounter.textContent = d.counter;
+    if (pfTitle) {
+      pfTitle.innerHTML = d.title;
+      pfTitle.dataset.init = '1';
+    }
+    if (pfDesc) pfDesc.textContent = d.desc;
 
-  function formatRub(n) {
+    if (portalSlides) {
+      portalSlides.querySelectorAll('.pf-img').forEach((img) => {
+        img.classList.toggle('is-active', Number(img.dataset.dim) === safe);
+      });
+    }
+    if (portalSwitcher) {
+      portalSwitcher.querySelectorAll('.pfs-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', Number(btn.dataset.dim) === safe);
+      });
+    }
+  }
+
+  if (portalSwitcher) {
+    portalSwitcher.querySelectorAll('.pfs-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setDimension(Number(btn.dataset.dim)));
+    });
+  }
+  setDimension(0);
+
+  /* ------------------------------------------------------------------------
+     7. SCENE 3: 3D Orbital Bio-Scanner Canvas (#bioOrbCanvas) + Tactile Cards
+     ------------------------------------------------------------------------ */
+  const selectedConcerns = new Set(['aesthetics', 'nutri']);
+  const bioCardsEl = document.getElementById('bioCards');
+  const holoScore = document.getElementById('holoScore');
+  const holoMode = document.getElementById('holoMode');
+  const holoTitle = document.getElementById('holoTitle');
+  const holoSteps = document.getElementById('holoSteps');
+  const holoDocImg = document.getElementById('holoDocImg');
+  const holoDocName = document.getElementById('holoDocName');
+  const holoDocRole = document.getElementById('holoDocRole');
+  const holoWaBtn = document.getElementById('holoWaBtn');
+  const holoTgBtn = document.getElementById('holoTgBtn');
+
+  let orbPulse = 0;
+  let orbWarmth = 0.45;
+  let bioPlanMessage = '';
+
+  function evaluateBioOrb() {
+    const has = (k) => selectedConcerns.has(k);
+    const count = selectedConcerns.size;
+    orbPulse = 1;
+
+    let score = Math.min(99, 86 + count * 3);
+    let mode = 'ЭСТЕТИКА + ПРЕВЕНЦИЯ';
+    let title = 'Эстетическая реабилитация и защита эмали';
+    let steps = [
+      ['01', 'Первичная диагностика и фотопротокол улыбки (от 0 ₽ по акции)'],
+      ['02', 'Калибровка прикуса лицевой дугой + разбор нутриентов D3/K2/Ca'],
+      ['03', 'Подбор безметалловой керамики или цельнокерамических виниров']
+    ];
+    let doc = {
+      img: 'assets/doc-ekaterina.jpg',
+      name: 'Жукова Екатерина Сергеевна',
+      role: 'Ортопед · терапевт · нутрициолог · стаж 19 лет'
+    };
+    orbWarmth = 0.35;
+
+    if (has('implant')) {
+      mode = 'ИМПЛАНТАЦИЯ · ОРТОПЕДИЯ';
+      title = 'Надёжное восстановление на имплантах под ключ';
+      steps = [
+        ['01', 'Очная консультация хирурга-имплантолога со стажем 20+ лет'],
+        ['02', 'Прицельная цифровая диагностика PORT-X II и расчёт нагрузки'],
+        ['03', 'Атравматичная имплантация без боли и коронка из циркония']
+      ];
+      doc = {
+        img: 'assets/doc-mikhail.jpg',
+        name: 'Семыкин Михаил Владимирович',
+        role: 'Хирург · имплантолог · ортопед · стаж 20+ лет'
+      };
+      orbWarmth = 0.8;
+    } else if (has('tmj')) {
+      mode = 'ГНАТОЛОГИЯ · СУСТАВ ВНЧС';
+      title = 'Точная балансировка прикуса с лицевой дугой';
+      steps = [
+        ['01', 'Диагностика сустава ВНЧС и снятие осей лицевой дугой'],
+        ['02', 'Оценка стираемости эмали и скрытых перегрузок зубов'],
+        ['03', 'Бережная разгрузка сустава и укрепляющий превентивный план']
+      ];
+      orbWarmth = 0.65;
+    } else if (has('therapy') && !has('aesthetics')) {
+      mode = 'МИКРОЭНДОДОНТИЯ · PORT-X II';
+      title = 'Спасение родных зубов с точностью 0.1 мм';
+      steps = [
+        ['01', 'Снимок PORT-X II прямо в кресле за 2 секунды без боли'],
+        ['02', 'Бережная терапия и прохождение каналов под контролем DTE DPEX III'],
+        ['03', 'Эстетическая реставрация под естественный цвет эмали']
+      ];
+      orbWarmth = 0.55;
+    } else if (has('hygiene') && count <= 2 && !has('aesthetics')) {
+      mode = 'ПРОФИЛАКТИКА · ЗАЩИТА';
+      title = 'Превентивный чек-ап и реминерализация';
+      steps = [
+        ['01', 'Осмотр врача и выявление ранних зон деминерализации'],
+        ['02', 'Комплексная ультразвуковая профгигиена + реминерализация'],
+        ['03', 'Индивидуальный подбор домашнего ухода и нутри-поддержки']
+      ];
+      orbWarmth = 0.2;
+    }
+
+    if (holoScore) holoScore.textContent = `${score}%`;
+    if (holoMode) holoMode.textContent = mode;
+    if (holoTitle) holoTitle.textContent = title;
+    if (holoSteps) holoSteps.innerHTML = steps.map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
+    if (holoDocImg) holoDocImg.src = doc.img;
+    if (holoDocName) holoDocName.textContent = doc.name;
+    if (holoDocRole) holoDocRole.textContent = doc.role;
+
+    const pickedNames = Array.from(document.querySelectorAll('#bioCards .bio-tile.is-selected strong'))
+      .map((el) => el.textContent.trim());
+
+    bioPlanMessage =
+      `Здравствуйте! Прошёл(ла) 3D био-диагностику на сайте «Превентстом.»:\n` +
+      `• Приоритеты: ${pickedNames.join(', ') || 'Первичный осмотр'}\n` +
+      `• Рекомендуемый маршрут: ${title}\n` +
+      `• Врач: ${doc.name}\n` +
+      `Подскажите ближайшие окна в мкр. Любимово, 2?`;
+
+    if (holoWaBtn) holoWaBtn.href = `${WA_BASE}?text=${encodeURIComponent(bioPlanMessage)}`;
+  }
+
+  if (bioCardsEl) {
+    bioCardsEl.querySelectorAll('.bio-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        const key = tile.dataset.concern;
+        if (tile.classList.contains('is-selected') && selectedConcerns.size === 1) {
+          showToast('Оставьте хотя бы одно направление для расчёта плана');
+          return;
+        }
+        const nowOn = tile.classList.toggle('is-selected');
+        if (nowOn) selectedConcerns.add(key);
+        else selectedConcerns.delete(key);
+        evaluateBioOrb();
+      });
+    });
+  }
+
+  if (holoTgBtn) {
+    holoTgBtn.addEventListener('click', () => {
+      copyQuietly(bioPlanMessage);
+      showToast('Маршрут скопирован — вставьте его в @preventstom');
+    });
+  }
+
+  // 3D Orbital Bio-Scanner Canvas Animation
+  (function initBioOrbCanvas() {
+    const canvas = document.getElementById('bioOrbCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let visible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.02 }).observe(canvas);
+    }
+
+    let angle = 0;
+    function drawOrb() {
+      if (visible) {
+        orbPulse *= 0.94;
+        angle += prefersReduced ? 0 : (0.011 + orbPulse * 0.045);
+
+        const size = 340;
+        const cx = size / 2;
+        const cy = size / 2;
+        ctx.clearRect(0, 0, size, size);
+
+        // Ambient radial mineral aura
+        const aura = ctx.createRadialGradient(cx, cy, 24, cx, cy, 148);
+        aura.addColorStop(0, `rgba(223, 200, 162, ${(0.22 + orbPulse * 0.22).toFixed(3)})`);
+        aura.addColorStop(0.55, `rgba(201, 106, 70, ${(0.08 + orbWarmth * 0.14).toFixed(3)})`);
+        aura.addColorStop(1, 'rgba(17, 24, 16, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 148, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Outer Swiss chronometer precision tick ring
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle * 0.25);
+        for (let i = 0; i < 60; i++) {
+          const a = (i / 60) * Math.PI * 2;
+          const major = i % 5 === 0;
+          const r1 = major ? 124 : 130;
+          const r2 = 136;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
+          ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+          ctx.strokeStyle = major ? 'rgba(244, 230, 204, 0.55)' : 'rgba(223, 200, 162, 0.22)';
+          ctx.lineWidth = major ? 1.6 : 1;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // 3 Rotating 3D Tilted Orbital Rings
+        const rings = [
+          { rx: 112, ry: 52, rot: angle, color: 'rgba(244, 230, 204, 0.65)', lw: 1.5 },
+          { rx: 108, ry: 60, rot: -angle * 0.78 + 1.1, color: 'rgba(201, 106, 70, 0.52)', lw: 1.3 },
+          { rx: 98,  ry: 86, rot: angle * 0.52 + 2.2, color: 'rgba(148, 184, 130, 0.45)', lw: 1.2 }
+        ];
+        rings.forEach((rg, idx) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rg.rot);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rg.rx, rg.ry, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = rg.color;
+          ctx.lineWidth = rg.lw;
+          ctx.stroke();
+
+          // Orbiting luminous satellite node
+          const sa = angle * (1.8 + idx * 0.5);
+          const sx = Math.cos(sa) * rg.rx;
+          const sy = Math.sin(sa) * rg.ry;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 3.6 + orbPulse * 2, 0, Math.PI * 2);
+          ctx.fillStyle = '#F4E6CC';
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+      requestAnimationFrame(drawOrb);
+    }
+    requestAnimationFrame(drawOrb);
+  })();
+
+  evaluateBioOrb();
+
+  /* ------------------------------------------------------------------------
+     8. SCENE 6: Interactive VIP Treatment Deck + Floating Estimate Ribbon
+     ------------------------------------------------------------------------ */
+  const TREATMENTS = [
+    // est — Эстетика и керамика
+    { id: 'veneer', cat: 'est', badge: 'ЭСТЕТИКА · ПРЕМИУМ', title: 'Цельнокерамический винир', desc: 'Естественная полупрозрачность эмали с калибровкой прикуса лицевой дугой.', price: 25000, label: 'от 25 000 ₽' },
+    { id: 'zirc', cat: 'est', badge: 'БЕЗМЕТАЛЛОВАЯ КЕРАМИКА', title: 'Коронка из диоксида циркония', desc: 'Биосовместимая, сверхпрочная реставрация без тёмного края у десны.', price: 18000, label: 'от 18 000 ₽' },
+    { id: 'mk', cat: 'est', badge: 'ОРТОПЕДИЯ', title: 'Металлокерамическая коронка', desc: 'Надёжное функциональное восстановление жевательных зубов.', price: 16000, label: 'от 16 000 ₽' },
+    // prev — Диагностика и гигиена
+    { id: 'consult', cat: 'prev', badge: 'АКЦИЯ КЛИНИКИ', title: 'Первичная консультация врача', desc: 'Подробный осмотр и прозрачный план здоровья улыбки без навязывания.', price: 0, label: 'от 0 ₽' },
+    { id: 'hyg_full', cat: 'prev', badge: 'ПРЕВЕНЦИЯ', title: 'Комплексная профгигиена + реминерализация', desc: 'Ультразвук, бережная полировка и глубокое укрепление эмали.', price: 6000, label: 'от 6 000 ₽' },
+    { id: 'hyg_base', cat: 'prev', badge: 'БАЗОВЫЙ УХОД', title: 'Ультразвуковая чистка', desc: 'Снятие наддесневого налёта и зубного камня за 45 минут.', price: 3000, label: 'от 3 000 ₽' },
+    // ther — Терапия и каналы
+    { id: 'caries', cat: 'ther', badge: 'ТЕРАПИЯ', title: 'Лечение кариеса', desc: 'Бережное сохранение живых тканей зуба под комфортной анестезией.', price: 3500, label: 'от 1 700 – 3 500 ₽' },
+    { id: 'filling', cat: 'ther', badge: 'РЕСТАВРАЦИЯ', title: 'Фотополимерная реставрация', desc: 'Восстановление анатомии бугров и точного природного оттенка.', price: 5000, label: 'от 5 000 ₽' },
+    { id: 'pulpitis', cat: 'ther', badge: 'DTE DPEX III', title: 'Лечение пульпита / каналов', desc: 'Цифровая точность до 0.1 мм и герметичное пломбирование.', price: 10500, label: 'от 10 500 ₽' },
+    // surg — Хирургия и прикус
+    { id: 'extract', cat: 'surg', badge: 'БЕЗ БОЛИ', title: 'Атравматичное удаление зуба', desc: 'Деликатная работа хирурга с быстрым и спокойным заживлением.', price: 3500, label: 'от 3 500 ₽' },
+    { id: 'implant', cat: 'surg', badge: 'СТАЖ 20+ ЛЕТ', title: 'Консультация по имплантации', desc: 'Расчёт индивидуального плана у Семыкина М.В. с подбором системы.', price: 0, label: 'по плану' },
+    { id: 'ortho', cat: 'surg', badge: 'ОРТОДОНТИЯ', title: 'Брекеты и элайнеры', desc: 'Исправление прикуса и выравнивание улыбки в любом возрасте.', price: 0, label: 'по плану' }
+  ];
+
+  const TR_MAP = Object.fromEntries(TREATMENTS.map((t) => [t.id, t]));
+  const pickedTreatments = new Set(['consult', 'veneer']);
+  let activePriceCat = 'est';
+  let estimateMsg = '';
+
+  const deckEl = document.getElementById('treatmentDeck');
+  const erCount = document.getElementById('erCount');
+  const erPicked = document.getElementById('erPicked');
+  const erTotal = document.getElementById('erTotal');
+  const erWaBtn = document.getElementById('erWaBtn');
+  const erTgBtn = document.getElementById('erTgBtn');
+
+  function fmtRub(n) {
     return `${n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ₽`;
   }
 
-  function syncPlanSlip() {
-    const picked = Array.from(selectedIds).map((id) => ALL_ITEMS[id]).filter(Boolean);
-    const total = picked.reduce((acc, it) => acc + it.price, 0);
+  function syncEstimate() {
+    const items = Array.from(pickedTreatments).map((id) => TR_MAP[id]).filter(Boolean);
+    const total = items.reduce((sum, it) => sum + it.price, 0);
 
-    if (psItemsEl) {
-      if (!picked.length) {
-        psItemsEl.innerHTML = '<p class="ps-empty">Отметьте галочкой любые процедуры в списке слева — здесь появится понятный расчёт.</p>';
-      } else {
-        psItemsEl.innerHTML = picked
-          .map((it) => `<div class="ps-line"><span>${it.title}</span><b>${it.label}</b></div>`)
-          .join('');
-      }
+    if (erCount) erCount.textContent = String(items.length);
+    if (erPicked) {
+      erPicked.textContent = items.length
+        ? items.map((it) => it.title).join(' · ')
+        : 'Нажмите на любые карточки выше, чтобы собрать ориентировочный план';
     }
-    if (psTotalEl) psTotalEl.textContent = formatRub(total);
+    if (erTotal) erTotal.textContent = fmtRub(total);
 
-    const lines = picked.length
-      ? picked.map((it) => `• ${it.title} (${it.label})`).join('\n')
-      : '• Первичная консультация и составление плана';
+    const listStr = items.length
+      ? items.map((it) => `• ${it.title} (${it.label})`).join('\n')
+      : '• Первичная консультация врача';
 
-    planShareMsg =
-      `Здравствуйте! Собрал(а) предварительный план на сайте «Превентстом»:\n${lines}\n` +
-      `Ориентир по сайту: от ${formatRub(total)}.\nПодскажите, пожалуйста, свободное время для записи (мкр. Любимово, 2)?`;
+    estimateMsg =
+      `Здравствуйте! Собрал(а) план процедур на сайте «Превентстом.»:\n${listStr}\n` +
+      `Ориентир по сайту: от ${fmtRub(total)}.\nПодскажите, пожалуйста, ближайшие окна для записи в мкр. Любимово, 2?`;
 
-    if (psWaBtn) psWaBtn.href = `${WA_BASE}?text=${encodeURIComponent(planShareMsg)}`;
+    if (erWaBtn) erWaBtn.href = `${WA_BASE}?text=${encodeURIComponent(estimateMsg)}`;
   }
 
-  if (accordionEl) {
-    accordionEl.innerHTML = PRICING_FOLDERS.map((f, idx) => `
-      <div class="acc-folder ${f.open ? 'is-open' : ''}" data-folder="${idx}">
-        <button type="button" class="acc-trigger" aria-expanded="${f.open ? 'true' : 'false'}">
-          <span class="acc-left"><span class="acc-num">${f.num}</span><strong>${f.name}</strong></span>
-          <span class="acc-plus">+</span>
+  function renderDeck(cat) {
+    activePriceCat = cat;
+    if (!deckEl) return;
+    const list = TREATMENTS.filter((t) => t.cat === cat);
+    deckEl.innerHTML = list.map((t) => {
+      const on = pickedTreatments.has(t.id);
+      return `
+        <button type="button" class="tr-card ${on ? 'is-picked' : ''}" data-tid="${t.id}">
+          <div>
+            <div class="tr-top">
+              <span class="tr-badge">${t.badge}</span>
+              <span class="tr-check">${on ? '✓' : '+'}</span>
+            </div>
+            <h3 style="margin-top: 12px;">${t.title}</h3>
+            <p style="margin-top: 8px;">${t.desc}</p>
+          </div>
+          <div class="tr-price">${t.label}</div>
         </button>
-        <div class="acc-body">
-          ${f.items.map((it) => `
-            <label class="price-item">
-              <span class="pi-check">
-                <input type="checkbox" data-item-id="${it.id}" ${selectedIds.has(it.id) ? 'checked' : ''}>
-                <span><strong>${it.title}</strong><small>${it.note}</small></span>
-              </span>
-              <span class="pi-val">${it.label}</span>
-            </label>
-          `).join('')}
-        </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
 
-    accordionEl.querySelectorAll('.acc-trigger').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const folder = btn.closest('.acc-folder');
-        if (!folder) return;
-        const isOpen = folder.classList.toggle('is-open');
-        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      });
-    });
-
-    accordionEl.querySelectorAll('input[data-item-id]').forEach((cb) => {
-      cb.addEventListener('change', () => {
-        const id = cb.dataset.itemId;
-        if (cb.checked) selectedIds.add(id);
-        else selectedIds.delete(id);
-        syncPlanSlip();
+    deckEl.querySelectorAll('.tr-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const id = card.dataset.tid;
+        if (pickedTreatments.has(id)) pickedTreatments.delete(id);
+        else pickedTreatments.add(id);
+        renderDeck(activePriceCat);
+        syncEstimate();
       });
     });
   }
 
-  if (psTgBtn) {
-    psTgBtn.addEventListener('click', () => {
-      copyQuietly(planShareMsg);
-      showToast('План скопирован — просто вставьте его в @preventstom');
+  document.querySelectorAll('#priceTabs .pt-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#priceTabs .pt-btn').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      renderDeck(btn.dataset.pcat || 'est');
+    });
+  });
+
+  if (erTgBtn) {
+    erTgBtn.addEventListener('click', () => {
+      copyQuietly(estimateMsg);
+      showToast('План скопирован — вставьте его в @preventstom');
     });
   }
 
-  syncPlanSlip();
+  renderDeck('est');
+  syncEstimate();
 
   /* ------------------------------------------------------------------------
-     6. On-Demand Yandex Map (мкр. Любимово, 2)
+     9. Seamless Infinite Marquee Duplication + On-Demand Yandex Map
      ------------------------------------------------------------------------ */
-  const openMapBtn = document.getElementById('openMapBtn');
-  const lcMapWrap = document.getElementById('lcMapWrap');
-  const lubimovoMapFrame = document.getElementById('lubimovoMapFrame');
+  const marqueeTrack = document.getElementById('marqueeTrack');
+  if (marqueeTrack) {
+    marqueeTrack.innerHTML += marqueeTrack.innerHTML;
+  }
 
-  if (openMapBtn && lcMapWrap && lubimovoMapFrame) {
-    openMapBtn.addEventListener('click', () => {
-      const willOpen = lcMapWrap.hidden;
-      if (willOpen && !lubimovoMapFrame.src && lubimovoMapFrame.dataset.src) {
-        lubimovoMapFrame.src = lubimovoMapFrame.dataset.src;
+  const toggleClinicMap = document.getElementById('toggleClinicMap');
+  const clinicMapBox = document.getElementById('clinicMapBox');
+  const clinicMapIframe = document.getElementById('clinicMapIframe');
+
+  if (toggleClinicMap && clinicMapBox && clinicMapIframe) {
+    toggleClinicMap.addEventListener('click', () => {
+      const show = clinicMapBox.hidden;
+      if (show && !clinicMapIframe.src && clinicMapIframe.dataset.src) {
+        clinicMapIframe.src = clinicMapIframe.dataset.src;
       }
-      lcMapWrap.hidden = !willOpen;
-      openMapBtn.textContent = willOpen ? 'Скрыть Яндекс Карту' : 'Открыть Яндекс Карту';
+      clinicMapBox.hidden = !show;
+      toggleClinicMap.textContent = show ? 'Скрыть карту' : 'Яндекс Карта';
     });
   }
 
   /* ------------------------------------------------------------------------
-     7. Floating Scandinavian Assistant Bot Demo (@preventstom)
+     10. Floating Concierge Drawer (@preventstom)
      ------------------------------------------------------------------------ */
-  const assistFab = document.getElementById('assistFab');
-  const assistPanel = document.getElementById('assistPanel');
-  const assistClose = document.getElementById('assistClose');
-  const assistFeed = document.getElementById('assistFeed');
-  const assistKeys = document.getElementById('assistKeys');
+  const botPill = document.getElementById('botPill');
+  const botDrawer = document.getElementById('botDrawer');
+  const botClose = document.getElementById('botClose');
+  const botFeed = document.getElementById('botFeed');
+  const botKeys = document.getElementById('botKeys');
 
-  function toggleAssist(force) {
-    if (!assistPanel) return;
-    const nextHidden = typeof force === 'boolean' ? !force : !assistPanel.hidden;
-    assistPanel.hidden = nextHidden;
+  if (botPill && botDrawer) {
+    botPill.addEventListener('click', () => { botDrawer.hidden = !botDrawer.hidden; });
+  }
+  if (botClose && botDrawer) {
+    botClose.addEventListener('click', () => { botDrawer.hidden = true; });
   }
 
-  if (assistFab) assistFab.addEventListener('click', () => toggleAssist());
-  if (assistClose) assistClose.addEventListener('click', () => toggleAssist(false));
-
-  const BOT_SCRIPTS = {
-    consult: {
-      q: 'Бесплатный первичный осмотр',
-      a: '🌿 Первичный осмотр и составление прозрачного плана лечения сейчас доступны от 0 ₽ по акции.\nБлижайшие свободные окна в мкр. Любимово, 2: завтра 11:30, 15:00 и 18:30.\nНаписать в WhatsApp +7 (989) 821-77-00, чтобы закрепить время?'
+  const CONCIERGE = {
+    veneers: {
+      q: 'Виниры и керамика',
+      a: '💎 Цельнокерамический винир — от 25 000 ₽, безметалловая коронка из диоксида циркония — от 18 000 ₽.\nОбязательно проводим калибровку прикуса лицевой дугой у Жуковой Е.С. (стаж 19 лет), чтобы реставрации служили десятилетиями.'
     },
-    hygiene: {
-      q: 'Профгигиена и реминерализация',
-      a: '✨ Ультразвуковая чистка — от 3 000 ₽, полный превентивный комплекс с реминерализацией эмали — от 6 000 ₽.\nЗанимает 45–60 минут, без боли и с подбором домашнего ухода.'
+    implant: {
+      q: 'Имплантация (20+ лет)',
+      a: '🩺 Ведущий хирург-имплантолог Семыкин Михаил Владимирович (опыт 20+ лет).\nРаботаем бережно и без боли — составим пошаговый план и точную смету на первичной консультации.'
     },
-    ekaterina: {
-      q: 'К Жуковой Е.С. (нутрициолог)',
-      a: '👩‍⚕️ Жукова Екатерина Сергеевна (стаж 19 лет) — ортопед, терапевт и интегративный нутрициолог.\nПроводит диагностику прикуса с лицевой дугой и подбирает превентивную поддержку эмали и дёсен. Записать на ближайший приём?'
+    nutri: {
+      q: 'Приём нутрициолога',
+      a: '🌿 Уникальность «Превентстом.» — мы ищем первопричину кариеса и воспаления дёсен в дефицитах D3, K2, Ca, Mg и образе жизни. Записать на комплексный превентивный приём?'
     },
-    mikhail: {
-      q: 'К Семыкину М.В. (имплантация)',
-      a: '🩺 Семыкин Михаил Владимирович (стаж 20+ лет) — ведущий хирург-имплантолог и ортопед.\nПроводит атравматичное удаление без боли и имплантацию с прогнозируемым результатом. Оставить заявку в @preventstom или WhatsApp?'
+    free: {
+      q: 'Первичный осмотр 0 ₽',
+      a: '✨ По акции клиники первичная консультация и составление плана — от 0 ₽.\nСвободные окна в мкр. Любимово, 2: завтра 11:00, 15:30 и 18:30. Напишите нам в WhatsApp +7 (989) 821-77-00 или @preventstom!'
     }
   };
 
-  function nowStr() {
+  let botLock = false;
+  function hhmm() {
     const d = new Date();
     return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
   }
 
-  let botBusy = false;
-  if (assistKeys && assistFeed) {
-    assistKeys.querySelectorAll('.ap-key').forEach((btn) => {
+  if (botKeys && botFeed) {
+    botKeys.querySelectorAll('.bd-key').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (botBusy) return;
-        const sc = BOT_SCRIPTS[btn.dataset.cmd];
-        if (!sc) return;
-        botBusy = true;
+        if (botLock) return;
+        const item = CONCIERGE[btn.dataset.k];
+        if (!item) return;
+        botLock = true;
 
         const u = document.createElement('div');
-        u.className = 'ap-msg is-user';
-        u.innerHTML = `${sc.q}<em>${nowStr()}</em>`;
-        assistFeed.appendChild(u);
-        assistFeed.scrollTop = assistFeed.scrollHeight;
+        u.className = 'bd-msg is-user';
+        u.innerHTML = `${item.q}<em>${hhmm()}</em>`;
+        botFeed.appendChild(u);
+        botFeed.scrollTop = botFeed.scrollHeight;
 
         setTimeout(() => {
           const b = document.createElement('div');
-          b.className = 'ap-msg is-bot';
-          b.innerHTML = `${sc.a.replace(/\n/g, '<br>')}<em>${nowStr()}</em>`;
-          assistFeed.appendChild(b);
-          assistFeed.scrollTop = assistFeed.scrollHeight;
-          botBusy = false;
-        }, 480);
+          b.className = 'bd-msg is-bot';
+          b.innerHTML = `${item.a.replace(/\n/g, '<br>')}<em>${hhmm()}</em>`;
+          botFeed.appendChild(b);
+          botFeed.scrollTop = botFeed.scrollHeight;
+          botLock = false;
+        }, 460);
       });
     });
   }
 
   /* ------------------------------------------------------------------------
-     8. GSAP 3.12 + ScrollTrigger Crisp Swiss Motion
+     11. GSAP 3.12 + ScrollTrigger Cinema Choreography
      ------------------------------------------------------------------------ */
-  function initMotion() {
+  function initCinemaGsap() {
     if (prefersReduced || !window.gsap) return;
     const gsap = window.gsap;
     if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
 
-    gsap.from('.js-in', {
-      y: 22,
+    // Mask Line Reveal for Hero H1
+    gsap.from('.js-line', {
+      yPercent: 118,
+      duration: 1.05,
+      stagger: 0.12,
+      delay: 0.9,
+      ease: 'power4.out'
+    });
+    gsap.from('.js-mask, .js-fade', {
+      y: 26,
       opacity: 0,
-      duration: 0.78,
-      stagger: 0.08,
+      duration: 0.95,
+      stagger: 0.1,
+      delay: 1.05,
       ease: 'power3.out',
       clearProps: 'transform,opacity'
     });
 
     if (window.ScrollTrigger) {
+      // Apple / La Prairie Scroll-Driven Portal Expansion + Auto Dimension Switch
+      const portalSec = document.getElementById('portal-reveal');
+      const portalFrame = document.getElementById('portalFrame');
+      if (portalSec && portalFrame && window.innerWidth > 1120) {
+        gsap.fromTo(
+          portalFrame,
+          { scale: 0.86, borderRadius: '44px' },
+          {
+            scale: 1,
+            borderRadius: '18px',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: portalSec,
+              start: 'top bottom',
+              end: 'top top',
+              scrub: 0.8
+            }
+          }
+        );
+
+        window.ScrollTrigger.create({
+          trigger: portalSec,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            const targetDim = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+            setDimension(targetDim);
+          }
+        });
+      }
+
+      // Clip-Path Luxury Reveals on Equipment Cards
+      document.querySelectorAll('.js-clip-reveal').forEach((card, i) => {
+        gsap.from(card, {
+          clipPath: 'inset(14% 0% 14% 0% round 26px)',
+          y: 36,
+          opacity: 0,
+          duration: 0.9,
+          delay: i * 0.08,
+          ease: 'power3.out',
+          clearProps: 'clipPath,transform,opacity',
+          scrollTrigger: { trigger: card, start: 'top 86%', once: true }
+        });
+      });
+
+      // Standard Cinema Scroll Reveals
       document.querySelectorAll('.js-reveal').forEach((el) => {
         gsap.from(el, {
-          y: 28,
+          y: 34,
           opacity: 0,
-          duration: 0.78,
+          duration: 0.85,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: { trigger: el, start: 'top 86%', once: true }
@@ -678,8 +799,8 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMotion);
+    document.addEventListener('DOMContentLoaded', initCinemaGsap);
   } else {
-    initMotion();
+    initCinemaGsap();
   }
 })();
