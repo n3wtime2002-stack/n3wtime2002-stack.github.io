@@ -3,133 +3,189 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La Estetic — Центр эстетической и аппаратной косметологии · Краснодар, Немецкая деревня, ул. Скандинавская, 1к4</title>
-  <meta name="description" content="Центр косметологии La Estetic (face & body center) в Немецкой деревне, Краснодар, ул. Скандинавская, 1к4. Оригинальный Lumenis M22 (фотоомоложение и лечение розацеа), Radiesse, Cytocare, Miraline, Миотокс, LPG Evolite и сфера-массаж Эндопро. Тел. +7 (939) 881-79-18.">
+  <title>La Estetic — Ателье аппаратной и инъекционной косметологии · Немецкая деревня, Краснодар</title>
+  <meta name="description" content="Центр эстетической и аппаратной косметологии La Estetic (face & body center) в Немецкой деревне, Краснодар, ул. Скандинавская, 1к4. Оригинальный Lumenis M22 (фотоомоложение и лечение розацеа), ResurFX, Radiesse, Cytocare 715, Miraline, Миотокс, LPG Evolite и сфера-массаж Эндопро. Тел. +7 (939) 881-79-18.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Commissioner:wght@300;400;500;600;700&family=Cormorant+Infant:ital,wght@0,500;1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
-  <!-- Pearl Soft Optical Cursor (Desktop Only) -->
-  <div class="pearl-cursor" id="pearlCursor" aria-hidden="true"></div>
+  <!-- Top Silk Light Scroll Progress Hairline -->
+  <div class="light-progress" id="lightProgress" aria-hidden="true"></div>
+
+  <!-- Custom Pearl Optical Cursor + Contextual Pill (Desktop Only) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-halo" id="cursorHalo" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+  <!-- Ambient Sparkle Trail Canvas (Fixed Overlay, pointer-events: none) -->
+  <canvas id="sparkleTrailCanvas" class="sparkle-overlay" aria-hidden="true"></canvas>
 
   <!-- ========================================================================
-       FRAMELESS AZURE SILK INTRO (EXACT LA ESTETIC MONOGRAM + FEMALE SILHOUETTE)
+       SCENE 0: FRAMELESS RADIAL IRIS INTRO — LIQUID LIGHT + LA ESTETIC SILHOUETTE
        ======================================================================== -->
-  <div class="azure-veil" id="azureVeil" aria-hidden="true">
-    <div class="av-stack">
-      <svg class="av-svg" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Fine-line LA crescent monogram -->
-        <path class="av-draw" d="M88 30 C82 46, 102 58, 120 48 C128 43, 130 33, 123 26" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-        <text x="106" y="42" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="22" font-weight="500" fill="#FFFFFF">LA</text>
-        <!-- Graceful single-line female silhouette (exact motif from La Estetic sign) -->
-        <path class="av-draw" d="M188 16 C168 18, 166 32, 178 44 C182 48, 174 58, 178 68 M194 22 C206 24, 206 42, 194 48 C210 58, 208 82, 202 106 M206 54 C216 62, 218 76, 228 84" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-        <text x="108" y="88" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="34" letter-spacing="6" fill="#FFFFFF">ESTETIC</text>
-        <text x="108" y="106" text-anchor="middle" font-family="Commissioner, sans-serif" font-size="10.5" letter-spacing="4" fill="rgba(255,255,255,0.88)">face &amp; body center</text>
+  <div class="iris-veil" id="irisVeil" aria-hidden="true">
+    <div class="iris-glow"></div>
+    <div class="iris-core">
+      <svg class="iris-svg" viewBox="0 0 320 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="irisGold" x1="0" y1="0" x2="320" y2="156" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A7DCFA"/>
+            <stop offset="50%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#F0D9B5"/>
+          </linearGradient>
+        </defs>
+        <!-- Orbit crescent & LA monogram -->
+        <path class="iris-path" d="M98 34 C90 54, 114 70, 136 58 C147 52, 150 38, 141 28" stroke="url(#irisGold)" stroke-width="1.6" stroke-linecap="round"/>
+        <text x="119" y="49" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="28" font-weight="400" fill="#FFFFFF">LA</text>
+        <!-- Continuous one-line feminine silhouette from La Estetic sign -->
+        <path class="iris-path" d="M214 18 C191 21, 189 38, 203 52 C208 57, 198 70, 203 83 M221 26 C236 29, 236 50, 221 58 C240 70, 237 98, 230 128 M236 65 C248 75, 250 92, 263 102" stroke="url(#irisGold)" stroke-width="1.7" stroke-linecap="round"/>
+        <text x="122" y="106" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="44" font-weight="300" letter-spacing="8" fill="#FFFFFF">ESTETIC</text>
+        <text x="122" y="130" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="500" letter-spacing="5" fill="#A7DCFA">FACE &amp; BODY ATELIER</text>
       </svg>
+      <div class="iris-line"><span></span></div>
     </div>
   </div>
 
   <!-- ========================================================================
-       PARISIAN FROSTED PEARL HEADER
+       FLOATING GLASS COUTURE NAVIGATION
        ======================================================================== -->
-  <header class="paris-nav" id="parisNav">
-    <a href="#vogue-cover" class="pn-brand" aria-label="La Estetic — наверх">
-      <svg class="pn-svg" viewBox="0 0 186 42" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип La Estetic">
-        <circle cx="20" cy="21" r="18" fill="#76B0D2"/>
-        <text x="20" y="26" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="14" font-weight="500" fill="#FFFFFF">LA</text>
-        <text x="48" y="21" font-family="Bodoni Moda, Georgia, serif" font-size="20" letter-spacing="3" fill="currentColor">ESTETIC</text>
-        <text x="49" y="34" font-family="Commissioner, sans-serif" font-size="8.5" font-weight="500" letter-spacing="2.4" fill="#5D98BC">FACE &amp; BODY CENTER</text>
+  <header class="couture-nav" id="coutureNav">
+    <a href="#vogue-hero" class="cn-brand" aria-label="La Estetic — наверх" data-cursor="ВВЕРХ">
+      <svg class="cn-svg" viewBox="0 0 198 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип La Estetic">
+        <defs>
+          <linearGradient id="navBadge" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8FD0F5"/>
+            <stop offset="100%" stop-color="#4A8BB5"/>
+          </linearGradient>
+        </defs>
+        <circle cx="21" cy="22" r="18.5" fill="url(#navBadge)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+        <text x="21" y="27" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="16" font-weight="600" fill="#FFFFFF">LA</text>
+        <text x="50" y="22" font-family="Cormorant Garamond, Georgia, serif" font-size="23" font-weight="400" letter-spacing="4" fill="#FFFFFF">ESTETIC</text>
+        <text x="51" y="35" font-family="Montserrat, sans-serif" font-size="7.5" font-weight="500" letter-spacing="3.2" fill="#A7DCFA">FACE &amp; BODY CENTER</text>
       </svg>
     </a>
 
-    <nav class="pn-links" aria-label="Разделы центра">
-      <a href="#skin-prism">Призма M22</a>
-      <a href="#founder-atelier">Метод &amp; Дипломы</a>
-      <a href="#beauty-menu">Прайс и Карта</a>
-      <a href="#guest-notes">Отзывы</a>
-      <a href="#nd-visit">Немецкая деревня</a>
+    <nav class="cn-links" aria-label="Разделы сайта">
+      <a href="#cinema-portal">Философия</a>
+      <a href="#light-lab">Призма M22</a>
+      <a href="#atelier-lookbook">Ателье</a>
+      <a href="#ritual-atelier">VIP-Карта</a>
+      <a href="#guest-voices">Отзывы</a>
+      <a href="#nd-atelier">Контакты</a>
     </nav>
 
-    <div class="pn-right">
-      <a href="tel:+79398817918" class="pn-tel">+7 (939) 881-79-18</a>
-      <a href="https://wa.me/79398817918?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%86%D0%B5%D0%BD%D1%82%D1%80%20%D0%BA%D0%BE%D1%81%D0%BC%D0%B5%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%20La%20Estetic%20(%D0%9D%D0%B5%D0%BC%D0%B5%D1%86%D0%BA%D0%B0%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D1%8F)." target="_blank" rel="noopener noreferrer" class="btn-sapphire btn-sm" data-mag>Запись в WhatsApp</a>
+    <div class="cn-actions">
+      <a href="tel:+79398817918" class="cn-phone">+7 (939) 881-79-18</a>
+      <a href="https://wa.me/79398817918?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20La%20Estetic%20(%D0%9D%D0%B5%D0%BC%D0%B5%D1%86%D0%BA%D0%B0%D1%8F%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D1%8F)." target="_blank" rel="noopener noreferrer" class="btn-champagne btn-nav" data-mag data-cursor="ЗАПИСЬ">
+        <span>Запись в WhatsApp</span>
+      </a>
     </div>
   </header>
 
   <!-- ========================================================================
-       SCENE 1: VOGUE BEAUTY PEARL COVER + HYALURONIC SILK AURA CANVAS
+       SCENE 1: FULL-BLEED 100VH LIQUID SILK & DIAMOND BOKEH HERO + LIVE PORTRAIT STAGE
        ======================================================================== -->
-  <section class="sec-vogue" id="vogue-cover">
-    <canvas id="silkAuraCanvas" class="aura-canvas" aria-hidden="true"></canvas>
+  <section class="sec-hero" id="vogue-hero">
+    <!-- Interactive 60fps Liquid Sapphire Silk & Diamond Light Ocean -->
+    <canvas id="silkOceanCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
 
-    <div class="atelier-wrap vogue-grid">
-      <!-- Left Editorial Haute Cosmetology Copy -->
-      <div class="vogue-copy">
-        <div class="vogue-tag js-in">
-          <span class="azure-dot" aria-hidden="true"></span>
-          <span>НЕМЕЦКАЯ ДЕРЕВНЯ · УЛ. СКАНДИНАВСКАЯ, 1К4 · LUMENIS M22</span>
+    <div class="shell hero-grid">
+      <!-- Left Editorial Haute Couture Typography -->
+      <div class="hero-copy">
+        <div class="hero-pill js-hero-in">
+          <span class="pulse-gem" aria-hidden="true"></span>
+          <span>НЕМЕЦКАЯ ДЕРЕВНЯ · УЛ. СКАНДИНАВСКАЯ, 1К4 · ОРИГИНАЛ LUMENIS M22</span>
         </div>
 
-        <h1 class="vogue-h1">
-          <span class="mask-ln"><span class="js-ln">Искусство</span></span>
-          <span class="mask-ln"><span class="js-ln"><em>естественной</em></span></span>
-          <span class="mask-ln"><span class="js-ln">красоты лица и тела</span></span>
+        <h1 class="hero-h1">
+          <span class="ln-mask"><span class="js-hero-ln">Сияние,</span></span>
+          <span class="ln-mask"><span class="js-hero-ln"><em class="shimmer-italic">в которое</em></span></span>
+          <span class="ln-mask"><span class="js-hero-ln">влюбляются</span></span>
         </h1>
 
-        <p class="vogue-lead js-in">
-          Авторский центр аппаратной и инъекционной косметологии <strong>Ларисы Головской</strong> в Немецкой деревне. Оригинальная платформа <strong>Lumenis M22</strong> против розацеа и пигментации, коллагеностимуляция <strong>Radiesse</strong>, деликатная контурная пластика и моделирование силуэта <strong>LPG Evolite</strong>.
+        <p class="hero-lead js-hero-in">
+          Авторское пространство эстетической и аппаратной косметологии <strong>Ларисы Головской</strong> в Немецкой деревне. Оригинальная израильская платформа <strong>Lumenis M22</strong>, коллагеностимуляция <strong>Radiesse</strong>, деликатная контурная пластика и скульптура тела <strong>LPG Evolite</strong>.
         </p>
 
-        <div class="vogue-ctas js-in">
-          <a href="#skin-prism" class="btn-sapphire btn-lg" data-mag>
-            <span>Подобрать протокол кожи</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="hero-ctas js-hero-in">
+          <a href="#light-lab" class="btn-champagne btn-hero" data-mag data-cursor="СВЕТ M22">
+            <span>Открыть лабораторию света M22</span>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10.5 5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a href="https://wa.me/79398817918?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%9B%D0%B0%D1%80%D0%B8%D1%81%D0%B5%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%BD%D0%B5%20%D0%B2%20La%20Estetic." target="_blank" rel="noopener noreferrer" class="btn-pearl btn-lg" data-mag>
-            <span>Консультация в WhatsApp</span>
+          <a href="#ritual-atelier" class="btn-crystal btn-hero" data-mag data-cursor="VIP-КАРТА">
+            <span>Собрать VIP-карту красоты</span>
           </a>
         </div>
 
-        <div class="vogue-proof js-in">
-          <div>
-            <strong>Lumenis M22</strong>
-            <span>Оригинальная израильская платформа IPL + ResurFX</span>
+        <div class="hero-gems js-hero-in">
+          <div class="gem-item">
+            <span class="gem-num">M22</span>
+            <span class="gem-txt">Оригинальный аппарат<br>IPL + ResurFX</span>
           </div>
-          <div>
-            <strong>20+ дипломов</strong>
-            <span>Международная школа: Германия, Италия, Vagheggi</span>
+          <div class="gem-sep" aria-hidden="true"></div>
+          <div class="gem-item">
+            <span class="gem-num">20+</span>
+            <span class="gem-txt">Международных дипломов<br>Германия · Италия</span>
           </div>
-          <div>
-            <strong>Едут из края</strong>
-            <span>Постоянные гости приезжают даже из Новороссийска</span>
+          <div class="gem-sep" aria-hidden="true"></div>
+          <div class="gem-item">
+            <span class="gem-num">★ VIP</span>
+            <span class="gem-txt">Клиентки едут к нам<br>даже из Новороссийска</span>
           </div>
         </div>
       </div>
 
-      <!-- Right Two-Layer Vogue Editorial Portrait Stage -->
-      <div class="vogue-portraits js-in">
-        <figure class="vp-oval" data-tilt-glass>
-          <img src="assets/founder-m22.jpg" alt="Лариса Александровна Головская у оригинального аппарата Lumenis M22 в La Estetic" width="700" height="940">
-          <figcaption>
-            <span>ОСНОВАТЕЛЬ И КОСМЕТОЛОГ</span>
-            <strong>Лариса Головская · Lumenis M22</strong>
-          </figcaption>
-        </figure>
+      <!-- Right Interactive 3D Couture Portrait Portal (Switchable Live Frames!) -->
+      <div class="hero-stage js-hero-in">
+        <!-- Slow-Rotating Circular Typography Orbit Ring -->
+        <svg class="orbit-ring" viewBox="0 0 460 460" aria-hidden="true">
+          <defs>
+            <path id="orbitCirclePath" d="M230,230 m-204,0 a204,204 0 1,1 408,0 a204,204 0 1,1 -408,0"/>
+          </defs>
+          <circle cx="230" cy="230" r="204" stroke="rgba(167,220,250,0.18)" stroke-width="1" fill="none"/>
+          <text font-family="Montserrat, sans-serif" font-size="10.5" font-weight="500" letter-spacing="6.5" fill="rgba(240,217,181,0.72)">
+            <textPath href="#orbitCirclePath">LA ESTETIC · LUMENIS M22 · RADIESSE · RESURFX · FACE &amp; BODY ATELIER · НЕМЕЦКАЯ ДЕРЕВНЯ · </textPath>
+          </text>
+        </svg>
 
-        <figure class="vp-secret" id="secretCard">
-          <img src="assets/founder-secret.jpg" alt="Секрет естественной молодости La Estetic" width="380" height="500">
-          <figcaption>Секрет, который заметен только по сиянию кожи</figcaption>
-        </figure>
+        <!-- Main Arch Portrait Portal with 3D Mouse Tilt + Glare -->
+        <div class="arch-portal" id="heroPortal" data-tilt-3d data-cursor="СМЕНИТЬ">
+          <div class="arch-glare" aria-hidden="true"></div>
+          <div class="arch-flash" id="archFlash" aria-hidden="true"></div>
+          <img src="assets/founder-secret.jpg" alt="Лариса Александровна Головская — секрет естественного сияния кожи La Estetic" id="heroMainImg" width="700" height="900">
+          <div class="arch-caption">
+            <span class="ac-tag" id="heroCapTag">01 · СЕКРЕТ МОЛОДОСТИ</span>
+            <strong class="ac-title" id="heroCapTitle">Эффект, который заметен только по сиянию кожи</strong>
+          </div>
+        </div>
+
+        <!-- Secondary Floating Glass Preview -->
+        <div class="float-glass-card" id="heroFloatCard">
+          <img src="assets/founder-m22.jpg" alt="Лариса Александровна у аппарата Lumenis M22" id="heroThumbImg">
+          <div class="fgc-meta">
+            <span>ОСНОВАТЕЛЬ СТУДИИ</span>
+            <strong>Лариса Головская</strong>
+          </div>
+        </div>
+
+        <!-- Interactive Cover Mood Switcher Pills -->
+        <div class="cover-switcher" id="coverSwitcher" role="tablist" aria-label="Смена кадра обложки">
+          <button type="button" class="cs-pill is-active" data-frame="0">01 · Сияние</button>
+          <button type="button" class="cs-pill" data-frame="1">02 · Lumenis M22</button>
+          <button type="button" class="cs-pill" data-frame="2">03 · ResurFX</button>
+        </div>
       </div>
     </div>
 
-    <!-- Fine Haute Couture Marquee Ribbon -->
-    <div class="couture-ribbon" aria-hidden="true">
-      <div class="cr-track" id="coutureRibbon">
-        <span>LUMENIS M22 · RESURFX</span><i>✦</i>
+    <!-- Bottom Dual Luxury Marquee Strip -->
+    <div class="hero-ribbon" aria-hidden="true">
+      <div class="hr-track" id="heroRibbonTrack">
+        <span>LUMENIS M22 · ISRAEL</span><i>✦</i>
+        <span>RESURFX FRACTIONAL</span><i>✦</i>
         <span>RADIESSE 3 ML</span><i>✦</i>
         <span>CYTOCARE S LINE 715</span><i>✦</i>
         <span>MIRALINE DEEP</span><i>✦</i>
@@ -142,244 +198,413 @@
   </section>
 
   <!-- ========================================================================
-       SCENE 2: MIDNIGHT SAPPHIRE — LIVE OPTICAL LUMENIS M22 PRISM CANVAS!
-       SELECT SKIN/BODY CONCERN → REAL-TIME WAVELENGTH SPECTRUM & EXACT PROTOCOL!
+       SCENE 2: SCROLL-PINNED CINEMA PORTAL — 3 ACTS OF BEAUTY METAMORPHOSIS
+       (APPLE / DIOR PRESTIGE FULLSCREEN EXPANSION ON SCROLL!)
        ======================================================================== -->
-  <section class="sec-prism" id="skin-prism">
-    <div class="atelier-wrap">
-      <div class="sec-head js-reveal">
-        <div>
-          <span class="kicker-azure">01 · ОПТИЧЕСКАЯ ПРИЗМА LUMENIS M22 × АВТОРСКИЕ ИНЪЕКЦИИ</span>
-          <h2 class="paris-h2 h2-light">Выберите задачу кожи — <em>включим точный спектр и протокол</em></h2>
+  <section class="sec-portal" id="cinema-portal">
+    <div class="portal-sticky" id="portalSticky">
+      <!-- Expanding Arch → Fullscreen Viewport Cinema Window -->
+      <div class="portal-frame" id="portalFrame">
+        <div class="pf-slide is-active" data-act="0">
+          <img src="assets/founder-m22.jpg" alt="Оригинальный аппарат Lumenis M22 в La Estetic" loading="lazy">
+          <div class="pf-light-sweep" aria-hidden="true"></div>
         </div>
-        <p class="sec-sub sub-light">
-          Нажмите на нужную цель — живая световая призма перенастроит длину волны и покажет персональный протокол Ларисы Александровны с точными ценами студии.
-        </p>
-      </div>
-
-      <div class="prism-workspace js-reveal">
-        <!-- Left 5 Aesthetic Concern Selector Pills -->
-        <div class="prism-tabs" id="prismTabs" role="tablist" aria-label="Эстетическая задача">
-          <button type="button" class="pr-tab is-active" data-skin="rosacea">
-            <span class="pt-nm">515–590 nm</span>
-            <strong>Розацеа, купероз и сосуды</strong>
-            <em>Методика M22, дающая спокойную ровную кожу</em>
-          </button>
-
-          <button type="button" class="pr-tab" data-skin="lifting">
-            <span class="pt-nm">CaHA · 3 ml</span>
-            <strong>Лифтинг и коллагеновый каркас</strong>
-            <em>Коллагеностимуляция Radiesse и чёткий овал</em>
-          </button>
-
-          <button type="button" class="pr-tab" data-skin="lips">
-            <span class="pt-nm">HA · GLOW</span>
-            <strong>Сияние кожи и деликатные губы</strong>
-            <em>Cytocare 715, Miraline Deep, естественный объём</em>
-          </button>
-
-          <button type="button" class="pr-tab" data-skin="clean">
-            <span class="pt-nm">HL · PEEL</span>
-            <strong>Чистота, поры и обновление</strong>
-            <em>Комплексная чистка HL, ретиноевый и миндальный пилинг</em>
-          </button>
-
-          <button type="button" class="pr-tab" data-skin="body">
-            <span class="pt-nm">LPG · 360°</span>
-            <strong>Тонус и стройный силуэт тела</strong>
-            <em>LPG Evolite + сфера-массаж Эндопро</em>
-          </button>
+        <div class="pf-slide" data-act="1">
+          <img src="assets/founder-resurfx.jpg" alt="Фракционное омоложение ResurFX и инъекционная архитектура" loading="lazy">
+          <div class="pf-light-sweep" aria-hidden="true"></div>
         </div>
+        <div class="pf-slide" data-act="2">
+          <img src="assets/diplomas-wall.jpg" alt="Более 20 международных дипломов и сертификатов La Estetic" loading="lazy">
+          <div class="pf-light-sweep" aria-hidden="true"></div>
+        </div>
+        <div class="pf-scrim" aria-hidden="true"></div>
 
-        <!-- Right Live Optical Light-Wave Canvas + Dynamic Protocol Dossier -->
-        <div class="prism-stage">
-          <div class="prism-canvas-box">
-            <canvas id="m22PrismCanvas" width="560" height="230" aria-label="Оптическая призма спектра процедур La Estetic"></canvas>
-            <div class="prism-hud">
-              <span id="prismWaveLabel">SPECTRUM · IPL 560–590 NM</span>
-              <strong id="prismTitle">Фототерапия Lumenis M22 против розацеа и сосудов</strong>
+        <!-- Cinema Act HUD Overlays -->
+        <div class="portal-hud">
+          <div class="ph-top">
+            <span class="mono-kicker">АКТ <b id="portalActNum">01</b> / 03 · LA ESTETIC ATELIER</span>
+            <div class="ph-pills" id="portalActBtns" role="tablist" aria-label="Акты философии">
+              <button type="button" class="ph-btn is-active" data-go-act="0">01 · Lumenis M22</button>
+              <button type="button" class="ph-btn" data-go-act="1">02 · Архитектура лица</button>
+              <button type="button" class="ph-btn" data-go-act="2">03 · 20+ дипломов</button>
             </div>
           </div>
 
-          <div class="prism-details">
-            <p class="pd-desc" id="prismDesc">
-              Деликатный световой импульс оригинальной платформы Lumenis M22 коагулирует расширенные сосуды и убирает покраснения, не повреждая поверхность кожи. По отзывам гостей, кожа становится спокойной и здоровой уже после курса.
-            </p>
-            <div class="pd-list" id="prismItems"></div>
-            <div class="pd-foot">
-              <div>
-                <span class="pd-k">Стоимость протокола</span>
-                <strong class="pd-price" id="prismPrice">2 500 ₽ · курс 4 проц. 8 000 ₽</strong>
+          <div class="ph-bottom">
+            <div class="ph-copy">
+              <span class="ph-badge" id="portalBadge">ОРИГИНАЛЬНАЯ ПЛАТФОРМА LUMENIS · ИЗРАИЛЬ</span>
+              <h2 class="ph-title" id="portalTitle">Спокойная, чистая кожа <em>без розацеа, сосудов и пигментации</em></h2>
+              <p class="ph-desc" id="portalDesc">
+                Не «аналог», а оригинальный Lumenis M22. Деликатный световой фильтр подбирается точно под ваш фототип — кожа начинает светиться изнутри без боли и выпадения из ритма жизни.
+              </p>
+            </div>
+
+            <div class="ph-rail" aria-hidden="true">
+              <div class="ph-rail-fill" id="portalRailFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 3: FULL-WIDTH 3D OPTICAL PRISM LABORATORY — LUMENIS M22 & SYNERGY
+       INTERACTIVE MOUSE-TRACKING 3D SAPPHIRE PRISM + LIGHT PULSE TRIGGER!
+       ======================================================================== -->
+  <section class="sec-lab" id="light-lab" data-mode="rosacea">
+    <div class="lab-aura-bg" aria-hidden="true"></div>
+
+    <div class="shell">
+      <div class="sec-head js-reveal">
+        <div>
+          <span class="mono-kicker">02 · ИНТЕРАКТИВНАЯ ЛАБОРАТОРИЯ СВЕТА И КРАСОТЫ</span>
+          <h2 class="couture-h2">Выберите желание кожи — <em>запустите живой импульс</em></h2>
+        </div>
+        <p class="sec-lead">
+          Водите курсором по 3D-призме и нажимайте <strong>«Запустить импульс сияния»</strong> — увидите, как световая волна M22, коллаген Radiesse или гиалуроновый коктейль преображают кожу изнутри.
+        </p>
+      </div>
+
+      <!-- 5 Interactive Crystal Mode Selector Tabs -->
+      <div class="lab-crystals js-reveal" id="labTabs" role="tablist" aria-label="Эстетический протокол">
+        <button type="button" class="crystal-tab is-active" data-mode="rosacea" data-cursor="560 NM">
+          <span class="ct-spec">IPL · 560–590 NM</span>
+          <strong>Розацеа и сосуды</strong>
+          <em>Lumenis M22 · чистый тон</em>
+        </button>
+        <button type="button" class="crystal-tab" data-mode="radiesse" data-cursor="RADIESSE">
+          <span class="ct-spec">CaHA · 3.0 ML</span>
+          <strong>Лифтинг Radiesse</strong>
+          <em>Коллагеновый каркас</em>
+        </button>
+        <button type="button" class="crystal-tab" data-mode="lips" data-cursor="HA GLOW">
+          <span class="ct-spec">HA · PEARL GLOW</span>
+          <strong>Губы &amp; Cytocare 715</strong>
+          <em>Естественный объём и сияние</em>
+        </button>
+        <button type="button" class="crystal-tab" data-mode="clean" data-cursor="HL PEEL">
+          <span class="ct-spec">HOLY LAND · PEEL</span>
+          <strong>Чистота и поры</strong>
+          <em>Чистка HL &amp; ретинол</em>
+        </button>
+        <button type="button" class="crystal-tab" data-mode="body" data-cursor="LPG 360°">
+          <span class="ct-spec">LPG · ЭНДОПРО</span>
+          <strong>Стройный силуэт</strong>
+          <em>LPG Evolite + сфера-массаж</em>
+        </button>
+      </div>
+
+      <!-- Huge Interactive 3D Sapphire Prism Canvas + Live Dossier -->
+      <div class="lab-stage js-reveal">
+        <div class="lab-canvas-wrap" id="labCanvasWrap" data-cursor="ИМПУЛЬС ✦">
+          <canvas id="crystalLabCanvas" aria-label="Интерактивная 3D-призма процедур La Estetic"></canvas>
+
+          <div class="lc-top-hud">
+            <span class="lc-wave-pill" id="labWavePill">SPECTRUM · LUMENIS M22 · 560–590 NM</span>
+            <span class="lc-hint">Двигайте курсор по кристаллу · клик = световой импульс</span>
+          </div>
+
+          <div class="lc-bottom-hud">
+            <button type="button" class="btn-pulse-fire" id="firePulseBtn" data-mag>
+              <span class="bpf-star" aria-hidden="true">✦</span>
+              <span>Запустить импульс сияния</span>
+            </button>
+
+            <div class="lc-metrics">
+              <div class="lcm-box">
+                <span>Ровность тона</span>
+                <strong id="mTone">96%</strong>
               </div>
-              <a href="https://wa.me/79398817918" target="_blank" rel="noopener noreferrer" class="btn-azure" id="prismWaBtn" data-mag>Записаться на этот протокол</a>
+              <div class="lcm-box">
+                <span>Упругость</span>
+                <strong id="mFirm">91%</strong>
+              </div>
+              <div class="lcm-box">
+                <span>Сияние</span>
+                <strong id="mGlow">98%</strong>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ========================================================================
-       SCENE 3: FOUNDER STORY, 20+ INTERNATIONAL DIPLOMAS & REAL EQUIPMENT GALLERY
-       ======================================================================== -->
-  <section class="sec-founder" id="founder-atelier">
-    <div class="atelier-wrap">
-      <div class="sec-head js-reveal">
-        <div>
-          <span class="kicker-blue">02 · ПОДХОД, ОБОРУДОВАНИЕ И МЕЖДУНАРОДНАЯ ШКОЛА</span>
-          <h2 class="paris-h2">Не «шаблонные уколы» — <em>индивидуальная архитектура лица</em></h2>
-        </div>
-        <p class="sec-sub">
-          Каждый препарат и каждый световой фильтр подбираются строго под вашу анатомию и состояние кожи — без эффекта маски и без навязанных процедур.
-        </p>
-      </div>
-
-      <div class="atelier-gallery">
-        <article class="ag-card ag-tall js-clip" data-tilt-glass>
-          <img src="assets/founder-resurfx.jpg" alt="Лариса Александровна с насадкой Lumenis ResurFX" loading="lazy">
-          <div class="ag-cap">
-            <span>LUMENIS RESURFX</span>
-            <strong>Фракционное омоложение без долгой реабилитации</strong>
-          </div>
-        </article>
-
-        <article class="ag-card js-clip" data-tilt-glass>
-          <img src="assets/diplomas-wall.jpg" alt="Стена из 20+ международных сертификатов и дипломов La Estetic" loading="lazy">
-          <div class="ag-cap">
-            <span>ГЕРМАНИЯ · ИТАЛИЯ · VAGHEGGI</span>
-            <strong>Более 20 дипломов и сертификатов повышения квалификации</strong>
-          </div>
-        </article>
-
-        <article class="ag-card js-clip" data-tilt-glass>
-          <img src="assets/lpg-endopro.jpg" alt="Аппараты LPG Evolite и сфера-массаж Эндопро в La Estetic" loading="lazy">
-          <div class="ag-cap">
-            <span>LPG EVOLITE &amp; ЭНДОПРО</span>
-            <strong>Аппаратное моделирование силуэта и лимфодренаж</strong>
-          </div>
-        </article>
-
-        <article class="ag-card js-clip" data-tilt-glass>
-          <img src="assets/m22-cabinet.jpg" alt="Светлый стерильный кабинет с Lumenis M22" loading="lazy">
-          <div class="ag-cap">
-            <span>ОРИГИНАЛЬНЫЙ M22</span>
-            <strong>Чистый, уютный кабинет в Немецкой деревне</strong>
-          </div>
-        </article>
-
-        <article class="ag-card js-clip" data-tilt-glass>
-          <img src="assets/laser-epil.jpg" alt="Деликатная аппаратная лазерная эпиляция в La Estetic" loading="lazy">
-          <div class="ag-cap">
-            <span>ЛАЗЕРНАЯ ЭПИЛЯЦИЯ</span>
-            <strong>Комфортное удаление волос с видимым результатом</strong>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       SCENE 4: PARISIAN BEAUTY MENU + PERSONAL BEAUTY CARD ESTIMATOR (EXACT REAL PRICES!)
-       ======================================================================== -->
-  <section class="sec-menu" id="beauty-menu">
-    <div class="atelier-wrap">
-      <div class="sec-head js-reveal">
-        <div>
-          <span class="kicker-blue">03 · АКТУАЛЬНЫЙ ПРАЙС-ЛИСТ LA ESTETIC</span>
-          <h2 class="paris-h2">Соберите <em>личную карту красоты</em></h2>
-        </div>
-        <div class="bm-tabs" id="bmTabs" role="tablist" aria-label="Категории процедур">
-          <button type="button" class="bm-tab is-active" data-bcat="inject">Инъекции</button>
-          <button type="button" class="bm-tab" data-bcat="m22">Аппарат M22</button>
-          <button type="button" class="bm-tab" data-bcat="care">Чистки и пилинги</button>
-          <button type="button" class="bm-tab" data-bcat="body">Тело (LPG &amp; Сферы)</button>
-        </div>
-      </div>
-
-      <div class="beauty-grid js-reveal" id="beautyGrid"></div>
-
-      <!-- Sapphire Personal Beauty Card Bar -->
-      <div class="beauty-card-bar js-reveal" id="beautyCardBar">
-        <div class="bcb-left">
-          <span class="kicker-azure">ВАША ЛИЧНАЯ КАРТА КРАСОТЫ (<b id="bcCount">2</b>)</span>
-          <div class="bcb-picked" id="bcPicked">Фотоомоложение M22 (курс 4 проц.) · Комплексная чистка лица (HL)</div>
-        </div>
-        <div class="bcb-right">
-          <div class="bcb-sum">
-            <span>Ориентир</span>
-            <strong id="bcTotal">11 000 ₽</strong>
-          </div>
-          <a href="https://wa.me/79398817918" target="_blank" rel="noopener noreferrer" class="btn-azure" id="bcWaBtn" data-mag>Записаться в WhatsApp</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       SCENE 5: VERIFIED WARM REVIEWS MARQUEE + НЕМЕЦКАЯ ДЕРЕВНЯ VISIT CARD
-       ======================================================================== -->
-  <section class="sec-nd" id="guest-notes">
-    <div class="atelier-wrap nd-rv-head js-reveal">
-      <span class="kicker-azure">04 · НАСТОЯЩИЕ СЛОВА ГОСТЕЙ С ЯНДЕКС КАРТ</span>
-      <h2 class="paris-h2 h2-light">Любовь с первого визита — <em>и приезжают даже из Новороссийска</em></h2>
-    </div>
-
-    <div class="silk-marquee-wrap">
-      <div class="silk-marquee" id="silkMarquee">
-        <article class="sm-card">
-          <p>«Много лет ходила по разным клиникам, но результата не было… Лариса Александровна своей методикой на аппарате М22 избавила меня от проблемы розацеа и сделала кожу спокойной и здоровой!»</p>
-          <footer><strong>Вероника О.</strong><span>10 июня · ★★★★★</span></footer>
-        </article>
-        <article class="sm-card">
-          <p>«Лариса Александровна просто волшебница! Приезжаем из Новороссийска с подругой именно к ней! Деликатный, индивидуальный подход и потрясающий результат.»</p>
-          <footer><strong>Татьяна И.</strong><span>29 мая · ★★★★★</span></footer>
-        </article>
-        <article class="sm-card">
-          <p>«Колола губки — работа выполнена аккуратно и красиво, мастер подробно рассказала про все моменты. Результатом я очень довольна, обязательно вернусь ещё раз!»</p>
-          <footer><strong>Диана Еременко</strong><span>5 января · ★★★★★</span></footer>
-        </article>
-        <article class="sm-card">
-          <p>«Минусов нет, одни плюсы! Чисто, уютно и комфортно! Косметолог Лариса — моя любовь, мастер своего дела. Не только красивое личико мастерит, но и всё тело!»</p>
-          <footer><strong>Валерия Керимова</strong><span>17 июня · ★★★★★</span></footer>
-        </article>
-        <article class="sm-card">
-          <p>«У Ларисы Александровны волшебные руки. Её процедуры — это не только эффективный уход, но и масса удовольствия. Результат всегда очевиден!»</p>
-          <footer><strong>Ирина Москаленко</strong><span>17 июня · ★★★★★</span></footer>
-        </article>
-        <article class="sm-card">
-          <p>«Прекрасная Лариса с золотыми ручками влюбила в косметологические процедуры: всё максимально грамотно, индивидуально и деликатно.»</p>
-          <footer><strong>Vera Semyenova</strong><span>20 мая · ★★★★★</span></footer>
-        </article>
-      </div>
-    </div>
-
-    <!-- Visit Card: Немецкая деревня, ул. Скандинавская, 1к4 -->
-    <div class="atelier-wrap" id="nd-visit">
-      <div class="nd-card js-reveal">
-        <div class="nd-photos">
-          <figure class="ndp-big">
-            <img src="assets/facade-nd.jpg" alt="Вход в студию La Estetic в Немецкой деревне, ул. Скандинавская, 1к4" loading="lazy">
-            <figcaption>Немецкая деревня · ул. Скандинавская, 1к4 (1 этаж)</figcaption>
-          </figure>
-          <figure class="ndp-side">
-            <img src="assets/sign-blue.jpg" alt="Вывеска La Estetic face & body center" loading="lazy">
-            <figcaption>Светлая вывеска у входа</figcaption>
-          </figure>
-        </div>
-
-        <div class="nd-info">
-          <span class="kicker-azure">05 · КРАСНОДАР · НЕМЕЦКАЯ ДЕРЕВНЯ · ЖК «НОВЫЕ СЕЗОНЫ»</span>
-          <h2 class="paris-h2 h2-light">ул. Скандинавская, <em>1к4</em></h2>
-          <p class="nd-sub">
-            Принимаем по предварительной записи в тихом, уютном пространстве в Немецкой деревне. Напишите в WhatsApp — подберём удобное окно на консультацию, M22, инъекции или курс LPG.
+        <!-- Right Dynamic Clinical Couture Dossier -->
+        <aside class="lab-dossier">
+          <span class="ld-tag" id="labDossierTag">АВТОРСКИЙ ПРОТОКОЛ ЛАРИСЫ АЛЕКСАНДРОВНЫ</span>
+          <h3 class="ld-title" id="labTitle">Фототерапия Lumenis M22 против розацеа, купероза и покраснений</h3>
+          <p class="ld-desc" id="labDesc">
+            Избирательный световой импульс оригинальной платформы Lumenis M22 бережно закрывает расширенные сосуды и убирает красноту, не травмируя кожу. Именно за этой методикой приходят после лет безуспешных походов по другим клиникам.
           </p>
 
-          <a href="tel:+79398817918" class="nd-phone">+7 (939) 881-79-18</a>
+          <div class="ld-steps" id="labSteps"></div>
 
-          <div class="nd-btns">
-            <a href="https://wa.me/79398817918?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20La%20Estetic%20(%D1%83%D0%BB.%20%D0%A1%D0%BA%D0%B0%D0%BD%D0%B4%D0%B8%D0%BD%D0%B0%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2C%201%D0%BA4)." target="_blank" rel="noopener noreferrer" class="btn-azure" data-mag>Записаться в WhatsApp</a>
-            <a href="https://t.me/+79398817918" target="_blank" rel="noopener noreferrer" class="btn-sapphire-ghost" data-mag>Написать в Telegram</a>
-            <button type="button" class="btn-sapphire-ghost" id="ndMapToggle">Показать Яндекс Карту</button>
+          <div class="ld-price-card">
+            <div>
+              <span class="ld-pk">Стоимость протокола в студии</span>
+              <strong class="ld-pv" id="labPrice">2 500 ₽ · курс 4 проц. — 8 000 ₽</strong>
+            </div>
+            <a href="https://wa.me/79398817918" target="_blank" rel="noopener noreferrer" class="btn-champagne btn-full" id="labWaBtn" data-mag data-cursor="ЗАПИСЬ">
+              <span>Записаться на этот протокол в WhatsApp</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 4: SILK PEARL 3D RUNWAY LOOKBOOK — DRAGGABLE GALLERY + LIGHTBOX
+       (ALL 9 REAL PHOTOS OF LA ESTETIC WITH 3D TILT & GLARE!)
+       ======================================================================== -->
+  <section class="sec-lookbook" id="atelier-lookbook">
+    <div class="lb-aurora" aria-hidden="true"></div>
+
+    <div class="shell lb-header js-reveal">
+      <div>
+        <span class="mono-kicker kicker-dark">03 · РЕАЛЬНОЕ ПРОСТРАНСТВО И АППАРАТЫ LA ESTETIC</span>
+        <h2 class="couture-h2 h2-dark">Загляните внутрь <em>ателье красоты</em></h2>
+      </div>
+      <div class="lb-controls">
+        <span class="lb-tip">Тяните подиум мышкой или нажмите на любое фото</span>
+        <div class="lb-arrows">
+          <button type="button" class="lb-arrow" id="lbPrev" aria-label="Предыдущий кадр" data-mag>←</button>
+          <button type="button" class="lb-arrow" id="lbNext" aria-label="Следующий кадр" data-mag>→</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Draggable Horizontal Asymmetric Runway -->
+    <div class="runway-viewport" id="runwayViewport" data-cursor="ТЯНУТЬ ↔">
+      <div class="runway-track" id="runwayTrack">
+        <figure class="rw-card is-tall" data-lightbox="0" data-tilt-3d>
+          <div class="rw-img-box"><img src="assets/founder-secret.jpg" alt="Секрет естественной молодости La Estetic" loading="lazy"></div>
+          <figcaption><span>01 / 09 · ЭСТЕТИКА</span><strong>Секрет, который заметен только по сиянию</strong></figcaption>
+        </figure>
+
+        <figure class="rw-card is-offset" data-lightbox="1" data-tilt-3d>
+          <div class="rw-img-box"><img src="assets/founder-m22.jpg" alt="Лариса Головская у оригинального Lumenis M22" loading="lazy"></div>
+          <figcaption><span>02 / 09 · LUMENIS M22</span><strong>Лариса Александровна у оригинальной платформы M22</strong></figcaption>
+        </figure>
+
+        <figure class="rw-card is-tall" data-lightbox="2" data-tilt-3d>
+          <div class="rw-img-box"><img src="assets/founder-resurfx.jpg" alt="Фракционная насадка ResurFX в La Estetic" loading="lazy"></div>
+          <figcaption><span>03 / 09 · RESURFX</span><strong>Фракционное омоложение без долгой реабилитации</strong></figcaption>
+        </figure>
+
+        <figure class="rw-card is-wide" data-lightbox="3" data-tilt-3d>
+          <div class="rw-img-box"><img src="assets/diplomas-wall.jpg" alt="Более 20 международных дипломов La Estetic" loading="lazy"></div>
+          <figcaption><span>04 / 09 · ЭКСПЕРТНОСТЬ</span><strong>Стена из 20+ дипломов: Германия, Италия, Vagheggi</strong></figcaption>
+        </figure>
+
+        <figure class="rw-card is-offset" data-lightbox="4" data-tilt-3d>
+          <div class="rw-img-box"><img src="assets/lumenis-work.jpg" alt="Индивидуальная настройка параметров Lumenis M22" loading="lazy"></div>
+          <figcaption><span>05 / 09 · ТОЧНОСТЬ</span><strong>Индивидуальный подбор световых фильтров M22</strong></figcaption>
+        </figure>
+
+        <figure class="rw-card is-tall" data-lightbox="5" data-tilt-3d>
+          <div class="rw-img-box"><img src="assets/m22-cabinet.jpg" alt="Чистый светлый кабинет La Estetic в Немецкой деревне" loading="lazy"></div>
+          <figcaption><span>06 / 09 · КАБИНЕТ</span><strong>Стерильная чистота и тишина Немецкой деревни</strong></figcaption>
+        </figure>
+
+        <figure class="rw-card is-offset" data-lightbox="6" data-tilt-3d>
+          <div class="rw-img-box"><img src="assets/lpg-endopro.jpg" alt="Аппараты LPG Evolite и сфера-массаж Эндопро" loading="lazy"></div>
+          <figcaption><span>07 / 09 · СИЛУЭТ ТЕЛА</span><strong>LPG Evolite и сфера-массаж Эндопро</strong></figcaption>
+        </figure>
+
+        <figure class="rw-card is-tall" data-lightbox="7" data-tilt-3d>
+          <div class="rw-img-box"><img src="assets/laser-epil.jpg" alt="Деликатная лазерная эпиляция в La Estetic" loading="lazy"></div>
+          <figcaption><span>08 / 09 · ГЛАДКОСТЬ</span><strong>Комфортная аппаратная лазерная эпиляция</strong></figcaption>
+        </figure>
+
+        <figure class="rw-card is-wide" data-lightbox="8" data-tilt-3d>
+          <div class="rw-img-box"><img src="assets/facade-nd.jpg" alt="Вход в La Estetic в Немецкой деревне, ул. Скандинавская, 1к4" loading="lazy"></div>
+          <figcaption><span>09 / 09 · ЛОКАЦИЯ</span><strong>Немецкая деревня, ул. Скандинавская, 1к4</strong></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 5: JEWELRY BEAUTY MENU + LIVE 3D HOLOGRAPHIC VIP PRIVILEGE CARD!
+       (PERSONALIZED NAME ENGRAVING + FLYING SPARK + FOIL 3D TILT!)
+       ======================================================================== -->
+  <section class="sec-ritual" id="ritual-atelier">
+    <div class="shell">
+      <div class="sec-head js-reveal">
+        <div>
+          <span class="mono-kicker">04 · ПЕРСОНАЛЬНЫЙ КОНСТРУКТОР И ПРАЙС-ЛИСТ</span>
+          <h2 class="couture-h2">Соберите свою <em>VIP-карту красоты</em></h2>
+        </div>
+        <p class="sec-lead">
+          Отмечайте желаемые процедуры с актуальными ценами студии — они мгновенно появятся на вашей именной 3D-карте, а готовая запись улетит прямо Ларисе Александровне в один клик.
+        </p>
+      </div>
+
+      <div class="ritual-layout js-reveal">
+        <!-- Left Interactive Category Tabs + 13 Exact Procedures -->
+        <div class="ritual-menu-col">
+          <div class="rm-tabs" id="rmTabs" role="tablist" aria-label="Категории процедур">
+            <div class="rm-tab-glow" id="rmTabGlow" aria-hidden="true"></div>
+            <button type="button" class="rm-tab is-active" data-cat="inject">Инъекции</button>
+            <button type="button" class="rm-tab" data-cat="m22">Аппарат M22</button>
+            <button type="button" class="rm-tab" data-cat="care">Чистки и пилинги</button>
+            <button type="button" class="rm-tab" data-cat="body">Тело (LPG &amp; Сферы)</button>
+          </div>
+
+          <div class="rm-list" id="rmList"></div>
+        </div>
+
+        <!-- Right Sticky 3D Holographic Foil VIP Card -->
+        <div class="vip-card-col">
+          <div class="vip-sticky">
+            <div class="vip-card-stage" id="vipCardStage" data-cursor="3D КАРТА">
+              <div class="vip-card-3d" id="vipCard3d">
+                <div class="vip-foil" id="vipFoil" aria-hidden="true"></div>
+                <div class="vip-border-shine" aria-hidden="true"></div>
+
+                <div class="vc-top">
+                  <div class="vc-monogram">
+                    <span>LA</span>
+                    <div>
+                      <strong>LA ESTETIC</strong>
+                      <em>PRIVILEGE ATELIER</em>
+                    </div>
+                  </div>
+                  <span class="vc-tier" id="vipTierBadge">GLOW PRIVILEGE</span>
+                </div>
+
+                <div class="vc-mid">
+                  <span class="vc-lbl">ВЫБРАННЫЙ РИТУАЛ (<b id="vipCount">2</b>)</span>
+                  <ul class="vc-items" id="vipItems"></ul>
+                </div>
+
+                <div class="vc-foot">
+                  <div>
+                    <span class="vc-lbl">ИМЕННАЯ КАРТА ГОСТЬИ</span>
+                    <strong class="vc-guest" id="vipGuestName">ВАША КАРТА КРАСОТЫ</strong>
+                  </div>
+                  <div class="vc-total-box">
+                    <span class="vc-lbl">ОРИЕНТИР</span>
+                    <strong class="vc-total" id="vipTotal">11 000 ₽</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Privilege Bonus Progress & Name Engraving Input -->
+            <div class="vip-controls">
+              <div class="vc-perk-bar">
+                <div class="vpb-top">
+                  <span id="vipPerkText">✦ Включена персональная диагностика кожи перед процедурой</span>
+                  <b id="vipPerkPct">55%</b>
+                </div>
+                <div class="vpb-track"><span id="vipPerkFill" style="width: 55%"></span></div>
+              </div>
+
+              <label class="vc-name-field">
+                <span>Впишите ваше имя — оно появится на VIP-карте</span>
+                <input type="text" id="guestNameInput" placeholder="Например: Анна" maxlength="24" autocomplete="given-name">
+              </label>
+
+              <div class="vc-actions">
+                <a href="https://wa.me/79398817918" target="_blank" rel="noopener noreferrer" class="btn-champagne btn-full" id="vipWaBtn" data-mag data-cursor="ОТПРАВИТЬ">
+                  <span>Забронировать ритуал в WhatsApp</span>
+                </a>
+                <a href="https://t.me/+79398817918" target="_blank" rel="noopener noreferrer" class="btn-crystal btn-full" id="vipTgBtn" data-mag>
+                  <span>Написать в Telegram</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 6: DUAL COUNTER-FLOWING REVIEWS MARQUEE + НЕМЕЦКАЯ ДЕРЕВНЯ FINALE
+       ======================================================================== -->
+  <section class="sec-finale" id="guest-voices">
+    <div class="shell js-reveal">
+      <div class="sec-head">
+        <div>
+          <span class="mono-kicker">05 · ЖИВЫЕ ОТЗЫВЫ ГОСТИЙ С ЯНДЕКС КАРТ</span>
+          <h2 class="couture-h2">Любовь с первого визита — <em>едут даже из Новороссийска</em></h2>
+        </div>
+        <div class="rating-emblem">
+          <span class="re-stars">★★★★★</span>
+          <div>
+            <strong>100% искренних слов</strong>
+            <span>Яндекс Карты · Немецкая деревня</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dual Opposing Smooth Infinite Marquees -->
+    <div class="dual-marquee">
+      <div class="dm-row">
+        <div class="dm-track" id="marqueeRow1">
+          <article class="voice-card">
+            <p>«Много лет ходила по разным клиникам, но результата не было… Лариса Александровна своей методикой на аппарате М22 избавила меня от проблемы розацеа и сделала кожу спокойной и здоровой!»</p>
+            <footer><strong>Вероника О.</strong><span>10 июня · ★★★★★</span></footer>
+          </article>
+          <article class="voice-card">
+            <p>«Лариса Александровна просто волшебница! Приезжаем из Новороссийска с подругой именно к ней! Деликатный, индивидуальный подход и потрясающий результат.»</p>
+            <footer><strong>Татьяна И.</strong><span>29 мая · ★★★★★</span></footer>
+          </article>
+          <article class="voice-card">
+            <p>«Колола губки — работа выполнена аккуратно и красиво, мастер подробно рассказала про все моменты. Результатом я очень довольна, обязательно вернусь ещё раз!»</p>
+            <footer><strong>Диана Еременко</strong><span>5 января · ★★★★★</span></footer>
+          </article>
+        </div>
+      </div>
+
+      <div class="dm-row">
+        <div class="dm-track is-reverse" id="marqueeRow2">
+          <article class="voice-card">
+            <p>«Минусов нет, одни плюсы! Чисто, уютно и комфортно! Косметолог Лариса — моя любовь, мастер своего дела. Не только красивое личико мастерит, но и всё тело!»</p>
+            <footer><strong>Валерия Керимова</strong><span>17 июня · ★★★★★</span></footer>
+          </article>
+          <article class="voice-card">
+            <p>«У Ларисы Александровны волшебные руки. Её процедуры — это не только эффективный уход, но и масса удовольствия. Результат всегда очевиден!»</p>
+            <footer><strong>Ирина Москаленко</strong><span>17 июня · ★★★★★</span></footer>
+          </article>
+          <article class="voice-card">
+            <p>«Прекрасная Лариса с золотыми ручками влюбила в косметологические процедуры: всё максимально грамотно, индивидуально и деликатно.»</p>
+            <footer><strong>Vera Semyenova</strong><span>20 мая · ★★★★★</span></footer>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nemetskaya Derevnya Luxury Visit Card -->
+    <div class="shell" id="nd-atelier">
+      <div class="nd-showcase js-reveal">
+        <div class="nd-media">
+          <figure class="ndm-main" data-tilt-3d>
+            <img src="assets/facade-nd.jpg" alt="Вход в студию La Estetic в Немецкой деревне, ул. Скандинавская, 1к4" loading="lazy">
+            <figcaption><span>НЕМЕЦКАЯ ДЕРЕВНЯ</span><strong>ул. Скандинавская, 1к4 · 1 этаж</strong></figcaption>
+          </figure>
+          <figure class="ndm-sign" data-tilt-3d>
+            <img src="assets/sign-blue.jpg" alt="Вывеска La Estetic face & body center" loading="lazy">
+            <figcaption><span>ОРИЕНТИР</span><strong>Светлая вывеска LA ESTETIC</strong></figcaption>
+          </figure>
+        </div>
+
+        <div class="nd-details">
+          <span class="mono-kicker">06 · КРАСНОДАР · НЕМЕЦКАЯ ДЕРЕВНЯ · ЖК «НОВЫЕ СЕЗОНЫ»</span>
+          <h2 class="couture-h2">Ждём вас на <em>ул. Скандинавской, 1к4</em></h2>
+          <p class="nd-text">
+            Тихий приватный кабинет с удобной парковкой в Немецкой деревне. Принимаем строго по предварительной записи, чтобы всё время и внимание принадлежали только вам.
+          </p>
+
+          <a href="tel:+79398817918" class="nd-tel" data-cursor="ПОЗВОНИТЬ">+7 (939) 881-79-18</a>
+
+          <div class="nd-btn-row">
+            <a href="https://wa.me/79398817918?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20La%20Estetic%20(%D1%83%D0%BB.%20%D0%A1%D0%BA%D0%B0%D0%BD%D0%B4%D0%B8%D0%BD%D0%B0%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2C%201%D0%BA4)." target="_blank" rel="noopener noreferrer" class="btn-champagne" data-mag>Записаться в WhatsApp</a>
+            <a href="https://t.me/+79398817918" target="_blank" rel="noopener noreferrer" class="btn-crystal" data-mag>Telegram</a>
+            <button type="button" class="btn-crystal" id="ndMapToggle" data-mag>Показать Яндекс Карту</button>
           </div>
 
           <div class="nd-map-box" id="ndMapBox" hidden>
@@ -391,48 +616,63 @@
               data-src="https://yandex.ru/map-widget/v1/?ll=38.937386%2C45.119778&z=16&pt=38.937386,45.119778,pm2blm"
             ></iframe>
             <div class="nd-map-bar">
-              <span>Немецкая деревня · 45.119778, 38.937386</span>
+              <span>45.119778, 38.937386 · Немецкая деревня</span>
               <a href="https://yandex.ru/maps/?rtext=~45.119778,38.937386&rtt=auto" target="_blank" rel="noopener noreferrer">Построить маршрут →</a>
             </div>
           </div>
         </div>
       </div>
 
-      <footer class="paris-footer">
+      <footer class="couture-footer">
         <div>
-          <strong>La Estetic · face &amp; body center · ИП Головская Лариса Александровна</strong>
+          <strong>LA ESTETIC · FACE &amp; BODY CENTER · ИП ГОЛОВСКАЯ ЛАРИСА АЛЕКСАНДРОВНА</strong>
           <span>ИНН 381102386410 · Краснодар, Немецкая деревня, ул. Скандинавская, 1к4</span>
         </div>
-        <span>Запись и консультации: +7 (939) 881-79-18</span>
+        <span>Предварительная запись: +7 (939) 881-79-18</span>
       </footer>
     </div>
   </section>
 
+  <!-- Fullscreen Glossy Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр фотографии La Estetic">
+    <button type="button" class="lbx-close" id="lbxClose" aria-label="Закрыть">✕</button>
+    <button type="button" class="lbx-nav lbx-prev" id="lbxPrev" aria-label="Назад">←</button>
+    <figure class="lbx-figure">
+      <img id="lbxImg" src="" alt="">
+      <figcaption>
+        <span id="lbxCounter">01 / 09</span>
+        <strong id="lbxCaption"></strong>
+      </figcaption>
+    </figure>
+    <button type="button" class="lbx-nav lbx-next" id="lbxNext" aria-label="Вперёд">→</button>
+  </div>
+
   <!-- Floating Beauty Concierge 24/7 -->
-  <button type="button" class="beauty-fab" id="beautyFab" aria-label="Открыть бьюти-консьерж La Estetic">
-    <span class="azure-dot" aria-hidden="true"></span>
+  <button type="button" class="concierge-fab" id="conciergeFab" aria-label="Открыть Бьюти-Консьерж La Estetic" data-mag>
+    <span class="pulse-gem" aria-hidden="true"></span>
     <span>Бьюти-Консьерж 24/7</span>
   </button>
 
-  <aside class="beauty-drawer" id="beautyDrawer" hidden aria-label="Онлайн-консьерж La Estetic">
-    <div class="bdr-head">
+  <aside class="concierge-drawer" id="conciergeDrawer" hidden aria-label="Бьюти-консьерж La Estetic">
+    <div class="cd-head">
+      <div class="cd-avatar">LA</div>
       <div>
         <strong>La Estetic · Консьерж 24/7</strong>
-        <span>Немецкая деревня · отвечает мгновенно</span>
+        <span>Немецкая деревня · онлайн</span>
       </div>
-      <button type="button" class="bdr-x" id="beautyClose" aria-label="Закрыть">✕</button>
+      <button type="button" class="cd-close" id="conciergeClose" aria-label="Закрыть">✕</button>
     </div>
-    <div class="bdr-feed" id="beautyFeed" aria-live="polite">
-      <div class="bdr-msg is-bot">
-        Здравствуйте! Я бьюти-консьерж студии «La Estetic» (Немецкая деревня, ул. Скандинавская, 1к4). Подскажу стоимость M22, Radiesse, чисток и закреплю удобное время у Ларисы Александровны.
-        <em>10:00</em>
+    <div class="cd-feed" id="conciergeFeed" aria-live="polite">
+      <div class="cd-msg is-bot">
+        Добро пожаловать в <strong>La Estetic</strong>! Подскажу детали по оригинальному Lumenis M22, Radiesse, контурной пластике или LPG Evolite и сразу закреплю удобное окно у Ларисы Александровны.
+        <em>онлайн</em>
       </div>
     </div>
-    <div class="bdr-pad" id="beautyPad">
-      <button type="button" class="bdr-key" data-bk="m22">Фотоомоложение M22</button>
-      <button type="button" class="bdr-key" data-bk="radiesse">Коллаген Radiesse (3 мл)</button>
-      <button type="button" class="bdr-key" data-bk="lips">Губы и Cytocare 715</button>
-      <button type="button" class="bdr-key" data-bk="body">LPG Evolite и Сферы</button>
+    <div class="cd-pad" id="conciergePad">
+      <button type="button" class="cd-key" data-ck="m22">Фотоомоложение M22</button>
+      <button type="button" class="cd-key" data-ck="radiesse">Лифтинг Radiesse</button>
+      <button type="button" class="cd-key" data-ck="lips">Губы и Cytocare 715</button>
+      <button type="button" class="cd-key" data-ck="body">LPG и сфера-массаж</button>
     </div>
   </aside>
 
@@ -440,6 +680,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="app.js?v=1" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>
