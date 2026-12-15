@@ -3,338 +3,308 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DUBAI DENT — Стоматологическая клиника в Краснодаре · ул. Валерия Гассия, 4/7к3</title>
-  <meta name="description" content="Современная стоматология DUBAI DENT (Дубай Дент) в Краснодаре на ул. Валерия Гассия, 4/7к3 (ГМР). Рейтинг 5.0 на Яндекс Картах, 53 отзыва. Бесплатная консультация, лечение без боли, имплантация, виниры, детский приём.">
+  <title>DUBAI DENT — Премиальное стоматологическое ателье в Краснодаре · ул. Валерия Гассия, 4/7к3</title>
+  <meta name="description" content="Премиальная стоматология DUBAI DENT (Дубай Дент) в Краснодаре на ул. Валерия Гассия, 4/7к3 (ГМР). Рейтинг 5.0 на Яндекс Картах, 53 отзыва. Лечение без боли, виниры E-Max, имплантация Dentium, детский приём, консультация 0 ₽.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Onest:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Forum&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-  <!-- Subtle Left Vertical Diamond Chapter Progress Indicator -->
-  <nav class="diamond-rail" aria-label="Разделы клиники">
-    <a href="#atelier" class="d-dot is-active" data-sec="atelier" title="Главная"><span>Главная</span></a>
-    <a href="#smile-lab" class="d-dot" data-sec="smile-lab" title="Ателье улыбки"><span>Улыбка и VITA</span></a>
-    <a href="#rooms" class="d-dot" data-sec="rooms" title="Клиника и стерильность"><span>Кабинеты</span></a>
-    <a href="#doctors" class="d-dot" data-sec="doctors" title="Врачи"><span>Врачи</span></a>
-    <a href="#plan" class="d-dot" data-sec="plan" title="План лечения"><span>План и цены</span></a>
-    <a href="#reviews-hub" class="d-dot" data-sec="reviews-hub" title="Отзывы, бот и адрес"><span>Отзывы и адрес</span></a>
+  <!-- Royal Golden Palace Curtain Preloader (Auto-clears in 1.05s) -->
+  <div class="royal-preloader" id="royalPreloader" aria-hidden="true">
+    <div class="pre-door pre-door-l"></div>
+    <div class="pre-door pre-door-r"></div>
+    <div class="pre-emblem">
+      <svg viewBox="0 0 84 96" fill="none" class="pre-svg">
+        <defs>
+          <linearGradient id="preGold" x1="10" y1="0" x2="74" y2="96" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFF2C2"/>
+            <stop offset="45%" stop-color="#D9A944"/>
+            <stop offset="100%" stop-color="#8C5F12"/>
+          </linearGradient>
+        </defs>
+        <path class="pre-draw" d="M22 72 C10 54, 9 30, 22 23 C30 19, 37 25, 40 30" stroke="url(#preGold)" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="pre-draw" d="M62 72 C74 54, 75 30, 62 23 C54 19, 47 25, 44 30" stroke="url(#preGold)" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="pre-draw" d="M42 4 L42 86 M36 22 L36 86 M48 26 L48 86 M29 44 L29 86 M55 48 L55 86" stroke="url(#preGold)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="pre-title">DUBAI DENT</span>
+      <span class="pre-sub">ROYAL DENTAL ATELIER · KRASNODAR</span>
+    </div>
+  </div>
+
+  <!-- Custom Golden Diamond Cursor Follower (Desktop Only) -->
+  <div class="lux-cursor" id="luxCursor" aria-hidden="true">
+    <span class="lux-cursor-txt" id="luxCursorTxt"></span>
+  </div>
+
+  <!-- Right Vertical Golden Chapter Timeline -->
+  <nav class="gold-rail" aria-label="Навигация по главам">
+    <a href="#royal-hero" class="g-step is-active" data-sec="royal-hero"><i>01</i><span>Ателье</span></a>
+    <a href="#smile-studio" class="g-step" data-sec="smile-studio"><i>02</i><span>Виниры ДО/ПОСЛЕ</span></a>
+    <a href="#protocols" class="g-step" data-sec="protocols"><i>03</i><span>Направления</span></a>
+    <a href="#gallery" class="g-step" data-sec="gallery"><i>04</i><span>Кабинеты</span></a>
+    <a href="#masters" class="g-step" data-sec="masters"><i>05</i><span>Врачи</span></a>
+    <a href="#vault" class="g-step" data-sec="vault"><i>06</i><span>План и Бот</span></a>
   </nav>
 
-  <!-- Floating Airy Boutique Header -->
-  <header class="boutique-header" id="boutiqueHeader">
-    <a href="#atelier" class="dubai-logo-link" aria-label="DUBAI DENT — наверх">
-      <!-- Razor-Sharp 4K Custom Vector SVG Recreation of DUBAI DENT Golden Burj-Tooth Emblem -->
-      <svg class="dubai-emblem" viewBox="0 0 218 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип DUBAI DENT">
+  <!-- Minimal Floating Royal Glass Header -->
+  <header class="royal-header" id="royalHeader">
+    <a href="#royal-hero" class="royal-brand" aria-label="DUBAI DENT — наверх">
+      <!-- 4K Animated Molten-Gold Burj-Tooth Vector SVG Emblem -->
+      <svg class="brand-emblem" viewBox="0 0 236 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип DUBAI DENT">
         <defs>
-          <linearGradient id="goldLeaf" x1="8" y1="4" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FCE4A6"/>
-            <stop offset="35%" stop-color="#D7A747"/>
-            <stop offset="70%" stop-color="#B78324"/>
-            <stop offset="100%" stop-color="#F2CE7E"/>
+          <linearGradient id="goldFoil" x1="8" y1="2" x2="64" y2="62" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFF4CC"/>
+            <stop offset="30%" stop-color="#DFB150"/>
+            <stop offset="62%" stop-color="#B07D20"/>
+            <stop offset="100%" stop-color="#F7DC91"/>
           </linearGradient>
-          <linearGradient id="goldSheen" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#C9973B"/>
-            <stop offset="50%" stop-color="#FFF2CC"/>
-            <stop offset="100%" stop-color="#C9973B"/>
+          <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(217,169,68,0.1)"/>
+            <stop offset="50%" stop-color="#FFF2C2"/>
+            <stop offset="100%" stop-color="rgba(217,169,68,0.1)"/>
           </linearGradient>
         </defs>
 
-        <!-- Sculpted Golden Tooth Crown Silhouette Wrapping the Burj Tower -->
-        <path d="M18 46 C10 34, 9 19, 17 15 C22 13, 27 16, 29 19" stroke="url(#goldLeaf)" stroke-width="2.1" stroke-linecap="round"/>
-        <path d="M44 46 C52 34, 53 19, 45 15 C40 13, 35 16, 33 19" stroke="url(#goldLeaf)" stroke-width="2.1" stroke-linecap="round"/>
-        <path d="M19 25 C22 20, 26 19, 29 21" stroke="url(#goldLeaf)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
-        <path d="M43 25 C40 20, 36 19, 33 21" stroke="url(#goldLeaf)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+        <!-- Sculpted Golden Tooth Halo Wrapping the Burj Spire -->
+        <path d="M18 49 C9 36, 9 19, 18 14 C23 11, 28 15, 31 19" stroke="url(#goldFoil)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M48 49 C57 36, 57 19, 48 14 C43 11, 38 15, 35 19" stroke="url(#goldFoil)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M20 26 C23 21, 27 19, 31 21" stroke="url(#goldFoil)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+        <path d="M46 26 C43 21, 39 19, 35 21" stroke="url(#goldFoil)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
 
-        <!-- Iconic Burj Khalifa Golden Spire & Towers -->
-        <rect x="30.2" y="3" width="1.6" height="10" fill="url(#goldLeaf)"/>
-        <rect x="28.2" y="13" width="5.6" height="44" rx="0.6" fill="url(#goldLeaf)"/>
-        <rect x="22.4" y="29" width="4.4" height="28" rx="0.6" fill="url(#goldLeaf)"/>
-        <rect x="35.2" y="25" width="4.8" height="32" rx="0.6" fill="url(#goldLeaf)"/>
-        <rect x="17.8" y="45" width="3.4" height="12" rx="0.6" fill="url(#goldLeaf)"/>
-        <rect x="41.2" y="41" width="3.6" height="16" rx="0.6" fill="url(#goldLeaf)"/>
+        <!-- Burj Khalifa Architecture Spire -->
+        <rect x="32.2" y="2" width="1.8" height="11" fill="url(#goldFoil)"/>
+        <rect x="30" y="13" width="6.2" height="47" rx="0.8" fill="url(#goldFoil)"/>
+        <rect x="23.6" y="30" width="4.8" height="30" rx="0.8" fill="url(#goldFoil)"/>
+        <rect x="37.6" y="26" width="5" height="34" rx="0.8" fill="url(#goldFoil)"/>
+        <rect x="18.6" y="46" width="3.6" height="14" rx="0.6" fill="url(#goldFoil)"/>
+        <rect x="43.8" y="42" width="3.8" height="18" rx="0.6" fill="url(#goldFoil)"/>
 
-        <!-- Luxury Wordmark -->
-        <text x="64" y="31" font-family="Tenor Sans, serif" font-size="22" letter-spacing="3.5" fill="currentColor">DUBAI</text>
-        <text x="65" y="51" font-family="Tenor Sans, serif" font-size="14" letter-spacing="6.5" fill="url(#goldLeaf)">DENT</text>
-        <line x1="65" y1="36" x2="178" y2="36" stroke="url(#goldSheen)" stroke-width="0.9" opacity="0.75"/>
+        <text x="70" y="32" font-family="Forum, Georgia, serif" font-size="25" letter-spacing="4.2" fill="#F9F6EE">DUBAI</text>
+        <text x="71" y="54" font-family="Forum, Georgia, serif" font-size="16" letter-spacing="8.5" fill="url(#goldFoil)">DENT</text>
+        <line x1="70" y1="37" x2="210" y2="37" stroke="url(#goldLine)" stroke-width="1"/>
       </svg>
     </a>
 
-    <nav class="header-links" aria-label="Быстрые ссылки">
-      <a href="#smile-lab">Ателье улыбки</a>
-      <a href="#rooms">Клиника</a>
-      <a href="#doctors">Врачи</a>
-      <a href="#plan">План и цены</a>
-      <a href="#reviews-hub">Отзывы 5.0</a>
+    <nav class="top-nav" aria-label="Меню">
+      <a href="#smile-studio">Ателье улыбки</a>
+      <a href="#protocols">Протоколы</a>
+      <a href="#gallery">Клиника</a>
+      <a href="#masters">Врачи</a>
+      <a href="#vault">Запись 0 ₽</a>
     </nav>
 
-    <div class="header-right">
-      <div class="header-contact">
-        <a href="tel:+79181383232" class="h-phone">+7 (918) 138-32-32</a>
-        <span class="h-sub">ГМР · ул. Валерия Гассия, 4/7к3 · 09:00–20:00</span>
+    <div class="header-actions">
+      <div class="h-phone-box">
+        <a href="tel:+79181383232" class="h-tel">+7 (918) 138-32-32</a>
+        <span class="h-addr">ГМР · Валерия Гассия, 4/7к3 · 09:00–20:00</span>
       </div>
-      <a href="#plan" class="btn-capsule btn-capsule-gold magnetic" data-magnetic>
+      <a href="#vault" class="btn-foil magnetic" data-magnetic data-cursor="ЗАПИСЬ">
         <span>Консультация 0 ₽</span>
-        <i class="cap-orb" aria-hidden="true">↗</i>
+        <i class="foil-shine" aria-hidden="true"></i>
       </a>
     </div>
   </header>
 
   <!-- ========================================================================
-       CHAPTER 1: PORCELAIN ARCH HERO + FLOATING GOLD DUST CANVAS
+       CHAPTER 1: ROYAL OBSIDIAN & 24K LIQUID GOLD HERO + LIVE CAUSTICS CANVAS
        ======================================================================== -->
-  <section class="sec-hero" id="atelier">
-    <canvas id="goldDustCanvas" class="gold-dust-canvas" aria-hidden="true"></canvas>
+  <section class="sec-royal-hero" id="royal-hero">
+    <canvas id="liquidGoldCanvas" class="liquid-canvas" aria-hidden="true"></canvas>
 
-    <div class="wrap hero-grid">
-      <!-- Left Editorial Magazine Composition -->
-      <div class="hero-editorial">
-        <div class="eyeline js-hero-in">
-          <span class="gold-diamond">◇</span>
-          <span>Стоматологическое ателье в Краснодаре · мкр. Гидростроителей</span>
+    <!-- Parallax Cathedral-Framed Real Luxury Clinic Scene -->
+    <div class="hero-stage-bg" id="heroBgParallax">
+      <img
+        src="assets/cabinet-main.jpg"
+        alt="Премиальный кабинет стоматологического ателье DUBAI DENT в Краснодаре"
+        class="hero-stage-img"
+        width="1024"
+        height="768"
+      >
+      <div class="hero-royal-vignette"></div>
+    </div>
+
+    <div class="hero-ghost-text" id="heroGhostText" aria-hidden="true">DUBAI DENT</div>
+
+    <div class="wrap hero-inner">
+      <div class="hero-col-main">
+        <div class="royal-crest-pill js-h">
+          <span class="crest-star">✦</span>
+          <span>5.0 ★ ЯНДЕКС КАРТЫ · 53 РЕАЛЬНЫХ ОТЗЫВА · КРАСНОДАР, ГМР</span>
         </div>
 
-        <h1 class="lux-h1 js-hero-in">
-          <span>Улыбка уровня</span>
-          <em class="lux-italic">Дубая</em> — без боли
-          <span class="lux-h1-sub">и страха для всей семьи</span>
+        <h1 class="royal-h1 js-h">
+          <span class="rh-top">Эстетика улыбки</span>
+          <span class="rh-gold">уровня Дубая</span>
+          <span class="rh-bottom">в самом сердце Гидростроя — без боли и страха</span>
         </h1>
 
-        <p class="hero-copy js-hero-in">
-          Бережное лечение кариеса и каналов, спасение сложных зубов, удаление зубов мудрости за минуты без ощущения боли, имплантация Dentium и детский приём, на который дети идут с улыбкой.
+        <p class="royal-lead js-h">
+          Авторская стоматология с рейтингом 5.0: спасение сложнейших зубов, атравматичное удаление «восьмёрок» за минуты, керамические виниры E-Max, имплантация Dentium и бережный детский приём, после которого дети перестают бояться врачей.
         </p>
 
-        <div class="hero-ctas js-hero-in">
-          <a href="#plan" class="btn-capsule btn-capsule-teal btn-capsule-lg magnetic" data-magnetic>
-            <span>Записаться на осмотр 0 ₽</span>
-            <i class="cap-orb" aria-hidden="true">→</i>
+        <div class="royal-cta-row js-h">
+          <a href="#vault" class="btn-foil btn-foil-xl magnetic" data-magnetic data-cursor="0 ₽">
+            <span>Записаться на бесплатный осмотр 0 ₽</span>
+            <i class="foil-shine" aria-hidden="true"></i>
           </a>
-          <a href="#smile-lab" class="btn-arch-outline magnetic" data-magnetic>
-            <span>Примерить оттенок улыбки</span>
+          <a href="#smile-studio" class="btn-diamond-outline magnetic" data-magnetic data-cursor="СМОТРЕТЬ">
+            <span class="d-ico">◇</span>
+            <span>Примерить виниры ДО / ПОСЛЕ</span>
           </a>
         </div>
 
-        <!-- Sculpted Porcelain Trust Bar -->
-        <div class="hero-proof-row js-hero-in">
-          <div class="proof-cell">
-            <strong data-roll="5.0" data-dec="1" data-suf=" ★">5.0 ★</strong>
-            <span>Яндекс Карты · 53 отзыва</span>
+        <!-- Animated Rolling Gold Counters -->
+        <div class="royal-metrics js-h">
+          <div class="rm-item">
+            <strong data-num="5.0" data-dec="1" data-suf=" ★">5.0 ★</strong>
+            <span>Безупречный рейтинг Яндекса</span>
           </div>
-          <div class="proof-cell">
-            <strong data-roll="20" data-suf="+ лет">20+ лет</strong>
-            <span>Стаж ведущего хирурга</span>
+          <div class="rm-item">
+            <strong data-num="20" data-suf="+ лет">20+ лет</strong>
+            <span>Опыт ведущего хирурга</span>
           </div>
-          <div class="proof-cell">
+          <div class="rm-item">
+            <strong data-num="53">53</strong>
+            <span>Живых отзыва на 5 баллов</span>
+          </div>
+          <div class="rm-item">
             <strong>0 ₽</strong>
-            <span>Первичная консультация</span>
+            <span>Первичная консультация и план</span>
           </div>
         </div>
       </div>
 
-      <!-- Right Dual Cathedral-Arch Visual Composition (100% Real Clinic Photos!) -->
-      <div class="hero-arches js-hero-in">
-        <!-- Main Cathedral Arch Frame: Real Spotless Treatment Cabinet -->
-        <div class="grand-arch" id="heroGrandArch">
-          <img
-            src="assets/cabinet-main.jpg"
-            alt="Современный стоматологический кабинет клиники DUBAI DENT на ул. Валерия Гассия, 4/7к3"
-            class="grand-arch-img"
-            width="1024"
-            height="768"
-          >
-          <div class="arch-caption">
-            <span>Кабинет №1 · Установка Mercury &amp; УФ-стерилизация</span>
+      <!-- Floating Dual Luxury Arches of Real Interior + Gold Seal -->
+      <div class="hero-col-visual js-h">
+        <div class="royal-arch-card" data-tilt>
+          <img src="assets/lounge.jpg" alt="Бархатный лаунж-ресепшн DUBAI DENT" width="1024" height="768">
+          <div class="arch-gold-frame"></div>
+          <div class="arch-label">
+            <em>Бутик-атмосфера</em>
+            <strong>Бархатный лаунж без «больничного» запаха</strong>
           </div>
         </div>
 
-        <!-- Secondary Floating Mini-Arch: Real Petrol-Velvet Lounge -->
-        <div class="mini-arch" id="heroMiniArch">
-          <img
-            src="assets/lounge.jpg"
-            alt="Уютная зона ожидания и ресепшн DUBAI DENT"
-            width="1024"
-            height="768"
-          >
-          <span class="mini-arch-tag">Лаунж-ресепшн</span>
+        <div class="royal-floating-chip" id="heroSterileChip">
+          <img src="assets/sterile.jpg" alt="Автоклав Woson класса B в DUBAI DENT">
+          <div>
+            <span>ЦСО · КЛАСС B</span>
+            <strong>Автоклав Woson и 100% стерильность</strong>
+          </div>
         </div>
+      </div>
+    </div>
 
-        <!-- Rotating Wax-Seal Gold Medallion -->
-        <div class="gold-medallion" aria-hidden="true">
-          <svg viewBox="0 0 124 124" class="medallion-svg">
-            <defs>
-              <path id="medCircle" d="M 62, 62 m -46, 0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0"/>
-            </defs>
-            <circle cx="62" cy="62" r="58" fill="#0E2A30" stroke="#D7A747" stroke-width="1.5"/>
-            <circle cx="62" cy="62" r="52" fill="none" stroke="rgba(215,167,71,0.35)" stroke-dasharray="3 3"/>
-            <text font-family="Tenor Sans, sans-serif" font-size="8.7" fill="#F2CE7E" letter-spacing="2.3">
-              <textPath href="#medCircle">DUBAI DENT · 5.0 ★ ЯНДЕКС · ЛЕЧЕНИЕ БЕЗ БОЛИ · </textPath>
-            </text>
-          </svg>
-          <span class="medallion-center">0 ₽</span>
-        </div>
+    <!-- Opposing Gold Luxury Calligraphy Marquee -->
+    <div class="gold-ticker" aria-hidden="true">
+      <div class="gold-ticker-track">
+        <span>DUBAI DENT</span><i>✦</i><span>ВИНИРЫ E-MAX</span><i>✦</i><span>ИМПЛАНТАЦИЯ DENTIUM</span><i>✦</i><span>УДАЛЕНИЕ «ВОСЬМЁРОК» БЕЗ БОЛИ</span><i>✦</i><span>СПАСЕНИЕ КАНАЛОВ</span><i>✦</i><span>ДЕТСКИЙ ПРИЁМ БЕЗ СТРАХА</span><i>✦</i><span>КОНСУЛЬТАЦИЯ 0 ₽</span><i>✦</i>
+        <span>DUBAI DENT</span><i>✦</i><span>ВИНИРЫ E-MAX</span><i>✦</i><span>ИМПЛАНТАЦИЯ DENTIUM</span><i>✦</i><span>УДАЛЕНИЕ «ВОСЬМЁРОК» БЕЗ БОЛИ</span><i>✦</i><span>СПАСЕНИЕ КАНАЛОВ</span><i>✦</i><span>ДЕТСКИЙ ПРИЁМ БЕЗ СТРАХА</span><i>✦</i><span>КОНСУЛЬТАЦИЯ 0 ₽</span><i>✦</i>
       </div>
     </div>
   </section>
 
   <!-- ========================================================================
-       CHAPTER 2: DEEP PETROL-TEAL «ЦИФРОВОЕ АТЕЛЬЕ УЛЫБКИ»
-       SIGNATURE INTERACTIVE 16-TOOTH ANATOMICAL ARCH + VITA SHADE SWITCHER!
+       CHAPTER 2: PHOTOREALISTIC INTERACTIVE SMILE TRANSFORMATION STUDIO
+       REALISTIC ANATOMICAL PORCELAIN ENAMEL CANVAS + DRAG BEFORE/AFTER CURTAIN
+       + STUDIO RING-LIGHT SPECULAR REFLECTION + VITA NATURAL SHADES!
        ======================================================================== -->
-  <section class="sec-smile" id="smile-lab">
-    <div class="smile-watermark" id="smileWatermark" aria-hidden="true">Dubai Smile Atelier</div>
-
+  <section class="sec-smile-studio" id="smile-studio">
     <div class="wrap">
-      <div class="smile-head js-reveal">
+      <div class="studio-head js-reveal">
         <div>
-          <span class="gold-pill">◇ Интерактивная диагностика и подбор оттенка VITA</span>
-          <h2 class="lux-h2 lux-h2-light">Цифровое <em class="lux-italic">ателье улыбки</em></h2>
+          <span class="gold-kicker">✦ ИНТЕРАКТИВНОЕ АТЕЛЬЕ ЭСТЕТИКИ · ПОТЯНИТЕ ШТОРКУ И ПОДВИГАЙТЕ КУРСОРОМ</span>
+          <h2 class="royal-h2">Реалистичная примерка <em class="gold-italic">фарфоровой улыбки</em></h2>
         </div>
-        <p class="smile-head-sub">
-          Нажмите на любую зону зубного ряда или выберите желаемый оттенок эмали по шкале VITA — увидите, как засияет улыбка, и получите точный план решения в DUBAI DENT.
+        <p class="studio-lead">
+          Сравните естественную потемневшую эмаль «ДО» и полупрозрачную керамику E-Max «ПОСЛЕ DUBAI DENT». Наведите курсор на улыбку — студийный свет отражается на живой глазури эмали, а кнопки ниже меняют оттенок по профессиональной шкале VITA.
         </p>
       </div>
 
-      <div class="smile-grid">
-        <!-- Left Interactive Porcelain Dental Arch + VITA Shade Switcher -->
-        <div class="dental-stage js-reveal">
-          <div class="stage-topbar">
-            <span class="stage-title">Анатомическая карта улыбки</span>
-            <span class="vita-badge" id="activeShadeBadge">Оттенок: BL3 · Голливудский естественный</span>
-          </div>
+      <div class="studio-shell js-reveal">
+        <!-- Left Photorealistic High-DPI Canvas Smile Before/After Stage -->
+        <div class="smile-viewport" id="smileViewport" data-cursor="ТЯНИТЕ ↔">
+          <canvas id="smileCanvas" class="smile-canvas" width="960" height="480"></canvas>
 
-          <div class="arch-canvas-box" id="archCanvasBox">
-            <div class="gold-scan-wave" id="goldScanWave" aria-hidden="true"></div>
+          <span class="sv-badge sv-before">ДО · ПОТЕМНЕНИЕ И СКОЛЫ (A3.5)</span>
+          <span class="sv-badge sv-after" id="afterShadeBadge">ПОСЛЕ DUBAI DENT · OM3 НАТУРАЛЬНЫЙ ГОЛЛИВУД</span>
 
-            <svg class="dental-svg" viewBox="0 0 560 310" role="img" aria-label="Интерактивная схема зубного ряда DUBAI DENT">
-              <defs>
-                <linearGradient id="enamelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop id="enamelTop" offset="0%" stop-color="#FFFFFF"/>
-                  <stop id="enamelMid" offset="55%" stop-color="#FBF7EE"/>
-                  <stop id="enamelBot" offset="100%" stop-color="#EDE2CF"/>
-                </linearGradient>
-                <linearGradient id="gumGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#D98B8B" stop-opacity="0.34"/>
-                  <stop offset="100%" stop-color="#C9973B" stop-opacity="0.14"/>
-                </linearGradient>
-                <filter id="porcelainGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.35"/>
-                </filter>
-              </defs>
-
-              <path d="M 62 240 C 78 52, 482 52, 498 240" fill="none" stroke="rgba(215,167,71,0.28)" stroke-width="1.2" stroke-dasharray="4 6"/>
-              <path d="M 105 246 C 122 104, 438 104, 455 246" fill="none" stroke="rgba(215,167,71,0.18)" stroke-width="1"/>
-              <path d="M 74 235 C 94 74, 466 74, 486 235 C 460 120, 100 120, 74 235 Z" fill="url(#gumGrad)"/>
-
-              <g filter="url(#porcelainGlow)">
-                <g class="tooth-zone" data-zone="wisdom">
-                  <rect x="64" y="218" width="32" height="36" rx="12" transform="rotate(-14 80 236)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.2"/>
-                </g>
-                <g class="tooth-zone" data-zone="molar">
-                  <rect x="78" y="176" width="34" height="36" rx="12" transform="rotate(-24 95 194)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.2"/>
-                  <rect x="100" y="138" width="32" height="34" rx="11" transform="rotate(-34 116 155)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.2"/>
-                </g>
-                <g class="tooth-zone" data-zone="implant">
-                  <rect x="130" y="106" width="30" height="32" rx="10" transform="rotate(-44 145 122)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.5"/>
-                  <circle cx="145" cy="122" r="5" fill="#D7A747" opacity="0.85"/>
-                </g>
-                <g class="tooth-zone is-active" data-zone="veneers">
-                  <rect x="166" y="82" width="30" height="34" rx="10" transform="rotate(-24 181 99)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.4"/>
-                  <rect x="202" y="68" width="32" height="36" rx="9" transform="rotate(-11 218 86)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.4"/>
-                  <rect x="240" y="62" width="36" height="40" rx="9" transform="rotate(-3 258 82)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.6"/>
-                  <rect x="284" y="62" width="36" height="40" rx="9" transform="rotate(3 302 82)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.6"/>
-                  <rect x="326" y="68" width="32" height="36" rx="9" transform="rotate(11 342 86)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.4"/>
-                  <rect x="364" y="82" width="30" height="34" rx="10" transform="rotate(24 379 99)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.4"/>
-                </g>
-                <g class="tooth-zone" data-zone="hygiene">
-                  <rect x="400" y="106" width="30" height="32" rx="10" transform="rotate(44 415 122)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.2"/>
-                  <rect x="428" y="138" width="32" height="34" rx="11" transform="rotate(34 444 155)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.2"/>
-                </g>
-                <g class="tooth-zone" data-zone="kids">
-                  <rect x="448" y="176" width="34" height="36" rx="12" transform="rotate(24 465 194)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.2"/>
-                </g>
-                <g class="tooth-zone" data-zone="wisdom">
-                  <rect x="464" y="218" width="32" height="36" rx="12" transform="rotate(14 480 236)" fill="url(#enamelGrad)" stroke="#D7A747" stroke-width="1.2"/>
-                </g>
-              </g>
-
-              <text x="280" y="198" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="24" fill="#F2CE7E" id="archCenterTitle">Зона улыбки · Виниры E-Max</text>
-              <text x="280" y="224" text-anchor="middle" font-family="Onest, sans-serif" font-size="12" fill="rgba(250,247,241,0.72)" id="archCenterSub">Кликните по зубам или кнопке ниже</text>
-            </svg>
-
-            <div class="zone-pills" role="tablist" aria-label="Клинические зоны">
-              <button type="button" class="z-pill is-active" data-zone="veneers">Зона улыбки / Виниры</button>
-              <button type="button" class="z-pill" data-zone="molar">Кариес и спасение каналов</button>
-              <button type="button" class="z-pill" data-zone="implant">Имплантация Dentium</button>
-              <button type="button" class="z-pill" data-zone="wisdom">Удаление «восьмёрок»</button>
-              <button type="button" class="z-pill" data-zone="hygiene">Гигиена без боли</button>
-              <button type="button" class="z-pill" data-zone="kids">Детский приём без страха</button>
+          <!-- Vertical Molten-Gold Drag Curtain Divider -->
+          <div class="sv-divider" id="svDivider">
+            <div class="sv-handle">
+              <span>↔</span>
             </div>
           </div>
-
-          <div class="vita-bar">
-            <span class="vita-label">Шкала оттенков эмали VITA — кликните для примерки:</span>
-            <div class="vita-swatches" id="vitaSwatches">
-              <button type="button" class="v-swatch" data-shade="A3">
-                <i style="background: linear-gradient(180deg, #F5E8CE, #E2CEAA);"></i>
-                <strong>A3</strong>
-                <span>Тёплый</span>
-              </button>
-              <button type="button" class="v-swatch" data-shade="A2">
-                <i style="background: linear-gradient(180deg, #FAF1DF, #E9DAC0);"></i>
-                <strong>A2</strong>
-                <span>Натурал</span>
-              </button>
-              <button type="button" class="v-swatch" data-shade="A1">
-                <i style="background: linear-gradient(180deg, #FCF8F0, #EFE6D5);"></i>
-                <strong>A1</strong>
-                <span>Светлый</span>
-              </button>
-              <button type="button" class="v-swatch is-active" data-shade="BL3">
-                <i style="background: linear-gradient(180deg, #FFFFFF, #F5EFE3);"></i>
-                <strong>BL3</strong>
-                <span>Голливуд</span>
-              </button>
-              <button type="button" class="v-swatch" data-shade="BL1">
-                <i style="background: linear-gradient(180deg, #FFFFFF, #F4F9FF);"></i>
-                <strong>BL1</strong>
-                <span>Дубай White</span>
-              </button>
-            </div>
-          </div>
+          <input
+            type="range"
+            min="8"
+            max="92"
+            value="48"
+            class="sv-range"
+            id="svRange"
+            aria-label="Сравнение улыбки до и после в DUBAI DENT"
+          >
         </div>
 
-        <!-- Right Luxury Clinical Solution Card -->
-        <aside class="solution-card js-reveal" id="solutionCard">
-          <div class="sol-meta">
-            <span id="solTag">ЭСТЕТИКА И ОРТОПЕДИЯ</span>
-            <span id="solDuration">1–2 визита</span>
-          </div>
-
-          <h3 class="sol-title" id="solTitle">Керамические виниры E-Max и коронки из циркония</h3>
-          <p class="sol-desc" id="solDesc">
-            Восстанавливаем естественную прозрачность эмали и идеальную геометрию улыбки. Точная подгонка, гарантия на работу и бесплатная коррекция всех нюансов.
-          </p>
-
-          <ul class="sol-points" id="solPoints">
-            <li>Подбор естественного оттенка по шкале VITA без эффекта «фаянса»</li>
-            <li>Точное цифровое моделирование будущей улыбки до начала работы</li>
-            <li>Гарантия клиники: все нюансы и коррекции решаем бесплатно</li>
-          </ul>
-
-          <div class="sol-doctor-strip">
-            <span class="sol-doc-label">Рекомендуемый специалист</span>
-            <strong id="solDoctor">Исмаилов Фархад Закирович / Музюкин Юрий Сергеевич</strong>
-          </div>
-
-          <div class="sol-footer">
-            <div>
-              <span class="sol-price-k">Ориентир стоимости</span>
-              <strong class="sol-price" id="solPrice">от 22 000 ₽</strong>
+        <!-- Right Shade Controls + Specular Gloss Controls + Booking Link -->
+        <aside class="studio-controls">
+          <div class="sc-block">
+            <span class="sc-label">1. ВЫБЕРИТЕ ЖЕЛАЕМЫЙ ОТТЕНОК ПО ШКАЛЕ VITA</span>
+            <div class="shade-grid" id="shadeGrid">
+              <button type="button" class="sh-btn" data-shade="A2">
+                <span class="sh-tooth" style="background: linear-gradient(180deg, #F6EDDC 0%, #EADAB9 65%, #D9C398 100%);"></span>
+                <div>
+                  <strong>A2 · Слоновая кость</strong>
+                  <span>Максимально природный тёплый блеск</span>
+                </div>
+              </button>
+              <button type="button" class="sh-btn" data-shade="A1">
+                <span class="sh-tooth" style="background: linear-gradient(180deg, #FCF8F0 0%, #F1E7D5 65%, #E3D4BA 100%);"></span>
+                <div>
+                  <strong>A1 · Свежий жемчуг</strong>
+                  <span>Эффект профессиональной гигиены и отбеливания</span>
+                </div>
+              </button>
+              <button type="button" class="sh-btn is-active" data-shade="OM3">
+                <span class="sh-tooth" style="background: linear-gradient(180deg, #FFFFFF 0%, #F8F5EE 65%, #EAE4D7 100%);"></span>
+                <div>
+                  <strong>OM3 · Натуральный Голливуд</strong>
+                  <span>Выбор 78% пациентов на виниры E-Max</span>
+                </div>
+              </button>
+              <button type="button" class="sh-btn" data-shade="OM1">
+                <span class="sh-tooth" style="background: linear-gradient(180deg, #FFFFFF 0%, #F6FAFF 65%, #E5EFF8 100%);"></span>
+                <div>
+                  <strong>OM1 · Дубайский фарфор</strong>
+                  <span>Безупречная кристальная белизна с опалесценцией</span>
+                </div>
+              </button>
             </div>
-            <button type="button" class="btn-capsule btn-capsule-gold" id="addZoneToPlanBtn">
-              <span>Добавить в план</span>
-              <i class="cap-orb" aria-hidden="true">+</i>
+          </div>
+
+          <div class="sc-block sc-lighting">
+            <span class="sc-label">2. ОСВЕЩЕНИЕ ЭМАЛИ</span>
+            <div class="light-pills" id="lightPills">
+              <button type="button" class="lt-pill is-active" data-light="day">Дневной свет</button>
+              <button type="button" class="lt-pill" data-light="evening">Вечерний золотой</button>
+              <button type="button" class="lt-pill" data-light="studio">Студийная вспышка</button>
+            </div>
+          </div>
+
+          <div class="sc-summary">
+            <div class="sc-sum-row">
+              <span>Рекомендуемый метод</span>
+              <strong id="shadeMethod">Керамические виниры E-Max</strong>
+            </div>
+            <div class="sc-sum-row">
+              <span>Ориентир за единицу</span>
+              <strong class="sc-price" id="shadePrice">от 22 000 ₽</strong>
+            </div>
+            <button type="button" class="btn-foil btn-full" id="lockShadeBtn">
+              <span>Зафиксировать оттенок в плане визита</span>
+              <i class="foil-shine" aria-hidden="true"></i>
             </button>
           </div>
         </aside>
@@ -343,317 +313,390 @@
   </section>
 
   <!-- ========================================================================
-       CHAPTER 3: REAL 4-ROOM CLINIC TOUR & B-CLASS STERILITY SHOWCASE
+       CHAPTER 3: EXPANDING VERTICAL GOLD PALACE DOORS (6 CLINICAL PROTOCOLS)
        ======================================================================== -->
-  <section class="sec-rooms" id="rooms">
+  <section class="sec-protocols" id="protocols">
     <div class="wrap">
-      <div class="rooms-head js-reveal">
-        <div>
-          <span class="eyeline-dark"><span class="gold-diamond">◇</span> 100% реальные фото клиники на ул. Валерия Гассия, 4/7к3</span>
-          <h2 class="lux-h2">Чистота и <em class="lux-italic">спокойствие</em> с порога</h2>
-        </div>
-        <div class="room-tabs" role="tablist" aria-label="Помещения клиники">
-          <button type="button" class="r-tab is-active" data-room="cab1">Кабинет №1</button>
-          <button type="button" class="r-tab" data-room="sterile">Стерилизация класс B</button>
-          <button type="button" class="r-tab" data-room="lounge">Лаунж-ресепшн</button>
-          <button type="button" class="r-tab" data-room="cab2">Кабинет №2</button>
-        </div>
+      <div class="proto-head js-reveal">
+        <span class="gold-kicker">✦ 6 КЛЮЧЕВЫХ НАПРАВЛЕНИЙ · КЛИКНИТЕ НА ПАНЕЛЬ ДЛЯ РАСКРЫТИЯ</span>
+        <h2 class="royal-h2">Авторские <em class="gold-italic">протоколы лечения</em></h2>
       </div>
 
-      <div class="room-showcase js-reveal">
-        <div class="room-photo-stage">
-          <img id="roomImg" src="assets/cabinet-main.jpg" alt="Кабинет клиники DUBAI DENT" class="room-img">
-          <div class="room-curtain" id="roomCurtain" aria-hidden="true"></div>
-          <span class="room-chip" id="roomChip">Установка Mercury · Портативный рентген · ТВ</span>
-        </div>
-
-        <div class="room-info">
-          <span class="room-num" id="roomNum">01 / 04</span>
-          <h3 class="room-title" id="roomTitle">Основной терапевтический и хирургический кабинет</h3>
-          <p class="room-desc" id="roomDesc">
-            Новые бесшумные установки Mercury с анатомическим креслом, портативный прицельный рентген прямо у кресла (не нужно ходить по коридорам) и большой экран, чтобы снять напряжение во время приёма.
-          </p>
-          <div class="room-highlights" id="roomHighlights">
-            <div><strong>Без боли</strong><span>Современная компьютерная и аппликационная анестезия</span></div>
-            <div><strong>Стерильность 100%</strong><span>Инструменты вскрываются в крафт-пакетах при пациенте</span></div>
+      <div class="palace-accordion js-reveal" id="palaceAccordion">
+        <article class="palace-door is-open" data-door="implant">
+          <div class="door-spine">
+            <span class="door-num">01</span>
+            <span class="door-vert">ИМПЛАНТАЦИЯ</span>
           </div>
-          <a href="#plan" class="btn-capsule btn-capsule-teal">
-            <span>Записаться на знакомство с клиникой — 0 ₽</span>
-            <i class="cap-orb" aria-hidden="true">→</i>
-          </a>
-        </div>
+          <div class="door-body">
+            <span class="door-tag">ХИРУРГИЯ И ОРТОПЕДИЯ · ПОД КЛЮЧ</span>
+            <h3>Имплантация Dentium &amp; Цирконий</h3>
+            <p>Восстановление одного зуба или полной улыбки с высокой приживаемостью. Прозрачная фиксированная смета без скрытых доплат и официальная гарантия клиники.</p>
+            <ul class="door-bullets">
+              <li>Проверенная южнокорейская система Dentium</li>
+              <li>Безметалловые коронки из диоксида циркония</li>
+              <li>Бесплатная первичная консультация имплантолога</li>
+            </ul>
+            <div class="door-foot">
+              <strong class="door-price">от 35 000 ₽</strong>
+              <button type="button" class="btn-foil btn-sm door-add" data-plan-add="implant-dentium"><span>+ В план</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="palace-door" data-door="veneers">
+          <div class="door-spine">
+            <span class="door-num">02</span>
+            <span class="door-vert">ВИНИРЫ E-MAX</span>
+          </div>
+          <div class="door-body">
+            <span class="door-tag">ЭСТЕТИЧЕСКАЯ СТОМАТОЛОГИЯ</span>
+            <h3>Керамические виниры E-Max</h3>
+            <p>Ультратонкие накладки с живой полупрозрачностью режущего края. Закрывают сколы, щели и потемнения, сохраняя натуральность при любом освещении.</p>
+            <ul class="door-bullets">
+              <li>Индивидуальный подбор по шкале VITA</li>
+              <li>Комфортная примерка и бесплатная коррекция нюансов</li>
+              <li>Гарантия клиники ООО «ЭВОЛМЕД»</li>
+            </ul>
+            <div class="door-foot">
+              <strong class="door-price">от 22 000 ₽</strong>
+              <button type="button" class="btn-foil btn-sm door-add" data-plan-add="veneers-emax"><span>+ В план</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="palace-door" data-door="wisdom">
+          <div class="door-spine">
+            <span class="door-num">03</span>
+            <span class="door-vert">«ВОСЬМЁРКИ»</span>
+          </div>
+          <div class="door-body">
+            <span class="door-tag">ХИРУРГИЯ БЕЗ БОЛИ · СТАЖ 20+ ЛЕТ</span>
+            <h3>Атравматичное удаление зубов мудрости</h3>
+            <p>Главная гордость наших отзывов: хирург Фархад Закирович удаляет сложные «восьмёрки» настолько бережно и быстро, что пациенты не замечают самого момента удаления.</p>
+            <ul class="door-bullets">
+              <li>Деликатная двухэтапная анестезия без боли</li>
+              <li>Аккуратная работа без травмирования соседних зубов</li>
+              <li>Быстрое заживление и контроль после приёма</li>
+            </ul>
+            <div class="door-foot">
+              <strong class="door-price">от 5 500 ₽</strong>
+              <button type="button" class="btn-foil btn-sm door-add" data-plan-add="wisdom-remove"><span>+ В план</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="palace-door" data-door="endo">
+          <div class="door-spine">
+            <span class="door-num">04</span>
+            <span class="door-vert">СПАСЕНИЕ ЗУБОВ</span>
+          </div>
+          <div class="door-body">
+            <span class="door-tag">ЭНДОДОНТИЯ И ТЕРАПИЯ</span>
+            <h3>Лечение кариеса и спасение сложных каналов</h3>
+            <p>Берёмся за случаи, где в других клиниках предлагают удаление. Реальный кейс из отзывов: спасли зуб ребёнку, извлекли сломанный инструмент из канала после гос.клиники.</p>
+            <ul class="door-bullets">
+              <li>Прицельный рентген-контроль прямо в кресле</li>
+              <li>Художественная реставрация точно в цвет эмали</li>
+              <li>Честная диагностика без навязывания лишнего</li>
+            </ul>
+            <div class="door-foot">
+              <strong class="door-price">от 4 500 ₽</strong>
+              <button type="button" class="btn-foil btn-sm door-add" data-plan-add="caries-treat"><span>+ В план</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="palace-door" data-door="hygiene">
+          <div class="door-spine">
+            <span class="door-num">05</span>
+            <span class="door-vert">ГИГИЕНА SPA</span>
+          </div>
+          <div class="door-body">
+            <span class="door-tag">ПРОФИЛАКТИКА + ПОДАРОК</span>
+            <h3>Бережная профгигиена без обезболивания</h3>
+            <p>Пациенты пишут: впервые за 15 лет чистка прошла полностью без укола и дискомфорта. Детально разбираем домашний уход и дарим профессиональную зубную щётку.</p>
+            <ul class="door-bullets">
+              <li>Мягкое снятие камня и пигмента + полировка</li>
+              <li>Естественное осветление на 1–2 тона</li>
+              <li>Премиальная зубная щётка в подарок каждому</li>
+            </ul>
+            <div class="door-foot">
+              <strong class="door-price">от 4 500 ₽</strong>
+              <button type="button" class="btn-foil btn-sm door-add" data-plan-add="hygiene-pro"><span>+ В план</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="palace-door" data-door="kids">
+          <div class="door-spine">
+            <span class="door-num">06</span>
+            <span class="door-vert">ДЕТСКИЙ ПРИЁМ</span>
+          </div>
+          <div class="door-body">
+            <span class="door-tag">АДАПТАЦИЯ БЕЗ СЛЁЗ</span>
+            <h3>Детская стоматология без страха</h3>
+            <p>Ярослава Сергеевна бережно лечит даже малышей после негативного опыта в других клиниках: мультфильмы на экране, мягкое знакомство и полное отсутствие страха.</p>
+            <ul class="door-bullets">
+              <li>Адаптационное знакомство в игровой форме</li>
+              <li>Лечение кариеса и пульпита молочных зубов</li>
+              <li>Спокойные родители и счастливый ребёнок</li>
+            </ul>
+            <div class="door-foot">
+              <strong class="door-price">от 3 900 ₽</strong>
+              <button type="button" class="btn-foil btn-sm door-add" data-plan-add="kids-care"><span>+ В план</span></button>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- ========================================================================
-       CHAPTER 4: REAL DOCTORS OF DUBAI DENT (EDITORIAL MAGAZINE SPREAD)
+       CHAPTER 4: CALACATTA MARBLE CONTRAST GALLERY — 4 REAL ROOMS & DOCTORS
        ======================================================================== -->
-  <section class="sec-doctors" id="doctors">
+  <section class="sec-marble" id="gallery">
     <div class="wrap">
-      <div class="docs-head js-reveal">
-        <span class="eyeline-dark"><span class="gold-diamond">◇</span> Золотые руки — главная причина рейтинга 5.0</span>
-        <h2 class="lux-h2">Врачи, которым <em class="lux-italic">доверяют семьи</em></h2>
-      </div>
-
-      <div class="doctors-grid">
-        <article class="doc-card js-reveal">
-          <div class="doc-arch-badge"><span>ФЗ</span></div>
-          <div class="doc-meta">Стаж более 20 лет · Хирург, эндодонтист, терапевт</div>
-          <h3>Исмаилов Фархад Закирович</h3>
-          <p>
-            Специалист по самым сложным случаям: атравматично удаляет зубы мудрости так, что пациенты не замечают самого момента удаления, спасает зубы со сломанными инструментами в каналах после других клиник и делает точное протезирование.
-          </p>
-          <blockquote class="doc-quote">
-            «Думала врач просто делает осмотр после укола, а он уже удалил зуб мудрости — была в шоке в лучшем смысле!»
-          </blockquote>
-          <button type="button" class="btn-arch-outline doc-book-btn" data-doc="Исмаилов Фархад Закирович">
-            <span>Записаться к Фархаду Закировичу</span>
-          </button>
-        </article>
-
-        <article class="doc-card doc-card-featured js-reveal">
-          <div class="doc-arch-badge doc-badge-gold"><span>ЯС</span></div>
-          <div class="doc-meta">Взрослый и детский стоматолог · Гигиена без боли</div>
-          <h3>Ярослава Сергеевна</h3>
-          <p>
-            Доктор, который навсегда снимает страх перед стоматологией. Дети после неудачного опыта в других местах спокойно лечат у неё пульпит, а взрослые впервые за 15 лет проходят профгигиену полностью без укола и дискомфорта.
-          </p>
-          <blockquote class="doc-quote">
-            «Сын 7 лет очень боялся стоматологов — вылечили два зуба (пульпит), к этому доктору готов идти снова без страха!»
-          </blockquote>
-          <button type="button" class="btn-capsule btn-capsule-gold doc-book-btn" data-doc="Ярослава Сергеевна">
-            <span>Записаться к Ярославе Сергеевне</span>
-            <i class="cap-orb" aria-hidden="true">→</i>
-          </button>
-        </article>
-
-        <article class="doc-card js-reveal">
-          <div class="doc-arch-badge"><span>ЮМ</span></div>
-          <div class="doc-meta">Стоматолог-имплантолог · Ортопед</div>
-          <h3>Музюкин Юрий Сергеевич</h3>
-          <p>
-            Восстановление утраченных зубов под ключ: проверенные имплантационные системы Dentium, безметалловые циркониевые коронки, эстетические виниры и комфортное протезирование с официальной гарантией клиники.
-          </p>
-          <blockquote class="doc-quote">
-            «Делали протез — быстро, качественно, недорого. Все нюансы решают по гарантии бесплатно!»
-          </blockquote>
-          <button type="button" class="btn-arch-outline doc-book-btn" data-doc="Музюкин Юрий Сергеевич">
-            <span>Записаться к Юрию Сергеевичу</span>
-          </button>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       CHAPTER 5: INTERACTIVE SMILE PLAN CONFIGURATOR (ADULT / CHILD SWITCH)
-       ======================================================================== -->
-  <section class="sec-plan" id="plan">
-    <div class="wrap">
-      <div class="plan-head js-reveal">
+      <div class="marble-head js-reveal">
         <div>
-          <span class="eyeline-dark"><span class="gold-diamond">◇</span> Прозрачный расчёт · Без навязывания лишних услуг</span>
-          <h2 class="lux-h2">Соберите <em class="lux-italic">персональный план</em> визита</h2>
+          <span class="marble-kicker">✦ 100% РЕАЛЬНЫЕ ИНТЕРЬЕРЫ · УЛ. ВАЛЕРИЯ ГАССИЯ, 4/7К3</span>
+          <h2 class="royal-h2 royal-h2-dark">Стерильность класса B и <em class="gold-italic-dark">бутик-комфорт</em></h2>
         </div>
-
-        <div class="audience-switch" role="tablist" aria-label="Для кого приём">
-          <button type="button" class="aud-btn is-active" data-aud="all">Все услуги</button>
-          <button type="button" class="aud-btn" data-aud="adult">Взрослым</button>
-          <button type="button" class="aud-btn" data-aud="kids">Детям без страха</button>
+        <div class="room-pills" role="tablist" aria-label="Интерьеры клиники">
+          <button type="button" class="rp-btn is-active" data-room="cab1">Кабинет №1</button>
+          <button type="button" class="rp-btn" data-room="sterile">Стерилизация Woson B</button>
+          <button type="button" class="rp-btn" data-room="lounge">Лаунж-ресепшн</button>
+          <button type="button" class="rp-btn" data-room="cab2">Кабинет №2</button>
         </div>
       </div>
 
-      <div class="plan-split">
-        <div class="plan-cards" id="planCards" role="list"></div>
+      <div class="marble-room-card js-reveal">
+        <div class="mr-media">
+          <img id="roomImg" src="assets/cabinet-main.jpg" alt="Кабинет клиники DUBAI DENT">
+          <div class="mr-gold-wipe" id="roomWipe" aria-hidden="true"></div>
+          <span class="mr-tag" id="roomTag">Установка Mercury · Рентген у кресла · Экран ТВ</span>
+        </div>
+        <div class="mr-copy">
+          <span class="mr-index" id="roomNum">01 / 04</span>
+          <h3 id="roomTitle">Терапевтический и хирургический кабинет №1</h3>
+          <p id="roomDesc">Бесшумная анатомическая установка Mercury, портативный рентген-аппарат прямо у кресла и большой экран — чтобы вы чувствовали себя в VIP-салоне, а не в поликлинике.</p>
+          <div class="mr-specs" id="roomSpecs">
+            <div><strong>Контроль боли</strong><span>Современная деликатная анестезия</span></div>
+            <div><strong>Крафт-пакеты</strong><span>Вскрываются строго при пациенте</span></div>
+          </div>
+        </div>
+      </div>
 
-        <aside class="plan-summary js-reveal" aria-label="Ваш план визита в DUBAI DENT">
-          <div class="ps-head">
-            <span class="ps-kicker">◇ DUBAI DENT · ПЕРСОНАЛЬНЫЙ ПЛАН</span>
+      <!-- Real Doctors on Warm Marble -->
+      <div class="masters-block" id="masters">
+        <div class="masters-head js-reveal">
+          <span class="marble-kicker">✦ КОМАНДА С ЗОЛОТЫМИ РУКАМИ · РЕАЛЬНЫЕ ВРАЧИ КЛИНИКИ</span>
+          <h2 class="royal-h2 royal-h2-dark">Доктора, которых <em class="gold-italic-dark">советуют близким</em></h2>
+        </div>
+
+        <div class="masters-grid">
+          <article class="master-card js-reveal" data-tilt>
+            <div class="mc-monogram">ФЗ</div>
+            <span class="mc-role">Хирург · Эндодонтист · Терапевт · Стаж 20+ лет</span>
+            <h3>Исмаилов Фархад Закирович</h3>
+            <p>Специалист по сложнейшему удалению зубов мудрости без боли, спасению зубов после неудачного лечения в других местах и точному протезированию.</p>
+            <blockquote>«Думала врач просто делает осмотр после укола, а он уже удалил зуб мудрости — была в восторге!»</blockquote>
+            <button type="button" class="btn-dark-pill doc-pick" data-doc="Исмаилов Фархад Закирович">Записаться к Фархаду Закировичу</button>
+          </article>
+
+          <article class="master-card master-card-royal js-reveal" data-tilt>
+            <div class="mc-monogram mc-monogram-gold">ЯС</div>
+            <span class="mc-role">Взрослый и детский стоматолог · Гигиенист</span>
+            <h3>Ярослава Сергеевна</h3>
+            <p>Навсегда убирает страх перед лечением у детей и взрослых: бережная чистка без укола впервые за 15 лет и мягкое лечение детского пульпита без слёз.</p>
+            <blockquote>«Сын 7 лет очень боялся врачей — вылечили два зуба (пульпит), к этому доктору готов идти снова без страха!»</blockquote>
+            <button type="button" class="btn-foil btn-full doc-pick" data-doc="Ярослава Сергеевна"><span>Записаться к Ярославе Сергеевне</span></button>
+          </article>
+
+          <article class="master-card js-reveal" data-tilt>
+            <div class="mc-monogram">ЮМ</div>
+            <span class="mc-role">Стоматолог-имплантолог · Ортопед</span>
+            <h3>Музюкин Юрий Сергеевич</h3>
+            <p>Эстетическое протезирование, имплантация Dentium под ключ, коронки из диоксида циркония и керамические виниры E-Max с официальной гарантией.</p>
+            <blockquote>«Делали протез — быстро, качественно, недорого. Все нюансы решают по гарантии бесплатно!»</blockquote>
+            <button type="button" class="btn-dark-pill doc-pick" data-doc="Музюкин Юрий Сергеевич">Записаться к Юрию Сергеевичу</button>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CHAPTER 5: ROYAL OBSIDIAN VAULT — SMILE PLAN + REVIEWS 5.0 + VIP BOT + MAP
+       ======================================================================== -->
+  <section class="sec-vault" id="vault">
+    <div class="wrap">
+      <!-- Part A: Interactive Smile Plan & Direct Booking Vault -->
+      <div class="vault-head js-reveal">
+        <div>
+          <span class="gold-kicker">✦ ПЕРСОНАЛЬНЫЙ ПЛАН ВИЗИТА · ПЕРВИЧНАЯ КОНСУЛЬТАЦИЯ 0 ₽</span>
+          <h2 class="royal-h2">Соберите свой <em class="gold-italic">план улыбки</em></h2>
+        </div>
+        <div class="aud-toggle" role="tablist" aria-label="Для кого визит">
+          <button type="button" class="at-btn is-active" data-aud="all">Все</button>
+          <button type="button" class="at-btn" data-aud="adult">Взрослым</button>
+          <button type="button" class="at-btn" data-aud="kids">Детям без страха</button>
+        </div>
+      </div>
+
+      <div class="vault-grid">
+        <div class="vault-services" id="planCards" role="list"></div>
+
+        <aside class="gold-pass js-reveal" aria-label="VIP-запись в DUBAI DENT">
+          <div class="gp-top">
+            <span class="gp-kicker">✦ DUBAI DENT · VIP PASS</span>
             <h3>Запись на приём</h3>
           </div>
 
-          <div class="ps-tags" id="psMetaTags">
-            <span class="ps-tag" id="psDoctorTag">Врач: любой свободный специалист</span>
-            <span class="ps-tag" id="psShadeTag">Оттенок VITA: BL3 (Голливуд)</span>
+          <div class="gp-meta">
+            <span id="psDoctorTag">Врач: любой свободный специалист</span>
+            <span id="psShadeTag">Оттенок VITA: OM3 · Натуральный Голливуд</span>
           </div>
 
-          <div class="ps-form">
-            <label class="ps-lbl" for="patientName">Ваше имя (или имя ребёнка)</label>
-            <input type="text" id="patientName" class="ps-input" placeholder="Например: Анна" autocomplete="off">
-
-            <div class="ps-time-row">
-              <span class="ps-lbl">Удобное время</span>
-              <div class="ps-times">
-                <button type="button" class="tm-btn is-active" data-time="Утро (09:00–13:00)">Утро</button>
-                <button type="button" class="tm-btn" data-time="День (13:00–17:00)">День</button>
-                <button type="button" class="tm-btn" data-time="Вечер (17:00–20:00)">Вечер</button>
-              </div>
+          <div class="gp-form">
+            <label for="patientName">Ваше имя (или имя ребёнка)</label>
+            <input type="text" id="patientName" placeholder="Например: Анна" autocomplete="off">
+            <div class="gp-times">
+              <button type="button" class="gt-btn is-active" data-time="Утро (09:00–13:00)">Утро</button>
+              <button type="button" class="gt-btn" data-time="День (13:00–17:00)">День</button>
+              <button type="button" class="gt-btn" data-time="Вечер (17:00–20:00)">Вечер</button>
             </div>
           </div>
 
-          <div class="ps-list-wrap">
-            <div class="ps-list-top">
+          <div class="gp-list-box">
+            <div class="gp-list-head">
               <span>Выбранные процедуры</span>
-              <button type="button" class="ps-clear" id="clearPlanBtn">Очистить</button>
+              <button type="button" id="clearPlanBtn">Очистить</button>
             </div>
-            <ul class="ps-list" id="planList"></ul>
+            <ul id="planList"></ul>
           </div>
 
-          <div class="ps-total-row">
+          <div class="gp-total">
             <div>
-              <span class="ps-tot-k">Ориентир стоимости</span>
-              <span class="ps-tot-note">Точный план и цену врач фиксирует на бесплатном осмотре</span>
+              <span>Ориентир стоимости</span>
+              <small>Точный план фиксируется на бесплатном осмотре</small>
             </div>
-            <strong class="ps-tot-val" id="planTotal">0 ₽</strong>
+            <strong id="planTotal">0 ₽</strong>
           </div>
 
-          <div class="ps-actions">
-            <a
-              href="https://wa.me/message/7TKTJEI6X6H5O1"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-capsule btn-capsule-gold btn-full"
-              id="sendWaBtn"
-            >
-              <span>Записаться в WhatsApp</span>
-              <i class="cap-orb" aria-hidden="true">→</i>
+          <div class="gp-actions">
+            <a href="https://wa.me/79181383232" target="_blank" rel="noopener noreferrer" class="btn-foil btn-full" id="sendWaBtn">
+              <span>Отправить план в WhatsApp</span>
+              <i class="foil-shine" aria-hidden="true"></i>
             </a>
-            <div class="ps-sub-btns">
-              <a
-                href="https://t.me/+79181383232"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-glass-gold"
-                id="sendTgBtn"
-              >
-                Написать в Telegram
-              </a>
-              <a href="tel:+79181383232" class="btn-glass-gold">Позвонить</a>
+            <div class="gp-sub-row">
+              <a href="https://t.me/+79181383232" target="_blank" rel="noopener noreferrer" class="btn-obsidian" id="sendTgBtn">В Telegram</a>
+              <a href="tel:+79181383232" class="btn-obsidian">Позвонить</a>
             </div>
           </div>
         </aside>
       </div>
-    </div>
-  </section>
 
-  <!-- ========================================================================
-       CHAPTER 6: REAL 5.0 REVIEWS + TELEGRAM CARE BOT + LUXURY GMR MAP
-       ======================================================================== -->
-  <section class="sec-hub" id="reviews-hub">
-    <div class="wrap">
-      <div class="hub-top-grid">
-        <div class="reviews-column js-reveal">
-          <span class="eyeline-dark"><span class="gold-diamond">◇</span> 5.0 из 5 на Яндекс Картах · 53 отзыва</span>
-          <h2 class="lux-h2">Реальные истории <em class="lux-italic">пациентов</em></h2>
+      <!-- Part B: Authentic 5.0 Reviews + Obsidian-Gold Telegram VIP Bot -->
+      <div class="hub-row">
+        <div class="rev-col js-reveal">
+          <span class="gold-kicker">✦ 5.0 ИЗ 5 НА ЯНДЕКС КАРТАХ · 53 РЕАЛЬНЫХ ОТЗЫВА</span>
+          <h3 class="hub-h3">Голоса пациентов</h3>
 
-          <div class="reviews-masonry">
-            <article class="rev-box">
-              <div class="rev-meta"><strong>Аня Афанасьева</strong><span>7 декабря · ★★★★★</span></div>
-              <p>«Удаляла зуб мудрости у Фархада Закировича — это было лучшее удаление! Я думала врач просто делает осмотр после укола, а он уже его удалил — была в шоке в самом хорошем смысле!»</p>
+          <div class="rev-cards">
+            <article class="rc-item">
+              <div class="rc-top"><strong>Аня Афанасьева</strong><span>7 дек · ★★★★★</span></div>
+              <p>«Удаляла зуб мудрости у Фархада Закировича — я думала врач просто делает осмотр после укола, а он уже его и удалил! Была в шоке в самом хорошем смысле!»</p>
             </article>
-
-            <article class="rev-box rev-box-tinted">
-              <div class="rev-meta"><strong>Кристина Б.</strong><span>27 ноября · ★★★★★</span></div>
-              <p>«Ребёнку в гос.стоматологии оставили металлический инструмент при чистке канала, и Фархад Закирович спас зуб — иначе пришлось бы удалять. Теперь ходим только сюда!»</p>
+            <article class="rc-item">
+              <div class="rc-top"><strong>Кристина Б.</strong><span>27 ноя · ★★★★★</span></div>
+              <p>«Ребёнку в гос.стоматологии оставили металлический инструмент при чистке канала, и Фархад Закирович спас зуб — теперь ходим только сюда!»</p>
             </article>
-
-            <article class="rev-box">
-              <div class="rev-meta"><strong>Vladimir</strong><span>23 октября · ★★★★★</span></div>
-              <p>«Огромное спасибо Ярославе Сергеевне! Впервые за 15 лет сделал чистку без обезболивания, всё прошло комфортно и безболезненно. Я в восторге!»</p>
+            <article class="rc-item">
+              <div class="rc-top"><strong>Vladimir</strong><span>23 окт · ★★★★★</span></div>
+              <p>«Огромное спасибо Ярославе Сергеевне! Впервые за 15 лет сделал чистку без обезболивания, всё прошло комфортно и безболезненно.»</p>
             </article>
-
-            <article class="rev-box rev-box-tinted">
-              <div class="rev-meta"><strong>Ангелина Родионова</strong><span>22 октября · ★★★★★</span></div>
+            <article class="rc-item">
+              <div class="rc-top"><strong>Ангелина Родионова</strong><span>22 окт · ★★★★★</span></div>
               <p>«Очень аккуратно и безболезненно почистили зубы, подробно объяснили уход и ещё классную зубную щётку подарили!»</p>
             </article>
           </div>
         </div>
 
-        <div class="bot-column js-reveal">
-          <span class="eyeline-dark"><span class="gold-diamond">◇</span> Интерактивный макет заботы о пациентах</span>
-          <h2 class="lux-h2">Telegram-бот <em class="lux-italic">клиники 24/7</em></h2>
-          <p class="bot-intro">
-            Записывает на бесплатный осмотр даже ночью, напоминает о визите за 3 часа и мягко возвращает пациента на профгигиену каждые 6 месяцев.
-          </p>
+        <div class="bot-col js-reveal">
+          <span class="gold-kicker">✦ ДЕМО TELEGRAM-АССИСТЕНТА КЛИНИКИ 24/7</span>
+          <h3 class="hub-h3">Забота о пациенте на автопилоте</h3>
 
-          <div class="champagne-phone">
-            <div class="cp-head">
-              <span class="cp-ava">DD</span>
+          <div class="obsidian-phone">
+            <div class="op-head">
+              <span class="op-ava">DD</span>
               <div>
-                <strong>DUBAI DENT · Забота 24/7</strong>
-                <span>личный ассистент клиники</span>
+                <strong>DUBAI DENT · Concierge Bot</strong>
+                <span>запись 24/7 · напоминание о гигиене</span>
               </div>
             </div>
-
-            <div class="cp-feed" id="tgFeed" aria-live="polite">
-              <div class="cp-bub is-bot">
-                Здравствуйте! Я ассистент клиники DUBAI DENT (ул. Валерия Гассия, 4/7к3). Подберу удобное окно на бесплатную консультацию или запишу к нужному доктору.
-                <em>10:15</em>
+            <div class="op-feed" id="tgFeed" aria-live="polite">
+              <div class="op-msg is-bot">
+                Здравствуйте! Я консьерж-бот клиники DUBAI DENT (ул. Валерия Гассия, 4/7к3). Запишу на бесплатный осмотр, подберу окно к доктору или напомню о чистке через полгода.
+                <em>10:20</em>
               </div>
             </div>
-
-            <div class="cp-pad" id="tgPad">
-              <button type="button" class="cp-key" data-bot="consult">Бесплатная консультация 0 ₽</button>
-              <button type="button" class="cp-key" data-bot="farhad">Запись к Фархаду Закировичу</button>
-              <button type="button" class="cp-key" data-bot="kids">Детский приём без страха</button>
-              <button type="button" class="cp-key" data-bot="hygiene">Напомнить о гигиене через 6 мес</button>
+            <div class="op-pad" id="tgPad">
+              <button type="button" class="op-key" data-bot="consult">Консультация 0 ₽</button>
+              <button type="button" class="op-key" data-bot="farhad">К Фархаду Закировичу</button>
+              <button type="button" class="op-key" data-bot="kids">Детский приём</button>
+              <button type="button" class="op-key" data-bot="hygiene">Напомнить о гигиене</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Full-Width Architectural Location & Night Facade Card -->
-      <div class="location-card js-reveal">
-        <div class="loc-facade">
-          <img src="assets/facade.jpg" alt="Вход в стоматологическую клинику DUBAI DENT на ул. Валерия Гассия, 4/7к3">
-          <span class="loc-hint">Ориентир — вход рядом с аптекой «Апрель»</span>
+      <!-- Part C: Night Architectural Facade & Gold GMR Map -->
+      <div class="address-monolith js-reveal">
+        <div class="am-facade">
+          <img src="assets/facade.jpg" alt="Ночной фасад клиники DUBAI DENT на ул. Валерия Гассия, 4/7к3">
+          <span>Ориентир — вход рядом с аптекой «Апрель»</span>
         </div>
 
-        <div class="loc-details">
-          <span class="gold-pill">◇ ГМР · Краснодар · Ежедневно 09:00–20:00</span>
-          <h3>Ждём вас на ул. Валерия Гассия, 4/7к3</h3>
-          <p>1-й этаж, удобная парковка у дома, микрорайон Гидростроителей. Юридическое лицо: ООО «ЭВОЛМЕД» (ОГРН 1242300067041).</p>
-
-          <div class="loc-contacts">
-            <a href="tel:+79181383232" class="loc-phone">+7 (918) 138-32-32</a>
-            <div class="loc-btns">
-              <a href="https://wa.me/message/7TKTJEI6X6H5O1" target="_blank" rel="noopener noreferrer" class="btn-capsule btn-capsule-gold"><span>WhatsApp</span></a>
-              <a href="https://t.me/+79181383232" target="_blank" rel="noopener noreferrer" class="btn-glass-gold">Telegram</a>
-              <a href="https://yandex.ru/maps/?rtext=~44.986698,39.070543&rtt=auto" target="_blank" rel="noopener noreferrer" class="btn-glass-gold">Маршрут</a>
-            </div>
+        <div class="am-info">
+          <span class="gold-kicker">✦ КРАСНОДАР · ГМР · ЕЖЕДНЕВНО 09:00–20:00</span>
+          <h3>ул. имени Валерия Гассия, 4/7к3</h3>
+          <p>1-й этаж, удобный заезд и парковка у дома. ООО «ЭВОЛМЕД» (ОГРН 1242300067041).</p>
+          <a href="tel:+79181383232" class="am-phone">+7 (918) 138-32-32</a>
+          <div class="am-btns">
+            <a href="https://wa.me/message/7TKTJEI6X6H5O1" target="_blank" rel="noopener noreferrer" class="btn-foil btn-sm"><span>WhatsApp</span></a>
+            <a href="https://t.me/+79181383232" target="_blank" rel="noopener noreferrer" class="btn-obsidian">Telegram</a>
+            <a href="https://yandex.ru/maps/?rtext=~44.986698,39.070543&rtt=auto" target="_blank" rel="noopener noreferrer" class="btn-obsidian">Маршрут</a>
           </div>
         </div>
 
-        <div class="loc-map" id="locMap">
-          <div class="gold-map-scene" id="goldMapBlueprint">
-            <svg viewBox="0 0 360 250" class="gold-map-svg" role="img" aria-label="Карта проезда DUBAI DENT, ул. Валерия Гассия, 4/7к3">
+        <div class="am-map" id="locMap">
+          <div class="gold-map-box" id="goldMapBlueprint">
+            <svg viewBox="0 0 360 250" class="gm-svg" role="img" aria-label="Карта DUBAI DENT, Краснодар, ул. Валерия Гассия, 4/7к3">
               <defs>
-                <pattern id="gGrid" width="22" height="22" patternUnits="userSpaceOnUse">
-                  <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(215,167,71,0.09)" stroke-width="1"/>
+                <pattern id="royalGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                  <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(217,169,68,0.08)" stroke-width="1"/>
                 </pattern>
+                <radialGradient id="gBeacon" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(217,169,68,0.6)"/>
+                  <stop offset="100%" stop-color="rgba(217,169,68,0)"/>
+                </radialGradient>
               </defs>
-              <rect width="360" height="250" fill="#0B2228"/>
-              <rect width="360" height="250" fill="url(#gGrid)"/>
-
-              <path d="M 0 218 Q 140 198, 250 226 T 360 210 L 360 250 L 0 250 Z" fill="rgba(56,189,248,0.12)"/>
-              <path d="M 0 116 Q 180 104, 360 124" stroke="#1E4650" stroke-width="13" fill="none"/>
-              <path d="M 0 116 Q 180 104, 360 124" stroke="#D7A747" stroke-width="1.8" fill="none"/>
-              <path d="M 134 0 L 154 250" stroke="#16363E" stroke-width="9"/>
-              <path d="M 278 0 L 266 250" stroke="#16363E" stroke-width="7"/>
-
-              <text x="18" y="102" font-family="Onest, sans-serif" font-size="10" font-weight="600" fill="#F2CE7E">ул. Валерия Гассия</text>
-              <text x="218" y="236" font-family="Onest, sans-serif" font-size="9.5" fill="rgba(250,247,241,0.55)">мкр. Гидростроителей (ГМР)</text>
-
-              <circle cx="196" cy="112" r="26" fill="rgba(215,167,71,0.18)"/>
-              <circle cx="196" cy="112" r="7" fill="#F2CE7E" stroke="#0E2A30" stroke-width="2.5"/>
-              <rect x="116" y="60" width="160" height="28" rx="14" fill="#FAF7F1" stroke="#D7A747" stroke-width="1.2"/>
-              <text x="196" y="78" text-anchor="middle" font-family="Tenor Sans, sans-serif" font-size="10.5" fill="#0E2A30">DUBAI DENT · Гассия, 4/7к3</text>
+              <rect width="360" height="250" fill="#080C12"/>
+              <rect width="360" height="250" fill="url(#royalGrid)"/>
+              <path d="M 0 218 Q 140 198, 250 226 T 360 210 L 360 250 L 0 250 Z" fill="rgba(56,189,248,0.1)"/>
+              <path d="M 0 116 Q 180 104, 360 124" stroke="#182130" stroke-width="14" fill="none"/>
+              <path d="M 0 116 Q 180 104, 360 124" stroke="#D9A944" stroke-width="1.8" fill="none"/>
+              <path d="M 134 0 L 154 250" stroke="#121925" stroke-width="9"/>
+              <path d="M 278 0 L 266 250" stroke="#121925" stroke-width="7"/>
+              <text x="16" y="102" font-family="Onest, sans-serif" font-size="10" font-weight="600" fill="#F2D488">ул. Валерия Гассия</text>
+              <text x="206" y="236" font-family="Onest, sans-serif" font-size="9.5" fill="rgba(249,246,238,0.5)">мкр. Гидростроителей (ГМР)</text>
+              <circle cx="196" cy="112" r="34" fill="url(#gBeacon)"/>
+              <circle cx="196" cy="112" r="7" fill="#FFF2C2" stroke="#B07D20" stroke-width="2.5"/>
+              <rect x="112" y="58" width="168" height="28" rx="4" fill="#0D121B" stroke="#D9A944" stroke-width="1.2"/>
+              <text x="196" y="76" text-anchor="middle" font-family="Forum, Georgia, serif" font-size="12" fill="#FFF2C2">DUBAI DENT · Гассия, 4/7к3</text>
             </svg>
-
-            <button type="button" class="btn-capsule btn-capsule-gold map-load-btn" id="loadYandexMapBtn">
-              <span>Открыть живую Яндекс Карту</span>
-            </button>
+            <button type="button" class="btn-foil btn-sm gm-btn" id="loadYandexMapBtn"><span>Открыть живую Яндекс Карту</span></button>
           </div>
           <iframe
             id="yandexMapFrame"
@@ -666,18 +709,17 @@
         </div>
       </div>
 
-      <footer class="lux-footer">
-        <span>DUBAI DENT (ООО «ЭВОЛМЕД») · Краснодар, ул. Валерия Гассия, 4/7к3</span>
+      <footer class="royal-footer">
+        <span>DUBAI DENT · ООО «ЭВОЛМЕД» · Краснодар, ул. им. Валерия Гассия, 4/7к3</span>
         <span>Ежедневно 09:00–20:00 · +7 (918) 138-32-32</span>
       </footer>
     </div>
   </section>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="app.js?v=1" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>
