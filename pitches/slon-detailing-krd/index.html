@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СЛОН Auto Detailing — Премиум-детейлинг и 3-х фазная мойка · Краснодар, ул. 1 Мая, 292</title>
+  <meta name="description" content="Детейлинг-студия и премиум-автомойка СЛОН Auto Detailing в Краснодаре, ул. 1 Мая, 292 (район ККБ). Рейтинг 5.0 ★ (282 отзыва). Полировка, керамика, кварц, 2-х компонентный полимер, анти-дождь, чистка хрома, химчистка салона и мойка двигателя. Ежедневно 09:00–22:00. Тел. +7 (918) 242-53-24.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+  <!-- Emerald Racing Scroll Hairline -->
+  <div class="race-progress" id="raceProgress" aria-hidden="true"></div>
+
+  <!-- Precision Carbon-Emerald Reticle Cursor (Desktop Only) -->
+  <div class="race-dot" id="raceDot" aria-hidden="true"></div>
+  <div class="race-ring" id="raceRing" aria-hidden="true">
+    <span class="race-ring-lbl" id="raceRingLbl"></span>
+  </div>
+
+  <!-- ========================================================================
+       SCENE 0: HEADLIGHT IGNITION INTRO — 4K VECTOR ELEPHANT EMBLEM + LED BEAMS
+       ======================================================================== -->
+  <div class="ignition-veil" id="ignitionVeil" aria-hidden="true">
+    <div class="ig-beams"></div>
+    <div class="ig-core">
+      <!-- Custom 4K Vector Elephant Emblem (inspired by Slon Auto Detailing sign) -->
+      <svg class="ig-svg" viewBox="0 0 360 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="slonChrome" x1="0" y1="0" x2="360" y2="170" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="50%" stop-color="#00E08E"/>
+            <stop offset="100%" stop-color="#C8D6E5"/>
+          </linearGradient>
+        </defs>
+        <!-- Geometric Armored Elephant Silhouette with Raised Trunk & Tusks -->
+        <path class="ig-draw" d="M128 84 L132 54 L148 36 L176 32 L198 38 L210 50 L226 30 L236 16 L241 20 L232 42 L222 58 L234 52 L242 54 L224 66 L216 66 L213 84 L204 84 L203 68 L186 70 L186 84 L176 84 L174 68 L156 68 L154 84 L144 84 L143 66 L136 72 L134 84 Z" stroke="url(#slonChrome)" stroke-width="2" stroke-linejoin="round" fill="rgba(0,224,142,0.09)"/>
+        <!-- Sharp Ivory Tusk Accent -->
+        <path class="ig-draw" d="M214 58 Q230 62 242 52" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="180" y="128" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="38" font-weight="800" letter-spacing="8" fill="#FFFFFF">СЛОН</text>
+        <text x="180" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" letter-spacing="5.5" fill="#00E08E">AUTO DETAILING · KRASNODAR</text>
+      </svg>
+      <div class="ig-rpm"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CARBON GLASS RACING NAVIGATION
+       ======================================================================== -->
+  <header class="carbon-nav" id="carbonNav">
+    <a href="#slon-hero" class="cn-brand" aria-label="СЛОН Auto Detailing — наверх" data-cursor="ВВЕРХ">
+      <svg class="cn-svg" viewBox="0 0 218 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип СЛОН Auto Detailing">
+        <rect x="1.5" y="1.5" width="41" height="41" rx="11" fill="#0D1419" stroke="rgba(0,224,142,0.55)" stroke-width="1.2"/>
+        <path d="M10 31 L11.5 21 L16 15.5 L24 14.5 L29.5 17 L34 11 L36.5 12.5 L32 20 L35.5 19 L31 24 L29 31 H26 V25.5 H21 V31 H18 V25.5 H14 V31 Z" fill="#FFFFFF"/>
+        <path d="M29 22.5 Q33.5 24 37 20.5" stroke="#00E08E" stroke-width="1.8" stroke-linecap="round"/>
+        <text x="54" y="21" font-family="Unbounded, sans-serif" font-size="16.5" font-weight="700" letter-spacing="3" fill="#FFFFFF">СЛОН</text>
+        <text x="54" y="34" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="500" letter-spacing="2.4" fill="#00E08E">AUTO DETAILING</text>
+      </svg>
+    </a>
+
+    <nav class="cn-links" aria-label="Разделы студии">
+      <a href="#hydro-lab">Тест гидрофоба</a>
+      <a href="#garage-config">Калькулятор</a>
+      <a href="#supercar-bay">Шоурум</a>
+      <a href="#drivers-log">282 отзыва</a>
+      <a href="#box-location">1 Мая, 292</a>
+    </nav>
+
+    <div class="cn-right">
+      <a href="tel:+79182425324" class="cn-phone">+7 (918) 242-53-24</a>
+      <a href="https://wa.me/79182425324?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%A1%D0%9B%D0%9E%D0%9D%20Auto%20Detailing%20(%D1%83%D0%BB.%201%20%D0%9C%D0%B0%D1%8F%2C%20292)." target="_blank" rel="noopener noreferrer" class="btn-emerald btn-sm" data-mag data-cursor="ЗАПИСЬ">
+        <span>Занять бокс</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SCENE 1: FULL-BLEED 100VH CINEMA HERO + LIVE SUPERCAR BAY SWITCHER
+       ======================================================================== -->
+  <section class="sec-hero" id="slon-hero">
+    <!-- Live Switchable Fullscreen Car Photography Backdrop -->
+    <div class="hero-backdrop">
+      <img src="assets/hero-smoke.jpg" alt="Mercedes в дыму в боксе СЛОН Auto Detailing Краснодар" id="heroBgImg" class="hero-bg-img">
+      <div class="hero-strobe" id="heroStrobe" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+    </div>
+
+    <!-- 60fps High-Speed Hydrophobic Droplets & Light Streaks Canvas -->
+    <canvas id="rainHydroCanvas" class="hero-rain-canvas" aria-hidden="true"></canvas>
+
+    <div class="wrap hero-inner">
+      <div class="hero-main">
+        <div class="hero-badge js-in">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span>5.0 ★ · 282 ОТЗЫВА НА ЯНДЕКС КАРТАХ · КРАСНОДАР, УЛ. 1 МАЯ, 292</span>
+        </div>
+
+        <h1 class="hero-h1">
+          <span class="h1-mask"><span class="js-ln">БЛЕСК, КОТОРЫЙ</span></span>
+          <span class="h1-mask"><span class="js-ln"><em class="emerald-chrome">ДЕРЖИТСЯ</em></span></span>
+          <span class="h1-mask"><span class="js-ln">ЦЕЛЫЙ МЕСЯЦ</span></span>
+        </h1>
+
+        <p class="hero-lead js-in">
+          Детейлинг-студия и премиум-автомойка <strong>«СЛОН Auto Detailing»</strong> в районе ККБ. От 3-х фазной мойки, антидождя и чистки хрома до полировки, <strong>кварца, керамики 9H</strong>, глубокой химчистки и консервации двигателя. <strong>Ежедневно с 09:00 до 22:00.</strong>
+        </p>
+
+        <div class="hero-ctas js-in">
+          <a href="#hydro-lab" class="btn-emerald btn-lg" data-mag data-cursor="ТЕСТ 9H">
+            <span>Проверить гидрофоб вживую</span>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10.5 5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#garage-config" class="btn-carbon btn-lg" data-mag data-cursor="ПРАЙС">
+            <span>Рассчитать под мой авто</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Live Bay Telemetry HUD Card -->
+      <aside class="hero-hud js-in" id="heroTelemetry">
+        <div class="hh-top">
+          <span class="hh-code" id="bayCode">BAY 01 · SMOKE SHOWCASE</span>
+          <span class="hh-live">● 3 ПОСТА В РАБОТЕ</span>
+        </div>
+        <strong class="hh-car" id="bayCar">Mercedes-Benz C-Class · Детейлинг &amp; Кварц</strong>
+        <p class="hh-work" id="bayWork">3-х фазная мойка, очистка кузова от смолы и битума, кварцевое гидрофобное покрытие и анти-дождь на все стёкла.</p>
+        <div class="hh-specs">
+          <div><span>ГЛЯНЕЦ</span><strong id="bayGloss">99%</strong></div>
+          <div><span>УГОЛ ВОДЫ</span><strong id="bayAngle">114°</strong></div>
+          <div><span>ЗАЩИТА</span><strong id="bayDur">до 12 мес</strong></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Interactive Pit-Stop Car Switcher Dock (4 Real Cars from Their Box!) -->
+    <div class="wrap hero-dock-wrap js-in">
+      <div class="pit-dock" id="pitDock" role="tablist" aria-label="Переключение авто в боксе">
+        <button type="button" class="pit-btn is-active" data-bay="0">
+          <img src="assets/hero-smoke.jpg" alt="Mercedes в дыму">
+          <div><span>01 · SHOWCASE</span><strong>Mercedes в дыму</strong></div>
+        </button>
+        <button type="button" class="pit-btn" data-bay="1">
+          <img src="assets/bmw-m4.jpg" alt="BMW M4 Competition">
+          <div><span>02 · КЕРАМИКА 9H</span><strong>BMW M4 Competition</strong></div>
+        </button>
+        <button type="button" class="pit-btn" data-bay="2">
+          <img src="assets/maserati.jpg" alt="Maserati Levante">
+          <div><span>03 · ПОЛИРОВКА</span><strong>Maserati Levante</strong></div>
+        </button>
+        <button type="button" class="pit-btn" data-bay="3">
+          <img src="assets/g63-amg.jpg" alt="Mercedes-AMG G63">
+          <div><span>04 · КОМПЛЕКС VIP</span><strong>AMG G63 Гелик</strong></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 2: INTERACTIVE 60FPS HYDROPHOBIC & CERAMIC PHYSICS SIMULATOR!
+       MOVE CURSOR = PRESSURE AIR/WATER JET BLOWING 3D BEADS OFF THE CLEARCOAT!
+       ======================================================================== -->
+  <section class="sec-hydro" id="hydro-lab" data-coat="ceramic">
+    <div class="wrap">
+      <div class="sec-head js-reveal">
+        <div>
+          <span class="mono-tag">01 · ИНТЕРАКТИВНЫЙ ТЕСТ ПОКРЫТИЙ И ГИДРОФОБА</span>
+          <h2 class="race-h2">Проверь, как вода <em>слетает с керамики 9H</em></h2>
+        </div>
+        <p class="sec-sub">
+          Переключай защитные слои и <strong>веди курсором по капоту</strong> — это имитация воздушной пушки и дождя на 120 км/ч. Увидишь разницу между голым лаком и работой бокса СЛОН.
+        </p>
+      </div>
+
+      <!-- 4 Coating Physics Selector Blades -->
+      <div class="coat-bar js-reveal" id="coatBar" role="tablist" aria-label="Слой защиты кузова">
+        <button type="button" class="coat-btn" data-coat="raw" data-cursor="42°">
+          <span class="cb-deg">42° · БЕЗ ЗАЩИТЫ</span>
+          <strong>Голый лак «До нас»</strong>
+          <em>Вода и смола липнут плёнкой</em>
+        </button>
+        <button type="button" class="coat-btn" data-coat="polymer" data-cursor="94°">
+          <span class="cb-deg">94° · ОТ 1 500 ₽</span>
+          <strong>2-х комп. полимер</strong>
+          <em>Плотные капли и сочный блеск</em>
+        </button>
+        <button type="button" class="coat-btn" data-coat="quartz" data-cursor="106°">
+          <span class="cb-deg">106° · ОТ 2 500 ₽</span>
+          <strong>Кварцевое покрытие</strong>
+          <em>Мощный гидрофоб на 2–3 месяца</em>
+        </button>
+        <button type="button" class="coat-btn is-active" data-coat="ceramic" data-cursor="116°">
+          <span class="cb-deg">116° · ФЛАГМАН 9H</span>
+          <strong>Полировка + Керамика</strong>
+          <em>Зеркальный щит + анти-дождь</em>
+        </button>
+      </div>
+
+      <!-- Full-Width Interactive Water Bead Physics Canvas + Telemetry Spec Card -->
+      <div class="hydro-grid js-reveal">
+        <div class="hydro-stage" id="hydroStage" data-cursor="НАПОР 💧">
+          <img src="assets/hydro-drops.jpg" alt="Реальный гидрофоб на чёрном кузове после СЛОН Auto Detailing" class="hydro-photo" id="hydroPhoto">
+          <canvas id="hydroSimCanvas" aria-label="Интерактивный симулятор гидрофоба и керамики СЛОН Auto Detailing"></canvas>
+
+          <div class="hs-top">
+            <span class="hs-pill" id="hydroSpecPill">CERAMIC 9H + ANTI-RAIN · CONTACT ANGLE 116°</span>
+            <span class="hs-hint">Води курсором по кузову — сдувай капли потоком воздуха</span>
+          </div>
+
+          <div class="hs-bottom">
+            <button type="button" class="btn-jet-blast" id="jetBlastBtn" data-mag>
+              <span aria-hidden="true">💧</span>
+              <span>Подать напор воды (Тест)</span>
+            </button>
+            <div class="hs-gauges">
+              <div class="hg-box"><span>Угол капли</span><strong id="gAngle">116°</strong></div>
+              <div class="hg-box"><span>Глубина лака</span><strong id="gGloss">+98%</strong></div>
+              <div class="hg-box"><span>Чистота</span><strong id="gDays">30 дн.</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hydro-dossier">
+          <div>
+            <span class="mono-tag" id="hdTag">ФЛАГМАНСКАЯ ЗАЩИТА БОКСА СЛОН</span>
+            <h3 class="hd-h3" id="hdTitle">Восстановительная полировка + Керамика 9H + Анти-дождь</h3>
+            <p class="hd-p" id="hdDesc">
+              Убираем паутинку, затёртости и голограммы, возвращаем кузову глубину нового авто и закрываем твёрдым керамическим щитом. Грязь, битум и смола деревьев просто не прилипают к лаку.
+            </p>
+            <div class="hd-specs" id="hdSpecs"></div>
+          </div>
+
+          <div class="hd-foot">
+            <div class="hd-price-line">
+              <div>
+                <span class="hd-plbl">Стоимость комплекса</span>
+                <strong class="hd-pval" id="hdPrice">от 14 000 ₽</strong>
+              </div>
+              <span class="hd-chip" id="hdChip">Гарантия эффекта</span>
+            </div>
+            <a href="https://wa.me/79182425324" target="_blank" rel="noopener noreferrer" class="btn-emerald btn-full" id="hdWaBtn" data-mag>
+              <span>Записаться на эту защиту в WhatsApp</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 3: INTERACTIVE GARAGE CONFIGURATOR BY VEHICLE CLASS (4 CLASSES × 12 SERVICES!)
+       FIXES EMPTY CATALOG ON THEIR CLIENTS.SITE WITH EXACT SERVICES FROM THEIR BOX COLUMNS!
+       ======================================================================== -->
+  <section class="sec-config" id="garage-config">
+    <div class="wrap">
+      <div class="sec-head js-reveal">
+        <div>
+          <span class="mono-tag">02 · ГАРАЖНЫЙ КОНФИГУРАТОР ПО КЛАССУ АВТОМОБИЛЯ</span>
+          <h2 class="race-h2">Выбери кузов и <em>собери свой наряд-заказ</em></h2>
+        </div>
+        <p class="sec-sub">
+          Все реальные услуги с колонн нашего бокса на ул. 1 Мая, 292. Выбери класс машины — цены и время в боксе пересчитаются автоматически.
+        </p>
+      </div>
+
+      <!-- 4 Interactive Vehicle Class Cards with 4K SVG Silhouettes -->
+      <div class="class-grid js-reveal" id="classGrid" role="tablist" aria-label="Класс автомобиля">
+        <button type="button" class="class-card is-active" data-cls="sedan" data-mult="1.0">
+          <svg viewBox="0 0 120 44" fill="none" aria-hidden="true"><path d="M12 31 H108 L104 22 L84 18 L66 10 H40 L24 19 L12 22 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="30" cy="31" r="6" fill="#07090B" stroke="currentColor" stroke-width="1.8"/><circle cx="88" cy="31" r="6" fill="#07090B" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>КАТЕГОРИЯ 1 · ×1.0</span>
+          <strong>Седан / Купе</strong>
+          <em>BMW 3/4, Camry, Mercedes C/E</em>
+        </button>
+
+        <button type="button" class="class-card" data-cls="crossover" data-mult="1.2">
+          <svg viewBox="0 0 120 44" fill="none" aria-hidden="true"><path d="M12 31 H108 L105 18 L86 15 L72 8 H32 L18 18 L12 21 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="30" cy="31" r="6.5" fill="#07090B" stroke="currentColor" stroke-width="1.8"/><circle cx="88" cy="31" r="6.5" fill="#07090B" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>КАТЕГОРИЯ 2 · ×1.2</span>
+          <strong>Кроссовер / Бизнес</strong>
+          <em>Maserati Levante, BMW X5/X6</em>
+        </button>
+
+        <button type="button" class="class-card" data-cls="suv" data-mult="1.4">
+          <svg viewBox="0 0 120 44" fill="none" aria-hidden="true"><path d="M10 31 H110 L108 14 L84 12 L78 6 H18 L12 16 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="29" cy="31" r="7" fill="#07090B" stroke="currentColor" stroke-width="1.8"/><circle cx="90" cy="31" r="7" fill="#07090B" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>КАТЕГОРИЯ 3 · ×1.4</span>
+          <strong>Внедорожник / Гелик</strong>
+          <em>AMG G63, LC 300, Cayenne</em>
+        </button>
+
+        <button type="button" class="class-card" data-cls="moto" data-mult="0.65">
+          <svg viewBox="0 0 120 44" fill="none" aria-hidden="true"><path d="M26 30 L48 16 H70 L84 22 L92 30 M56 16 L64 9 H74" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="30" r="7.5" fill="#07090B" stroke="currentColor" stroke-width="1.8"/><circle cx="92" cy="30" r="7.5" fill="#07090B" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>MOTO DETAILING</span>
+          <strong>Мотоцикл / Спортбайк</strong>
+          <em>Kawasaki Ninja, Ducati, BMW</em>
+        </button>
+      </div>
+
+      <div class="config-layout js-reveal">
+        <!-- Left 12 Exact Services -->
+        <div class="svc-col">
+          <div class="svc-tabs" id="svcTabs" role="tablist" aria-label="Категории детейлинга">
+            <button type="button" class="sv-tab is-active" data-scat="wash">Мойка и Защита</button>
+            <button type="button" class="sv-tab" data-scat="detail">Полировка и Керамика</button>
+            <button type="button" class="sv-tab" data-scat="interior">Салон, Хром и Двигатель</button>
+          </div>
+          <div class="svc-list" id="svcList"></div>
+        </div>
+
+        <!-- Right Sticky Work Order Card (Наряд-заказ бокса СЛОН) -->
+        <aside class="order-col">
+          <div class="order-card">
+            <div class="oc-head">
+              <div>
+                <span class="mono-tag">НАРЯД-ЗАКАЗ БОКСА СЛОН</span>
+                <strong id="orderClassLabel">Категория 1 · Седан / Купе</strong>
+              </div>
+              <span class="oc-badge" id="orderTime">~1.5 ч</span>
+            </div>
+
+            <ul class="oc-items" id="orderItems"></ul>
+
+            <div class="oc-total-row">
+              <div>
+                <span>ОРИЕНТИРОВОЧНАЯ СТОИМОСТЬ</span>
+                <strong id="orderTotal">3 000 ₽</strong>
+              </div>
+              <span class="oc-pay">Оплата картой / нал</span>
+            </div>
+
+            <label class="oc-car-input">
+              <span>Марка и модель вашего авто (по желанию)</span>
+              <input type="text" id="carModelInput" placeholder="Например: BMW M4 или Mercedes E200" maxlength="32">
+            </label>
+
+            <div class="oc-actions">
+              <a href="https://wa.me/79182425324" target="_blank" rel="noopener noreferrer" class="btn-emerald btn-full" id="orderWaBtn" data-mag data-cursor="В БОКС">
+                <span>Забронировать пост в WhatsApp</span>
+              </a>
+              <a href="https://t.me/+79182425324" target="_blank" rel="noopener noreferrer" class="btn-carbon btn-full" id="orderTgBtn" data-mag>
+                <span>Написать в Telegram</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 4: SUPERCAR BAY SHOWROOM — 11 REAL CLIENT CARS + FILTER + LIGHTBOX
+       ======================================================================== -->
+  <section class="sec-showroom" id="supercar-bay">
+    <div class="wrap">
+      <div class="sr-head js-reveal">
+        <div>
+          <span class="mono-tag">03 · ЖИВЫЕ РАБОТЫ ИЗ БОКСА (92+ РЕАЛЬНЫХ ФОТО НА КАРТАХ)</span>
+          <h2 class="race-h2">Тачки, которые <em>доверяют СЛОНу</em></h2>
+        </div>
+
+        <div class="sr-filters" id="srFilters" role="tablist" aria-label="Фильтр работ">
+          <button type="button" class="srf-btn is-active" data-filter="all">Все работы (11)</button>
+          <button type="button" class="srf-btn" data-filter="sport">Спорт и Люкс</button>
+          <button type="button" class="srf-btn" data-filter="process">Пена, Гидрофоб и ДВС</button>
+        </div>
+      </div>
+
+      <div class="sr-grid js-reveal" id="srGrid">
+        <figure class="sr-card is-wide" data-cat="sport" data-lbx="0" data-tilt-car data-cursor="ОТКРЫТЬ">
+          <img src="assets/bmw-m4.jpg" alt="BMW M4 Competition после детейлинга в СЛОН Auto Detailing" loading="lazy">
+          <figcaption><span>КЕРАМИКА 9H · ГЛЯНЕЦ</span><strong>BMW M4 Competition G82</strong></figcaption>
+        </figure>
+
+        <figure class="sr-card" data-cat="process" data-lbx="1" data-tilt-car data-cursor="ОТКРЫТЬ">
+          <img src="assets/bmw-foam.jpg" alt="3-х фазная мойка BMW X5M в густой активной пене" loading="lazy">
+          <figcaption><span>3-Х ФАЗНАЯ МОЙКА</span><strong>BMW X5M · Деликатная пена</strong></figcaption>
+        </figure>
+
+        <figure class="sr-card" data-cat="sport" data-lbx="2" data-tilt-car data-cursor="ОТКРЫТЬ">
+          <img src="assets/maserati.jpg" alt="Maserati Levante после полировки и чистки хрома" loading="lazy">
+          <figcaption><span>ПОЛИРОВКА И ХРОМ</span><strong>Maserati Levante</strong></figcaption>
+        </figure>
+
+        <figure class="sr-card" data-cat="process" data-lbx="3" data-tilt-car data-cursor="ОТКРЫТЬ">
+          <img src="assets/hydro-drops.jpg" alt="Идеальный гидрофобный эффект на кузове после кварца" loading="lazy">
+          <figcaption><span>КВАРЦ И АНТИДОЖДЬ</span><strong>Живой гидрофоб 114°</strong></figcaption>
+        </figure>
+
+        <figure class="sr-card" data-cat="sport" data-lbx="4" data-tilt-car data-cursor="ОТКРЫТЬ">
+          <img src="assets/g63-amg.jpg" alt="Mercedes-AMG G63 Гелендваген в боксе СЛОН" loading="lazy">
+          <figcaption><span>VIP-КОМПЛЕКС</span><strong>Mercedes-AMG G63</strong></figcaption>
+        </figure>
+
+        <figure class="sr-card is-wide" data-cat="sport" data-lbx="5" data-tilt-car data-cursor="ОТКРЫТЬ">
+          <img src="assets/amg-ninja.jpg" alt="Mercedes-AMG E-Class и Kawasaki Ninja ZX-6R" loading="lazy">
+          <figcaption><span>АВТО + МОТО ДЕТЕЙЛИНГ</span><strong>Mercedes-AMG &amp; Kawasaki ZX-6R</strong></figcaption>
+        </figure>
+
+        <figure class="sr-card" data-cat="sport" data-lbx="6" data-tilt-car data-cursor="ОТКРЫТЬ">
+          <img src="assets/camaro-red.jpg" alt="Chevrolet Camaro после защитного полимера" loading="lazy">
+          <figcaption><span>2-Х КОМП. ПОЛИМЕР</span><strong>Chevrolet Camaro</strong></figcaption>
+        </figure>
+
+        <figure class="sr-card" data-cat="process" data-lbx="7" data-tilt-car data-cursor="ОТКРЫТЬ">
+          <img src="assets/engine-gti.jpg" alt="Детейлинг-мойка двигателя VW Golf GTI с консервацией" loading="lazy">
+          <figcaption><span>МОЙКА ДВИГАТЕЛЯ</span><strong>VW Golf GTI · Консервация ДВС</strong></figcaption>
+        </figure>
+
+        <figure class="sr-card" data-cat="sport" data-lbx="8" data-tilt-car data-cursor="ОТКРЫТЬ">
+          <img src="assets/bmw-sunset.jpg" alt="BMW 3 Series F30 M-Pack после полировки фар и кузова" loading="lazy">
+          <figcaption><span>ПОЛИРОВКА ФАР И КУЗОВА</span><strong>BMW F30 M-Performance</strong></figcaption>
+        </figure>
+
+        <figure class="sr-card" data-cat="sport" data-lbx="9" data-tilt-car data-cursor="ОТКРЫТЬ">
+          <img src="assets/x6-night.jpg" alt="BMW X6 G06 ночью после комплекса СЛОН" loading="lazy">
+          <figcaption><span>КВАРЦЕВЫЙ ЩИТ</span><strong>BMW X6 G06</strong></figcaption>
+        </figure>
+
+        <figure class="sr-card" data-cat="process" data-lbx="10" data-tilt-car data-cursor="ОТКРЫТЬ">
+          <img src="assets/hero-smoke.jpg" alt="Mercedes в дыму в боксе СЛОН Auto Detailing" loading="lazy">
+          <figcaption><span>ПОДГОТОВКА К ВЫДАЧЕ</span><strong>Mercedes-Benz · Выдача в боксе</strong></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 5: 282 FIVE-STAR REVIEWS MARQUEE + BOX LOCATION (1 МАЯ, 292) + CONCIERGE
+       ======================================================================== -->
+  <section class="sec-finale" id="drivers-log">
+    <div class="wrap js-reveal">
+      <div class="sec-head">
+        <div>
+          <span class="mono-tag">04 · 282 ОТЗЫВА · РЕЙТИНГ 5.0 ★ НА ЯНДЕКС КАРТАХ</span>
+          <h2 class="race-h2">Слова владельцев, <em>которые не ездят на самомойки</em></h2>
+        </div>
+        <div class="rating-plate">
+          <span class="rp-score">5.0 ★</span>
+          <div>
+            <strong>282 отзыва · «Хорошее место»</strong>
+            <span>Яндекс Карты · ул. 1 Мая, 292</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev-marquee">
+      <div class="rm-row">
+        <div class="rm-track" id="slonRev1">
+          <article class="rev-card">
+            <p>«Отличные ребята, всегда всё делают идеально. Имею две машины и мою исключительно у них, никаких самомоек — один раз отдал, помыли, месяц можно даже не трогать машину. Цена меня устраивает!»</p>
+            <footer><strong>Петр И.</strong><span>17 ноября · ★★★★★</span></footer>
+          </article>
+          <article class="rev-card">
+            <p>«Мойка супер! Ребята все молодцы, моют чисто, качественно. Коммуникабельные, вежливые. Отмыли смолу от дерева с кузова и стёкол — за что отдельный большой респект!»</p>
+            <footer><strong>Lev Kaplya</strong><span>14 сентября · ★★★★★</span></footer>
+          </article>
+          <article class="rev-card">
+            <p>«Лучшая мойка из всех, где была за последние несколько лет. Приезжаю по записи, всё чётко, машина сверкает и долго остаётся чистой! Ребята молодцы.»</p>
+            <footer><strong>Алина К.</strong><span>3 июля · ★★★★★</span></footer>
+          </article>
+        </div>
+      </div>
+
+      <div class="rm-row">
+        <div class="rm-track is-rev" id="slonRev2">
+          <article class="rev-card">
+            <p>«Мойка просто 🔥 Вчера в очередной раз была на мойке — хочу ответить всем хейтерам, что отличная мойка и шикарный сервис!»</p>
+            <footer><strong>Настя И.</strong><span>19 сентября · ★★★★★</span></footer>
+          </article>
+          <article class="rev-card">
+            <p>«Рекомендую, отлично справляются со своей работой и место удобное. Буду теперь ездить только к ним — молодцы ребята!»</p>
+            <footer><strong>Владелец авто</strong><span>27 апреля · ★★★★★</span></footer>
+          </article>
+          <article class="rev-card">
+            <p>«Всё отлично сделали! Спасибо! Если коротко — просто воспользуйтесь сами, качество на уровне.»</p>
+            <footer><strong>Сергей Ш. &amp; Виктор Б.</strong><span>7 декабря · ★★★★★</span></footer>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Box Location Card: Краснодар, ул. 1 Мая, 292 -->
+    <div class="wrap" id="box-location">
+      <div class="box-card js-reveal">
+        <figure class="box-photo" data-tilt-car>
+          <img src="assets/boxes-slon.jpg" alt="3-постовый бокс СЛОН Auto Detailing на ул. 1 Мая, 292 в Краснодаре" loading="lazy">
+          <figcaption><span>3 ПОСТА · РАЙОН ККБ</span><strong>Краснодар, ул. 1 Мая, 292 · 09:00–22:00</strong></figcaption>
+        </figure>
+
+        <div class="box-info">
+          <span class="mono-tag">05 · ПРИЕЗЖАЙ БЕЗ ОЧЕРЕДИ ПО ЗАПИСИ</span>
+          <h2 class="race-h2">ул. 1 Мая, <em>292</em></h2>
+          <p class="box-desc">
+            Прикубанский округ, район ККБ — 3 просторных светлых поста, оплата картой и наличными, бережная химия и работа до последнего штриха <strong>ежедневно с 09:00 до 22:00</strong>.
+          </p>
+
+          <a href="tel:+79182425324" class="box-tel" data-cursor="ПОЗВОНИТЬ">+7 (918) 242-53-24</a>
+
+          <div class="box-btns">
+            <a href="https://wa.me/79182425324?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%A1%D0%9B%D0%9E%D0%9D%20Auto%20Detailing%20(%D1%83%D0%BB.%201%20%D0%9C%D0%B0%D1%8F%2C%20292)." target="_blank" rel="noopener noreferrer" class="btn-emerald" data-mag>Запись в WhatsApp</a>
+            <a href="https://t.me/+79182425324" target="_blank" rel="noopener noreferrer" class="btn-carbon" data-mag>Telegram</a>
+            <button type="button" class="btn-carbon" id="slonMapToggle" data-mag>Яндекс Карта</button>
+          </div>
+
+          <div class="box-map" id="slonMapBox" hidden>
+            <iframe
+              id="slonMapFrame"
+              title="СЛОН Auto Detailing на Яндекс Картах — ул. 1 Мая, 292"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              data-src="https://yandex.ru/map-widget/v1/?ll=39.022101%2C45.067883&z=16&pt=39.022101,45.067883,pm2gnm"
+            ></iframe>
+            <div class="box-map-bar">
+              <span>45.067883, 39.022101 · ул. 1 Мая, 292</span>
+              <a href="https://yandex.ru/maps/?rtext=~45.067883,39.022101&rtt=auto" target="_blank" rel="noopener noreferrer">Построить маршрут →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slon-footer">
+        <div>
+          <strong>СЛОН AUTO DETAILING · ДЕТЕЙЛИНГ-СТУДИЯ И ПРЕМИУМ-АВТОМОЙКА</strong>
+          <span>Краснодар, ул. 1 Мая, 292 · Ежедневно 09:00–22:00 · Оплата картой</span>
+        </div>
+        <span>Запись в бокс: +7 (918) 242-53-24</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр фото СЛОН Auto Detailing">
+    <button type="button" class="lbx-x" id="lbxClose" aria-label="Закрыть">✕</button>
+    <button type="button" class="lbx-nav lbx-prev" id="lbxPrev" aria-label="Назад">←</button>
+    <figure class="lbx-fig">
+      <img id="lbxImg" src="" alt="">
+      <figcaption>
+        <span id="lbxCount">01 / 11</span>
+        <strong id="lbxTitle"></strong>
+      </figcaption>
+    </figure>
+    <button type="button" class="lbx-nav lbx-next" id="lbxNext" aria-label="Вперёд">→</button>
+  </div>
+
+  <!-- Floating Master-Concierge 24/7 -->
+  <button type="button" class="slon-fab" id="slonFab" aria-label="Открыть Мастер-Консьерж СЛОН" data-mag>
+    <span class="led-dot" aria-hidden="true"></span>
+    <span>Мастер-Консьерж 24/7</span>
+  </button>
+
+  <aside class="slon-drawer" id="slonDrawer" hidden aria-label="Мастер-консьерж СЛОН Auto Detailing">
+    <div class="sd-head">
+      <span class="sd-emblem">С</span>
+      <div>
+        <strong>СЛОН · Мастер-Консьерж</strong>
+        <span>ул. 1 Мая, 292 · 09:00–22:00</span>
+      </div>
+      <button type="button" class="sd-x" id="slonClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sd-feed" id="slonFeed" aria-live="polite">
+      <div class="sd-msg is-bot">
+        Привет! На связи <strong>СЛОН Auto Detailing</strong> (ул. 1 Мая, 292). Подскажу цену под твой кузов — от 3-х фазной мойки и удаления смолы до полировки, керамики 9H и химчистки!
+        <em>онлайн</em>
+      </div>
+    </div>
+    <div class="sd-pad" id="slonPad">
+      <button type="button" class="sd-key" data-sk="wash">3-х фазная мойка / кварц</button>
+      <button type="button" class="sd-key" data-sk="ceramic">Полировка + Керамика</button>
+      <button type="button" class="sd-key" data-sk="chem">Химчистка / Двигатель</button>
+      <button type="button" class="sd-key" data-sk="resin">Убрать смолу / хром</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="app.js?v=1" defer></script>
+</body>
+</html>
