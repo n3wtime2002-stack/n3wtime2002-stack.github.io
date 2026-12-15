@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Имплант Дент — Центр имплантации, микроскопии и эстетики · Краснодар, ул. Максима Горького, 139</title>
+  <meta name="description" content="Стоматологическая клиника «Имплант Дент» (ООО «Имплант Стоматология») в самом центре Краснодара, ул. имени Максима Горького, 139. Рейтинг 4.9 на Яндекс Картах, знак «Хорошее место». Дентальная имплантация, синус-лифтинг, виниры IPS E-Max от 18 000 ₽, лечение под микроскопом. Тел. +7 (918) 027-77-14.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Jost:wght@300;400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+  <!-- Custom Surgical Precision Reticle Cursor (Desktop) -->
+  <div class="reticle-outer" id="reticleOuter" aria-hidden="true"></div>
+  <div class="reticle-core" id="reticleCore" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       FRAMELESS EMERALD LASER SCAN INTRO (ZERO CENTER SEAM!)
+       ======================================================================== -->
+  <div class="laser-intro" id="laserIntro" aria-hidden="true">
+    <div class="laser-beam"></div>
+    <div class="li-stack">
+      <!-- Exact 4K Vector Recreation of Implant Dent Emblem (Tooth + Titanium Thread) -->
+      <svg class="li-logo" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="emGrad" x1="10" y1="8" x2="86" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#34D399"/>
+            <stop offset="55%" stop-color="#10B981"/>
+            <stop offset="100%" stop-color="#047857"/>
+          </linearGradient>
+        </defs>
+        <circle cx="48" cy="48" r="44" stroke="url(#emGrad)" stroke-width="2.2"/>
+        <circle cx="48" cy="48" r="38" fill="url(#emGrad)" fill-opacity="0.18" stroke="url(#emGrad)" stroke-width="1.2"/>
+        <!-- White Anatomical Crown & Left Root -->
+        <path d="M31 32 C31 23, 41 21, 48 25 C55 21, 65 23, 65 32 C65 40, 61 46, 59 53 L52 53 C51 47, 45 47, 44 53 C43 60, 42 70, 38 71 C34 71, 33 60, 34 51 C33 44, 31 38, 31 32 Z" fill="#F8FAFC"/>
+        <!-- Precision Titanium Implant Thread (Right Root) -->
+        <rect x="52" y="55" width="9" height="3" rx="1.5" fill="#34D399"/>
+        <rect x="52.5" y="60" width="8" height="3" rx="1.5" fill="#34D399"/>
+        <rect x="53.3" y="65" width="6.4" height="3" rx="1.5" fill="#34D399"/>
+        <path d="M54.5 70 L58.5 70 L56.5 74 Z" fill="#34D399"/>
+      </svg>
+      <div class="li-name">ИМПЛАНТ <span>ДЕНТ</span></div>
+      <div class="li-sub">IMPLANTOLOGY · MICROSCOPY · CENTER KRASNODAR</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TITANIUM GLASS TOP BAR
+       ======================================================================== -->
+  <header class="ti-header" id="tiHeader">
+    <a href="#titanium-hero" class="ti-brand" aria-label="Имплант Дент — наверх">
+      <svg class="ti-brand-svg" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="48" cy="48" r="43" stroke="#10B981" stroke-width="3.5"/>
+        <circle cx="48" cy="48" r="36" fill="#065F46"/>
+        <path d="M31 32 C31 23, 41 21, 48 25 C55 21, 65 23, 65 32 C65 40, 61 46, 59 53 L52 53 C51 47, 45 47, 44 53 C43 60, 42 70, 38 71 C34 71, 33 60, 34 51 C33 44, 31 38, 31 32 Z" fill="#FFFFFF"/>
+        <rect x="52" y="55" width="9" height="3" rx="1.5" fill="#6EE7B7"/>
+        <rect x="52.5" y="60" width="8" height="3" rx="1.5" fill="#6EE7B7"/>
+        <rect x="53.3" y="65" width="6.4" height="3" rx="1.5" fill="#6EE7B7"/>
+      </svg>
+      <div>
+        <strong>Имплант Дент</strong>
+        <span>ЦЕНТР · УЛ. ГОРЬКОГО, 139</span>
+      </div>
+    </a>
+
+    <nav class="ti-nav" aria-label="Разделы сайта">
+      <a href="#implant-architect">Протоколы</a>
+      <a href="#directions-cinema">Направления</a>
+      <a href="#surgical-team">Врачи</a>
+      <a href="#proof-gallery">Клиника</a>
+      <a href="#center-location">Контакты</a>
+    </nav>
+
+    <div class="ti-right">
+      <a href="tel:+79180277714" class="ti-tel">+7 (918) 027-77-14</a>
+      <a href="https://wa.me/79180277714?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B2%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D1%83%20%C2%AB%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82%20%D0%94%D0%B5%D0%BD%D1%82%C2%BB%20(%D1%83%D0%BB.%20%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2C%20139)." target="_blank" rel="noopener noreferrer" class="btn-em btn-em-sm" data-mag>Запись в WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SCENE 1: TITANIUM & EMERALD SURGICAL HERO + REAL-TIME 3D EXPLODING IMPLANT CANVAS!
+       ======================================================================== -->
+  <section class="sec-ti-hero" id="titanium-hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+
+    <div class="shell hero-split">
+      <!-- Left Architectural Copy -->
+      <div class="hero-left">
+        <div class="hero-status js-in">
+          <span class="em-pulse" aria-hidden="true"></span>
+          <span>4.9 ★ ЯНДЕКС КАРТЫ · ХОРОШЕЕ МЕСТО · ЦЕНТР КРАСНОДАРА</span>
+        </div>
+
+        <h1 class="ti-h1">
+          <span class="h1-clip"><span class="js-reveal-line">Инженерная</span></span>
+          <span class="h1-clip"><span class="js-reveal-line"><em>имплантация</em> и эстетика</span></span>
+          <span class="h1-clip"><span class="js-reveal-line">на десятилетия<b class="em-dot">.</b></span></span>
+        </h1>
+
+        <p class="hero-lead js-in">
+          Клиника дентальной имплантации, хирургии, лечения под микроскопом и виниров IPS E-Max на ул. Максима Горького, 139. Восстанавливаем от одного зуба до полной улыбки — без боли, с двойным контролем стерильности и без навязывания лишнего.
+        </p>
+
+        <div class="hero-ctas js-in">
+          <a href="#implant-architect" class="btn-em btn-em-lg" data-mag>
+            <span>Собрать протокол имплантации</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://wa.me/79180277714?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B2%20%C2%AB%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82%20%D0%94%D0%B5%D0%BD%D1%82%C2%BB." target="_blank" rel="noopener noreferrer" class="btn-chrome btn-em-lg" data-mag>
+            <span>Написать в WhatsApp</span>
+          </a>
+        </div>
+
+        <div class="hero-telemetry js-in">
+          <div>
+            <strong>99.2%</strong>
+            <span>приживаемость титановых имплантатов</span>
+          </div>
+          <div>
+            <strong>от 18 000 ₽</strong>
+            <span>керамические виниры IPS E-Max</span>
+          </div>
+          <div>
+            <strong>от 1 500 ₽</strong>
+            <span>лечение кариеса под микроскопом</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right REAL-TIME 3D EXPLODING TITANIUM IMPLANT CANVAS STUDIO! -->
+      <div class="hero-3d-stage js-in">
+        <div class="implant-chamber" id="implantChamber">
+          <div class="ic-hud-top">
+            <span class="mono-em">3D CAD · TI-6AL-4V GRADE 5</span>
+            <span class="mono-dim" id="implantModeTag">РЕЖИМ: В СБОРЕ</span>
+          </div>
+
+          <canvas id="implant3dCanvas" width="540" height="540" aria-label="Интерактивная 3D-модель титанового имплантата и керамической коронки E-Max"></canvas>
+
+          <!-- Interactive Controls Below 3D Implant -->
+          <div class="ic-hud-bottom">
+            <div class="explode-switch" id="explodeSwitch" role="group" aria-label="Режим отображения 3D-имплантата">
+              <button type="button" class="ex-btn is-active" data-explode="0">В сборе</button>
+              <button type="button" class="ex-btn" data-explode="1">Взрыв-схема (3 слоя)</button>
+            </div>
+            <span class="ic-hint">Поводите курсором — вращайте модель в 3D</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 2: PLATINUM PORCELAIN — INTERACTIVE IMPLANTATION PROTOCOL ARCHITECT
+       ======================================================================== -->
+  <section class="sec-architect" id="implant-architect">
+    <div class="shell">
+      <div class="sec-head js-reveal">
+        <div>
+          <span class="mono-em-dark">01 · ПЕРСОНАЛЬНЫЙ ПРОТОКОЛ ВОССТАНОВЛЕНИЯ</span>
+          <h2 class="ti-h2">От одного зуба до <em>полной новой улыбки</em></h2>
+        </div>
+        <p class="sec-sub">
+          Выберите вашу клиническую задачу и предпочтительный класс имплантационной системы — покажем точный пошаговый план, сроки и сразу подготовим заявку главному врачу.
+        </p>
+      </div>
+
+      <!-- 4 Clinical Case Selector Tabs -->
+      <div class="case-strip js-reveal" id="caseStrip" role="tablist" aria-label="Клинический случай">
+        <button type="button" class="case-btn is-active" data-case="single">
+          <span>01</span><strong>Восстановление 1 зуба</strong><em>Без обточки соседних зубов</em>
+        </button>
+        <button type="button" class="case-btn" data-case="bridge">
+          <span>02</span><strong>Несколько зубов (мост)</strong><em>Опора на 2–3 титановых корня</em>
+        </button>
+        <button type="button" class="case-btn" data-case="fullarch">
+          <span>03</span><strong>Вся челюсть (All-on-4 / 6)</strong><em>Несъёмная улыбка за минимум визитов</em>
+        </button>
+        <button type="button" class="case-btn" data-case="sinus">
+          <span>04</span><strong>Костная пластика / Синус</strong><em>Когда не хватает объёма кости</em>
+        </button>
+      </div>
+
+      <!-- Dynamic Surgical Protocol Board -->
+      <div class="protocol-board js-reveal" id="protocolBoard">
+        <div class="pb-left">
+          <div class="pb-head">
+            <span class="mono-em-dark" id="pbCode">ПРОТОКОЛ 01 · SINGLE IMPLANT</span>
+            <h3 id="pbTitle">Имплантация одного зуба с коронкой E-Max / цирконий</h3>
+            <p id="pbDesc">
+              Идеальное решение при потере одного зуба: устанавливаем биосовместимый титановый корень, сохраняем костную ткань от атрофии и ставим анатомическую коронку, неотличимую от родных зубов.
+            </p>
+          </div>
+
+          <!-- Implant System Tier Selector -->
+          <div class="tier-picker">
+            <span class="tp-lbl">Класс системы имплантатов:</span>
+            <div class="tp-pills" id="tierPills">
+              <button type="button" class="tp-btn is-active" data-tier="swiss">Премиум (Швейцария / Швеция)</button>
+              <button type="button" class="tp-btn" data-tier="korea">Оптимум (Южная Корея)</button>
+              <button type="button" class="tp-btn" data-tier="doctor">Подобрать с хирургом</button>
+            </div>
+          </div>
+
+          <!-- Animated 3-Stage Surgical Timeline -->
+          <div class="surg-timeline" id="pbTimeline"></div>
+        </div>
+
+        <aside class="pb-right">
+          <div class="pb-metrics">
+            <div>
+              <span>Срок службы</span>
+              <strong id="pbLife">Пожизненный ресурс</strong>
+            </div>
+            <div>
+              <span>Этап приживления</span>
+              <strong id="pbHeal">от 2 до 4 месяцев</strong>
+            </div>
+            <div>
+              <span>Комфорт</span>
+              <strong id="pbPain">Под 100% анестезией</strong>
+            </div>
+          </div>
+
+          <div class="pb-tier-note" id="pbTierNote">
+            Швейцарские / шведские системы с гидрофильной поверхностью: ускоренная остеоинтеграция и максимальный прогноз даже в сложной кости.
+          </div>
+
+          <div class="pb-actions">
+            <a href="https://wa.me/79180277714" target="_blank" rel="noopener noreferrer" class="btn-em btn-full" id="pbWaBtn" data-mag>Рассчитать мой план в WhatsApp</a>
+            <a href="tel:+79180277714" class="btn-dark-outline btn-full">Позвонить +7 (918) 027-77-14</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 3: INTERACTIVE EXPANDING GLASS BLADES — 5 DIRECTIONS + REAL PHOTOS
+       ======================================================================== -->
+  <section class="sec-blades" id="directions-cinema">
+    <div class="shell">
+      <div class="sec-head js-reveal">
+        <div>
+          <span class="mono-em">02 · ПОЛНЫЙ ЦИКЛ СТОМАТОЛОГИИ В ОДНОЙ КЛИНИКЕ</span>
+          <h2 class="ti-h2 h2-light">От микроскопии до <em>имплантации и лазера</em></h2>
+        </div>
+        <p class="sec-sub sub-light">
+          Наведите или нажмите на любое направление — стеклянная панель раскроется с реальными деталями, оборудованием и ориентиром стоимости.
+        </p>
+      </div>
+
+      <div class="blades-stage js-reveal" id="bladesStage">
+        <article class="glass-blade is-open" data-blade="0">
+          <img src="assets/implant-model.jpg" alt="Дентальная имплантация и синус-лифтинг в Имплант Дент" loading="lazy">
+          <div class="gb-veil"></div>
+          <span class="gb-num">01</span>
+          <div class="gb-vert">ИМПЛАНТАЦИЯ</div>
+          <div class="gb-content">
+            <span class="mono-em">ХИРУРГИЯ И ИМПЛАНТОЛОГИЯ</span>
+            <h3>Имплантация, синус-лифтинг и костная пластика</h3>
+            <p>Классическая и одномоментная имплантация, бережное удаление зубов мудрости без боли и отёка, восстановление костной ткани любой сложности.</p>
+            <div class="gb-foot">
+              <strong>Расчёт по КТ и осмотру</strong>
+              <a href="https://wa.me/79180277714?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B2%20%C2%AB%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82%20%D0%94%D0%B5%D0%BD%D1%82%C2%BB." target="_blank" rel="noopener noreferrer" class="btn-em btn-em-sm">Записаться →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-blade" data-blade="1">
+          <img src="assets/handpieces.jpg" alt="Эстетические виниры IPS E-Max и коронки" loading="lazy">
+          <div class="gb-veil"></div>
+          <span class="gb-num">02</span>
+          <div class="gb-vert">ВИНИРЫ E-MAX</div>
+          <div class="gb-content">
+            <span class="mono-em">ОРТОПЕДИЯ И ЭСТЕТИКА</span>
+            <h3>Керамические виниры IPS E-Max и коронки</h3>
+            <p>Ультратонкая прессованная керамика E-Max и безметалловый диоксид циркония — естественный блеск, точная геометрия прикуса и долговечность.</p>
+            <div class="gb-foot">
+              <strong>Виниры IPS E-Max от 18 000 ₽</strong>
+              <a href="https://wa.me/79180277714?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D1%8E%D1%82%20%D0%B2%D0%B8%D0%BD%D0%B8%D1%80%D1%8B%20IPS%20E-Max%20%D0%B2%20%C2%AB%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82%20%D0%94%D0%B5%D0%BD%D1%82%C2%BB." target="_blank" rel="noopener noreferrer" class="btn-em btn-em-sm">Записаться →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-blade" data-blade="2">
+          <img src="assets/cabinet-main.jpg" alt="Лечение зубов под микроскопом в Имплант Дент" loading="lazy">
+          <div class="gb-veil"></div>
+          <span class="gb-num">03</span>
+          <div class="gb-vert">МИКРОСКОПИЯ</div>
+          <div class="gb-content">
+            <span class="mono-em">ТЕРАПИЯ ПОД МИКРОСКОПОМ</span>
+            <h3>Лечение кариеса и спасение сложных каналов</h3>
+            <p>Работаем с увеличением для максимального сохранения родных тканей зуба. Деликатное обезболивание и эстетические пломбы невидимой границей.</p>
+            <div class="gb-foot">
+              <strong>Лечение кариеса от 1 500 ₽</strong>
+              <a href="https://wa.me/79180277714?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BB%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D1%83%D0%B1%D0%BE%D0%B2%20%D0%B2%20%C2%AB%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82%20%D0%94%D0%B5%D0%BD%D1%82%C2%BB." target="_blank" rel="noopener noreferrer" class="btn-em btn-em-sm">Записаться →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-blade" data-blade="3">
+          <img src="assets/clinic-hall.jpg" alt="Ортодонтия, брекеты, элайнеры и лазерная пародонтология" loading="lazy">
+          <div class="gb-veil"></div>
+          <span class="gb-num">04</span>
+          <div class="gb-vert">ОРТОДОНТИЯ</div>
+          <div class="gb-content">
+            <span class="mono-em">ПРИКУС И ЛАЗЕРНАЯ ПАРОДОНТОЛОГИЯ</span>
+            <h3>Брекеты, элайнеры, гигиена и лазерное лечение дёсен</h3>
+            <p>Исправление прикуса современными системами, комплексная профессиональная гигиена и щадящее лазерное лечение воспалений дёсен.</p>
+            <div class="gb-foot">
+              <strong>Индивидуальный план прикуса</strong>
+              <a href="https://wa.me/79180277714?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BE%D1%80%D1%82%D0%BE%D0%B4%D0%BE%D0%BD%D1%82%D0%B8%D1%8F%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D1%80%D0%BE%D1%84%D0%B3%D0%B8%D0%B3%D0%B8%D0%B5%D0%BD%D0%B0%20%D0%B2%20%C2%AB%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82%20%D0%94%D0%B5%D0%BD%D1%82%C2%BB." target="_blank" rel="noopener noreferrer" class="btn-em btn-em-sm">Записаться →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-blade" data-blade="4">
+          <img src="assets/sterile-liston.jpg" alt="Стерилизационная клиники Имплант Дент с камерами Liston" loading="lazy">
+          <div class="gb-veil"></div>
+          <span class="gb-num">05</span>
+          <div class="gb-vert">СТЕРИЛЬНОСТЬ</div>
+          <div class="gb-content">
+            <span class="mono-em">ХИРУРГИЧЕСКИЙ СТАНДАРТ БЕЗОПАСНОСТИ</span>
+            <h3>Двойная УФ-стерилизация Liston и автоклавирование</h3>
+            <p>Отдельная стерилизационная комната: предстерилизационная очистка, дистилляция, автоклав и двойные УФ-камеры Liston — полная защита «АнтиСПИД / АнтиГепатит».</p>
+            <div class="gb-foot">
+              <strong>100% стерильный пакет при вас</strong>
+              <a href="#proof-gallery" class="btn-em btn-em-sm">Смотреть клинику →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 4: KEY DOCTORS & CLINICAL STANDARDS (NO UPSELLING GUARANTEE!)
+       ======================================================================== -->
+  <section class="sec-team" id="surgical-team">
+    <div class="shell">
+      <div class="sec-head js-reveal">
+        <div>
+          <span class="mono-em-dark">03 · РУКОВОДСТВО И ВЕДУЩИЕ ВРАЧИ</span>
+          <h2 class="ti-h2">Специалисты, которых <em>рекомендуют лично</em></h2>
+        </div>
+        <p class="sec-sub">
+          Пациенты «Имплант Дент» в отзывах на Яндекс Картах и 2ГИС особо выделяют честность врачей, безболезненное удаление и отсутствие навязывания лишних услуг.
+        </p>
+      </div>
+
+      <div class="leaders-grid js-reveal">
+        <article class="leader-card" data-tilt>
+          <div class="lc-top">
+            <span class="lc-mono">ГЛАВНЫЙ ВРАЧ · ООО «ИМПЛАНТ СТОМАТОЛОГИЯ»</span>
+            <span class="lc-badge">★ 4.9</span>
+          </div>
+          <h3>Сахарова Любовь Ионовна</h3>
+          <p>
+            Главный врач клиники «Имплант Дент». Лично курирует качество сложных планов реабилитации, эстетические и терапевтические протоколы — чтобы каждый пациент получал честный и прогнозируемый результат.
+          </p>
+          <div class="lc-tags">
+            <span>Главный врач</span>
+            <span>Комплексное планирование</span>
+            <span>Терапия и эстетика</span>
+          </div>
+          <a href="https://wa.me/79180277714?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BA%20%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%BC%D1%83%20%D0%B2%D1%80%D0%B0%D1%87%D1%83%20%D0%A1%D0%B0%D1%85%D0%B0%D1%80%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D0%B8%20%D0%98%D0%BE%D0%BD%D0%BE%D0%B2%D0%BD%D0%B5." target="_blank" rel="noopener noreferrer" class="lc-link">Записаться к главному врачу →</a>
+        </article>
+
+        <article class="leader-card" data-tilt>
+          <div class="lc-top">
+            <span class="lc-mono">ВЕДУЩИЙ ХИРУРГ · ИМПЛАНТОЛОГ · ОРТОПЕД</span>
+            <span class="lc-badge">ХИРУРГИЯ</span>
+          </div>
+          <h3>Сергей Евгеньевич</h3>
+          <p>
+            Ведущий специалист хирургического и ортопедического направления. Пациенты отдельно отмечают его лёгкую руку: удаление зубов мудрости и установка имплантатов проходят спокойно и без боли.
+          </p>
+          <div class="lc-tags">
+            <span>Дентальная имплантация</span>
+            <span>Удаление без боли</span>
+            <span>Протезирование</span>
+          </div>
+          <a href="https://wa.me/79180277714?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D1%85%D0%B8%D1%80%D1%83%D1%80%D0%B3%D1%83-%D0%BE%D1%80%D1%82%D0%BE%D0%BF%D0%B5%D0%B4%D1%83%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D1%8E%20%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D1%8C%D0%B5%D0%B2%D0%B8%D1%87%D1%83." target="_blank" rel="noopener noreferrer" class="lc-link">Записаться к хирургу-имплантологу →</a>
+        </article>
+      </div>
+
+      <!-- 4 Iron Standards Bar -->
+      <div class="standards-row js-reveal">
+        <div class="st-box">
+          <b>01</b>
+          <strong>0% навязывания</strong>
+          <span>Фиксированный честный план — лечим только то, что реально нужно.</span>
+        </div>
+        <div class="st-box">
+          <b>02</b>
+          <strong>Хирургия без боли</strong>
+          <span>Современная многоуровневая анестезия для комфортного приёма.</span>
+        </div>
+        <div class="st-box">
+          <b>03</b>
+          <strong>УФ-камеры Liston</strong>
+          <span>Собственная стерилизационная с контролем каждого инструмента.</span>
+        </div>
+        <div class="st-box">
+          <b>04</b>
+          <strong>Центр Краснодара</strong>
+          <span>ул. Максима Горького, 139 — рядом с остановкой «Коммунаров».</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 5: REAL CLINIC SPACE GALLERY + 4.9 ★ INFINITE REVIEW MARQUEE
+       ======================================================================== -->
+  <section class="sec-proof" id="proof-gallery">
+    <div class="shell">
+      <div class="sec-head js-reveal">
+        <div>
+          <span class="mono-em">04 · РЕАЛЬНЫЕ КАБИНЕТЫ И ОТЗЫВЫ 4.9 ★</span>
+          <h2 class="ti-h2 h2-light">Чистота, оснащение и <em>63 оценки пациентов</em></h2>
+        </div>
+        <div class="rating-plate">
+          <strong>4.9</strong>
+          <div>
+            <span>★★★★★ · Хорошее место</span>
+            <small>Яндекс Карты &amp; 2ГИС</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Clinic Photo Strip -->
+      <div class="clinic-gallery js-reveal">
+        <figure class="cg-card cg-wide">
+          <img src="assets/facade-entry.jpg" alt="Вход в клинику Имплант Дент на ул. Максима Горького, 139" loading="lazy">
+          <figcaption>Особняк в историческом центре · ул. Максима Горького, 139</figcaption>
+        </figure>
+        <figure class="cg-card">
+          <img src="assets/cabinet-main.jpg" alt="Кабинет клиники Имплант Дент" loading="lazy">
+          <figcaption>Светлый приёмный кабинет</figcaption>
+        </figure>
+        <figure class="cg-card">
+          <img src="assets/sterile-liston.jpg" alt="Стерилизационная Liston" loading="lazy">
+          <figcaption>Стерилизационная с УФ Liston</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Smooth Infinite Marquee of Verified Sentiment Reviews -->
+    <div class="rv-marquee-wrap">
+      <div class="rv-marquee" id="rvMarquee">
+        <article class="rvm-item">
+          <p>«Отличная стоматология в самом центре и приятные цены! Врачи работают очень аккуратно, ничего лишнего не навязывают — хожу теперь только сюда.»</p>
+          <footer><strong>Пациент клиники · 2ГИС</strong><span>★★★★★</span></footer>
+        </article>
+        <article class="rvm-item">
+          <p>«Огромное спасибо главному врачу Любови Ионовне Сахаровой за чуткое отношение и подробный план лечения — всё честно, спокойно и по делу.»</p>
+          <footer><strong>Отзыв на Яндекс Картах</strong><span>★★★★★</span></footer>
+        </article>
+        <article class="rvm-item">
+          <p>«Удалял сложный зуб мудрости и ставил имплант у Сергея Евгеньевича — вообще не почувствовал боли, всё зажило идеально и быстро!»</p>
+          <footer><strong>Пациент клиники · Яндекс</strong><span>★★★★★</span></footer>
+        </article>
+        <article class="rvm-item">
+          <p>«Современное оборудование, идеальная стерильность, вежливые администраторы и очень адекватные цены для центра Краснодара.»</p>
+          <footer><strong>Отзыв на ПроДокторов</strong><span>★★★★★</span></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCENE 6: CENTER KRASNODAR LOCATION (ГОРЬКОГО, 139) + FULL CONTACTS HUB
+       ======================================================================== -->
+  <section class="sec-center" id="center-location">
+    <div class="shell">
+      <div class="location-monolith js-reveal">
+        <div class="lm-info">
+          <span class="mono-em">05 · ЦЕНТРАЛЬНЫЙ ОКРУГ КРАСНОДАРА</span>
+          <h2 class="ti-h2 h2-light">ул. Максима Горького, <em>139</em></h2>
+          <p class="lm-desc">
+            Пересечение с ул. Коммунаров, отдельный вход с улицы. Запишитесь на консультацию по имплантации, винирам E-Max или лечению под микроскопом — без очередей и ожидания.
+          </p>
+
+          <div class="lm-hours">
+            <div><span>Пн – Пт</span><strong>09:00 – 20:00</strong></div>
+            <div><span>Суббота</span><strong>10:00 – 16:00</strong></div>
+            <div><span>Воскресенье</span><strong>По записи / вых.</strong></div>
+          </div>
+
+          <div class="lm-phones">
+            <a href="tel:+79180277714">+7 (918) 027-77-14</a>
+            <a href="tel:+79189402132">+7 (918) 940-21-32</a>
+          </div>
+
+          <div class="lm-btns">
+            <a href="https://wa.me/79180277714?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%C2%AB%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82%20%D0%94%D0%B5%D0%BD%D1%82%C2%BB." target="_blank" rel="noopener noreferrer" class="btn-em" data-mag>WhatsApp (запись)</a>
+            <a href="mailto:li.sakharova@gmail.com" class="btn-chrome">li.sakharova@gmail.com</a>
+            <button type="button" class="btn-chrome" id="loadCenterMapBtn">Открыть Яндекс Карту</button>
+          </div>
+        </div>
+
+        <div class="lm-map-panel">
+          <div class="ti-blueprint" id="tiBlueprint">
+            <svg viewBox="0 0 480 320" class="tb-svg" role="img" aria-label="Схема проезда Имплант Дент, ул. Максима Горького, 139">
+              <defs>
+                <pattern id="tiGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(16,185,129,0.09)" stroke-width="1"/>
+                </pattern>
+                <radialGradient id="emPinGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(16,185,129,0.62)"/>
+                  <stop offset="100%" stop-color="rgba(16,185,129,0)"/>
+                </radialGradient>
+              </defs>
+              <rect width="480" height="320" fill="#0B1115"/>
+              <rect width="480" height="320" fill="url(#tiGrid)"/>
+              <!-- ул. Максима Горького -->
+              <path d="M 0 168 L 480 156" stroke="#18242B" stroke-width="20"/>
+              <path d="M 0 168 L 480 156" stroke="#10B981" stroke-width="2.2"/>
+              <!-- ул. Коммунаров -->
+              <path d="M 206 0 L 218 320" stroke="#152026" stroke-width="16"/>
+              <path d="M 206 0 L 218 320" stroke="rgba(228,235,240,0.28)" stroke-width="1.4" stroke-dasharray="6 6"/>
+              <!-- ул. Красная -->
+              <path d="M 88 0 L 96 320" stroke="#131D22" stroke-width="12"/>
+
+              <text x="275" y="144" font-family="Fira Code, monospace" font-size="11" fill="#6EE7B7">УЛ. МАКСИМА ГОРЬКОГО</text>
+              <text x="150" y="54" font-family="Fira Code, monospace" font-size="10.5" fill="rgba(228,235,240,0.65)" transform="rotate(88 188 54)">УЛ. КОММУНАРОВ</text>
+
+              <circle cx="248" cy="162" r="44" fill="url(#emPinGlow)"/>
+              <circle cx="248" cy="162" r="8" fill="#34D399" stroke="#070B0E" stroke-width="2.5"/>
+              <rect x="134" y="88" width="228" height="34" rx="17" fill="#0E171C" stroke="#10B981" stroke-width="1.3"/>
+              <text x="248" y="109" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="#F8FAFC">ИМПЛАНТ ДЕНТ · Горького, 139</text>
+            </svg>
+            <button type="button" class="btn-em tb-open-btn" id="openYandexOverlayBtn">Включить живую Яндекс Карту</button>
+          </div>
+
+          <iframe
+            id="centerYandexFrame"
+            title="Имплант Дент на Яндекс Картах, ул. Максима Горького, 139"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            data-src="https://yandex.ru/map-widget/v1/?ll=38.978439%2C45.030514&z=16&pt=38.978439,45.030514,pm2gnl"
+            hidden
+          ></iframe>
+        </div>
+      </div>
+
+      <footer class="ti-footer">
+        <div>
+          <strong>ООО «Имплант Стоматология» · Клиника «Имплант Дент»</strong>
+          <span>Главный врач: Сахарова Любовь Ионовна · Краснодар, ул. имени Максима Горького, 139</span>
+        </div>
+        <span>+7 (918) 027-77-14 · +7 (918) 940-21-32 · li.sakharova@gmail.com</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Floating Implantology AI-Concierge Pill & Drawer -->
+  <button type="button" class="conc-fab" id="concFab" aria-label="Открыть онлайн-консьерж Имплант Дент">
+    <span class="em-pulse" aria-hidden="true"></span>
+    <span>Консьерж 24/7</span>
+  </button>
+
+  <aside class="conc-drawer" id="concDrawer" hidden aria-label="Цифровой консьерж Имплант Дент">
+    <div class="cd-top">
+      <div>
+        <strong>Имплант Дент · Консьерж 24/7</strong>
+        <span>ул. Максима Горького, 139 · быстрый ответ</span>
+      </div>
+      <button type="button" class="cd-x" id="concClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="cd-chat" id="concChat" aria-live="polite">
+      <div class="cd-bub is-bot">
+        Здравствуйте! Это цифровой консьерж клиники «Имплант Дент» (центр, ул. Горького, 139). Подскажу этапы имплантации, стоимость виниров IPS E-Max и подберу ближайшее окно к нужному врачу.
+        <em>09:00</em>
+      </div>
+    </div>
+    <div class="cd-pad" id="concPad">
+      <button type="button" class="cd-btn" data-q="implant">Этапы и системы имплантов</button>
+      <button type="button" class="cd-btn" data-q="emax">Виниры IPS E-Max (от 18 000 ₽)</button>
+      <button type="button" class="cd-btn" data-q="wisdom">Удаление зуба мудрости</button>
+      <button type="button" class="cd-btn" data-q="book">Записаться к главврачу</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="app.js?v=1" defer></script>
+</body>
+</html>

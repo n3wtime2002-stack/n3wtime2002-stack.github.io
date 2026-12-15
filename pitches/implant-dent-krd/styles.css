@@ -1,0 +1,754 @@
+/* ==========================================================================
+   ИМПЛАНТ ДЕНТ — Titanium & Emerald Surgical Architectural Edition
+   Grade-5 Titanium Graphite #070B0E · Chrome Silver #E4EBF0 · Ice Porcelain #F2F6F8
+   Surgical Emerald #10B981 · Laser Mint #34D399
+   Jost · Prata · Fira Code
+   ========================================================================== */
+
+:root {
+  --ti-0: #070B0E;
+  --ti-1: #0D1419;
+  --ti-2: #141F27;
+  --chrome: #E4EBF0;
+  --chrome-muted: #8FA3B1;
+  --porcelain: #F2F6F8;
+  --white: #FFFFFF;
+  --ink: #0E171D;
+  --ink-muted: #4E606D;
+  --em: #10B981;
+  --em-hi: #34D399;
+  --em-deep: #047857;
+  --line-ti: rgba(228, 235, 240, 0.14);
+  --line-em: rgba(16, 185, 129, 0.34);
+  --line-ice: rgba(14, 23, 29, 0.12);
+
+  --f-sans: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-serif: 'Prata', Georgia, serif;
+  --f-mono: 'Fira Code', ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background: var(--ti-0);
+  color: var(--chrome);
+  font-family: var(--f-sans);
+  font-size: 15px;
+  line-height: 1.56;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { background: var(--ti-0); color: var(--chrome); overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a, button { font-family: inherit; }
+
+.shell { width: 100%; max-width: 1340px; margin: 0 auto; padding: 0 42px; }
+
+/* --------------------------------------------------------------------------
+   SURGICAL PRECISION RETICLE CURSOR (DESKTOP)
+   -------------------------------------------------------------------------- */
+.reticle-outer, .reticle-core {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 300;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.25s ease;
+}
+.reticle-outer {
+  width: 34px; height: 34px;
+  border: 1px solid rgba(52, 211, 153, 0.65);
+}
+.reticle-core {
+  width: 5px; height: 5px;
+  background: var(--em-hi);
+  box-shadow: 0 0 10px var(--em);
+}
+.reticle-outer.is-on, .reticle-core.is-on { opacity: 1; }
+.reticle-outer.is-focus {
+  width: 56px; height: 56px;
+  border-color: var(--em-hi);
+  background: rgba(16, 185, 129, 0.1);
+}
+@media (hover: none), (pointer: coarse) {
+  .reticle-outer, .reticle-core { display: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   FRAMELESS EMERALD LASER SCAN INTRO
+   -------------------------------------------------------------------------- */
+.laser-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 48%, #0E1B20 0%, #070B0E 70%);
+  overflow: hidden;
+  transition: opacity 0.72s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.laser-intro.is-done {
+  opacity: 0;
+  transform: scale(1.1);
+  pointer-events: none;
+}
+.laser-beam {
+  position: absolute;
+  left: 0; right: 0; top: -10%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--em-hi), #FFFFFF, var(--em-hi), transparent);
+  box-shadow: 0 0 36px 8px rgba(16, 185, 129, 0.45);
+  animation: laserSweep 1.25s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+@keyframes laserSweep {
+  0% { top: -6%; opacity: 0.9; }
+  100% { top: 108%; opacity: 0; }
+}
+.li-stack { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.li-logo { width: 88px; height: 88px; filter: drop-shadow(0 0 28px rgba(16, 185, 129, 0.4)); animation: popIn 0.75s ease forwards; }
+@keyframes popIn { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: scale(1); } }
+.li-name { font-size: 28px; font-weight: 600; letter-spacing: 0.22em; color: #FFFFFF; }
+.li-name span { color: var(--em-hi); }
+.li-sub { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.26em; color: var(--chrome-muted); }
+
+/* --------------------------------------------------------------------------
+   TITANIUM GLASS TOP HEADER
+   -------------------------------------------------------------------------- */
+.ti-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 42px;
+  transition: background 0.3s ease, padding 0.25s ease, border-color 0.3s ease;
+}
+.ti-header.is-scrolled {
+  padding: 11px 42px;
+  background: rgba(7, 11, 14, 0.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line-ti);
+}
+
+.ti-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF; }
+.ti-brand-svg { width: 40px; height: 40px; }
+.ti-brand strong { display: block; font-size: 17px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.05; }
+.ti-brand span { display: block; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--em-hi); margin-top: 2px; }
+
+.ti-nav { display: flex; align-items: center; gap: 26px; }
+.ti-nav a { color: rgba(228, 235, 240, 0.78); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.18s ease; }
+.ti-nav a:hover { color: var(--em-hi); }
+
+.ti-right { display: flex; align-items: center; gap: 18px; }
+.ti-tel { font-family: var(--f-mono); font-size: 13px; color: var(--chrome); text-decoration: none; }
+.ti-tel:hover { color: var(--em-hi); }
+
+/* --------------------------------------------------------------------------
+   SHARED BUTTONS & SURGICAL TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+.mono-em { display: block; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.18em; color: var(--em-hi); margin-bottom: 12px; }
+.mono-em-dark { display: block; font-family: var(--f-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: var(--em-deep); margin-bottom: 12px; }
+.mono-dim { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--chrome-muted); }
+
+.ti-h1 {
+  font-size: clamp(2.85rem, 5.2vw, 4.95rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+.ti-h1 em, .ti-h2 em {
+  font-family: var(--f-serif);
+  font-style: normal;
+  color: var(--em-hi);
+}
+.em-dot { color: var(--em-hi); }
+.h1-clip { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.js-reveal-line { display: inline-block; }
+
+.ti-h2 {
+  font-size: clamp(2.1rem, 3.6vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ti-h2 em { color: var(--em-deep); }
+.ti-h2.h2-light { color: #FFFFFF; }
+.ti-h2.h2-light em { color: var(--em-hi); }
+
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin-bottom: 42px; }
+.sec-sub { max-width: 46ch; font-size: 14.5px; color: var(--ink-muted); line-height: 1.62; }
+.sec-sub.sub-light { color: rgba(228, 235, 240, 0.72); }
+
+.btn-em {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 12px;
+  border: 0;
+  background: linear-gradient(135deg, #34D399 0%, #10B981 55%, #059669 100%);
+  color: #051510;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.22s ease, filter 0.2s ease;
+}
+.btn-em:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(16, 185, 129, 0.45); filter: brightness(1.05); }
+.btn-em-sm { padding: 9px 18px; font-size: 12.5px; }
+.btn-em-lg { padding: 15px 28px; font-size: 14px; }
+.btn-full { width: 100%; }
+
+.btn-chrome {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(228, 235, 240, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.btn-chrome:hover { background: rgba(52, 211, 153, 0.12); border-color: var(--em-hi); transform: translateY(-2px); }
+
+.btn-dark-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.btn-dark-outline:hover { background: var(--ink); color: #FFFFFF; }
+
+.em-pulse {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--em-hi);
+  box-shadow: 0 0 12px var(--em);
+  animation: pulseEm 2.2s ease-in-out infinite;
+}
+@keyframes pulseEm { 0%, 100% { transform: scale(0.9); opacity: 0.7; } 50% { transform: scale(1.25); opacity: 1; } }
+
+/* ==========================================================================
+   SCENE 1: TITANIUM SURGICAL HERO + 3D EXPLODING IMPLANT STUDIO
+   ========================================================================== */
+.sec-ti-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 108px 0 64px 0;
+  background: radial-gradient(ellipse at 72% 44%, #102527 0%, #091015 52%, #070B0E 100%);
+  overflow: hidden;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(228, 235, 240, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(228, 235, 240, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 65% 45%, #000 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 65% 45%, #000 18%, transparent 78%);
+  pointer-events: none;
+}
+
+.hero-split {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-em);
+  background: rgba(16, 185, 129, 0.08);
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--em-hi);
+  margin-bottom: 22px;
+}
+
+.hero-lead {
+  margin-top: 20px;
+  font-size: 15.5px;
+  line-height: 1.66;
+  color: rgba(228, 235, 240, 0.78);
+  max-width: 52ch;
+}
+
+.hero-ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+.hero-telemetry {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-ti);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.hero-telemetry strong { display: block; font-family: var(--f-mono); font-size: 22px; color: #FFFFFF; }
+.hero-telemetry span { font-size: 12px; color: var(--chrome-muted); line-height: 1.38; display: block; margin-top: 3px; }
+
+/* Right 3D Titanium Implant Chamber */
+.implant-chamber {
+  position: relative;
+  border-radius: 28px;
+  padding: 20px 22px;
+  background: linear-gradient(160deg, rgba(20, 31, 39, 0.85), rgba(8, 13, 17, 0.95));
+  border: 1px solid var(--line-em);
+  box-shadow: 0 38px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ic-hud-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ic-hud-top .mono-em { margin-bottom: 0; font-size: 10px; }
+
+#implant3dCanvas {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1 / 1;
+  cursor: grab;
+  margin: 4px 0;
+}
+#implant3dCanvas:active { cursor: grabbing; }
+
+.ic-hud-bottom {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+.explode-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(7, 11, 14, 0.78);
+  border: 1px solid var(--line-ti);
+  gap: 4px;
+}
+.ex-btn {
+  padding: 9px 18px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: var(--chrome-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+.ex-btn.is-active { background: var(--em); color: #051510; box-shadow: 0 6px 18px rgba(16, 185, 129, 0.32); }
+.ic-hint { font-family: var(--f-mono); font-size: 10.5px; color: var(--chrome-muted); }
+
+/* ==========================================================================
+   SCENE 2: PLATINUM PORCELAIN — INTERACTIVE IMPLANT PROTOCOL ARCHITECT
+   ========================================================================== */
+.sec-architect {
+  padding: 104px 0;
+  background: var(--porcelain);
+  color: var(--ink);
+}
+
+.case-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+.case-btn {
+  padding: 20px;
+  border-radius: 18px;
+  border: 1.5px solid var(--line-ice);
+  background: var(--white);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all 0.22s ease;
+}
+.case-btn span { font-family: var(--f-mono); font-size: 11px; color: var(--em-deep); font-weight: 600; }
+.case-btn strong { font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.18; }
+.case-btn em { font-style: normal; font-size: 12px; color: var(--ink-muted); }
+.case-btn:hover { border-color: var(--em); transform: translateY(-3px); }
+.case-btn.is-active {
+  background: var(--ti-1);
+  border-color: var(--ti-1);
+  box-shadow: 0 20px 44px rgba(14, 23, 29, 0.18);
+}
+.case-btn.is-active span { color: var(--em-hi); }
+.case-btn.is-active strong { color: #FFFFFF; }
+.case-btn.is-active em { color: var(--chrome-muted); }
+
+.protocol-board {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 32px;
+  padding: 34px;
+  border-radius: 26px;
+  background: var(--white);
+  border: 1px solid var(--line-ice);
+  box-shadow: 0 24px 60px rgba(14, 23, 29, 0.08);
+}
+.pb-head h3 { font-size: 28px; font-weight: 600; line-height: 1.15; color: var(--ink); }
+.pb-head p { margin-top: 10px; font-size: 14.5px; color: var(--ink-muted); max-width: 58ch; }
+
+.tier-picker { margin-top: 22px; display: flex; flex-direction: column; gap: 9px; }
+.tp-lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
+.tp-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.tp-btn {
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--line-ice);
+  background: var(--porcelain);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.tp-btn.is-active { background: var(--em-deep); border-color: var(--em-deep); color: #FFFFFF; }
+
+.surg-timeline {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.st-step {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--porcelain);
+  border: 1px solid var(--line-ice);
+}
+.st-step b { display: block; font-family: var(--f-mono); font-size: 10.5px; color: var(--em-deep); margin-bottom: 6px; }
+.st-step strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+.st-step span { font-size: 12.2px; color: var(--ink-muted); line-height: 1.45; }
+
+.pb-right {
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--porcelain);
+  border: 1px solid var(--line-ice);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.pb-metrics { display: flex; flex-direction: column; gap: 12px; }
+.pb-metrics div { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px dashed var(--line-ice); }
+.pb-metrics span { font-size: 12.5px; color: var(--ink-muted); }
+.pb-metrics strong { font-family: var(--f-mono); font-size: 13.5px; color: var(--ink); }
+.pb-tier-note { font-size: 13px; color: var(--ink-muted); line-height: 1.55; padding: 12px 14px; border-radius: 12px; background: var(--white); border-left: 3px solid var(--em); }
+.pb-actions { display: flex; flex-direction: column; gap: 9px; }
+
+/* ==========================================================================
+   SCENE 3: EXPANDING GLASS BLADES — 5 DIRECTIONS
+   ========================================================================== */
+.sec-blades {
+  padding: 108px 0;
+  background: var(--ti-0);
+  border-top: 1px solid var(--line-ti);
+}
+
+.blades-stage {
+  display: flex;
+  gap: 14px;
+  height: 520px;
+}
+.glass-blade {
+  position: relative;
+  flex: 1;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line-ti);
+  background: var(--ti-1);
+  cursor: pointer;
+  transition: flex 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+.glass-blade.is-open { flex: 3.4; border-color: var(--em); box-shadow: 0 28px 66px rgba(0, 0, 0, 0.55); }
+.glass-blade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+.glass-blade.is-open img { transform: scale(1.04); }
+.gb-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 11, 14, 0.35) 0%, rgba(7, 11, 14, 0.92) 82%);
+  z-index: 1;
+}
+.gb-num {
+  position: absolute;
+  top: 20px; left: 20px;
+  z-index: 3;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--em-hi);
+}
+.gb-vert {
+  position: absolute;
+  left: 50%; bottom: 26px;
+  transform: translateX(-50%) rotate(-90deg);
+  transform-origin: center;
+  z-index: 3;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: #FFFFFF;
+  white-space: nowrap;
+  opacity: 0.9;
+  transition: opacity 0.25s ease;
+}
+.glass-blade.is-open .gb-vert { opacity: 0; pointer-events: none; }
+
+.gb-content {
+  position: absolute;
+  left: 28px; right: 28px; bottom: 28px;
+  z-index: 4;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.35s ease 0.12s, transform 0.45s ease 0.12s;
+}
+.glass-blade.is-open .gb-content { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.gb-content h3 { font-size: 28px; font-weight: 600; line-height: 1.12; color: #FFFFFF; max-width: 24ch; }
+.gb-content p { margin-top: 10px; font-size: 14px; color: rgba(228, 235, 240, 0.82); max-width: 48ch; }
+.gb-foot { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--line-ti); }
+.gb-foot strong { font-family: var(--f-mono); font-size: 14px; color: var(--em-hi); }
+
+/* ==========================================================================
+   SCENE 4: LEADERS & CLINICAL STANDARDS
+   ========================================================================== */
+.sec-team { padding: 104px 0; background: var(--porcelain); color: var(--ink); }
+
+.leaders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+.leader-card {
+  padding: 34px;
+  border-radius: 26px;
+  background: var(--white);
+  border: 1px solid var(--line-ice);
+  box-shadow: 0 20px 50px rgba(14, 23, 29, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.leader-card:hover { border-color: var(--em); }
+.lc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.lc-mono { font-family: var(--f-mono); font-size: 10.5px; color: var(--em-deep); font-weight: 600; letter-spacing: 0.08em; }
+.lc-badge { padding: 5px 11px; border-radius: 99px; background: var(--ti-1); color: var(--em-hi); font-family: var(--f-mono); font-size: 11px; font-weight: 600; }
+.leader-card h3 { font-family: var(--f-serif); font-size: 31px; line-height: 1.12; color: var(--ink); }
+.leader-card p { font-size: 14.5px; color: var(--ink-muted); line-height: 1.62; }
+.lc-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.lc-tags span { padding: 6px 12px; border-radius: 8px; background: var(--porcelain); font-size: 12px; font-weight: 600; color: var(--ink); }
+.lc-link { margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--em-deep); text-decoration: none; }
+.lc-link:hover { color: var(--ink); }
+
+.standards-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.st-box { padding: 22px; border-radius: 18px; background: var(--white); border: 1px solid var(--line-ice); }
+.st-box b { display: block; font-family: var(--f-mono); font-size: 11px; color: var(--em-deep); margin-bottom: 8px; }
+.st-box strong { display: block; font-size: 16px; color: var(--ink); margin-bottom: 5px; }
+.st-box span { font-size: 12.8px; color: var(--ink-muted); line-height: 1.48; }
+
+/* ==========================================================================
+   SCENE 5: REAL CLINIC SPACE + 4.9 ★ INFINITE REVIEW MARQUEE
+   ========================================================================== */
+.sec-proof { padding: 104px 0 64px 0; background: var(--ti-1); color: var(--chrome); overflow: hidden; }
+
+.rating-plate {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px;
+  border-radius: 18px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid var(--line-em);
+}
+.rating-plate strong { font-family: var(--f-mono); font-size: 36px; line-height: 1; color: var(--em-hi); }
+.rating-plate span { display: block; font-size: 13px; font-weight: 600; color: #FFFFFF; }
+.rating-plate small { font-size: 11.5px; color: var(--chrome-muted); }
+
+.clinic-gallery { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 16px; margin-bottom: 46px; }
+.cg-card { position: relative; height: 310px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line-ti); }
+.cg-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+.cg-card:hover img { transform: scale(1.05); }
+.cg-card figcaption {
+  position: absolute;
+  left: 14px; bottom: 14px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: rgba(7, 11, 14, 0.82);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  color: #FFFFFF;
+}
+
+.rv-marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  padding: 10px 0 18px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.rv-marquee { display: flex; gap: 18px; width: max-content; animation: rvRoll 36s linear infinite; }
+.rv-marquee-wrap:hover .rv-marquee { animation-play-state: paused; }
+@keyframes rvRoll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.rvm-item {
+  width: 390px;
+  flex-shrink: 0;
+  padding: 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line-ti);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.rvm-item p { font-size: 14.5px; color: #FFFFFF; line-height: 1.56; }
+.rvm-item footer { display: flex; justify-content: space-between; font-size: 12px; }
+.rvm-item footer strong { color: var(--chrome-muted); }
+.rvm-item footer span { color: var(--em-hi); }
+
+/* ==========================================================================
+   SCENE 6: CENTER LOCATION (ГОРЬКОГО, 139) + BLUEPRINT MAP
+   ========================================================================== */
+.sec-center { padding: 72px 0 54px 0; background: var(--ti-0); border-top: 1px solid var(--line-ti); }
+
+.location-monolith {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 38px;
+  padding: 36px;
+  border-radius: 28px;
+  background: var(--ti-1);
+  border: 1px solid var(--line-em);
+  align-items: center;
+}
+.lm-info { display: flex; flex-direction: column; gap: 14px; }
+.lm-desc { font-size: 14.5px; color: rgba(228, 235, 240, 0.78); line-height: 1.62; }
+.lm-hours { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line-ti); border-bottom: 1px solid var(--line-ti); }
+.lm-hours span { display: block; font-size: 11px; color: var(--chrome-muted); margin-bottom: 3px; }
+.lm-hours strong { font-family: var(--f-mono); font-size: 13px; color: #FFFFFF; }
+.lm-phones { display: flex; flex-wrap: wrap; gap: 18px; }
+.lm-phones a { font-family: var(--f-mono); font-size: 21px; font-weight: 600; color: var(--em-hi); text-decoration: none; }
+.lm-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+.lm-map-panel { position: relative; min-height: 320px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line-em); background: #0B1115; }
+.ti-blueprint, .tb-svg { width: 100%; height: 320px; display: block; }
+.tb-open-btn { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); }
+.lm-map-panel iframe { width: 100%; height: 320px; border: 0; display: block; }
+
+.ti-footer {
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-ti);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--chrome-muted);
+}
+.ti-footer strong { display: block; color: #FFFFFF; margin-bottom: 3px; }
+
+/* ==========================================================================
+   FLOATING CONCIERGE PILL & DRAWER
+   ========================================================================== */
+.conc-fab {
+  position: fixed;
+  right: 26px; bottom: 26px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--em);
+  background: rgba(7, 11, 14, 0.92);
+  backdrop-filter: blur(14px);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
+.conc-drawer {
+  position: fixed;
+  right: 26px; bottom: 82px;
+  width: min(380px, calc(100vw - 32px));
+  z-index: 130;
+  border-radius: 22px;
+  background: var(--ti-1);
+  border: 1px solid var(--em);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.cd-top { display: flex; justify-content: space-between; align-items: center; padding: 15px 18px; background: var(--ti-0); border-bottom: 1px solid var(--line-ti); }
+.cd-top strong { display: block; font-size: 13.5px; color: #FFFFFF; }
+.cd-top span { font-size: 11px; color: var(--em-hi); }
+.cd-x { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-ti); background: transparent; color: #FFFFFF; cursor: pointer; }
+.cd-chat { height: 220px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+.cd-bub { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 12.5px; line-height: 1.46; white-space: pre-line; }
+.cd-bub.is-bot { align-self: flex-start; background: var(--ti-2); border: 1px solid var(--line-ti); color: var(--chrome); }
+.cd-bub.is-user { align-self: flex-end; background: var(--em); color: #051510; font-weight: 600; }
+.cd-bub em { display: block; font-style: normal; text-align: right; font-size: 9.5px; opacity: 0.65; margin-top: 4px; }
+.cd-pad { padding: 10px; background: var(--ti-0); border-top: 1px solid var(--line-ti); display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.cd-btn { padding: 9px; border-radius: 10px; border: 1px solid var(--line-em); background: rgba(16, 185, 129, 0.08); color: var(--em-hi); font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.16s ease; }
+.cd-btn:hover { background: var(--em); color: #051510; }
+
+.toast { position: fixed; left: 32px; bottom: 26px; z-index: 150; padding: 12px 20px; border-radius: 12px; background: var(--ti-2); color: var(--em-hi); border: 1px solid var(--em); font-size: 13px; }
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .ti-nav { display: none; }
+  .hero-split, .protocol-board, .leaders-grid, .location-monolith { grid-template-columns: 1fr; }
+  .case-strip, .standards-row { grid-template-columns: 1fr 1fr; }
+  .blades-stage { flex-direction: column; height: auto; }
+  .glass-blade { min-height: 92px; flex: none; }
+  .glass-blade.is-open { min-height: 360px; flex: none; }
+  .gb-vert { transform: none; left: 56px; top: 20px; bottom: auto; }
+}
+@media (max-width: 680px) {
+  .shell, .ti-header { padding-left: 18px; padding-right: 18px; }
+  .ti-tel { display: none; }
+  .hero-telemetry, .case-strip, .surg-timeline, .standards-row, .clinic-gallery, .lm-hours { grid-template-columns: 1fr; }
+  .location-monolith { padding: 22px; }
+  .rvm-item { width: 300px; }
+}
