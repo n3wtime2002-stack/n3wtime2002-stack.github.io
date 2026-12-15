@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Твой Rai — SPA-салон, хаммам и массаж в Краснодаре · ул. Западный Обход, 39/1к4</title>
+  <meta name="description" content="Уютный SPA-салон и массаж «Твой Rai» в Краснодаре на ул. Западный Обход, 39/1к4 (мкр. Южане). Рейтинг 4.9 на Яндекс Картах. Хаммам, джакузи с лепестками роз при свечах, SPA для двоих, массаж в 4 руки и подарочные сертификаты.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poiret+One&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <!-- Airy Centered-Emblem Botanical Sanctuary Header -->
+  <header class="sanctuary-header" id="sanctuaryHeader">
+    <nav class="nav-side nav-left" aria-label="Навигация левая">
+      <a href="#ritual-pool">Собрать ритуал</a>
+      <a href="#programs">SPA и массаж</a>
+    </nav>
+
+    <a href="#sanctuary-hero" class="lotus-brand" aria-label="Твой Rai — наверх">
+      <!-- Bespoke 4K Vector Lotus-Flame & Thermal Water Emblem -->
+      <svg class="lotus-svg" viewBox="0 0 210 56" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип SPA Твой Rai">
+        <defs>
+          <linearGradient id="amberGold" x1="6" y1="6" x2="54" y2="50" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FAD9A1"/>
+            <stop offset="50%" stop-color="#D48A45"/>
+            <stop offset="100%" stop-color="#9A5320"/>
+          </linearGradient>
+        </defs>
+        <!-- Blooming Lotus Petals & Rising Steam Drop -->
+        <path d="M30 8 C34 17, 36 26, 30 35 C24 26, 26 17, 30 8 Z" fill="url(#amberGold)"/>
+        <path d="M30 35 C19 32, 13 23, 15 15 C22 18, 28 25, 30 35 Z" fill="url(#amberGold)" opacity="0.82"/>
+        <path d="M30 35 C41 32, 47 23, 45 15 C38 18, 32 25, 30 35 Z" fill="url(#amberGold)" opacity="0.82"/>
+        <path d="M30 36 C16 37, 8 31, 6 24 C14 25, 22 29, 30 36 Z" fill="url(#amberGold)" opacity="0.5"/>
+        <path d="M30 36 C44 37, 52 31, 54 24 C46 25, 38 29, 30 36 Z" fill="url(#amberGold)" opacity="0.5"/>
+        <!-- Gentle Thermal Water Ripples -->
+        <path d="M10 43 Q20 39, 30 43 T50 43" stroke="url(#amberGold)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M16 49 Q23 46.5, 30 49 T44 49" stroke="url(#amberGold)" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+
+        <text x="68" y="33" font-family="Poiret One, Georgia, serif" font-size="27" letter-spacing="3.5" fill="currentColor">ТВОЙ RAI</text>
+        <text x="70" y="47" font-family="Raleway, sans-serif" font-size="8.5" font-weight="600" letter-spacing="3.6" fill="#D48A45">SPA · HAMMAM · MASSAGE</text>
+      </svg>
+    </a>
+
+    <nav class="nav-side nav-right" aria-label="Навигация правая">
+      <a href="#certificates">Сертификат</a>
+      <a href="#sanctuary-hub">Отзывы и адрес</a>
+      <a href="#certificates" class="btn-leaf btn-leaf-sm">Подарить SPA</a>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       CHAPTER 1: CANDLELIT SUNKEN JACUZZI FULL-BLEED SANCTUARY HERO
+       ======================================================================== -->
+  <section class="sec-sanctuary-hero" id="sanctuary-hero">
+    <canvas id="steamCanvas" class="steam-canvas" aria-hidden="true"></canvas>
+
+    <!-- Real Candlelit Teak-Wood Jacuzzi Photo with Warm Sunset/Candle Grade -->
+    <div class="hero-photo-layer" id="heroPhotoLayer">
+      <img
+        src="assets/hero-cover.jpg"
+        alt="Джакузи со свечами и лепестками роз в SPA-салоне Твой Rai на ул. Западный Обход, 39/1к4"
+        class="hero-jacuzzi-img"
+        width="1200"
+        height="675"
+      >
+      <div class="hero-warm-veil"></div>
+    </div>
+
+    <div class="shell hero-shell">
+      <div class="hero-top-tag js-in">
+        <span class="candle-dot" aria-hidden="true"></span>
+        <span>Краснодар · ул. Западный Обход, 39/1к4 · 4.9 ★ на Яндекс Картах</span>
+      </div>
+
+      <h1 class="poetic-h1 js-in">
+        <span>Оставьте суету</span>
+        <em class="poetic-italic">за дверью</em> —
+        <span class="poetic-sub">ваш личный рай со свечами, хаммамом и джакузи</span>
+      </h1>
+
+      <p class="hero-whisper js-in">
+        Приватные SPA-ритуалы для одного и для двоих в мкр. Южане: тёплая ванна-джакузи с лепестками роз, ароматный хаммам, массаж в 4 руки, стоун-терапия и травяной чай в тихой лаунж-зоне.
+      </p>
+
+      <div class="hero-btn-group js-in">
+        <a href="#ritual-pool" class="btn-leaf btn-leaf-amber btn-leaf-lg">
+          <span>Собрать свой SPA-вечер</span>
+          <i class="ripple-fx" aria-hidden="true"></i>
+        </a>
+        <a href="#certificates" class="btn-leaf btn-leaf-ghost btn-leaf-lg">
+          <span>Создать подарочный сертификат</span>
+        </a>
+      </div>
+
+      <!-- Bottom Warm Translucent Sanctuary Highlights -->
+      <div class="hero-sensory-bar js-in">
+        <div class="hs-pill">
+          <strong>4.9 ★</strong>
+          <span>26 тёплых отзывов на Яндексе</span>
+        </div>
+        <div class="hs-pill">
+          <strong>от 2 800 ₽</strong>
+          <span>Массаж 60 мин и SPA-комплексы</span>
+        </div>
+        <div class="hs-pill">
+          <strong>Для пар</strong>
+          <span>Джакузи с розами, свечи и игристое</span>
+        </div>
+        <div class="hs-pill">
+          <strong>С 12:00 ежедневно</strong>
+          <span>Приватно, строго по записи</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Organic Flowing Water Wave Divider -->
+    <svg class="wave-divider wave-to-cedar" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,36 C320,84 640,-10 980,44 C1200,74 1340,26 1440,34 L1440,72 L0,72 Z" fill="#1A120E"/>
+    </svg>
+  </section>
+
+  <!-- ========================================================================
+       CHAPTER 2: INTERACTIVE WATER-RIPPLE POOL & 4-STEP SPA RITUAL COMPOSER
+       MOVE / CLICK CURSOR TO CREATE LIVE WATER RIPPLES & FLOATING ROSE PETALS!
+       ======================================================================== -->
+  <section class="sec-ritual-pool" id="ritual-pool">
+    <canvas id="rippleCanvas" class="ripple-canvas" aria-hidden="true"></canvas>
+
+    <div class="shell pool-inner">
+      <div class="pool-head js-reveal">
+        <span class="kicker-copper">✦ ПОТРОГАЙТЕ ВОДУ КУРСОРОМ · ИНТЕРАКТИВНЫЙ ПОДБОР ПРОГРАММЫ</span>
+        <h2 class="poetic-h2 poetic-h2-light">Создайте свой <em class="poetic-italic">идеальный ритуал</em></h2>
+        <p class="pool-hint">Проведите мышкой или кликните по фону, чтобы пустить круги по тёплой воде, и отметьте 3 шага ниже — подберём идеальную программу «Твой Rai».</p>
+      </div>
+
+      <div class="composer-grid js-reveal">
+        <!-- Left 3-Step Sensory Controls -->
+        <div class="composer-steps">
+          <div class="c-step">
+            <span class="cs-num">Шаг 1 · Компания</span>
+            <div class="cs-pills" data-group="who">
+              <button type="button" class="pill-opt is-active" data-val="pair">Для двоих (свидание)</button>
+              <button type="button" class="pill-opt" data-val="solo">Для себя (перезагрузка)</button>
+              <button type="button" class="pill-opt" data-val="friends">С подругой (2 персоны)</button>
+            </div>
+          </div>
+
+          <div class="c-step">
+            <span class="cs-num">Шаг 2 · Главная стихия</span>
+            <div class="cs-pills" data-group="element">
+              <button type="button" class="pill-opt is-active" data-val="jacuzzi">Джакузи с розами и свечами</button>
+              <button type="button" class="pill-opt" data-val="hammam">Арома-хаммам + пилинг</button>
+              <button type="button" class="pill-opt" data-val="stones">Тёплые камни (Стоун)</button>
+              <button type="button" class="pill-opt" data-val="choco">Шоколадное обёртывание</button>
+            </div>
+          </div>
+
+          <div class="c-step">
+            <span class="cs-num">Шаг 3 · Массаж и финал</span>
+            <div class="cs-pills" data-group="massage">
+              <button type="button" class="pill-opt is-active" data-val="relax">Релакс-массаж + игристое / чай</button>
+              <button type="button" class="pill-opt" data-val="four">Массаж в 4 руки (двойной релакс)</button>
+              <button type="button" class="pill-opt" data-val="thai">Спина + стопы с тайским бальзамом</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Dynamic Matched Ritual Showcase Card -->
+        <aside class="ritual-result" id="ritualResult">
+          <div class="rr-top">
+            <span class="rr-badge" id="rrBadge">ИДЕАЛЬНОЕ СОВПАДЕНИЕ</span>
+            <span class="rr-time" id="rrDuration">150 мин · 2.5 часа</span>
+          </div>
+
+          <h3 class="rr-title" id="rrTitle">«Влюблённые в СПА»</h3>
+          <p class="rr-desc" id="rrDesc">
+            Романтический вечер для пары, который полностью отключает от городской суеты: джакузи при свечах, лепестки роз, игристое и расслабляющий массаж маслами.
+          </p>
+
+          <div class="rr-timeline" id="rrTimeline">
+            <div><i>1</i><span>Погружение в джакузи с аромамаслами и лепестками роз при свечах</span></div>
+            <div><i>2</i><span>Бокал игристого в приватной приглушённой атмосфере</span></div>
+            <div><i>3</i><span>Релаксирующий массаж всего тела тёплыми маслами</span></div>
+            <div><i>4</i><span>Чаепитие со специально приготовленным травяным сбором и сладостями</span></div>
+          </div>
+
+          <div class="rr-foot">
+            <div>
+              <span class="rr-price-k">Стоимость программы</span>
+              <strong class="rr-price" id="rrPrice">10 000 ₽</strong>
+            </div>
+            <div class="rr-btns">
+              <a href="https://wa.me/79292720809" target="_blank" rel="noopener noreferrer" class="btn-leaf btn-leaf-amber" id="rrWaBtn">
+                <span>Забронировать в WhatsApp</span>
+              </a>
+              <a href="https://t.me/spa_rai" target="_blank" rel="noopener noreferrer" class="btn-leaf btn-leaf-ghost" id="rrTgBtn">
+                <span>В Telegram</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <svg class="wave-divider wave-to-sand" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,42 C360,-8 780,82 1140,30 C1300,8 1390,28 1440,38 L1440,72 L0,72 Z" fill="#F6EFE7"/>
+    </svg>
+  </section>
+
+  <!-- ========================================================================
+       CHAPTER 3: WARM LIMESTONE SPA PROGRAMS & MASSAGE MENU (EXACT REAL PRICES!)
+       ======================================================================== -->
+  <section class="sec-programs" id="programs">
+    <div class="shell">
+      <div class="prog-head js-reveal">
+        <div>
+          <span class="kicker-earth">✦ ПРОЗРАЧНОЕ МЕНЮ РИТУАЛОВ И МАССАЖА</span>
+          <h2 class="poetic-h2">Коллекция <em class="poetic-italic-earth">отдыха и заботы</em></h2>
+        </div>
+
+        <div class="menu-tabs" role="tablist" aria-label="Категории процедур">
+          <button type="button" class="m-tab is-active" data-cat="all">Все (9)</button>
+          <button type="button" class="m-tab" data-cat="pair">Для двоих</button>
+          <button type="button" class="m-tab" data-cat="spa">SPA-комплексы</button>
+          <button type="button" class="m-tab" data-cat="massage">Массаж</button>
+        </div>
+      </div>
+
+      <div class="programs-grid" id="programsGrid">
+        <!-- Populated by app.js with all 9 real verified programs & prices -->
+      </div>
+    </div>
+
+    <svg class="wave-divider wave-to-sage" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,26 C400,80 920,-12 1440,44 L1440,72 L0,72 Z" fill="#DCE5DF"/>
+    </svg>
+  </section>
+
+  <!-- ========================================================================
+       CHAPTER 4: EUCALYPTUS SAGE — LIVE 3D GIFT CERTIFICATE ATELIER!
+       ======================================================================== -->
+  <section class="sec-certificates" id="certificates">
+    <div class="shell">
+      <div class="cert-head js-reveal">
+        <span class="kicker-sage">✦ ИДЕАЛЬНЫЙ ПОДАРОК · ЭЛЕКТРОННЫЙ ЗА 5 МИНУТ ИЛИ В КРАФТ-КОНВЕРТЕ</span>
+        <h2 class="poetic-h2">Соберите <em class="poetic-italic-sage">подарочный сертификат</em> вживую</h2>
+        <p class="cert-sub">
+          По отзывам гостей, сразу после посещения сертификаты берут в подарок близким и друзьям. Впишите имя получателя и выберите стиль конверта — карта обновится прямо перед вами!
+        </p>
+      </div>
+
+      <div class="cert-grid js-reveal">
+        <!-- Left Interactive Live-Updating 3D Luxury Certificate Preview -->
+        <div class="cert-stage">
+          <div class="cert-card theme-silk" id="liveCertCard" data-tilt>
+            <div class="cert-shimmer" aria-hidden="true"></div>
+            <div class="cert-border-inner">
+              <div class="cc-top">
+                <span class="cc-brand">ТВОЙ RAI · SPA &amp; HAMMAM</span>
+                <span class="cc-seal">✦ VIP</span>
+              </div>
+
+              <div class="cc-center">
+                <span class="cc-label">ПОДАРОЧНЫЙ СЕРТИФИКАТ</span>
+                <strong class="cc-recipient" id="certRecPreview">Для любимой Анны</strong>
+                <em class="cc-wish" id="certWishPreview">Пусть этот вечер подарит тебе полное спокойствие, тепло и перезагрузку</em>
+              </div>
+
+              <div class="cc-bottom">
+                <div>
+                  <span class="cc-prog-k">ПРОГРАММА / НОМИНАЛ</span>
+                  <strong class="cc-prog-v" id="certProgPreview">«Королевский СПА» · 3 часа</strong>
+                </div>
+                <strong class="cc-amount" id="certPricePreview">7 000 ₽</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-theme-bar">
+            <span>Стиль оформления:</span>
+            <button type="button" class="th-btn is-active" data-theme="theme-silk">Золотой шёлк</button>
+            <button type="button" class="th-btn" data-theme="theme-hammam">Ночной хаммам</button>
+            <button type="button" class="th-btn" data-theme="theme-rose">Лепестки роз</button>
+          </div>
+        </div>
+
+        <!-- Right Certificate Personalizer Form -->
+        <div class="cert-controls">
+          <div class="cf-group">
+            <label for="certNameInput">Для кого сертификат?</label>
+            <input type="text" id="certNameInput" class="cf-input" value="Для любимой Анны" placeholder="Например: Для мамы, Для двоих..." autocomplete="off">
+            <div class="cf-chips">
+              <button type="button" class="cf-chip" data-rec="Для любимой жены">Жене / девушке</button>
+              <button type="button" class="cf-chip" data-rec="Для вас двоих">Для пары</button>
+              <button type="button" class="cf-chip" data-rec="Для самой лучшей мамы">Маме</button>
+              <button type="button" class="cf-chip" data-rec="Для любимой подруги">Подруге</button>
+            </div>
+          </div>
+
+          <div class="cf-group">
+            <label for="certWishInput">Тёплое пожелание на открытке</label>
+            <input type="text" id="certWishInput" class="cf-input" value="Пусть этот вечер подарит тебе полное спокойствие, тепло и перезагрузку" autocomplete="off">
+          </div>
+
+          <div class="cf-group">
+            <label>Выберите программу или номинал</label>
+            <div class="cf-nominals" id="certNominals">
+              <button type="button" class="nom-btn" data-prog="«Сила Камня» · 2.5 часа" data-price="5 500 ₽">5 500 ₽ · Сила Камня</button>
+              <button type="button" class="nom-btn is-active" data-prog="«Королевский СПА» · 3 часа" data-price="7 000 ₽">7 000 ₽ · Королевский СПА</button>
+              <button type="button" class="nom-btn" data-prog="«Влюблённые в СПА» · для пары" data-price="10 000 ₽">10 000 ₽ · Для пары</button>
+              <button type="button" class="nom-btn" data-prog="Сертификат на выбор гостя" data-price="5 000 ₽">5 000 ₽ · Депозит</button>
+            </div>
+          </div>
+
+          <div class="cf-actions">
+            <a href="https://wa.me/79292720809" target="_blank" rel="noopener noreferrer" class="btn-leaf btn-leaf-amber btn-leaf-full" id="certWaBtn">
+              <span>Заказать этот сертификат в WhatsApp</span>
+            </a>
+            <a href="https://t.me/spa_rai" target="_blank" rel="noopener noreferrer" class="btn-leaf btn-leaf-dark btn-leaf-full" id="certTgBtn">
+              <span>Оформить в Telegram (@spa_rai)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="wave-divider wave-to-cedar" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,30 C420,82 960,-10 1440,42 L1440,72 L0,72 Z" fill="#1A120E"/>
+    </svg>
+  </section>
+
+  <!-- ========================================================================
+       CHAPTER 5: REAL 4.9 ★ REVIEWS + LIVE TELEGRAM SPA-BOT + ЗАПАДНЫЙ ОБХОД MAP
+       ======================================================================== -->
+  <section class="sec-hub" id="sanctuary-hub">
+    <div class="shell">
+      <div class="hub-grid">
+        <!-- Left Real Verified Reviews -->
+        <div class="hub-reviews js-reveal">
+          <span class="kicker-copper">✦ 4.9 ★ НА ЯНДЕКС КАРТАХ · 26 ЖИВЫХ ОТЗЫВОВ</span>
+          <h2 class="poetic-h2 poetic-h2-light">Слова, после которых <em class="poetic-italic">хочется приехать</em></h2>
+
+          <div class="rev-list">
+            <article class="rev-item">
+              <div class="ri-head"><strong>Татьяна Васильева</strong><span>13 декабря · ★★★★★</span></div>
+              <p>«Ходили с мужем на спа для двоих: джакузи, хаммам, массаж маслами. Вышли как из другой реальности, суета осталась за дверью. Спасибо за вечер, который перезагрузил нас обоих ♥️»</p>
+            </article>
+
+            <article class="rev-item">
+              <div class="ri-head"><strong>Анастасия К.</strong><span>1 февраля · ★★★★★</span></div>
+              <p>«Посещаю данное спа уже второй раз. Атмосфера уюта, приглушённый свет, мягкая музыка — всё для полного релакса. Массаж великолепный, после предлагают пройти в лаундж-зону и выпить чай.»</p>
+            </article>
+
+            <article class="rev-item">
+              <div class="ri-head"><strong>Likol22</strong><span>19 декабря · ★★★★★</span></div>
+              <p>«Просто отличное место. Сразу после посещения купили сертификат на подарок друзьям, чтобы и они поняли какой это РАЙ!»</p>
+            </article>
+
+            <article class="rev-item">
+              <div class="ri-head"><strong>Оля</strong><span>16 ноября · ★★★★★</span></div>
+              <p>«Джакузи, свечи, приятная музыка. Добрые, заботливые руки прекрасной девушки зарядили меня энергией, позитивом, подарили лёгкость!»</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right Interactive Telegram SPA-Concierge Bot -->
+        <div class="hub-bot js-reveal">
+          <span class="kicker-copper">✦ ДЕМО TELEGRAM-БОТА САЛОНА (@SPA_RAI)</span>
+          <h2 class="poetic-h2 poetic-h2-light">Автозапись и продажа <em class="poetic-italic">сертификатов 24/7</em></h2>
+          <p class="bot-lead">
+            Бот бронирует свободное окно на двоих, продаёт подарочные сертификаты даже в полночь и мягко приглашает гостей вернуться на повторный релакс.
+          </p>
+
+          <div class="cedar-phone">
+            <div class="ced-head">
+              <span class="ced-ava">TR</span>
+              <div>
+                <strong>Твой Rai · SPA-Консьерж</strong>
+                <span>@spa_rai · отвечает мгновенно</span>
+              </div>
+            </div>
+            <div class="ced-feed" id="tgFeed" aria-live="polite">
+              <div class="ced-bub is-bot">
+                Здравствуйте! Это бот SPA-салона «Твой Rai» (Западный Обход, 39/1к4). Подберу свободное окно на джакузи и хаммам или оформлю красивый подарочный сертификат за 2 минуты.
+                <em>14:20</em>
+              </div>
+            </div>
+            <div class="ced-pad" id="tgPad">
+              <button type="button" class="ced-key" data-bot="pair">Свидание «Влюблённые в СПА»</button>
+              <button type="button" class="ced-key" data-bot="royal">«Королевский СПА» 3 часа</button>
+              <button type="button" class="ced-key" data-bot="cert">Купить сертификат</button>
+              <button type="button" class="ced-key" data-bot="massage">Массаж в 4 руки</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Location Card (Западный Обход, 39/1к4) -->
+      <div class="location-sanctuary js-reveal">
+        <div class="ls-info">
+          <span class="kicker-copper">✦ КРАСНОДАР · МКР. ЮЖАНЕ · ЕЖЕДНЕВНО С 12:00 ПО ЗАПИСИ</span>
+          <h3>ул. Западный Обход, 39/1к4</h3>
+          <p>1-й этаж, уютное приватное пространство для полного отдыха. Запишитесь заранее — к вашему приезду мы прогреем хаммам, наполним джакузи и зажжём свечи.</p>
+          <a href="tel:+79292720809" class="ls-phone">+7 (929) 272-08-09</a>
+          <div class="ls-btns">
+            <a href="https://wa.me/79292720809" target="_blank" rel="noopener noreferrer" class="btn-leaf btn-leaf-amber"><span>WhatsApp</span></a>
+            <a href="https://t.me/spa_rai" target="_blank" rel="noopener noreferrer" class="btn-leaf btn-leaf-ghost"><span>Telegram @spa_rai</span></a>
+            <a href="https://yandex.ru/maps/?rtext=~45.092597,38.902284&rtt=auto" target="_blank" rel="noopener noreferrer" class="btn-leaf btn-leaf-ghost"><span>Маршрут</span></a>
+          </div>
+        </div>
+
+        <div class="ls-map">
+          <div class="warm-map-scene" id="warmMapBlueprint">
+            <svg viewBox="0 0 460 260" class="wm-svg" role="img" aria-label="Карта SPA-салона Твой Rai на ул. Западный Обход, 39/1к4">
+              <defs>
+                <pattern id="warmGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                  <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(212,138,69,0.09)" stroke-width="1"/>
+                </pattern>
+                <radialGradient id="amberPin" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(212,138,69,0.58)"/>
+                  <stop offset="100%" stop-color="rgba(212,138,69,0)"/>
+                </radialGradient>
+              </defs>
+              <rect width="460" height="260" fill="#140E0B"/>
+              <rect width="460" height="260" fill="url(#warmGrid)"/>
+              <!-- Западный Обход -->
+              <path d="M 156 0 L 210 260" stroke="#2D2018" stroke-width="18"/>
+              <path d="M 156 0 L 210 260" stroke="#D48A45" stroke-width="2"/>
+              <!-- Внутренние проезды мкр. Южане -->
+              <path d="M 0 132 L 460 118" stroke="#261B15" stroke-width="10"/>
+              <path d="M 274 0 L 294 260" stroke="#221812" stroke-width="8"/>
+
+              <text x="90" y="54" font-family="Raleway, sans-serif" font-size="10.5" font-weight="600" fill="#E8C399" transform="rotate(78 134 54)">ЗАПАДНЫЙ ОБХОД</text>
+              <text x="310" y="108" font-family="Raleway, sans-serif" font-size="10.5" font-weight="600" fill="rgba(246,239,231,0.72)">мкр. Южане</text>
+
+              <circle cx="242" cy="124" r="38" fill="url(#amberPin)"/>
+              <circle cx="242" cy="124" r="7.5" fill="#FAD9A1" stroke="#9A5320" stroke-width="2.5"/>
+              <rect x="136" y="66" width="212" height="30" rx="15" fill="#241913" stroke="#D48A45" stroke-width="1.2"/>
+              <text x="242" y="85" text-anchor="middle" font-family="Poiret One, Georgia, serif" font-size="13" fill="#FAD9A1">ТВОЙ RAI · Западный Обход, 39/1к4</text>
+            </svg>
+            <button type="button" class="btn-leaf btn-leaf-amber wm-load-btn" id="loadYandexMapBtn">
+              <span>Открыть живую Яндекс Карту</span>
+            </button>
+          </div>
+          <iframe
+            id="yandexMapFrame"
+            title="Твой Rai на Яндекс Картах, ул. Западный Обход, 39/1к4"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            data-src="https://yandex.ru/map-widget/v1/?ll=38.902284%2C45.092597&z=16&pt=38.902284,45.092597,pm2orm"
+            hidden
+          ></iframe>
+        </div>
+      </div>
+
+      <footer class="sanctuary-footer">
+        <span>SPA &amp; Массаж «Твой Rai» · Краснодар, ул. Западный Обход, 39/1к4</span>
+        <span>Ежедневно с 12:00 по записи · +7 (929) 272-08-09</span>
+      </footer>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="app.js?v=1" defer></script>
+</body>
+</html>
