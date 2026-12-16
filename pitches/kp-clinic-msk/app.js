@@ -4,7 +4,7 @@
 (() => {
   'use strict';
 
-  const TG_HANDLE = 'dr_KarinaPogosova';
+  const TG_HANDLE = '+79104880222';
   const WA_LINK = 'https://wa.me/message/MBPEMNWD3IS7I1';
 
   /* ==================== 1. FRAMELESS INTRO ==================== */
