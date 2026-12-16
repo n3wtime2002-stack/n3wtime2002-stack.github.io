@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СКАН — Стоматологическая клиника доктора Друзя · Санкт-Петербург, Васильевский остров</title>
+  <meta name="description" content="Стоматологическая клиника СКАН (ООО «СКАН») на Васильевском острове в Санкт-Петербурге (Уральская ул., 2, стр. 1, ЖК «Самоцветы»). Главный врач Друзь Борислав Брониславович: тотальная реабилитация, имплантация ANKYLOS, циркониевые коронки, 3D-диагностика и профгигиена. Рейтинг 5.0 ★." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+</head>
+<body>
+  <!-- Top CBCT Scan Progress Bar -->
+  <div class="skan-progress" aria-hidden="true"><i id="skanProgressFill"></i></div>
+
+  <!-- Frameless CBCT Scanline Intro -->
+  <div class="skan-intro" id="skanIntro" aria-hidden="true">
+    <div class="skan-intro-beam"></div>
+    <div class="skan-intro-core">
+      <svg class="skan-wordmark skan-wordmark--lg" viewBox="0 0 184 44" width="184" height="44" fill="none" aria-hidden="true">
+        <path d="M28 11C24 8 18 7 13 9C7 11.5 4 16.8 4 22.5C4 28.4 7.4 33.6 13.4 35.8C18.5 37.6 24.4 36.4 28.4 33.2" stroke="#D62839" stroke-width="5.2" stroke-linecap="square" />
+        <path d="M46 8V36M46 22L66 8M53 17.5L68 36" stroke="#D62839" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M84 36L98 8H102L116 36M92 24.5C97 22.8 103 22.8 111 25" stroke="#D62839" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M134 8V36M162 8V36M134 22H162" stroke="#D62839" stroke-width="5.2" stroke-linecap="square" />
+        <rect x="4" y="40.5" width="158" height="2.2" fill="#06B6D4" />
+      </svg>
+      <div class="skan-intro-sub">ВАСИЛЬЕВСКИЙ ОСТРОВ · ЖК «САМОЦВЕТЫ» · С 2018 ГОДА</div>
+    </div>
+  </div>
+
+  <!-- Horizontal Ice-Cyan CBCT Section Transition Wipe -->
+  <div class="skan-wipe" id="skanWipe" aria-hidden="true">
+    <div class="skan-wipe-laser"></div>
+    <span class="skan-wipe-code" id="skanWipeCode">CBCT · СКАН 3D</span>
+  </div>
+
+  <!-- Right Vertical Precision Chapter Rail -->
+  <aside class="skan-rail" aria-hidden="true">
+    <span class="skan-rail-cur" id="skanRailCur">01</span>
+    <div class="skan-rail-track"><i id="skanRailFill"></i></div>
+    <span class="skan-rail-max">06</span>
+  </aside>
+
+  <!-- Architectural Marble Header -->
+  <header class="skan-header" id="skanHeader">
+    <div class="skan-container skan-header-inner">
+      <a href="#hero" class="skan-brand" data-scan-link="01 · ГЛАВНАЯ">
+        <svg class="skan-wordmark" viewBox="0 0 170 42" width="108" height="27" fill="none" aria-hidden="true">
+          <path d="M28 10C24 7 18 6 13 8C7 10.5 4 15.8 4 21.5C4 27.4 7.4 32.6 13.4 34.8C18.5 36.6 24.4 35.4 28.4 32.2" stroke="#D62839" stroke-width="5.4" stroke-linecap="square" />
+          <path d="M46 7V35M46 21L66 7M53 16.5L68 35" stroke="#D62839" stroke-width="5.4" stroke-linecap="square" stroke-linejoin="miter" />
+          <path d="M84 35L98 7H102L116 35M92 23.5C97 21.8 103 21.8 111 24" stroke="#D62839" stroke-width="5.4" stroke-linecap="square" stroke-linejoin="miter" />
+          <path d="M134 7V35M162 7V35M134 21H162" stroke="#D62839" stroke-width="5.4" stroke-linecap="square" />
+          <rect x="4" y="39" width="158" height="2.4" fill="#06B6D4" />
+        </svg>
+        <span class="skan-brand-meta">СПБ · УРАЛЬСКАЯ, 2</span>
+      </a>
+
+      <nav class="skan-nav" aria-label="Разделы клиники СКАН">
+        <a href="#cbct3d" data-scan-link="02 · 3D CBCT СКАН">3D-СКАН челюсти</a>
+        <a href="#doctor" data-scan-link="03 · ДОКТОР ДРУЗЬ">Главный врач</a>
+        <a href="#clinic" data-scan-link="04 · КЛИНИКА И KAVO">Клиника</a>
+        <a href="#prices" data-scan-link="05 · ПРАЙС И ПЛАН">Прайс и расчёт</a>
+        <a href="#reviews" data-scan-link="06 · ОТЗЫВЫ 5.0 ★">Отзывы и адрес</a>
+      </nav>
+
+      <div class="skan-hdr-right">
+        <a href="tel:+79112506323" class="skan-hdr-tel">+7 (911) 250-63-23</a>
+        <button type="button" class="skan-btn-red" data-open-drawer="Первичная консультация и разбор КТ">Записаться</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 01: EDITORIAL CARRARA MARBLE HERO ==================== -->
+    <section class="skan-hero" id="hero" data-chapter="01">
+      <div class="skan-hero-grid-bg" aria-hidden="true"></div>
+      <div class="skan-container skan-hero-layout">
+        <div class="skan-hero-left">
+          <div class="skan-kicker">
+            <span class="skan-pill-rating"><i>★</i> 5.0 на Яндекс Картах · 48 отзывов</span>
+            <span class="skan-pill-loc">Васильевский остров · ЖК «Самоцветы»</span>
+          </div>
+
+          <h1 class="skan-h1">
+            Цифровая диагностика<br />
+            и <em>тотальная</em> реабилитация<br />
+            улыбки в одних руках
+          </h1>
+
+          <p class="skan-hero-lead">
+            Авторская стоматология доктора <strong>Борислава Друзя</strong> (стаж 15+ лет).
+            Находим истинную причину боли там, где другие разводят руками, и ведём пациента от 3D-диагностики
+            до сложнейшей имплантации <strong>ANKYLOS®</strong> и циркониевых коронок.
+          </p>
+
+          <div class="skan-hero-actions">
+            <a href="#cbct3d" class="skan-btn-dark" data-scan-link="02 · 3D CBCT СКАН">
+              <span>Открыть 3D-СКАН и ANKYLOS®</span>
+              <span class="arr">→</span>
+            </a>
+            <a href="https://wa.me/79112506323?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B2%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D1%83%20%D0%A1%D0%9A%D0%90%D0%9D%20(%D0%A3%D1%80%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F%2C%202)." target="_blank" rel="noopener" class="skan-btn-outline">
+              Написать в WhatsApp
+            </a>
+          </div>
+
+          <div class="skan-hero-metrics">
+            <div class="skan-metric">
+              <strong>с 2018</strong>
+              <span>8 лет на Васильевском острове (ООО «СКАН»)</span>
+            </div>
+            <div class="skan-metric">
+              <strong>14 + 28</strong>
+              <span>Реальный кейс: 14 имплантатов и 28 ZrO₂ коронок</span>
+            </div>
+            <div class="skan-metric">
+              <strong>09:00–21:00</strong>
+              <span>Ежедневно без выходных · м. Спортивная / Василеостровская</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase (100% Real DSLR Clinic Photos — Zero Face Occlusion!) -->
+        <div class="skan-hero-right">
+          <div class="skan-photo-frame">
+            <div class="skan-frame-top">
+              <span class="skan-mono-cyan" id="heroPhotoTag">КАБИНЕТ ДИАГНОСТИКИ · РАЗБОР СНИМКА</span>
+              <span class="skan-live-dot">LIVE CLINIC</span>
+            </div>
+            <div class="skan-photo-viewport">
+              <img src="./assets/dr-druz-xray.jpg" alt="Доктор Борислав Друзь разбирает панорамный снимок с пациентом в клинике СКАН" id="heroPhotoImg" />
+              <div class="skan-cyan-sweep" aria-hidden="true"></div>
+            </div>
+            <div class="skan-frame-bottom">
+              <div class="skan-photo-caption" id="heroPhotoCaption">
+                <strong>Доктор Друзь Б.Б. на приёме</strong>
+                <span>Детальный разбор 3D-снимка и прозрачный план лечения до начала работ</span>
+              </div>
+              <div class="skan-photo-switcher" role="tablist" aria-label="Реальные фото клиники СКАН">
+                <button type="button" class="skan-sw-btn is-active" data-hero-img="0">01 · Диагностика</button>
+                <button type="button" class="skan-sw-btn" data-hero-img="1">02 · Кабинет</button>
+                <button type="button" class="skan-sw-btn" data-hero-img="2">03 · Вход ЖК</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02: NEVA GRANITE 3D WEBGL CBCT & ANKYLOS® STUDIO ==================== -->
+    <section class="skan-studio" id="cbct3d" data-chapter="02">
+      <div class="skan-container">
+        <div class="skan-section-head skan-section-head--dark">
+          <div>
+            <span class="skan-mono-cyan">02 · ЦИФРОВАЯ ЛАБОРАТОРИЯ «СКАН» · ИНТЕРАКТИВНЫЙ 3D WEBGL</span>
+            <h2 class="skan-h2 skan-h2--light">3D-томография, <em>14 имплантатов</em> и точный поиск причины боли</h2>
+          </div>
+          <p class="skan-sec-note skan-sec-note--dark">
+            Крутите 3D-челюсть мышкой, двигайте срез томографа КТ и снимайте слой циркониевых коронок, чтобы увидеть, как клиника СКАН планирует лечение до миллиметра.
+          </p>
+        </div>
+
+        <!-- 4 Real Clinical Case Switchers -->
+        <div class="skan-case-tabs" role="tablist" aria-label="Клинические протоколы 3D СКАН">
+          <button type="button" class="skan-case-tab is-active" data-case="total28">
+            <span>01 · Реальный кейс</span>
+            <strong>14 имплантатов + 28 ZrO₂</strong>
+          </button>
+          <button type="button" class="skan-case-tab" data-case="ankylos">
+            <span>02 · Германия · Stomus</span>
+            <strong>Имплантация ANKYLOS®</strong>
+          </button>
+          <button type="button" class="skan-case-tab" data-case="pain">
+            <span>03 · CBCT-поиск очага</span>
+            <strong>Диагностика скрытой боли</strong>
+          </button>
+          <button type="button" class="skan-case-tab" data-case="ceramic">
+            <span>04 · Ортопедия высшей кат.</span>
+            <strong>Цирконий ZrO₂ и прикус</strong>
+          </button>
+        </div>
+
+        <div class="skan-3d-grid">
+          <!-- Left Interactive 3D WebGL CBCT Stage -->
+          <div class="skan-3d-stage" id="skan3dStage">
+            <canvas id="skan3dCanvas" aria-label="Интерактивная 3D-модель челюсти и CBCT-томографа клиники СКАН"></canvas>
+
+            <!-- Top-left shader toggles -->
+            <div class="skan-3d-top-l">
+              <button type="button" class="skan-sh-btn is-active" data-shader="cbct">КТ-скан</button>
+              <button type="button" class="skan-sh-btn" data-shader="zirconia">Цирконий ZrO₂</button>
+              <button type="button" class="skan-sh-btn" data-shader="cad">CAD/CAM Сетка</button>
+            </div>
+
+            <!-- Top-right real-time CBCT Hounsfield telemetry HUD -->
+            <div class="skan-cbct-hud" aria-live="polite">
+              <div class="skan-hud-line"><span>СРЕЗ CBCT</span><strong id="hudSliceMm">+2.4 мм</strong></div>
+              <div class="skan-hud-line"><span>КОСТЬ HU</span><strong id="hudBoneHu">860 HU · D2</strong></div>
+              <div class="skan-hud-line"><span>ВОКСЕЛЬ</span><strong>0.08 мм</strong></div>
+            </div>
+
+            <!-- Bottom interactive controls: CBCT Slice Plane + Zirconia Crown Opacity + Bite -->
+            <div class="skan-3d-controls">
+              <label class="skan-slider-box">
+                <div class="skan-sl-top">
+                  <span>Срез 3D-томографа (CBCT)</span>
+                  <strong id="sliceStateTxt">Авто-скан</strong>
+                </div>
+                <input type="range" id="skanSliceRange" min="-100" max="100" value="18" />
+              </label>
+
+              <label class="skan-slider-box" id="crownSliderWrap">
+                <div class="skan-sl-top">
+                  <span>Прозрачность коронок ZrO₂</span>
+                  <strong id="crownPctTxt">65% · Видно имплантаты</strong>
+                </div>
+                <input type="range" id="skanCrownRange" min="15" max="100" value="65" />
+              </label>
+
+              <div class="skan-3d-btns">
+                <button type="button" class="skan-mini-btn is-active" id="btnAutoScan">Авто-скан</button>
+                <button type="button" class="skan-mini-btn" id="btnBiteToggle">Сомкнуть прикус</button>
+                <button type="button" class="skan-mini-btn" id="btnCamReset">Сброс 3D</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Clinical Case Card -->
+          <aside class="skan-case-panel">
+            <div>
+              <span class="skan-case-badge" id="caseTag">ТОТАЛЬНАЯ РЕАБИЛИТАЦИЯ · КЕЙС КЛИНИКИ</span>
+              <h3 class="skan-case-title" id="caseTitle">14 имплантатов и 28 циркониевых коронок</h3>
+              <p class="skan-case-desc" id="caseDesc">
+                Полное восстановление жевательной функции и эстетики обеих челюстей: по 7 титановых имплантатов на челюсть и 28 высокопрочных коронок из диоксида циркония с выверенным прикусом. Потяните ползунок прозрачности, чтобы рассмотреть все 14 опор внутри кости.
+              </p>
+
+              <div class="skan-case-meta">
+                <div>
+                  <span>Ведущий специалист</span>
+                  <strong id="caseDoc">Друзь Борислав Брониславович</strong>
+                </div>
+                <div>
+                  <span>Стартовый этап</span>
+                  <strong id="casePrice">Консультация от 2 500 ₽</strong>
+                </div>
+              </div>
+
+              <ul class="skan-case-list" id="casePoints">
+                <li>Планирование положения каждого имплантата по 3D-томографии</li>
+                <li>Диоксид циркония премиум-класса с естественной прозрачностью</li>
+                <li>Полный цикл «хирургия + ортопедия» у одного главного врача</li>
+              </ul>
+            </div>
+
+            <div class="skan-case-foot">
+              <button type="button" class="skan-btn-cyan skan-btn-full" id="btnAddCaseToPlan">Добавить этап в расчёт</button>
+              <button type="button" class="skan-btn-red skan-btn-full" id="btnBookCase">Записаться к доктору Друзю</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03: AUTHOR'S PROFILE — DR. BORISLAV DRUZ ==================== -->
+    <section class="skan-doctor" id="doctor" data-chapter="03">
+      <div class="skan-container skan-doc-layout">
+        <div class="skan-doc-media">
+          <div class="skan-doc-photo-card">
+            <img src="./assets/dr-druz-work.jpg" alt="Главный врач клиники СКАН — Друзь Борислав Брониславович" />
+            <div class="skan-doc-badge">
+              <span>ГЛАВНЫЙ ВРАЧ И ОСНОВАТЕЛЬ</span>
+              <strong>Стаж более 15 лет · Высшая категория</strong>
+            </div>
+          </div>
+
+          <div class="skan-case-callout">
+            <span class="skan-mono-red">ПОДТВЕРЖДЁННЫЙ КЕЙС ИЗ ОТЗЫВОВ ПАЦИЕНТОВ</span>
+            <blockquote>
+              «Удалено 16 разрушенных зубов, установлено 14 имплантатов и на них сделаны 28 циркониевых коронок. Всё просто идеально. Мне вернули стимул к жизни!»
+            </blockquote>
+            <cite>— Галина Федосеева · Пациент клиники СКАН с 2018 года</cite>
+          </div>
+        </div>
+
+        <div class="skan-doc-info">
+          <span class="skan-mono-red">03 · АВТОРСКИЙ ПРИЁМ БЕЗ ПОТОКА И СПЕШКИ</span>
+          <h2 class="skan-h2">Друзь Борислав<br /><em>Брониславович</em></h2>
+          <p class="skan-doc-role">
+            Стоматолог-ортопед высшей категории · Хирург-имплантолог · Терапевт · Пародонтолог · Организатор здравоохранения
+          </p>
+          <p class="skan-doc-bio">
+            Ключевое преимущество камерной клиники <strong>«СКАН»</strong> — отсутствие «перекладывания ответственности» между пятью разными врачами.
+            Борислав Брониславович лично проектирует лечение от первой 3D-диагностики и сложного удаления до установки немецких имплантатов <strong>ANKYLOS®</strong> и финальной фиксации циркониевых коронок.
+          </p>
+
+          <div class="skan-cred-grid">
+            <article class="skan-cred-card">
+              <span>01 · Имплантология</span>
+              <h4>Протезирование на ANKYLOS®</h4>
+              <p>Сертифицированная работа с немецкой конусной системой Dentsply Sirona (Stomus) — минимальная атрофия кости и пожизненная стабильность.</p>
+            </article>
+            <article class="skan-cred-card">
+              <span>02 · 3D-Диагностика</span>
+              <h4>Эксперт 3D-технологий «Пикассо»</h4>
+              <p>Участник профильных конференций по 3D-томографии — находит скрытые воспаления и неврологические источники зубной боли за 1 приём.</p>
+            </article>
+            <article class="skan-cred-card">
+              <span>03 · Пародонтология</span>
+              <h4>Хирургическое спасение дёсен</h4>
+              <p>Комплексное планирование лечения пародонта перед протезированием и имплантацией для долговечного результата.</p>
+            </article>
+            <article class="skan-cred-card">
+              <span>04 · Немецкая стерильность</span>
+              <h4>Стандарты KaVo и Dürr Dental</h4>
+              <p>Оригинальная немецкая химия для дезинфекции и автоклавирования инструментов прямо в клиническом кабинете.</p>
+            </article>
+          </div>
+
+          <div class="skan-doc-cta">
+            <button type="button" class="skan-btn-red" data-open-drawer="Запись лично к Друзю Бориславу Брониславовичу">Записаться на приём к доктору</button>
+            <a href="#prices" class="skan-btn-outline" data-scan-link="05 · ПРАЙС И ПЛАН">Рассчитать план лечения →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04: REAL CLINIC & EQUIPMENT GALLERY ==================== -->
+    <section class="skan-gallery" id="clinic" data-chapter="04">
+      <div class="skan-container">
+        <div class="skan-section-head">
+          <div>
+            <span class="skan-mono-red">04 · РЕАЛЬНЫЕ ФОТОГРАФИИ КЛИНИКИ В ЖК «САМОЦВЕТЫ»</span>
+            <h2 class="skan-h2">Камерная атмосфера и <em>немецкое</em> оснащение</h2>
+          </div>
+          <p class="skan-sec-note">Нажмите на любое фото, чтобы рассмотреть детали кабинетов, стерилизации и входа в клинику на Уральской, 2.</p>
+        </div>
+
+        <div class="skan-gal-grid">
+          <figure class="skan-gal-card skan-gal-card--tall" data-lb="./assets/clinic-chair.jpg" data-lb-cap="Лечебный кабинет СКАН — современная установка, бестеневой свет и автоклав стерилизации">
+            <img src="./assets/clinic-chair.jpg" alt="Стоматологический кабинет клиники СКАН на Уральской, 2" />
+            <figcaption><span>01 · КАБИНЕТ</span><strong>Современная установка и автоклав</strong></figcaption>
+          </figure>
+
+          <figure class="skan-gal-card" data-lb="./assets/dr-druz-xray.jpg" data-lb-cap="Детальный разбор снимка и составление прозрачного плана лечения с Бориславом Друзем">
+            <img src="./assets/dr-druz-xray.jpg" alt="Консультация и разбор КТ-снимка в клинике СКАН" />
+            <figcaption><span>02 · ДИАГНОСТИКА</span><strong>Разбор снимка и плана с врачом</strong></figcaption>
+          </figure>
+
+          <figure class="skan-gal-card" data-lb="./assets/sterility-kavo.jpg" data-lb-cap="Оригинальная немецкая система стерилизации и ухода за наконечниками KaVo и Dürr Dental">
+            <img src="./assets/sterility-kavo.jpg" alt="Стерилизация KaVo и Durr Dental в клинике СКАН" />
+            <figcaption><span>03 · СТЕРИЛЬНОСТЬ</span><strong>Протокол KaVo &amp; Dürr Dental</strong></figcaption>
+          </figure>
+
+          <figure class="skan-gal-card" data-lb="./assets/clinic-hall.jpg" data-lb-cap="Камерный холл клиники СКАН: стена дипломов, 3D-экран визуализации и подсветка">
+            <img src="./assets/clinic-hall.jpg" alt="Интерьер и стена сертификатов клиники СКАН" />
+            <figcaption><span>04 · АТМОСФЕРА</span><strong>25+ сертификатов и экран 3D-плана</strong></figcaption>
+          </figure>
+
+          <figure class="skan-gal-card" data-lb="./assets/clinic-wait.jpg" data-lb-cap="Тихая мраморная зона ожидания и отдельный рентген-диагностический кабинет">
+            <img src="./assets/clinic-wait.jpg" alt="Мраморная зона ожидания и кабинет рентген-диагностики СКАН" />
+            <figcaption><span>05 · РЕНТГЕН-КАБИНЕТ</span><strong>Зона ожидания и диагностика на месте</strong></figcaption>
+          </figure>
+
+          <figure class="skan-gal-card" data-lb="./assets/clinic-facade.jpg" data-lb-cap="Удобный отдельный вход с улицы в ЖК «Самоцветы», Уральская улица, д. 2, стр. 1">
+            <img src="./assets/clinic-facade.jpg" alt="Вход в стоматологическую клинику СКАН на Уральской улице, 2" />
+            <figcaption><span>06 · ЛОКАЦИЯ</span><strong>Вход с Уральской ул., 2 (ЖК «Самоцветы»)</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05: INTERACTIVE PRICE LIST & TREATMENT PLANNER ==================== -->
+    <section class="skan-prices" id="prices" data-chapter="05">
+      <div class="skan-container">
+        <div class="skan-section-head">
+          <div>
+            <span class="skan-mono-red">05 · ПРОЗРАЧНАЯ СМЕТА · БЕЗ СКРЫТЫХ ДОПЛАТ</span>
+            <h2 class="skan-h2">Прайс и <em>онлайн-расчёт</em> плана лечения</h2>
+          </div>
+          <div class="skan-cat-bar" role="tablist" aria-label="Категории услуг СКАН">
+            <button type="button" class="skan-cat-btn is-active" data-cat="all">Все направления</button>
+            <button type="button" class="skan-cat-btn" data-cat="diag">Диагностика и Гигиена</button>
+            <button type="button" class="skan-cat-btn" data-cat="implant">Имплантация ANKYLOS</button>
+            <button type="button" class="skan-cat-btn" data-cat="ortho">Цирконий и Терапия</button>
+          </div>
+        </div>
+
+        <div class="skan-price-layout">
+          <div class="skan-svc-list" id="skanSvcList"></div>
+
+          <aside class="skan-plan-card">
+            <div class="skan-plan-head">
+              <span class="skan-mono-cyan">ВАШ ПРЕДВАРИТЕЛЬНЫЙ ПЛАН</span>
+              <span class="skan-plan-count" id="planCount">2 этапа</span>
+            </div>
+
+            <div class="skan-plan-items" id="planItems"></div>
+
+            <div class="skan-plan-total">
+              <span>Ориентир по прайсу</span>
+              <strong id="planTotal">от 9 300 ₽</strong>
+            </div>
+            <p class="skan-plan-note">
+              Точный поэтапный план и фиксированную стоимость доктор Друзь озвучивает после осмотра и разбора КТ-снимка.
+            </p>
+
+            <input type="text" id="planPatientNote" class="skan-plan-input" placeholder="Удобный день или вопрос врачу (необязательно)" maxlength="80" />
+
+            <div class="skan-plan-actions">
+              <a href="#" id="planWaBtn" target="_blank" rel="noopener" class="skan-btn-red skan-btn-full">Отправить расчёт в WhatsApp →</a>
+              <button type="button" class="skan-btn-outline skan-btn-full" data-open-drawer="Запись по выбранному плану лечения">Оставить заявку на звонок</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06: REAL 5.0 ★ REVIEWS & LOCATION ==================== -->
+    <section class="skan-reviews" id="reviews" data-chapter="06">
+      <div class="skan-container">
+        <div class="skan-section-head">
+          <div>
+            <span class="skan-mono-red">06 · РЕЙТИНГ 5.0 ★ НА ЯНДЕКС КАРТАХ · 48 ОТЗЫВОВ</span>
+            <h2 class="skan-h2">Что говорят пациенты <em>клиники СКАН</em></h2>
+          </div>
+          <a href="https://yandex.ru/maps/?pt=30.26659,59.94906&z=16&l=map" target="_blank" rel="noopener" class="skan-btn-outline">Все отзывы на Яндекс Картах ↗</a>
+        </div>
+
+        <div class="skan-rev-grid">
+          <article class="skan-rev-card">
+            <div class="skan-rev-top"><strong>Галина Федосеева</strong><span>★★★★★ · Реабилитация</span></div>
+            <p>«Лечусь в этой клинике с 2018 года, мной была пройдена огромная реабилитация — удалено 16 разрушенных зубов, установлено 14 имплантатов и на них сделаны 28 циркониевых коронок. Всё просто идеально. Доктор с золотыми руками и добрым сердцем!»</p>
+          </article>
+          <article class="skan-rev-card">
+            <div class="skan-rev-top"><strong>Ю. Шевц</strong><span>★★★★★ · Диагностика боли</span></div>
+            <p>«Просто спасли и избавили от мучений, с которыми больше месяца ни один стоматолог и невролог в других клиниках не смогли помочь. Доктор Друзь сразу определил причину и вылечил меня, за что ему безгранично благодарен.»</p>
+          </article>
+          <article class="skan-rev-card">
+            <div class="skan-rev-top"><strong>Антон Силуанов</strong><span>★★★★★ · 5+ лет в клинике</span></div>
+            <p>«Посещаю клинику более 5 лет — каждый визит как праздник: душевная и комфортная атмосфера, грамотный врач, всё на высшем уровне. Клиника уютная, всегда чистая, хорошо, что камерная, оборудование ТОП!»</p>
+          </article>
+          <article class="skan-rev-card">
+            <div class="skan-rev-top"><strong>Никита С.</strong><span>★★★★★ · Консультация и лечение</span></div>
+            <p>«Большая благодарность Бориславу за проделанную работу. Всё подробно рассказал по вопросам консультации и лечения, объяснил очень доступно. Настоящий профессионал своего дела — качество работ на высшем уровне!»</p>
+          </article>
+        </div>
+
+        <div class="skan-contact-grid">
+          <div class="skan-contact-card">
+            <span class="skan-mono-cyan">КОНТАКТЫ И КАК ДОБРАТЬСЯ</span>
+            <h3>Санкт-Петербург, Уральская улица, д. 2, стр. 1</h3>
+            <p class="skan-addr-sub">Василеостровский район · ЖК «Самоцветы», помещение 16Н · 10 минут от м. Василеостровская и м. Спортивная</p>
+
+            <div class="skan-contact-rows">
+              <div><span>Телефон для записи</span><a href="tel:+79112506323">+7 (911) 250-63-23</a></div>
+              <div><span>Режим работы</span><strong>Ежедневно, 09:00 – 21:00</strong></div>
+              <div><span>Юридическое лицо</span><strong>ООО «СКАН» · ИНН 7801356026 · ОГРН 1187847138841</strong></div>
+            </div>
+
+            <div class="skan-contact-btns">
+              <a href="https://wa.me/79112506323" target="_blank" rel="noopener" class="skan-btn-red">Написать в WhatsApp</a>
+              <a href="tel:+79112506323" class="skan-btn-dark">Позвонить в клинику</a>
+              <button type="button" class="skan-btn-outline" data-open-drawer="Первичная консультация в клинике СКАН">Онлайн-запись</button>
+            </div>
+          </div>
+
+          <div class="skan-map-wrap">
+            <iframe
+              title="Клиника СКАН на карте — Санкт-Петербург, Уральская улица, 2, стр. 1"
+              src="https://yandex.ru/map-widget/v1/?ll=30.266590%2C59.949060&z=16&pt=30.266590%2C59.949060%2Cpm2rdm"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+            <a href="https://yandex.ru/maps/?pt=30.266590,59.949060&z=16&l=map" target="_blank" rel="noopener" class="skan-map-pill">
+              Построить маршрут в Яндекс Картах ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="skan-footer">
+    <div class="skan-container skan-footer-inner">
+      <span>© 2018–2026 ООО «СКАН» · Стоматологическая клиника на Васильевском острове</span>
+      <span>ИНН 7801356026 · ОГРН 1187847138841 · Имеются противопоказания, необходима консультация специалиста</span>
+    </div>
+  </footer>
+
+  <!-- Appointment Slide-Over Drawer -->
+  <div class="skan-backdrop-dim" id="skanDim" hidden></div>
+  <aside class="skan-drawer" id="skanDrawer" aria-modal="true" role="dialog" hidden>
+    <div class="skan-drawer-head">
+      <div>
+        <span class="skan-mono-cyan">ЗАПИСЬ В КЛИНИКУ «СКАН»</span>
+        <h3>Запись на приём</h3>
+      </div>
+      <button type="button" class="skan-close-btn" id="skanDrawerClose" aria-label="Закрыть">✕</button>
+    </div>
+    <form class="skan-drawer-form" id="skanBookingForm">
+      <label class="skan-field">
+        <span>Ваше имя</span>
+        <input type="text" id="bfName" required placeholder="Как к вам обращаться?" />
+      </label>
+      <label class="skan-field">
+        <span>Телефон</span>
+        <input type="tel" id="bfPhone" required placeholder="+7 (___) ___-__-__" />
+      </label>
+      <label class="skan-field">
+        <span>Направление</span>
+        <input type="text" id="bfTopic" value="Первичная консультация и разбор КТ" />
+      </label>
+      <label class="skan-field">
+        <span>Комментарий</span>
+        <textarea id="bfComment" rows="3" placeholder="Желаемый день, время или вопрос доктору Друзю"></textarea>
+      </label>
+      <button type="submit" class="skan-btn-red skan-btn-full">Отправить заявку в WhatsApp</button>
+      <a href="tel:+79112506323" class="skan-btn-outline skan-btn-full">Позвонить +7 (911) 250-63-23</a>
+    </form>
+  </aside>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="skan-lightbox" id="skanLightbox" role="dialog" aria-modal="true" hidden>
+    <button type="button" class="skan-lb-close" id="skanLbClose" aria-label="Закрыть фото">✕</button>
+    <figure class="skan-lb-fig">
+      <img id="skanLbImg" src="" alt="" />
+      <figcaption id="skanLbCap"></figcaption>
+    </figure>
+  </div>
+
+  <div class="skan-toast" id="skanToast" role="status" aria-live="polite"></div>
+
+  <script src="./vendor/three.min.js"></script>
+  <script src="./app.js?v=2"></script>
+</body>
+</html>
