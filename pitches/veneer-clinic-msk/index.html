@@ -3,53 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Veneer Clinic — Ателье керамических виниров и эстетической стоматологии · Ленинский пр-т, 81/2</title>
-  <meta name="description" content="Veneer Clinic (Москва, Ленинский проспект, 81/2, м. Вавиловская / м. Университет): ультратонкие керамические виниры IPS e.max, цифровой дизайн улыбки, имплантация Straumann и Osstem, ортодонтия. Рейтинг 5.0 (155+ отзывов)." />
+  <title>Veneer Clinic Moscow — Ателье виниров IPS e.max 0.2 мм · Ленинский пр-т, 81/2</title>
+  <meta name="description" content="Veneer Clinic (Москва, Ленинский проспект, 81/2, м. Вавиловская / м. Университет): ультратонкие керамические виниры IPS e.max 0.2 мм, 3D-моделирование улыбки DSD, имплантация Straumann и Osstem, ортодонтия. Рейтинг 5.0 (155+ отзывов)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@300;400;500;600;700&family=Prata&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
-  <!-- Frameless Obsidian & Champagne Couture Reveal -->
-  <div class="vc-intro" id="vcIntro" aria-hidden="true">
-    <div class="vc-intro-inner">
-      <div class="vc-intro-crest">
-        <svg viewBox="0 0 64 64" width="52" height="52" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="29" stroke="#C6A15B" stroke-width="1" stroke-opacity="0.65" />
-          <path d="M18 19L32 47L46 19" stroke="#F6F2EA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M24 19L32 35L40 19" stroke="#C6A15B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </div>
-      <div class="vc-intro-wordmark">VENEER CLINIC</div>
-      <div class="vc-intro-hairline"><span></span></div>
-      <div class="vc-intro-sub">MOSCOW · LENINSKY PROSPEKT 81/2</div>
+  <!-- Custom Luxury Interactive Cursor Halo (Desktop) -->
+  <div class="vc-cursor" id="vcCursor" aria-hidden="true">
+    <span class="vc-cursor-label" id="vcCursorLabel"></span>
+  </div>
+
+  <!-- Kinetic Section Transition Wipe (triggered on nav & CTA jumps) -->
+  <div class="vc-wipe" id="vcWipe" aria-hidden="true">
+    <div class="vc-wipe-band">
+      <span class="vc-wipe-mark" id="vcWipeMark">VENEER CLINIC · MOSCOW</span>
     </div>
   </div>
 
-  <!-- Minimalist Couture Header -->
+  <!-- Frameless Obsidian & Champagne Intro Reveal -->
+  <div class="vc-intro" id="vcIntro" aria-hidden="true">
+    <div class="vc-intro-inner">
+      <svg viewBox="0 0 64 64" width="54" height="54" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" stroke="#C8A462" stroke-width="1" stroke-opacity="0.6" />
+        <path d="M18 19L32 47L46 19" stroke="#F5F0E6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M24.5 19L32 34L39.5 19" stroke="#C8A462" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="vc-intro-wordmark">VENEER CLINIC</div>
+      <div class="vc-intro-bar"><span></span></div>
+      <div class="vc-intro-sub">LENINSKY PROSPEKT 81/2 · MOSCOW</div>
+    </div>
+  </div>
+
+  <!-- Live Vertical Editorial Progress Rail -->
+  <aside class="vc-rail" id="vcRail" aria-hidden="true">
+    <span class="vc-rail-num" id="vcRailNum">01</span>
+    <div class="vc-rail-track"><i id="vcRailFill"></i></div>
+    <span class="vc-rail-total">07</span>
+  </aside>
+
+  <!-- Minimalist Architectural Header -->
   <header class="vc-header" id="vcHeader">
-    <a href="#top" class="vc-brand" aria-label="Veneer Clinic — На главную">
+    <a href="#top" class="vc-brand js-wipe-link" data-wipe-label="VENEER CLINIC · MOSCOW" aria-label="Veneer Clinic — На главную">
       <span class="vc-monogram" aria-hidden="true">
         <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
-          <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.55" />
-          <path d="M11.5 12.5L20 29L28.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M15.5 12.5L20 21.5L24.5 12.5" stroke="#C6A15B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" />
+          <path d="M11.5 12.5L20 29L28.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M15.5 12.5L20 21.5L24.5 12.5" stroke="#C8A462" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </span>
       <span class="vc-brand-text">
         <strong>VENEER CLINIC</strong>
-        <small>ЛЕНИНСКИЙ ПРОСПЕКТ · 81/2</small>
+        <small>ЛЕНИНСКИЙ · 81/2</small>
       </span>
     </a>
 
     <nav class="vc-nav" aria-label="Навигация">
-      <a href="#veneer-3d">3D Ателье виниров</a>
-      <a href="#before-after">До / После</a>
-      <a href="#atelier">Протокол</a>
-      <a href="#smile-builder">Конструктор улыбки</a>
-      <a href="#team">Команда</a>
-      <a href="#location">Контакты</a>
+      <a href="#veneer-3d" class="js-wipe-link" data-wipe-label="02 · 3D АТЕЛЬЕ ВИНИРОВ">3D Челюсть и виниры</a>
+      <a href="#before-after" class="js-wipe-link" data-wipe-label="03 · ЭСТЕТИКА ДО И ПОСЛЕ">До / После</a>
+      <a href="#atelier" class="js-wipe-link" data-wipe-label="04 · ПРОСТРАНСТВО И ПРОТОКОЛ">Ателье</a>
+      <a href="#smile-builder" class="js-wipe-link" data-wipe-label="05 · КОНСТРУКТОР УЛЫБКИ">Расчёт улыбки</a>
+      <a href="#team" class="js-wipe-link" data-wipe-label="06 · КОМАНДА И ОТДЕЛЕНИЯ">Команда</a>
+      <a href="#location" class="js-wipe-link" data-wipe-label="07 · ЛЕНИНСКИЙ 81/2">Контакты</a>
     </nav>
 
     <div class="vc-header-actions">
@@ -59,15 +76,17 @@
   </header>
 
   <main id="top">
-    <!-- ==================== 1. COUTURE EDITORIAL CINEMA HERO ==================== -->
-    <section class="vc-hero">
-      <div class="vc-hero-media">
+    <!-- ==================== 01. MOSCOW COUTURE CINEMA HERO ==================== -->
+    <section class="vc-hero" data-section-idx="01">
+      <div class="vc-hero-media" id="vcHeroMedia">
         <img src="./assets/hero-editorial.jpg" alt="Veneer Clinic — эстетическая стоматология на Ленинском проспекте" class="vc-hero-bg is-active" data-scene="0" />
         <img src="./assets/veneer-macro.jpg" alt="Ультратонкие керамические виниры IPS e.max 0.2 мм" class="vc-hero-bg" data-scene="1" />
-        <img src="./assets/clinic-atelier.jpg" alt="Интерьер эстетического ателье Veneer Clinic в Москве" class="vc-hero-bg" data-scene="2" />
+        <img src="./assets/clinic-atelier.jpg" alt="Приватный кабинет Veneer Clinic в Москве" class="vc-hero-bg" data-scene="2" />
         <div class="vc-hero-scrim"></div>
         <canvas id="vcDustCanvas" class="vc-dust-canvas" aria-hidden="true"></canvas>
       </div>
+
+      <div class="vc-hero-coords" aria-hidden="true">55.6832° N · 37.5395° E · MOSCOW</div>
 
       <div class="vc-container vc-hero-grid">
         <div class="vc-hero-copy">
@@ -78,22 +97,22 @@
           </div>
 
           <h1 class="vc-hero-title">
-            Керамические виниры<br />
-            <em>тонкостью 0.2&nbsp;мм</em><br />
-            на Ленинском проспекте
+            <span class="vc-line"><span>Керамические виниры</span></span>
+            <span class="vc-line"><span class="vc-accent">тонкостью 0.2&nbsp;мм</span></span>
+            <span class="vc-line"><span>на Ленинском проспекте</span></span>
           </h1>
 
           <p class="vc-hero-lead">
-            Ателье эстетической стоматологии, где естественная красота улыбки создаётся по протоколам швейцарской керамики IPS&nbsp;e.max, цифрового моделирования DSD, бережной ортодонтии и имплантации Straumann&nbsp;&amp;&nbsp;Osstem.
+            Приватное ателье эстетической стоматологии в Москве: швейцарская керамика IPS&nbsp;e.max, цифровой дизайн улыбки DSD, бережная ортодонтия и имплантация Straumann&nbsp;&amp;&nbsp;Osstem.
           </p>
 
           <div class="vc-hero-ctas">
-            <a href="#veneer-3d" class="vc-btn-gold vc-btn-xl">Примерить виниры в 3D</a>
-            <a href="#smile-builder" class="vc-btn-ghost vc-btn-xl">Собрать зону улыбки</a>
+            <a href="#veneer-3d" class="vc-btn-gold vc-btn-xl js-wipe-link" data-wipe-label="02 · 3D АТЕЛЬЕ ВИНИРОВ">Открыть 3D-челюсть и виниры</a>
+            <a href="#smile-builder" class="vc-btn-ghost vc-btn-xl js-wipe-link" data-wipe-label="05 · КОНСТРУКТОР УЛЫБКИ">Собрать зону улыбки</a>
           </div>
 
           <div class="vc-hero-metrics">
-            <div><b>0.2 мм</b><span>ультратонкая керамика IPS&nbsp;e.max</span></div>
+            <div><b>0.2 мм</b><span>керамика IPS&nbsp;e.max без обточки</span></div>
             <div><b>3 визита</b><span>от Mock-Up до новой улыбки</span></div>
             <div><b>5.0 ★</b><span>Яндекс Карты · 155+ отзывов</span></div>
           </div>
@@ -119,90 +138,92 @@
 
       <div class="vc-ticker" aria-hidden="true">
         <div class="vc-ticker-track">
-          <span>КЕРАМИЧЕСКИЕ ВИНИРЫ IPS E.MAX</span><i></i>
-          <span>ТОЛЩИНА ПЛАСТИНЫ 0.2 ММ</span><i></i>
-          <span>ЦИФРОВОЙ ДИЗАЙН УЛЫБКИ DSD</span><i></i>
+          <span>IPS E.MAX PRESS · ШВЕЙЦАРИЯ</span><i></i>
+          <span>УЛЬТРАТОНКИЕ ВИНИРЫ 0.2 ММ</span><i></i>
+          <span>ЦИФРОВОЙ ДИЗАЙН УЛЫБКИ DSD 1.618</span><i></i>
           <span>ИМПЛАНТАЦИЯ STRAUMANN &amp; OSSTEM</span><i></i>
           <span>ОРТОДОНТИЯ И ЭЛАЙНЕРЫ</span><i></i>
-          <span>ЛЕНИНСКИЙ ПРОСПЕКТ, 81/2</span><i></i>
-          <span>КЕРАМИЧЕСКИЕ ВИНИРЫ IPS E.MAX</span><i></i>
-          <span>ТОЛЩИНА ПЛАСТИНЫ 0.2 ММ</span><i></i>
-          <span>ЦИФРОВОЙ ДИЗАЙН УЛЫБКИ DSD</span><i></i>
+          <span>МОСКВА · ЛЕНИНСКИЙ ПРОСПЕКТ, 81/2</span><i></i>
+          <span>IPS E.MAX PRESS · ШВЕЙЦАРИЯ</span><i></i>
+          <span>УЛЬТРАТОНКИЕ ВИНИРЫ 0.2 ММ</span><i></i>
+          <span>ЦИФРОВОЙ ДИЗАЙН УЛЫБКИ DSD 1.618</span><i></i>
           <span>ИМПЛАНТАЦИЯ STRAUMANN &amp; OSSTEM</span><i></i>
           <span>ОРТОДОНТИЯ И ЭЛАЙНЕРЫ</span><i></i>
-          <span>ЛЕНИНСКИЙ ПРОСПЕКТ, 81/2</span><i></i>
+          <span>МОСКВА · ЛЕНИНСКИЙ ПРОСПЕКТ, 81/2</span><i></i>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 2. REAL THREE.JS WEBGL 3D VENEER ATELIER ==================== -->
-    <section class="vc-section vc-section--alabaster" id="veneer-3d">
+    <!-- ==================== 02. REAL 28-TOOTH THREE.JS WEBGL 3D JAW & VENEER ATELIER ==================== -->
+    <section class="vc-section vc-section--alabaster vc-unfold" id="veneer-3d" data-section-idx="02">
       <div class="vc-container">
         <div class="vc-section-head">
           <div>
-            <span class="vc-kicker">Интерактивное 3D-ателье · WebGL</span>
-            <h2 class="vc-title">Примерьте оттенок VITA и&nbsp;<em>разберите винир 0.2&nbsp;мм</em> в&nbsp;3D</h2>
+            <span class="vc-kicker">02 / 3D WebGL-ателье · 28 анатомических зубов</span>
+            <h2 class="vc-title js-reveal-title">Живая 3D-челюсть и&nbsp;<span class="vc-accent-dark">примерка виниров 0.2&nbsp;мм</span></h2>
           </div>
           <p class="vc-lead-muted">
-            Вращайте макро-модель зоны улыбки на 360°, двигайте ползунок посадки ультратонких керамических пластин IPS&nbsp;e.max и сравнивайте оттенки и геометрию улыбки в реальном времени.
+            Вращайте полную верхнюю и нижнюю челюсть на 360°, открывайте прикус, двигайте ползунок отделения ультратонких виниров IPS&nbsp;e.max и сравнивайте оттенки VITA с цифровой сеткой золотого сечения DSD.
           </p>
         </div>
 
         <div class="vc-3d-grid">
-          <!-- Left: Sculpted Obsidian WebGL Stage -->
+          <!-- Left: Sculpted Obsidian 3D Theater Stage -->
           <div class="vc-stage-wrap">
-            <div class="vc-3d-stage" id="veneer3dStage">
+            <div class="vc-3d-stage" id="veneer3dStage" data-cursor="360°">
               <canvas id="veneer3dCanvas"></canvas>
 
               <div class="vc-stage-top">
-                <div class="vc-light-pills" role="group" aria-label="Студийный свет">
-                  <button type="button" class="vc-lpill is-active" data-light="day">Дневной свет</button>
-                  <button type="button" class="vc-lpill" data-light="evening">Вечерний софит</button>
-                  <button type="button" class="vc-lpill" data-light="crystal">Макро-прозрачность</button>
+                <div class="vc-light-pills" role="group" aria-label="Ракурс и свет">
+                  <button type="button" class="vc-lpill is-active" data-cam="smile">Улыбка 3/4</button>
+                  <button type="button" class="vc-lpill" data-cam="front">Фронт DSD</button>
+                  <button type="button" class="vc-lpill" data-cam="profile">Профиль 0.2 мм</button>
+                  <button type="button" class="vc-lpill" data-cam="macro">Макро резцы</button>
                 </div>
-                <span class="vc-drag-badge">⟳ Вращайте 3D мышкой</span>
+                <span class="vc-drag-badge">⟳ Крутите 3D мышкой</span>
               </div>
 
               <div class="vc-stage-bottom">
                 <div class="vc-explode-control">
                   <div class="vc-explode-labels">
-                    <span>Посадка пластин 0.2 мм</span>
-                    <b id="vcExplodePct">42% · Показ слоёв</b>
+                    <span>Посадка 10 керамических виниров IPS e.max (0.2 мм)</span>
+                    <b id="vcExplodePct">46% · Демонстрация слоёв</b>
                   </div>
-                  <input type="range" id="vcExplodeRange" min="0" max="100" value="42" aria-label="Степень отделения 3D-виниров от эмали" />
+                  <input type="range" id="vcExplodeRange" min="0" max="100" value="46" aria-label="Степень отделения 3D-виниров от эмали" />
                 </div>
 
                 <div class="vc-stage-btns">
-                  <button type="button" class="vc-sbtn" id="vcToggleBeforeAfter">Показать «ДО» (эмаль A3.5)</button>
-                  <button type="button" class="vc-sbtn" id="vcSeatBtn">Посадить виниры</button>
-                  <button type="button" class="vc-sbtn" id="vcReset3dBtn">Сброс 3D</button>
+                  <button type="button" class="vc-sbtn is-active" id="vcBiteBtn">Открыть прикус</button>
+                  <button type="button" class="vc-sbtn is-active" id="vcDsdBtn">Сетка DSD 1.618</button>
+                  <button type="button" class="vc-sbtn" id="vcToggleBeforeAfter">Показать «ДО» (A3.5)</button>
+                  <button type="button" class="vc-sbtn" id="vcSeatBtn">Посадить на эмаль</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Right: Interactive Ceramic Passport & Shade Controls -->
+          <!-- Right: Interactive Ceramic Passport -->
           <aside class="vc-passport">
             <div class="vc-passport-block">
               <span class="vc-mono-label">01 · ОТТЕНОК КЕРАМИКИ VITA 3D-MASTER</span>
               <div class="vc-shade-grid" role="radiogroup" aria-label="Оттенок виниров">
                 <button type="button" class="vc-shade-btn" data-shade="BL1" aria-checked="false">
-                  <i style="background: linear-gradient(145deg, #FFFFFF, #EDF1F7)"></i>
+                  <i style="background: linear-gradient(155deg, #FFFFFF 20%, #E7EEF8 100%)"></i>
                   <strong>BL1</strong>
                   <small>Hollywood</small>
                 </button>
                 <button type="button" class="vc-shade-btn is-active" data-shade="BL2" aria-checked="true">
-                  <i style="background: linear-gradient(145deg, #FAF8F2, #EAE2D3)"></i>
+                  <i style="background: linear-gradient(155deg, #FBF8F1 20%, #E6DCCB 100%)"></i>
                   <strong>BL2</strong>
                   <small>Хит · Pearl</small>
                 </button>
                 <button type="button" class="vc-shade-btn" data-shade="BL3" aria-checked="false">
-                  <i style="background: linear-gradient(145deg, #F5EFE2, #E0D3BC)"></i>
+                  <i style="background: linear-gradient(155deg, #F4ECE0 20%, #DACBB2 100%)"></i>
                   <strong>BL3</strong>
                   <small>Ivory</small>
                 </button>
                 <button type="button" class="vc-shade-btn" data-shade="A1" aria-checked="false">
-                  <i style="background: linear-gradient(145deg, #EDE3CE, #D5C4A1)"></i>
+                  <i style="background: linear-gradient(155deg, #ECE1CA 20%, #CEBA96 100%)"></i>
                   <strong>A1</strong>
                   <small>Organic</small>
                 </button>
@@ -210,11 +231,11 @@
             </div>
 
             <div class="vc-passport-block">
-              <span class="vc-mono-label">02 · АРХИТЕКТУРА ФОРМЫ УЛЫБКИ</span>
+              <span class="vc-mono-label">02 · АРХИТЕКТУРА УЛЫБКИ (МОРФИНГ 3D)</span>
               <div class="vc-shape-grid" role="radiogroup" aria-label="Форма улыбки">
                 <button type="button" class="vc-shape-btn is-active" data-shape="natural">
                   <strong>Natural</strong>
-                  <span>Мягкая живая дуга</span>
+                  <span>Анатомическая дуга</span>
                 </button>
                 <button type="button" class="vc-shape-btn" data-shape="hollywood">
                   <strong>Hollywood</strong>
@@ -222,11 +243,11 @@
                 </button>
                 <button type="button" class="vc-shape-btn" data-shape="soft">
                   <strong>Soft Oval</strong>
-                  <span>Округлые углы</span>
+                  <span>Мягкие углы</span>
                 </button>
                 <button type="button" class="vc-shape-btn" data-shape="executive">
                   <strong>Executive</strong>
-                  <span>Чёткий контур</span>
+                  <span>Выразительный контур</span>
                 </button>
               </div>
             </div>
@@ -237,7 +258,7 @@
                 <span id="vcPassShape">Форма: Natural</span>
               </div>
               <p id="vcPassDesc">
-                Самый востребованный оттенок в Veneer Clinic: чистая жемчужная яркость с полупрозрачным режущим краем, которая выглядит дорого и естественно при любом освещении.
+                Самый востребованный оттенок в Veneer Clinic: чистая жемчужная яркость с полупрозрачным опалесцирующим краем, которая выглядит дорого и естественно при любом освещении.
               </p>
               <dl class="vc-pass-specs">
                 <div><dt>Толщина</dt><dd>0.2 – 0.3 мм</dd></div>
@@ -253,15 +274,13 @@
       </div>
     </section>
 
-    <!-- ==================== 3. DRAGGABLE BEFORE / AFTER & MACRO CRAFT ==================== -->
-    <section class="vc-section vc-section--alabaster vc-section--bordered" id="before-after">
+    <!-- ==================== 03. DRAGGABLE BEFORE / AFTER & MACRO CRAFT ==================== -->
+    <section class="vc-section vc-section--alabaster vc-section--bordered" id="before-after" data-section-idx="03">
       <div class="vc-container">
         <div class="vc-ba-layout">
           <div class="vc-ba-frame">
-            <div class="vc-ba-stage" id="vcBaStage">
-              <!-- AFTER: Crisp Radiant Sunlit BL2 Veneer Smile -->
+            <div class="vc-ba-stage" id="vcBaStage" data-cursor="DRAG">
               <img src="./assets/smile-macro.jpg" alt="После установки керамических виниров IPS e.max BL2" class="vc-ba-img vc-ba-after" draggable="false" />
-              <!-- BEFORE: Calibrated pre-treatment A3.5 natural enamel view -->
               <div class="vc-ba-before-wrap" id="vcBaBeforeWrap">
                 <img src="./assets/smile-macro.jpg" alt="До эстетической коррекции — исходная эмаль A3.5" class="vc-ba-img vc-ba-before" id="vcBaBeforeImg" draggable="false" />
               </div>
@@ -285,15 +304,15 @@
           </div>
 
           <div class="vc-ba-copy">
-            <span class="vc-kicker">Эстетика без эффекта «искусственных зубов»</span>
-            <h2 class="vc-title">Микрорельеф, прозрачность режущего края и&nbsp;<em>бережная эмаль</em></h2>
+            <span class="vc-kicker">03 / Эстетика без эффекта «искусственных зубов»</span>
+            <h2 class="vc-title js-reveal-title">Микрорельеф эмали и&nbsp;<span class="vc-accent-dark">прозрачный край</span></h2>
             <p class="vc-lead-muted">
               Мы не ставим одинаковые «фаянсовые» зубы. Каждый винир в Veneer Clinic создаётся вручную техником-керамистом под черты вашего лица, форму губ и естественную мимику.
             </p>
 
             <div class="vc-craft-cards">
               <article class="vc-craft-card">
-                <img src="./assets/veneer-macro.jpg" alt="Ультратонкие керамические пластины E-Max 0.2 мм" data-lightbox="./assets/veneer-macro.jpg" data-caption="Ультратонкие керамические виниры IPS e.max толщиной 0.2–0.3 мм — минимальная обработка эмали" />
+                <img src="./assets/veneer-macro.jpg" alt="Ультратонкие керамические пластины E-Max 0.2 мм" data-cursor="ZOOM" data-lightbox="./assets/veneer-macro.jpg" data-caption="Ультратонкие керамические виниры IPS e.max толщиной 0.2–0.3 мм — минимальная обработка эмали" />
                 <div>
                   <strong>Ювелирная толщина 0.2–0.3 мм</strong>
                   <p>Сохраняем живые ткани зуба. Прессованная стеклокерамика IPS&nbsp;e.max выдерживает ежедневную нагрузку и не меняет цвет со временем.</p>
@@ -301,7 +320,7 @@
               </article>
 
               <article class="vc-craft-card">
-                <img src="./assets/atelier-cast.jpg" alt="Цифровой и восковой Mock-Up будущей улыбки" data-lightbox="./assets/atelier-cast.jpg" data-caption="Тест-драйв будущей улыбки Mock-Up: вы видите форму и оттенок ещё до финальной фиксации" />
+                <img src="./assets/atelier-cast.jpg" alt="Цифровой и восковой Mock-Up будущей улыбки" data-cursor="ZOOM" data-lightbox="./assets/atelier-cast.jpg" data-caption="Тест-драйв будущей улыбки Mock-Up: вы видите форму и оттенок ещё до финальной фиксации" />
                 <div>
                   <strong>Тест-драйв улыбки Mock-Up до старта</strong>
                   <p>Сначала моделируем будущую улыбку и переносим макет на ваши зубы — вы оцениваете отражение в зеркале и утверждаете форму заранее.</p>
@@ -313,33 +332,33 @@
       </div>
     </section>
 
-    <!-- ==================== 4. ARCHITECTURAL BOUTIQUE GALLERY & 3-VISIT PROTOCOL ==================== -->
-    <section class="vc-section vc-section--obsidian" id="atelier">
+    <!-- ==================== 04. EXPANDING CINEMA GALLERY & 3-VISIT PROTOCOL ==================== -->
+    <section class="vc-section vc-section--obsidian vc-unfold-cinema" id="atelier" data-section-idx="04">
       <div class="vc-container">
         <div class="vc-section-head">
           <div>
-            <span class="vc-kicker">Пространство и протокол</span>
-            <h2 class="vc-title">Приватное ателье на&nbsp;Ленинском: <em>3&nbsp;визита</em> к&nbsp;новой улыбке</h2>
+            <span class="vc-kicker">04 / Приватное пространство и протокол</span>
+            <h2 class="vc-title js-reveal-title">Ателье на Ленинском: <span class="vc-accent">3&nbsp;визита</span> к&nbsp;идеальной улыбке</h2>
           </div>
           <p class="vc-lead-muted">
-            Тихая атмосфера без больничной суеты, приём строго по записи, подробное объяснение каждого шага и комфорт даже на длительных эстетических визитах.
+            Тихая камерная атмосфера без больничной суеты, приём строго по записи, подробное объяснение каждого шага и комфорт даже на длительных эстетических визитах.
           </p>
         </div>
 
         <div class="vc-gallery-grid">
-          <figure class="vc-gshot vc-gshot--wide" data-lightbox="./assets/clinic-atelier.jpg" data-caption="Приватный эстетический кабинет Veneer Clinic — свет, тишина и точность">
+          <figure class="vc-gshot vc-gshot--wide" data-cursor="ZOOM" data-lightbox="./assets/clinic-atelier.jpg" data-caption="Приватный эстетический кабинет Veneer Clinic — свет, тишина и точность">
             <img src="./assets/clinic-atelier.jpg" alt="Эстетический кабинет Veneer Clinic" loading="lazy" />
             <figcaption><span>01 · ПРОСТРАНСТВО</span><strong>Приватные кабинеты на Ленинском пр-те, 81/2</strong></figcaption>
           </figure>
-          <figure class="vc-gshot" data-lightbox="./assets/veneer-macro.jpg" data-caption="Керамические виниры IPS e.max — естественная опалесценция и микротекстура">
+          <figure class="vc-gshot" data-cursor="ZOOM" data-lightbox="./assets/veneer-macro.jpg" data-caption="Керамические виниры IPS e.max — естественная опалесценция и микротекстура">
             <img src="./assets/veneer-macro.jpg" alt="Керамика IPS e.max" loading="lazy" />
             <figcaption><span>02 · МАТЕРИАЛ</span><strong>Стеклокерамика IPS e.max Press</strong></figcaption>
           </figure>
-          <figure class="vc-gshot" data-lightbox="./assets/atelier-cast.jpg" data-caption="Моделирование улыбки и контроль прикуса на анатомических моделях">
+          <figure class="vc-gshot" data-cursor="ZOOM" data-lightbox="./assets/atelier-cast.jpg" data-caption="Моделирование улыбки и контроль прикуса на анатомических моделях">
             <img src="./assets/atelier-cast.jpg" alt="Анатомическое моделирование улыбки" loading="lazy" />
             <figcaption><span>03 · ТОЧНОСТЬ</span><strong>Проектирование формы и окклюзии</strong></figcaption>
           </figure>
-          <figure class="vc-gshot vc-gshot--wide" data-lightbox="./assets/smile-macro.jpg" data-caption="Естественный результат виниров BL2 с живой прозрачностью режущего края">
+          <figure class="vc-gshot vc-gshot--wide" data-cursor="ZOOM" data-lightbox="./assets/smile-macro.jpg" data-caption="Естественный результат виниров BL2 с живой прозрачностью режущего края">
             <img src="./assets/smile-macro.jpg" alt="Результат установки керамических виниров" loading="lazy" />
             <figcaption><span>04 · РЕЗУЛЬТАТ</span><strong>Живая улыбка без «фаянсового» блеска</strong></figcaption>
           </figure>
@@ -347,16 +366,19 @@
 
         <div class="vc-steps-row">
           <article class="vc-step">
+            <span class="vc-step-ghost" aria-hidden="true">01</span>
             <span class="vc-step-num">ВИЗИТ 01</span>
             <h3>Диагностика и дизайн улыбки DSD</h3>
             <p>Фотопротокол, оценка прикуса и состояния эмали, подбор желаемого оттенка по шкале VITA и составление прозрачного финансового плана без скрытых доплат.</p>
           </article>
           <article class="vc-step">
+            <span class="vc-step-ghost" aria-hidden="true">02</span>
             <span class="vc-step-num">ВИЗИТ 02</span>
             <h3>Примерка Mock-Up и бережная подготовка</h3>
             <p>Вы примеряете временный макет будущей улыбки, корректируете длину и форму до идеала, после чего врач деликатно готовит зубы и передаёт точные слепки в лабораторию.</p>
           </article>
           <article class="vc-step">
+            <span class="vc-step-ghost" aria-hidden="true">03</span>
             <span class="vc-step-num">ВИЗИТ 03</span>
             <h3>Адгезивная фиксация виниров E-Max</h3>
             <p>Ювелирная фиксация каждой керамической пластины с контролем прикуса и полировкой границы прилегания — улыбка готова в тот же день.</p>
@@ -365,13 +387,13 @@
       </div>
     </section>
 
-    <!-- ==================== 5. INTERACTIVE SMILE ZONE ARCHITECT & CALCULATOR ==================== -->
-    <section class="vc-section vc-section--alabaster" id="smile-builder">
+    <!-- ==================== 05. INTERACTIVE SMILE ZONE ARCHITECT ==================== -->
+    <section class="vc-section vc-section--alabaster" id="smile-builder" data-section-idx="05">
       <div class="vc-container">
         <div class="vc-section-head">
           <div>
-            <span class="vc-kicker">Персональный расчёт лечения</span>
-            <h2 class="vc-title">Соберите вашу <em>зону улыбки</em> и&nbsp;получите смету в&nbsp;1&nbsp;клик</h2>
+            <span class="vc-kicker">05 / Персональный расчёт лечения</span>
+            <h2 class="vc-title js-reveal-title">Соберите <span class="vc-accent-dark">зону улыбки</span> и&nbsp;получите смету в&nbsp;1&nbsp;клик</h2>
           </div>
           <p class="vc-lead-muted">
             Отметьте нужные зубы на схеме или выберите готовый сценарий — сформируем индивидуальный запрос для врачей Veneer Clinic с расчётом сроков и точной стоимости в Telegram или WhatsApp.
@@ -379,7 +401,6 @@
         </div>
 
         <div class="vc-builder-grid">
-          <!-- Left: Interactive Dental Arch + Add-on Directions -->
           <div class="vc-arch-panel">
             <div class="vc-preset-row" role="group" aria-label="Готовые сценарии виниров">
               <button type="button" class="vc-preset-btn" data-preset="6">6 виниров · Линия улыбки</button>
@@ -391,7 +412,7 @@
             <div class="vc-arch-diagram">
               <div class="vc-arch-caption">
                 <span>Верхняя дуга (нажмите на любой зуб)</span>
-                <b id="vcArchCount">Выбрано: 8 виниров</b>
+                <b id="vcArchCount">Выбрано: 8 керамических виниров</b>
               </div>
 
               <div class="vc-teeth-row" id="vcUpperArch" role="group" aria-label="Верхние зубы зоны улыбки"></div>
@@ -422,7 +443,6 @@
             </div>
           </div>
 
-          <!-- Right: Bespoke Dossier Card -->
           <aside class="vc-quote-card">
             <span class="vc-quote-badge">Индивидуальный план · Ленинский 81/2</span>
             <h3>Ваша заявка на расчёт</h3>
@@ -454,7 +474,7 @@
               <a href="https://t.me/veneerclinic" target="_blank" rel="noopener" class="vc-btn-gold vc-btn-full" id="vcQuoteTg">
                 Получить расчёт в Telegram
               </a>
-              <a href="https://wa.me/message/PUURYT4YQIXLG1" target="_blank" rel="noopener" class="vc-btn-outline-dark vc-btn-full" id="vcQuoteWa">
+              <a href="https://wa.me/79259257782" target="_blank" rel="noopener" class="vc-btn-outline-dark vc-btn-full" id="vcQuoteWa">
                 Получить расчёт в WhatsApp
               </a>
               <button type="button" class="vc-text-btn" id="vcQuoteReset">Сбросить выбор</button>
@@ -464,13 +484,13 @@
       </div>
     </section>
 
-    <!-- ==================== 6. LEADERSHIP & SPECIALIZED DEPARTMENTS (100% VERIFIED) ==================== -->
-    <section class="vc-section vc-section--obsidian" id="team">
+    <!-- ==================== 06. LEADERSHIP & SPECIALIZED DEPARTMENTS ==================== -->
+    <section class="vc-section vc-section--obsidian vc-unfold-cinema" id="team" data-section-idx="06">
       <div class="vc-container">
         <div class="vc-section-head">
           <div>
-            <span class="vc-kicker">Экспертиза и команда</span>
-            <h2 class="vc-title">Врачи клиники и&nbsp;<em>ключевые отделения</em> Veneer&nbsp;Clinic</h2>
+            <span class="vc-kicker">06 / Экспертиза и команда</span>
+            <h2 class="vc-title js-reveal-title">Руководство и <span class="vc-accent">отделения</span> Veneer&nbsp;Clinic</h2>
           </div>
           <p class="vc-lead-muted">
             Междисциплинарный подход: ортопед, ортодонт, хирург-имплантолог и терапевт ведут сложные случаи в едином плане — без суеты и с максимальной заботой о вашем комфорте.
@@ -516,13 +536,13 @@
       </div>
     </section>
 
-    <!-- ==================== 7. REVIEWS (5.0 YANDEX MAPS & 2GIS) ==================== -->
-    <section class="vc-section vc-section--alabaster" id="reviews">
+    <!-- ==================== 07. REVIEWS & LOCATION ON LENINSKY 81/2 ==================== -->
+    <section class="vc-section vc-section--alabaster" id="reviews" data-section-idx="07">
       <div class="vc-container">
         <div class="vc-rev-head">
           <div>
             <span class="vc-kicker">Репутация на Яндекс Картах и 2ГИС</span>
-            <h2 class="vc-title"><em>5.0&nbsp;звёзд</em> и&nbsp;статус «Хорошее место»</h2>
+            <h2 class="vc-title js-reveal-title"><span class="vc-accent-dark">5.0&nbsp;звёзд</span> и&nbsp;статус «Хорошее место»</h2>
           </div>
           <div class="vc-rating-pill">
             <strong>5.0</strong>
@@ -555,14 +575,13 @@
       </div>
     </section>
 
-    <!-- ==================== 8. LOCATION ON LENINSKY 81/2 & DIRECT MESSENGERS ==================== -->
-    <section class="vc-section vc-section--obsidian vc-loc-section" id="location">
+    <section class="vc-section vc-section--obsidian vc-loc-section" id="location" data-section-idx="07">
       <div class="vc-container">
         <div class="vc-loc-grid">
           <div class="vc-loc-card">
             <div>
-              <span class="vc-kicker">Ждём вас в Veneer Clinic</span>
-              <h2 class="vc-title">Ленинский проспект,&nbsp;<em>81/2</em></h2>
+              <span class="vc-kicker">07 / Контакты в Москве</span>
+              <h2 class="vc-title">Ленинский проспект,&nbsp;<span class="vc-accent">81/2</span></h2>
 
               <div class="vc-loc-list">
                 <div>
@@ -613,16 +632,16 @@
         <span>ООО «Ориус» · ИНН 7751034912 · Москва, Ленинский пр-т, 81/2</span>
       </div>
       <div class="vc-footer-links">
-        <a href="#veneer-3d">3D Ателье виниров</a>
-        <a href="#before-after">До / После</a>
-        <a href="#smile-builder">Расчёт улыбки</a>
+        <a href="#veneer-3d" class="js-wipe-link" data-wipe-label="02 · 3D АТЕЛЬЕ ВИНИРОВ">3D Челюсть</a>
+        <a href="#before-after" class="js-wipe-link" data-wipe-label="03 · ДО И ПОСЛЕ">До / После</a>
+        <a href="#smile-builder" class="js-wipe-link" data-wipe-label="05 · КОНСТРУКТОР УЛЫБКИ">Расчёт улыбки</a>
         <a href="https://t.me/veneerclinic" target="_blank" rel="noopener">Telegram</a>
         <a href="https://wa.me/message/PUURYT4YQIXLG1" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Couture Pill (auto-hides on Hero, 3D Atelier, Builder & Contacts) -->
+  <!-- Mobile-only Sticky Booking Pill -->
   <button type="button" class="vc-fab" id="vcFab" aria-label="Записаться в Veneer Clinic">
     <span class="vc-dot"></span>
     <span>Запись · Виниры E-Max</span>
@@ -684,6 +703,6 @@
   <script src="./vendor/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="./app.js?v=2"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

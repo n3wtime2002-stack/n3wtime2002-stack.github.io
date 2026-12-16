@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VENEER CLINIC MOSCOW — THREE.JS WEBGL 3D VENEER ATELIER & INTERACTIVE SUITE
+   VENEER CLINIC MOSCOW v3 — 28-TOOTH TEXTURED 3D JAW, 0.2MM VENEERS & KINETIC FX
    ========================================================================== */
 (() => {
   'use strict';
@@ -8,11 +8,11 @@
   const WA_LINK = 'https://wa.me/message/PUURYT4YQIXLG1';
   const WA_DIRECT = 'https://wa.me/79259257782';
 
-  /* ==================== 1. INTRO, HEADER, SMART FAB & TOAST ==================== */
+  /* ==================== 1. INTRO, KINETIC WIPE, CURSOR & SCROLL RAIL ==================== */
   const intro = document.getElementById('vcIntro');
   if (intro) {
-    setTimeout(() => intro.classList.add('is-leaving'), 540);
-    setTimeout(() => intro.classList.add('is-done'), 1220);
+    setTimeout(() => intro.classList.add('is-leaving'), 520);
+    setTimeout(() => intro.classList.add('is-done'), 1200);
   }
 
   const header = document.getElementById('vcHeader');
@@ -21,6 +21,9 @@
   const builderSec = document.getElementById('smile-builder');
   const locSec = document.getElementById('location');
   const toastEl = document.getElementById('vcToast');
+  const railNum = document.getElementById('vcRailNum');
+  const railFill = document.getElementById('vcRailFill');
+  const sections = Array.from(document.querySelectorAll('[data-section-idx]'));
   let toastTimer = null;
 
   function showToast(msg) {
@@ -42,11 +45,92 @@
     const pastAtelier = veneer3dSec ? (veneer3dSec.offsetTop + veneer3dSec.offsetHeight - 140) : 1200;
     const hideHere = inViewport(builderSec) || inViewport(locSec);
     if (fab) fab.classList.toggle('is-visible', window.scrollY > pastAtelier && !hideHere);
+
+    // Live vertical editorial scroll rail (01..07)
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(6, (window.scrollY / maxScroll) * 100));
+    if (railFill) railFill.style.height = `${pct}%`;
+
+    const mid = window.innerHeight * 0.42;
+    let activeIdx = '01';
+    sections.forEach((sec) => {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= mid) activeIdx = sec.dataset.sectionIdx || activeIdx;
+    });
+    if (railNum) railNum.textContent = activeIdx;
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* Hero 3-Scene Switcher */
+  /* Kinetic Velvet Curtain Wipe on Section Navigation */
+  const wipeEl = document.getElementById('vcWipe');
+  const wipeBand = wipeEl ? wipeEl.querySelector('.vc-wipe-band') : null;
+  const wipeMark = document.getElementById('vcWipeMark');
+  let wipeBusy = false;
+
+  function navigateWithWipe(hash, label) {
+    const target = document.querySelector(hash);
+    if (!target) return;
+    if (!window.gsap || !wipeEl || !wipeBand || wipeBusy) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    wipeBusy = true;
+    if (wipeMark) wipeMark.textContent = label || 'VENEER CLINIC · MOSCOW';
+    wipeEl.classList.add('is-running');
+
+    const tl = window.gsap.timeline({
+      onComplete: () => {
+        wipeEl.classList.remove('is-running');
+        wipeBusy = false;
+      }
+    });
+    tl.fromTo(wipeBand, { yPercent: 105 }, { yPercent: 0, duration: 0.36, ease: 'power3.inOut' })
+      .fromTo(wipeMark, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out' }, '-=0.14')
+      .add(() => {
+        const top = target.getBoundingClientRect().top + window.scrollY - 68;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+      })
+      .to(wipeMark, { opacity: 0, y: -12, duration: 0.18, ease: 'power2.in' }, '+=0.08')
+      .to(wipeBand, { yPercent: -105, duration: 0.42, ease: 'power3.inOut' }, '-=0.1');
+  }
+
+  document.querySelectorAll('.js-wipe-link').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      e.preventDefault();
+      navigateWithWipe(href, link.dataset.wipeLabel || 'VENEER CLINIC · MOSCOW');
+    });
+  });
+
+  /* Luxury Custom Interactive Cursor Halo (Desktop Pointer Devices) */
+  const cursorEl = document.getElementById('vcCursor');
+  const cursorLabel = document.getElementById('vcCursorLabel');
+  if (cursorEl && window.matchMedia('(pointer: fine)').matches) {
+    let cx = -100, cy = -100, tx = -100, ty = -100;
+    window.addEventListener('pointermove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      cursorEl.classList.add('is-active');
+      const onControl = Boolean(e.target.closest('button, a, input, select, textarea'));
+      const badgeEl = onControl ? null : e.target.closest('[data-cursor]');
+      if (badgeEl) {
+        cursorEl.classList.add('is-badge');
+        if (cursorLabel) cursorLabel.textContent = badgeEl.getAttribute('data-cursor') || '';
+      } else {
+        cursorEl.classList.remove('is-badge');
+      }
+    });
+    document.addEventListener('pointerleave', () => cursorEl.classList.remove('is-active'));
+    (function loopCursor() {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      cursorEl.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+      requestAnimationFrame(loopCursor);
+    })();
+  }
+
+  /* Hero 3-Scene Switcher + Subtle Golden Bokeh */
   const heroImgs = Array.from(document.querySelectorAll('.vc-hero-bg'));
   const sceneTabs = Array.from(document.querySelectorAll('.vc-scene-tab'));
   let curScene = 0;
@@ -67,16 +151,15 @@
   }));
   sceneTimer = setInterval(() => setHeroScene(curScene + 1), 6200);
 
-  /* Champagne Gold Ambient Bokeh Particles on Hero */
   const dustCanvas = document.getElementById('vcDustCanvas');
   if (dustCanvas) {
     const ctx = dustCanvas.getContext('2d');
     let dw = 0, dh = 0;
     const motes = Array.from({ length: 34 }, () => ({
       x: Math.random(), y: Math.random(),
-      r: 1.0 + Math.random() * 2.2,
-      vx: (Math.random() - 0.5) * 0.00025,
-      vy: -0.00018 - Math.random() * 0.0003,
+      r: 1.0 + Math.random() * 2.1,
+      vx: (Math.random() - 0.5) * 0.00024,
+      vy: -0.00018 - Math.random() * 0.00028,
       a: 0.16 + Math.random() * 0.42
     }));
     function resizeDust() {
@@ -95,101 +178,125 @@
         m.y = (m.y + m.vy + 1) % 1;
         ctx.beginPath();
         ctx.arc(m.x * dw, m.y * dh, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(223, 190, 123, ${m.a})`;
+        ctx.fillStyle = `rgba(228, 195, 128, ${m.a})`;
         ctx.fill();
       });
       requestAnimationFrame(drawDust);
     })();
   }
 
-  /* ==================== 2. REAL THREE.JS WEBGL 3D E-MAX VENEER ATELIER ==================== */
+  /* ==================== 2. REAL 28-TOOTH TEXTURED 3D JAW & 0.2MM VENEER ENGINE ==================== */
   const SHADES = {
     BL1: {
       name: 'Оттенок BL1 · Hollywood Bleach',
       short: 'BL1 · Hollywood Bleach',
-      hex: 0xFFFFFF,
-      emissive: 0x242A36,
+      cervical: '#ECEEEB', body: '#FFFFFF', edge: '#E6F1FA',
       trans: '38% High-Value',
-      desc: 'Максимально яркий студийный жемчужно-белый оттенок для эффектной улыбки на фото и видео с деликатной кромкой.'
+      desc: 'Максимально яркий студийный жемчужно-белый оттенок для эффектной улыбки на фото и видео с деликатной опалесцентной кромкой.'
     },
     BL2: {
       name: 'Оттенок BL2 · Natural Pearl',
       short: 'BL2 · Natural Pearl',
-      hex: 0xFAF6EC,
-      emissive: 0x1E1A14,
+      cervical: '#E9DFCE', body: '#FBF8F0', edge: '#E4EEF5',
       trans: '42% E-Max',
-      desc: 'Самый востребованный оттенок в Veneer Clinic: чистая жемчужная яркость с полупрозрачным режущим краем, которая выглядит дорого и естественно при любом освещении.'
+      desc: 'Самый востребованный оттенок в Veneer Clinic: чистая жемчужная яркость с полупрозрачным опалесцирующим краем, которая выглядит дорого и естественно при любом освещении.'
     },
     BL3: {
       name: 'Оттенок BL3 · Champagne Ivory',
       short: 'BL3 · Champagne Ivory',
-      hex: 0xF3EADB,
-      emissive: 0x1D1810,
+      cervical: '#DFD1B8', body: '#F4ECDD', edge: '#E6E4DC',
       trans: '46% Opalescent',
       desc: 'Благородный тёплый европейский оттенок слоновой кости — безупречно гармонирует с тёплым тоном кожи и не выдаёт вмешательства.'
     },
     A1: {
       name: 'Оттенок A1 · Organic Enamel',
       short: 'A1 · Organic Enamel',
-      hex: 0xEADEC6,
-      emissive: 0x1B150E,
+      cervical: '#D2BF9C', body: '#EBE0C9', edge: '#DFDBC9',
       trans: '50% Organic',
       desc: 'Абсолютно природный оттенок живой здоровой эмали — выбор пациентов, для которых приоритет №1 — полная невидимость реставрации.'
     }
   };
 
   const SHAPES = {
-    natural: {
-      label: 'Natural',
-      // [central, lateral, canine, premolar] height, width & vertical smile-arc offsets
-      h: [1.05, 0.94, 1.01, 0.90],
-      w: [1.02, 0.95, 0.98, 0.95],
-      y: [0.00, 0.06, 0.02, 0.08]
-    },
-    hollywood: {
-      label: 'Hollywood',
-      h: [1.03, 1.01, 0.98, 0.95],
-      w: [1.04, 1.02, 1.00, 0.98],
-      y: [0.00, 0.01, 0.03, 0.04]
-    },
-    soft: {
-      label: 'Soft Oval',
-      h: [1.00, 0.91, 0.95, 0.88],
-      w: [0.97, 0.94, 0.94, 0.93],
-      y: [0.00, 0.07, 0.04, 0.09]
-    },
-    executive: {
-      label: 'Executive',
-      h: [1.07, 0.97, 1.05, 0.93],
-      w: [1.05, 0.98, 1.03, 0.97],
-      y: [0.00, 0.04, -0.01, 0.06]
-    }
+    natural: { label: 'Natural', h: [1.05, 0.94, 1.02, 0.92], w: [1.02, 0.96, 0.98, 0.96] },
+    hollywood: { label: 'Hollywood', h: [1.03, 1.01, 0.99, 0.96], w: [1.04, 1.02, 1.00, 0.99] },
+    soft: { label: 'Soft Oval', h: [0.99, 0.91, 0.96, 0.90], w: [0.97, 0.94, 0.95, 0.94] },
+    executive: { label: 'Executive', h: [1.07, 0.96, 1.06, 0.94], w: [1.05, 0.98, 1.03, 0.98] }
+  };
+
+  const CAM_PRESETS = {
+    smile: { yaw: 0.44, pitch: 0.14, zoom: 6.9, open: 0.19 },
+    front: { yaw: 0.02, pitch: 0.06, zoom: 6.6, open: 0.14 },
+    profile: { yaw: 1.02, pitch: 0.12, zoom: 6.5, open: 0.24 },
+    macro: { yaw: 0.22, pitch: 0.08, zoom: 4.9, open: 0.12 }
   };
 
   let curShade = 'BL2';
   let curShape = 'natural';
-  let curLight = 'day';
-  let explodeTarget = 0.45;
-  let explodeCur = 0.45;
+  let explodeTarget = 0.46;
+  let explodeCur = 0.46;
+  let jawOpenTarget = 0.19;
+  let jawOpenCur = 0.19;
+  let biteOpen = true;
+  let showDsd = true;
   let showBefore = false;
 
   const stageEl = document.getElementById('veneer3dStage');
   const canvasEl = document.getElementById('veneer3dCanvas');
   const explodeRange = document.getElementById('vcExplodeRange');
   const explodePctEl = document.getElementById('vcExplodePct');
+  const biteBtn = document.getElementById('vcBiteBtn');
+  const dsdBtn = document.getElementById('vcDsdBtn');
   const toggleBaBtn = document.getElementById('vcToggleBeforeAfter');
   const seatBtn = document.getElementById('vcSeatBtn');
-  const resetBtn = document.getElementById('vcReset3dBtn');
 
-  // Sculptural 3/4 default studio camera so 0.2mm shell separation + 24K gold bonding layer shine immediately!
-  let targetYaw = 0.48, curYaw = 0.48;
-  let targetPitch = 0.14, curPitch = 0.14;
-  let targetZoom = 5.45, curZoom = 5.45;
+  let targetYaw = CAM_PRESETS.smile.yaw, curYaw = CAM_PRESETS.smile.yaw;
+  let targetPitch = CAM_PRESETS.smile.pitch, curPitch = CAM_PRESETS.smile.pitch;
+  let targetZoom = CAM_PRESETS.smile.zoom, curZoom = CAM_PRESETS.smile.zoom;
   let dragging = false, lastX = 0, lastY = 0;
 
-  let veneerSlots = [];
-  let keyLight = null, rimGoldLight = null, fillPearlLight = null;
+  let veneerRecords = [];
+  let naturalCoreMats = [];
+  let shadeTextures = {};
+  let naturalEnamelTex = null;
+  let beforeEnamelTex = null;
+  let dsdGroup = null;
+  let lowerPivot = null;
   let threeReady = false;
+
+  function createEnamelTexture(cervicalHex, bodyHex, edgeHex, isUpper) {
+    // High-res procedural ceramic enamel texture: warm cervical neck -> luminous body -> opalescent translucent incisal halo!
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    const grad = g.createLinearGradient(0, isUpper ? 0 : 256, 0, isUpper ? 256 : 0);
+    grad.addColorStop(0.0, cervicalHex);
+    grad.addColorStop(0.24, bodyHex);
+    grad.addColorStop(0.76, bodyHex);
+    grad.addColorStop(0.92, edgeHex);
+    grad.addColorStop(1.0, edgeHex);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 256, 256);
+
+    // Subtle vertical anatomical enamel perikymata / light micro-fluting
+    for (let x = 0; x < 256; x += 6) {
+      const a = 0.025 + Math.sin(x * 0.25) * 0.015;
+      g.fillStyle = `rgba(255, 255, 255, ${a})`;
+      g.fillRect(x, 0, 2, 256);
+    }
+    // Delicate interproximal side shading so adjacent teeth separate realistically!
+    const side = g.createLinearGradient(0, 0, 256, 0);
+    side.addColorStop(0.0, 'rgba(30, 22, 14, 0.14)');
+    side.addColorStop(0.14, 'rgba(30, 22, 14, 0.0)');
+    side.addColorStop(0.86, 'rgba(30, 22, 14, 0.0)');
+    side.addColorStop(1.0, 'rgba(30, 22, 14, 0.14)');
+    g.fillStyle = side;
+    g.fillRect(0, 0, 256, 256);
+
+    const tex = new THREE.CanvasTexture(c);
+    if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
 
   function createJewelryEnv(renderer) {
     if (!THREE.PMREMGenerator) return null;
@@ -217,239 +324,339 @@
     return rt.texture;
   }
 
-  function toothDims(kind) {
-    if (kind === 0) return { w: 0.43, h: 0.86, d: 0.25 }; // Central incisor
-    if (kind === 1) return { w: 0.34, h: 0.76, d: 0.23 }; // Lateral incisor
-    if (kind === 2) return { w: 0.37, h: 0.82, d: 0.27 }; // Canine
-    return { w: 0.35, h: 0.74, d: 0.30 };                 // 1st Premolar
-  }
+  function createAnatomicalTooth(type, isUpper) {
+    // True anatomical chisel-edge incisors, pointed canines, bicuspid premolars & sculpted molars!
+    const pts = [];
+    if (type === 'central') {
+      pts.push(new THREE.Vector2(0.0, -0.44));
+      pts.push(new THREE.Vector2(0.11, -0.32));
+      pts.push(new THREE.Vector2(0.16, -0.06));
+      pts.push(new THREE.Vector2(0.175, 0.04));
+      pts.push(new THREE.Vector2(0.225, 0.22));
+      pts.push(new THREE.Vector2(0.23, 0.44));
+      pts.push(new THREE.Vector2(0.195, 0.51));
+      pts.push(new THREE.Vector2(0.0, 0.52));
+    } else if (type === 'lateral') {
+      pts.push(new THREE.Vector2(0.0, -0.42));
+      pts.push(new THREE.Vector2(0.095, -0.28));
+      pts.push(new THREE.Vector2(0.135, -0.05));
+      pts.push(new THREE.Vector2(0.145, 0.04));
+      pts.push(new THREE.Vector2(0.185, 0.20));
+      pts.push(new THREE.Vector2(0.185, 0.40));
+      pts.push(new THREE.Vector2(0.15, 0.465));
+      pts.push(new THREE.Vector2(0.0, 0.475));
+    } else if (type === 'canine') {
+      pts.push(new THREE.Vector2(0.0, -0.48));
+      pts.push(new THREE.Vector2(0.11, -0.32));
+      pts.push(new THREE.Vector2(0.16, -0.05));
+      pts.push(new THREE.Vector2(0.17, 0.04));
+      pts.push(new THREE.Vector2(0.215, 0.20));
+      pts.push(new THREE.Vector2(0.20, 0.39));
+      pts.push(new THREE.Vector2(0.11, 0.50));
+      pts.push(new THREE.Vector2(0.0, 0.535));
+    } else if (type === 'premolar') {
+      pts.push(new THREE.Vector2(0.0, -0.42));
+      pts.push(new THREE.Vector2(0.12, -0.26));
+      pts.push(new THREE.Vector2(0.175, -0.04));
+      pts.push(new THREE.Vector2(0.18, 0.04));
+      pts.push(new THREE.Vector2(0.23, 0.20));
+      pts.push(new THREE.Vector2(0.235, 0.37));
+      pts.push(new THREE.Vector2(0.18, 0.445));
+      pts.push(new THREE.Vector2(0.0, 0.425));
+    } else {
+      // Broad molar with smooth sealed occlusal fossa (zero pole pinhole!)
+      pts.push(new THREE.Vector2(0.0, -0.42));
+      pts.push(new THREE.Vector2(0.18, -0.26));
+      pts.push(new THREE.Vector2(0.24, -0.04));
+      pts.push(new THREE.Vector2(0.245, 0.04));
+      pts.push(new THREE.Vector2(0.305, 0.20));
+      pts.push(new THREE.Vector2(0.31, 0.36));
+      pts.push(new THREE.Vector2(0.24, 0.44));
+      pts.push(new THREE.Vector2(0.11, 0.39));
+      pts.push(new THREE.Vector2(0.0, 0.405));
+    }
 
-  function sculptAnteriorCrown(geo, w, h, d, kind, shrink) {
-    // Organic smooth superellipsoid dental crown from high-segment sphere — ZERO blocky box corners!
+    const geo = new THREE.LatheGeometry(pts, 26);
+
+    // Sculpt realistic flat-chisel labial/lingual anatomy for anterior teeth!
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
-      let x = pos.getX(i); // unit sphere -1..1
+      let x = pos.getX(i);
       let y = pos.getY(i);
       let z = pos.getZ(i);
-
-      // Softly squared anatomical crown contour (squircle cross-section, softer at cervical neck)
-      const signX = x < 0 ? -1 : 1;
-      const signY = y < 0 ? -1 : 1;
-      const signZ = z < 0 ? -1 : 1;
-      let sx = signX * Math.pow(Math.abs(x), 0.72);
-      let sy = signY * Math.pow(Math.abs(y), 0.76);
-      let sz = signZ * Math.pow(Math.abs(z), 0.78);
-
-      // Taper smoothly toward the cervical gumline (y > 0) for natural gingival emergence!
-      const cervical = sy > 0.15 ? 1 - Math.pow((sy - 0.15) / 0.85, 1.8) * 0.26 : 1.0;
-      sx *= cervical;
-
-      // Subtle anatomical incisal taper (thinner cutting edge at bottom y < -0.3)
-      const incisalThin = sy < -0.25 ? 1 - ((-sy - 0.25) / 0.75) * 0.48 : 1.0;
-      sz *= incisalThin;
-
-      // Gentle convex labial enamel curve + subtle anatomical micro-lobes
-      const labialCurve = sz > 0 ? (1 - sx * sx * 0.30) * 0.045 : 0;
-      const lobe = sz > 0 ? Math.cos(sx * Math.PI * 1.45) * 0.008 * (1 - sy * sy) : 0;
-
-      // Subtle canine cusp (delicate, never exaggerated!)
-      let cusp = 0;
-      if (kind === 2 && sy < -0.45) cusp = -(1 - Math.abs(sx)) * 0.045 * ((-sy - 0.45) / 0.55);
-
-      const rx = sx * (w * 0.5) * shrink;
-      const ry = sy * (h * 0.5) * shrink + cusp * shrink;
-      const rz = (sz * (d * 0.5) + labialCurve + lobe) * shrink;
-      pos.setXYZ(i, rx, ry, rz);
+      if (type === 'central' || type === 'lateral') {
+        const incisal = Math.max(0, y / 0.52); // 0 at neck -> 1 at biting edge
+        // Narrow labial-lingual thickness toward a crisp flat chisel edge!
+        const zThin = 0.62 - incisal * 0.28;
+        z *= zThin;
+        // Slightly broader mesio-distal crown face
+        x *= type === 'central' ? 1.12 : 1.04;
+      } else if (type === 'canine') {
+        z *= 0.80;
+        x *= 0.96;
+      } else if (type === 'premolar') {
+        x *= 0.94; z *= 1.00;
+      } else {
+        x *= 1.04; z *= 0.98;
+      }
+      pos.setXYZ(i, x, y, z);
     }
+
+    // Assign crisp front-facing vertical UV mapping so our ceramic enamel gradient renders seamlessly!
+    geo.computeBoundingBox();
+    const bb = geo.boundingBox;
+    const uv = geo.attributes.uv;
+    for (let i = 0; i < pos.count; i++) {
+      const u = (pos.getX(i) - bb.min.x) / Math.max(0.001, bb.max.x - bb.min.x);
+      const v = (pos.getY(i) - bb.min.y) / Math.max(0.001, bb.max.y - bb.min.y);
+      uv.setXY(i, u, 1 - v);
+    }
+
+    if (isUpper) geo.rotateX(Math.PI);
     geo.computeVertexNormals();
     return geo;
   }
 
-  function createAnatomicalToothCore(kind) {
-    // Strictly recessed minimal-prep tooth core (shrink = 0.89 so ZERO poke-through at 0% seated fit!)
-    const { w, h, d } = toothDims(kind);
-    const geo = new THREE.SphereGeometry(1, 28, 28);
-    sculptAnteriorCrown(geo, w, h, d, kind, 0.89);
-    geo.translate(0, 0, -0.022);
-    return geo;
-  }
-
-  function createVeneerShellGeometry(kind) {
-    // True ultra-thin 0.2mm curved labial porcelain wafer shell (phi 0..PI faces +Z cleanly!)
-    const { w, h, d } = toothDims(kind);
-    const outerGeo = new THREE.SphereGeometry(1, 32, 32, 0, Math.PI, 0, Math.PI);
-    sculptAnteriorCrown(outerGeo, w * 1.04, h * 1.03, d * 1.06, kind, 1.0);
-    // Compress Z slightly into a sleek thin curved ceramic veneer cup wrapping cleanly over the labial face
-    const pos = outerGeo.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const z = pos.getZ(i);
-      pos.setZ(i, z * 0.72 + 0.042);
-    }
-    outerGeo.computeVertexNormals();
-    return outerGeo;
-  }
-
-  function createGoldBondGeometry(kind) {
-    // 24K Champagne-Gold optical bonding wafer nested cleanly between core & veneer shell!
-    const { w, h, d } = toothDims(kind);
-    const geo = new THREE.SphereGeometry(1, 24, 24, 0, Math.PI, 0, Math.PI);
-    sculptAnteriorCrown(geo, w * 0.98, h * 0.97, d * 0.98, kind, 1.0);
+  function createChiselVeneerShell(type) {
+    // True ultra-thin 0.2mm curved chisel-edge labial ceramic veneer wafer fitted 1:1 to every anterior & premolar crown!
+    const w = type === 'central' ? 0.48 : type === 'lateral' ? 0.39 : type === 'canine' ? 0.41 : 0.44;
+    const h = type === 'central' ? 0.53 : type === 'lateral' ? 0.48 : type === 'canine' ? 0.52 : 0.47;
+    const baseZ = type === 'central' ? 0.148 : type === 'lateral' ? 0.132 : type === 'canine' ? 0.176 : 0.228;
+    const geo = new THREE.PlaneGeometry(w, h, 20, 20);
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
-      const z = pos.getZ(i);
-      pos.setZ(i, z * 0.65 + 0.022);
+      let x = pos.getX(i);
+      let y = pos.getY(i);
+      const nx = x / (w * 0.5); // -1..1
+      const ny = y / (h * 0.5); // -1 (incisal bottom) .. +1 (cervical top)
+
+      // Arched cervical neck + crisp softly-beveled chisel bottom edge
+      const cervicalTaper = ny > 0.2 ? 1 - Math.pow((ny - 0.2) / 0.8, 2) * 0.22 : 1.0;
+      const incisalCorner = ny < -0.78 ? 1 - Math.pow((-ny - 0.78) / 0.22, 2) * 0.08 : 1.0;
+      x *= cervicalTaper * incisalCorner;
+
+      // Convex labial shell curvature strictly clearing the labial crown face of incisors, canines & premolars!
+      const wrapZ = baseZ - nx * nx * 0.072 - Math.max(0, ny - 0.15) * 0.032;
+      const microLobe = Math.cos(nx * Math.PI * 1.4) * 0.004 * (1 - ny * ny);
+      if (type === 'canine' && ny < -0.55) y -= (1 - Math.abs(nx)) * 0.042;
+      pos.setXYZ(i, x, y - 0.26, wrapZ + microLobe);
     }
     geo.computeVertexNormals();
     return geo;
   }
 
-  function initVeneer3D() {
+  function buildGumArch(isUpper) {
+    const curvePts = [];
+    for (let i = -8; i <= 8; i++) {
+      const a = (i / 8) * Math.PI * 0.48;
+      const rx = isUpper ? 2.10 : 1.98;
+      const rz = isUpper ? 2.28 : 2.15;
+      curvePts.push(new THREE.Vector3(Math.sin(a) * rx, isUpper ? 0.34 : -0.34, Math.cos(a) * rz - 1.12));
+    }
+    const curve = new THREE.CatmullRomCurve3(curvePts);
+    const geo = new THREE.TubeGeometry(curve, 72, 0.39, 24, false);
+    geo.scale(1.0, 1.08, 0.96);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  function buildDsdGrid() {
+    // 3D Digital Smile Design (DSD 1.618 Golden Proportion) Laser Guides in Champagne Gold!
+    const g = new THREE.Group();
+    const goldLine = new THREE.LineBasicMaterial({ color: 0xE4C380, transparent: true, opacity: 0.58 });
+    const faintLine = new THREE.LineBasicMaterial({ color: 0xC8A462, transparent: true, opacity: 0.28 });
+
+    // Facial midline vertical axis (cleanly in front of exploded veneers so zero Z-intersection!)
+    g.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 1.35, 1.92), new THREE.Vector3(0, -1.25, 1.92)]),
+      goldLine
+    ));
+    // Horizontal occlusal smile horizon
+    g.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2.35, 0.04, 1.92), new THREE.Vector3(2.35, 0.04, 1.92)]),
+      goldLine
+    ));
+    // Golden ratio vertical caliper ticks (1.618 : 1.0 : 0.618)
+    [-0.50, 0.50, -0.90, 0.90, -1.32, 1.32].forEach((tx) => {
+      g.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(tx, 0.72, 1.90), new THREE.Vector3(tx, -0.18, 1.90)]),
+        faintLine
+      ));
+    });
+    return g;
+  }
+
+  function initThreeJaw() {
     if (!window.THREE || !canvasEl || !stageEl) return;
 
     const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 1.18;
 
     const scene = new THREE.Scene();
     const envTex = createJewelryEnv(renderer);
     if (envTex) scene.environment = envTex;
 
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
 
-    // Jewelry Studio 3-Point Light Rig
-    scene.add(new THREE.AmbientLight(0xF6EFE4, 0.62));
-    keyLight = new THREE.DirectionalLight(0xFFFDF8, 1.5);
-    keyLight.position.set(4, 6, 7);
+    // Studio Swiss Dental Lighting Rig
+    scene.add(new THREE.AmbientLight(0xF6EFE4, 0.66));
+    const keyLight = new THREE.DirectionalLight(0xFFFDF8, 1.48);
+    keyLight.position.set(5, 7, 8);
     scene.add(keyLight);
 
-    rimGoldLight = new THREE.DirectionalLight(0xDFBE7B, 1.15);
-    rimGoldLight.position.set(-6, 3, -3);
-    scene.add(rimGoldLight);
+    const rimGold = new THREE.DirectionalLight(0xE4C380, 1.05);
+    rimGold.position.set(-7, 3, -4);
+    scene.add(rimGold);
 
-    fillPearlLight = new THREE.PointLight(0xFFF6EA, 0.85, 20);
-    fillPearlLight.position.set(0, -3.5, 6);
-    scene.add(fillPearlLight);
+    const bounceFill = new THREE.PointLight(0xFFF4E6, 0.8, 22);
+    bounceFill.position.set(2, -4, 6);
+    scene.add(bounceFill);
 
-    const root = new THREE.Group();
-    root.position.y = 0.06;
-    scene.add(root);
-
-    // Luxury Champagne Gold Pedestal Halo beneath the smile arch
-    const goldHalo = new THREE.Mesh(
-      new THREE.RingGeometry(1.98, 2.02, 80),
-      new THREE.MeshBasicMaterial({ color: 0xC6A15B, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false })
-    );
-    goldHalo.rotation.x = -Math.PI / 2;
-    goldHalo.position.y = -0.96;
-    root.add(goldHalo);
-
-    const innerHalo = new THREE.Mesh(
-      new THREE.RingGeometry(1.42, 1.44, 64),
-      new THREE.MeshBasicMaterial({ color: 0xF6F2EA, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false })
-    );
-    innerHalo.rotation.x = -Math.PI / 2;
-    innerHalo.position.y = -0.96;
-    root.add(innerHalo);
-
-    // Natural Soft Rose-Coral Alveolar Gingiva with Scalloped Papillae Arches
-    const gumMat = new THREE.MeshPhysicalMaterial({
-      color: 0xC56E7C, roughness: 0.36, metalness: 0.02, clearcoat: 0.42,
-      emissive: 0x320E18, emissiveIntensity: 0.22
+    // Pre-generate procedural ceramic enamel CanvasTextures for all 4 VITA shades + natural/before A3.5
+    Object.keys(SHADES).forEach((k) => {
+      const s = SHADES[k];
+      shadeTextures[k] = createEnamelTexture(s.cervical, s.body, s.edge, true);
     });
-    const gumPts = [];
-    for (let i = -8; i <= 8; i++) {
-      const a = (i / 8) * Math.PI * 0.44;
-      gumPts.push(new THREE.Vector3(Math.sin(a) * 1.66, 0.56, Math.cos(a) * 1.40 - 0.86));
-    }
-    const gumCurve = new THREE.CatmullRomCurve3(gumPts);
-    const gumGeo = new THREE.TubeGeometry(gumCurve, 72, 0.28, 24, false);
-    gumGeo.scale(1.0, 0.88, 0.92);
-    const gumMesh = new THREE.Mesh(gumGeo, gumMat);
-    root.add(gumMesh);
+    naturalEnamelTex = createEnamelTexture('#D9C6A3', '#F0E6D2', '#E5E0D0', true);
+    beforeEnamelTex = createEnamelTexture('#BD9F6A', '#D9C398', '#CFC09E', true);
 
-    // 8 Upper Anterior Smile-Zone Teeth (14, 13, 12, 11, 21, 22, 23, 24)
-    const archSpec = [
-      { angle: -0.78, kind: 3, stagger: 3 },
-      { angle: -0.56, kind: 2, stagger: 2 },
-      { angle: -0.34, kind: 1, stagger: 1 },
-      { angle: -0.118, kind: 0, stagger: 0 },
-      { angle: 0.118, kind: 0, stagger: 0 },
-      { angle: 0.34, kind: 1, stagger: 1 },
-      { angle: 0.56, kind: 2, stagger: 2 },
-      { angle: 0.78, kind: 3, stagger: 3 }
+    const jawRoot = new THREE.Group();
+    scene.add(jawRoot);
+
+    // Subtle Champagne Gold Studio Pedestal Rings
+    const ringOuter = new THREE.Mesh(
+      new THREE.RingGeometry(2.48, 2.52, 80),
+      new THREE.MeshBasicMaterial({ color: 0xC8A462, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false })
+    );
+    ringOuter.rotation.x = -Math.PI / 2;
+    ringOuter.position.y = -1.78;
+    jawRoot.add(ringOuter);
+
+    const ringInner = new THREE.Mesh(
+      new THREE.RingGeometry(1.75, 1.77, 64),
+      new THREE.MeshBasicMaterial({ color: 0xF5F0E6, transparent: true, opacity: 0.15, side: THREE.DoubleSide, depthWrite: false })
+    );
+    ringInner.rotation.x = -Math.PI / 2;
+    ringInner.position.y = -1.78;
+    jawRoot.add(ringInner);
+
+    // Upper Maxilla + Articulating Lower Mandible Pivot
+    const upperGroup = new THREE.Group();
+    upperGroup.position.y = 0.48;
+    jawRoot.add(upperGroup);
+
+    lowerPivot = new THREE.Group();
+    lowerPivot.position.set(0, 0.42, -1.62);
+    jawRoot.add(lowerPivot);
+
+    const lowerGroup = new THREE.Group();
+    lowerGroup.position.set(0, -0.92, 1.62);
+    lowerPivot.add(lowerGroup);
+
+    // Soft Sculpted Rose-Coral Gums (Upper + Lower)
+    const gumMat = new THREE.MeshPhysicalMaterial({
+      color: 0xC46B7A, roughness: 0.36, metalness: 0.02, clearcoat: 0.42,
+      emissive: 0x2F0D16, emissiveIntensity: 0.22
+    });
+    upperGroup.add(new THREE.Mesh(buildGumArch(true), gumMat));
+    lowerGroup.add(new THREE.Mesh(buildGumArch(false), gumMat));
+
+    // Full 28-Tooth Anatomical Dental Arch (14 Upper + 14 Lower)
+    const archOrder = [
+      { idx: -7, type: 'molar' }, { idx: -6, type: 'molar' },
+      { idx: -5, type: 'premolar' }, { idx: -4, type: 'premolar' },
+      { idx: -3, type: 'canine' }, { idx: -2, type: 'lateral' }, { idx: -1, type: 'central' },
+      { idx: 1, type: 'central' }, { idx: 2, type: 'lateral' }, { idx: 3, type: 'canine' },
+      { idx: 4, type: 'premolar' }, { idx: 5, type: 'premolar' },
+      { idx: 6, type: 'molar' }, { idx: 7, type: 'molar' }
     ];
 
-    archSpec.forEach((s) => {
-      const x = Math.sin(s.angle) * 1.68;
-      const z = Math.cos(s.angle) * 1.44 - 0.86;
-      const baseY = 0.05;
+    [true, false].forEach((isUpper) => {
+      const parent = isUpper ? upperGroup : lowerGroup;
+      archOrder.forEach((slot) => {
+        const sign = slot.idx > 0 ? 1 : -1;
+        const posN = Math.abs(slot.idx) - 0.5;
+        const angle = sign * (posN / 7.2) * Math.PI * 0.47;
+        const rx = isUpper ? 2.10 : 1.98;
+        const rz = isUpper ? 2.28 : 2.15;
+        const x = Math.sin(angle) * rx;
+        const z = Math.cos(angle) * rz - 1.12;
+        const y = isUpper ? 0.08 : -0.08;
 
-      const slotGroup = new THREE.Group();
-      slotGroup.position.set(x, baseY, z);
-      slotGroup.rotation.y = s.angle;
+        const isVeneerZone = isUpper && Math.abs(slot.idx) <= 5;
+        const toothGroup = new THREE.Group();
+        toothGroup.position.set(x, y, z);
+        toothGroup.rotation.y = angle;
 
-      // 1. Underlying Natural Prepared Tooth Core
-      const coreMat = new THREE.MeshPhysicalMaterial({
-        color: 0xDFCFAF, roughness: 0.32, metalness: 0.02, clearcoat: 0.45,
-        emissive: 0x1A130B, emissiveIntensity: 0.16
-      });
-      const coreMesh = new THREE.Mesh(createAnatomicalToothCore(s.kind), coreMat);
-      coreMesh.renderOrder = 1;
-      slotGroup.add(coreMesh);
+        // 1. Underlying Natural Tooth (full crown + tucked root)
+        const baseTex = isUpper ? naturalEnamelTex : createEnamelTexture('#D9C6A3', '#F0E6D2', '#E5E0D0', false);
+        const coreMat = new THREE.MeshPhysicalMaterial({
+          map: baseTex,
+          color: 0xFFFFFF,
+          roughness: 0.22,
+          metalness: 0.03,
+          clearcoat: 0.72,
+          emissive: 0x16110B,
+          emissiveIntensity: 0.14
+        });
+        const coreMesh = new THREE.Mesh(createAnatomicalTooth(slot.type, isUpper), coreMat);
+        // Slightly recess the labial core on veneer-zone teeth so at 0% seated fit ZERO poke-through ever happens!
+        if (isVeneerZone) coreMesh.scale.set(0.92, 0.94, 0.82);
+        toothGroup.add(coreMesh);
+        naturalCoreMats.push({ mat: coreMat, isUpper, isVeneerZone });
 
-      // 2. Gleaming 24K Champagne Gold Optical Adhesive Wafer (shines clearly when exploded!)
-      const bondMat = new THREE.MeshStandardMaterial({
-        color: 0xE6C27A, metalness: 0.94, roughness: 0.16,
-        emissive: 0xB4893C, emissiveIntensity: 0.42,
-        transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false
-      });
-      const bondMesh = new THREE.Mesh(createGoldBondGeometry(s.kind), bondMat);
-      bondMesh.renderOrder = 2;
-      slotGroup.add(bondMesh);
+        // 2. For the 10 Upper Smile-Zone Teeth: 24K Gold Adhesive Contour + 0.2mm Curved IPS e.max Veneer Shell!
+        if (isVeneerZone) {
+          const bondMat = new THREE.MeshStandardMaterial({
+            color: 0xE4C380, metalness: 0.92, roughness: 0.18,
+            emissive: 0x9D7938, emissiveIntensity: 0.35,
+            transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false
+          });
+          const bondMesh = new THREE.Mesh(createChiselVeneerShell(slot.type), bondMat);
+          bondMesh.scale.set(0.94, 0.94, 1.0);
+          bondMesh.renderOrder = 2;
+          toothGroup.add(bondMesh);
 
-      // 3. Ultra-Thin 0.2mm Curved E-Max Porcelain Veneer Shell (DoubleSide so inner concave polish gleams too!)
-      const shellMat = new THREE.MeshPhysicalMaterial({
-        color: SHADES[curShade].hex,
-        roughness: 0.10,
-        metalness: 0.03,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.07,
-        emissive: SHADES[curShade].emissive,
-        emissiveIntensity: 0.14,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 1.0
-      });
-      const shellMesh = new THREE.Mesh(createVeneerShellGeometry(s.kind), shellMat);
-      shellMesh.renderOrder = 3;
-      slotGroup.add(shellMesh);
+          const shellMat = new THREE.MeshPhysicalMaterial({
+            map: shadeTextures[curShade],
+            color: 0xFFFFFF,
+            roughness: 0.10,
+            metalness: 0.03,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.06,
+            emissive: 0x1A1610,
+            emissiveIntensity: 0.12,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 1.0
+          });
+          const shellMesh = new THREE.Mesh(createChiselVeneerShell(slot.type), shellMat);
+          shellMesh.renderOrder = 3;
+          toothGroup.add(shellMesh);
 
-      // Anatomical scalloped gingival collar wrapping smoothly over each tooth's cervical neck!
-      const dims = toothDims(s.kind);
-      const collar = new THREE.Mesh(
-        new THREE.TorusGeometry(dims.w * 0.48, 0.088, 16, 28, Math.PI * 1.15),
-        gumMat
-      );
-      collar.rotation.z = -Math.PI * 0.075;
-      collar.position.set(0, dims.h * 0.42, 0.02);
-      collar.scale.set(1.0, 0.95, 1.35);
-      slotGroup.add(collar);
+          const kindIdx = slot.type === 'central' ? 0 : slot.type === 'lateral' ? 1 : slot.type === 'canine' ? 2 : 3;
+          veneerRecords.push({
+            group: toothGroup,
+            shell: shellMesh,
+            bond: bondMesh,
+            shellMat,
+            bondMat,
+            stagger: Math.abs(slot.idx) - 1, // 0..4 wave from central incisors outward!
+            kindIdx,
+            curSX: 1,
+            curSY: 1
+          });
+        }
 
-      root.add(slotGroup);
-      veneerSlots.push({
-        group: slotGroup,
-        core: coreMesh,
-        bond: bondMesh,
-        shell: shellMesh,
-        kind: s.kind,
-        stagger: s.stagger,
-        baseY,
-        curScaleX: 1,
-        curScaleY: 1,
-        curY: baseY
+        parent.add(toothGroup);
       });
     });
+
+    // 3D DSD Golden Proportion Symmetry Grid
+    dsdGroup = buildDsdGrid();
+    jawRoot.add(dsdGroup);
 
     threeReady = true;
 
@@ -463,7 +670,6 @@
     resize3D();
     window.addEventListener('resize', resize3D);
 
-    // Mouse & Touch 360° Drag Orbit
     stageEl.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button') || e.target.closest('input')) return;
       dragging = true;
@@ -476,7 +682,7 @@
       const dy = e.clientY - lastY;
       lastX = e.clientX; lastY = e.clientY;
       targetYaw -= dx * 0.008;
-      targetPitch = Math.max(-0.42, Math.min(0.62, targetPitch + dy * 0.006));
+      targetPitch = Math.max(-0.45, Math.min(0.65, targetPitch + dy * 0.006));
     });
     stageEl.addEventListener('pointerup', () => { dragging = false; });
     stageEl.addEventListener('pointercancel', () => { dragging = false; });
@@ -484,75 +690,85 @@
     let t = 0;
     (function loop3D() {
       t += 0.016;
-      if (!dragging) targetYaw += Math.sin(t * 0.35) * 0.0008;
+      if (!dragging) targetYaw += Math.sin(t * 0.35) * 0.00085;
 
       curYaw += (targetYaw - curYaw) * 0.08;
       curPitch += (targetPitch - curPitch) * 0.08;
       curZoom += (targetZoom - curZoom) * 0.08;
-      explodeCur += ((showBefore ? 1.15 : explodeTarget) - explodeCur) * 0.09;
+      jawOpenCur += (jawOpenTarget - jawOpenCur) * 0.08;
+      explodeCur += ((showBefore ? 1.1 : explodeTarget) - explodeCur) * 0.09;
 
       camera.position.x = Math.sin(curYaw) * Math.cos(curPitch) * curZoom;
-      camera.position.y = Math.sin(curPitch) * curZoom + 0.08;
+      camera.position.y = Math.sin(curPitch) * curZoom + 0.14;
       camera.position.z = Math.cos(curYaw) * Math.cos(curPitch) * curZoom;
-      camera.lookAt(0, 0.06, 0.24);
+      camera.lookAt(0, -0.02, 0.25);
 
-      const shapeCfg = SHAPES[curShape];
-      const shadeCfg = SHADES[curShade];
+      if (lowerPivot) lowerPivot.rotation.x = jawOpenCur;
+      if (dsdGroup) dsdGroup.visible = showDsd;
 
-      veneerSlots.forEach((slot) => {
-        const tgtSX = shapeCfg.w[slot.kind];
-        const tgtSY = shapeCfg.h[slot.kind];
-        const tgtY = slot.baseY + shapeCfg.y[slot.kind];
-        slot.curScaleX += (tgtSX - slot.curScaleX) * 0.1;
-        slot.curScaleY += (tgtSY - slot.curScaleY) * 0.1;
-        slot.curY += (tgtY - slot.curY) * 0.1;
-        slot.group.scale.set(slot.curScaleX, slot.curScaleY, 1);
-        slot.group.position.y = slot.curY;
+      const sp = SHAPES[curShape];
+      veneerRecords.forEach((rec) => {
+        const tgtSX = sp.w[rec.kindIdx];
+        const tgtSY = sp.h[rec.kindIdx];
+        rec.curSX += (tgtSX - rec.curSX) * 0.1;
+        rec.curSY += (tgtSY - rec.curSY) * 0.1;
+        rec.group.scale.set(rec.curSX, rec.curSY, 1);
 
-        // Smooth radial veneer wafer separation with graceful central-outward wave
-        const wave = 1 + (3 - slot.stagger) * 0.08;
-        const dist = explodeCur * 0.78 * wave;
-        slot.shell.position.z = dist;
-        slot.bond.position.z = dist * 0.48;
+        // Choreographed 0.2mm porcelain wafer cascade separation
+        const wave = 1 + (4 - rec.stagger) * 0.075;
+        const dist = explodeCur * 0.62 * wave;
+        rec.shell.position.z = dist;
+        rec.bond.position.z = dist * 0.48;
 
-        // Gleaming 24K Gold adhesive wafer clearly visible while layers are separated!
-        const bondAlpha = showBefore ? 0 : Math.min(0.88, Math.max(0, (explodeCur - 0.06) * 1.9));
-        slot.bond.material.opacity = bondAlpha;
-        slot.bond.visible = bondAlpha > 0.02;
+        const bondAlpha = showBefore ? 0 : Math.min(0.84, Math.max(0, (explodeCur - 0.06) * 1.9));
+        rec.bondMat.opacity = bondAlpha;
+        rec.bond.visible = bondAlpha > 0.02;
 
-        // Before vs After enamel & porcelain material state
-        const targetCoreHex = showBefore ? 0xC9AE79 : 0xDFCFAF;
-        slot.core.material.color.lerp(new THREE.Color(targetCoreHex), 0.1);
-
-        slot.shell.material.color.lerp(new THREE.Color(shadeCfg.hex), 0.12);
-        const targetOpacity = showBefore ? 0.0 : (curLight === 'crystal' ? 0.62 : 1.0);
-        slot.shell.material.opacity += (targetOpacity - slot.shell.material.opacity) * 0.12;
-        slot.shell.material.depthWrite = targetOpacity > 0.95;
-        slot.shell.visible = slot.shell.material.opacity > 0.02;
+        const targetOp = showBefore ? 0.0 : 1.0;
+        rec.shellMat.opacity += (targetOp - rec.shellMat.opacity) * 0.14;
+        rec.shellMat.depthWrite = rec.shellMat.opacity > 0.92;
+        rec.shell.visible = rec.shellMat.opacity > 0.02;
       });
 
-      root.position.y = 0.06 + Math.sin(t * 0.95) * 0.03;
+      jawRoot.position.y = Math.sin(t * 0.9) * 0.04;
       renderer.render(scene, camera);
       requestAnimationFrame(loop3D);
     })();
   }
 
-  function applyStudioLight(mode) {
-    curLight = mode;
-    document.querySelectorAll('.vc-lpill').forEach((b) => b.classList.toggle('is-active', b.dataset.light === mode));
-    if (!threeReady) return;
-    if (mode === 'day') {
-      keyLight.color.setHex(0xFFFDF8); keyLight.intensity = 1.55;
-      rimGoldLight.color.setHex(0xDFBE7B); rimGoldLight.intensity = 1.05;
-      fillPearlLight.color.setHex(0xFFF6EA); fillPearlLight.intensity = 0.85;
-    } else if (mode === 'evening') {
-      keyLight.color.setHex(0xFFE4BC); keyLight.intensity = 1.25;
-      rimGoldLight.color.setHex(0xE8B968); rimGoldLight.intensity = 1.55;
-      fillPearlLight.color.setHex(0xC6A15B); fillPearlLight.intensity = 0.75;
-    } else {
-      keyLight.color.setHex(0xF0F7FF); keyLight.intensity = 1.65;
-      rimGoldLight.color.setHex(0xE0F2FE); rimGoldLight.intensity = 1.15;
-      fillPearlLight.color.setHex(0xFFFFFF); fillPearlLight.intensity = 0.95;
+  function applyShade(code) {
+    curShade = code;
+    document.querySelectorAll('.vc-shade-btn').forEach((b) => {
+      const act = b.dataset.shade === code;
+      b.classList.toggle('is-active', act);
+      b.setAttribute('aria-checked', String(act));
+    });
+    if (threeReady && shadeTextures[code]) {
+      veneerRecords.forEach((rec) => {
+        rec.shellMat.map = shadeTextures[code];
+        rec.shellMat.needsUpdate = true;
+      });
+    }
+    updatePassportUI();
+  }
+
+  function applyBeforeAfter3D(isBefore) {
+    showBefore = isBefore;
+    if (toggleBaBtn) {
+      toggleBaBtn.classList.toggle('is-active', isBefore);
+      toggleBaBtn.textContent = isBefore ? 'Вернуть «ПОСЛЕ» (Виниры)' : 'Показать «ДО» (A3.5)';
+    }
+    if (threeReady) {
+      naturalCoreMats.forEach((item) => {
+        item.mat.map = isBefore ? beforeEnamelTex : (item.isUpper ? naturalEnamelTex : item.mat.map);
+        item.mat.color.setHex(isBefore ? 0xE6D3AA : 0xFFFFFF);
+        item.mat.needsUpdate = true;
+      });
+    }
+    if (explodePctEl) {
+      explodePctEl.textContent = isBefore
+        ? 'Режим «ДО» · Исходная эмаль A3.5'
+        : (explodeTarget <= 0.05 ? '0% · Полная посадка на эмаль' : `${Math.round(explodeTarget * 100)}% · Демонстрация слоёв`);
     }
   }
 
@@ -576,32 +792,13 @@
     const pct = Math.max(0, Math.min(100, Number(val)));
     explodeTarget = pct / 100;
     if (explodeRange) explodeRange.value = String(pct);
-    if (explodePctEl) {
-      explodePctEl.textContent = pct <= 5
-        ? '0% · Полная посадка на эмаль'
-        : `${pct}% · Показ слоёв 0.2 мм`;
-    }
-    if (showBefore && pct < 95) {
-      showBefore = false;
-      if (toggleBaBtn) {
-        toggleBaBtn.classList.remove('is-active');
-        toggleBaBtn.textContent = 'Показать «ДО» (эмаль A3.5)';
-      }
+    if (showBefore && pct < 95) applyBeforeAfter3D(false);
+    if (explodePctEl && !showBefore) {
+      explodePctEl.textContent = pct <= 5 ? '0% · Полная посадка на эмаль' : `${pct}% · Демонстрация слоёв`;
     }
   }
 
-  document.querySelectorAll('.vc-shade-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      curShade = btn.dataset.shade || 'BL2';
-      document.querySelectorAll('.vc-shade-btn').forEach((b) => {
-        const act = b.dataset.shade === curShade;
-        b.classList.toggle('is-active', act);
-        b.setAttribute('aria-checked', String(act));
-      });
-      updatePassportUI();
-    });
-  });
-
+  document.querySelectorAll('.vc-shade-btn').forEach((btn) => btn.addEventListener('click', () => applyShade(btn.dataset.shade || 'BL2')));
   document.querySelectorAll('.vc-shape-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       curShape = btn.dataset.shape || 'natural';
@@ -610,39 +807,42 @@
     });
   });
 
-  document.querySelectorAll('.vc-lpill').forEach((btn) => {
-    btn.addEventListener('click', () => applyStudioLight(btn.dataset.light || 'day'));
+  document.querySelectorAll('.vc-lpill[data-cam]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.cam;
+      const p = CAM_PRESETS[k];
+      if (!p) return;
+      document.querySelectorAll('.vc-lpill[data-cam]').forEach((b) => b.classList.toggle('is-active', b.dataset.cam === k));
+      targetYaw = p.yaw; targetPitch = p.pitch; targetZoom = p.zoom;
+      jawOpenTarget = p.open; biteOpen = p.open > 0.1;
+      if (biteBtn) {
+        biteBtn.classList.toggle('is-active', biteOpen);
+        biteBtn.textContent = biteOpen ? 'Сомкнуть прикус' : 'Открыть прикус';
+      }
+    });
   });
 
-  if (explodeRange) {
-    explodeRange.addEventListener('input', (e) => setExplodeUI(e.target.value));
+  if (explodeRange) explodeRange.addEventListener('input', (e) => setExplodeUI(e.target.value));
+  if (biteBtn) {
+    biteBtn.addEventListener('click', () => {
+      biteOpen = !biteOpen;
+      jawOpenTarget = biteOpen ? 0.34 : 0.04;
+      biteBtn.classList.toggle('is-active', biteOpen);
+      biteBtn.textContent = biteOpen ? 'Сомкнуть прикус' : 'Открыть прикус';
+    });
   }
+  if (dsdBtn) {
+    dsdBtn.addEventListener('click', () => {
+      showDsd = !showDsd;
+      dsdBtn.classList.toggle('is-active', showDsd);
+    });
+  }
+  if (toggleBaBtn) toggleBaBtn.addEventListener('click', () => applyBeforeAfter3D(!showBefore));
   if (seatBtn) {
     seatBtn.addEventListener('click', () => {
-      const next = explodeTarget > 0.15 ? 0 : 58;
+      const next = explodeTarget > 0.15 ? 0 : 54;
       setExplodeUI(next);
-      seatBtn.textContent = next === 0 ? 'Разобрать 0.2 мм' : 'Посадить виниры';
-    });
-  }
-  if (toggleBaBtn) {
-    toggleBaBtn.addEventListener('click', () => {
-      showBefore = !showBefore;
-      toggleBaBtn.classList.toggle('is-active', showBefore);
-      toggleBaBtn.textContent = showBefore ? 'Вернуть «ПОСЛЕ» (Виниры)' : 'Показать «ДО» (эмаль A3.5)';
-      if (explodePctEl && showBefore) explodePctEl.textContent = 'Режим «ДО» · Исходная эмаль A3.5';
-      else setExplodeUI(explodeRange ? explodeRange.value : 0);
-    });
-  }
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      targetYaw = 0.48; targetPitch = 0.14; targetZoom = 5.45;
-      showBefore = false;
-      if (toggleBaBtn) {
-        toggleBaBtn.classList.remove('is-active');
-        toggleBaBtn.textContent = 'Показать «ДО» (эмаль A3.5)';
-      }
-      setExplodeUI(45);
-      if (seatBtn) seatBtn.textContent = 'Посадить виниры';
+      seatBtn.textContent = next === 0 ? 'Разобрать 0.2 мм' : 'Посадить на эмаль';
     });
   }
 
@@ -657,23 +857,17 @@
     if (baWrap) baWrap.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
     if (baDivider) baDivider.style.left = `${p}%`;
   }
-
   if (baStage) {
     setBaPos(50);
     const moveBa = (clientX) => {
       const r = baStage.getBoundingClientRect();
       setBaPos(((clientX - r.left) / Math.max(1, r.width)) * 100);
     };
-    baStage.addEventListener('pointerdown', (e) => {
-      baDragging = true;
-      baStage.setPointerCapture(e.pointerId);
-      moveBa(e.clientX);
-    });
+    baStage.addEventListener('pointerdown', (e) => { baDragging = true; baStage.setPointerCapture(e.pointerId); moveBa(e.clientX); });
     baStage.addEventListener('pointermove', (e) => { if (baDragging) moveBa(e.clientX); });
     baStage.addEventListener('pointerup', () => { baDragging = false; });
     baStage.addEventListener('pointercancel', () => { baDragging = false; });
   }
-
   document.querySelectorAll('.vc-mini-pill[data-ba]').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.vc-mini-pill[data-ba]').forEach((b) => b.classList.remove('is-active'));
@@ -685,7 +879,7 @@
   /* ==================== 4. INTERACTIVE SMILE ZONE ARCHITECT ==================== */
   const UPPER_IDS = ['15', '14', '13', '12', '11', '21', '22', '23', '24', '25'];
   const LOWER_IDS = ['45', '44', '43', '42', '41', '31', '32', '33', '34', '35'];
-  const selectedTeeth = new Set(['14', '13', '12', '11', '21', '22', '23', '24']); // Default 8-veneer smile arc
+  const selectedTeeth = new Set(['14', '13', '12', '11', '21', '22', '23', '24']);
   const selectedAddons = new Set();
 
   const upperArchEl = document.getElementById('vcUpperArch');
@@ -710,8 +904,7 @@
   function renderArch() {
     const buildRow = (ids) => ids.map((id) => `
       <button type="button" class="vc-tooth-btn ${selectedTeeth.has(id) ? 'is-active' : ''}" data-tooth="${id}" aria-pressed="${selectedTeeth.has(id)}">
-        <span>${id}</span>
-        <i></i>
+        <span>${id}</span><i></i>
       </button>
     `).join('');
     if (upperArchEl) upperArchEl.innerHTML = buildRow(UPPER_IDS);
@@ -739,7 +932,6 @@
     if (addonsArr.length) parts.push(`дополнительно: ${addonsArr.join(', ')}`);
     const summary = parts.length ? parts.join('; ') : 'эстетическая консультация';
     const msg = `Здравствуйте! Собрал(а) план улыбки на сайте Veneer Clinic (Ленинский пр-т, 81/2): ${summary}. Подскажите ориентир стоимости и ближайшие окна для консультации.`;
-
     if (quoteTgEl) quoteTgEl.href = `https://t.me/${TG_HANDLE}?text=${encodeURIComponent(msg)}`;
     if (quoteWaEl) quoteWaEl.href = `${WA_DIRECT}?text=${encodeURIComponent(msg)}`;
   }
@@ -781,34 +973,25 @@
     btn.addEventListener('click', () => {
       const label = btn.dataset.addon;
       if (!label) return;
-      if (selectedAddons.has(label)) {
-        selectedAddons.delete(label);
-        btn.classList.remove('is-active');
-      } else {
-        selectedAddons.add(label);
-        btn.classList.add('is-active');
-        showToast(`Добавлено: ${label}`);
-      }
+      if (selectedAddons.has(label)) { selectedAddons.delete(label); btn.classList.remove('is-active'); }
+      else { selectedAddons.add(label); btn.classList.add('is-active'); showToast(`Добавлено: ${label}`); }
       updateQuoteCard();
     });
   });
 
   if (quoteResetBtn) {
     quoteResetBtn.addEventListener('click', () => {
-      selectedTeeth.clear();
-      selectedAddons.clear();
+      selectedTeeth.clear(); selectedAddons.clear();
       document.querySelectorAll('.vc-preset-btn, .vc-addon-btn').forEach((b) => b.classList.remove('is-active'));
-      renderArch();
-      updateQuoteCard();
-      showToast('Выбор очищен');
+      renderArch(); updateQuoteCard(); showToast('Выбор очищен');
     });
   }
 
   renderArch();
-  initVeneer3D();
+  initThreeJaw();
   updatePassportUI();
 
-  /* ==================== 5. CONCIERGE DRAWER & LIGHTBOX ==================== */
+  /* ==================== 5. DRAWER, LIGHTBOX & GSAP CINEMA CHOREOGRAPHY ==================== */
   const drawer = document.getElementById('vcDrawer');
   const backdrop = document.getElementById('vcBackdrop');
   const openTop = document.getElementById('openBookTop');
@@ -840,11 +1023,7 @@
 
   if (openTop) openTop.addEventListener('click', () => openDrawer());
   if (fab) fab.addEventListener('click', () => openDrawer());
-  if (bookShadeBtn) {
-    bookShadeBtn.addEventListener('click', () => {
-      openDrawer(`Виниры IPS e.max — примерка оттенка ${curShade} (${SHAPES[curShape].label})`);
-    });
-  }
+  if (bookShadeBtn) bookShadeBtn.addEventListener('click', () => openDrawer(`Виниры IPS e.max — примерка оттенка ${curShade} (${SHAPES[curShape].label})`));
   if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
   if (backdrop) backdrop.addEventListener('click', closeDrawer);
   document.querySelectorAll('[data-book-preset]').forEach((b) => b.addEventListener('click', () => openDrawer(b.getAttribute('data-book-preset'))));
@@ -855,7 +1034,6 @@
     const note = (vfNote && vfNote.value.trim()) || '';
     return `Здравствуйте! Меня зовут ${name}. Хочу записаться в Veneer Clinic (Ленинский пр-т, 81/2): ${topic}.${note ? ' Комментарий: ' + note : ''}`;
   }
-
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -872,7 +1050,6 @@
     });
   }
 
-  /* Lightbox */
   const lb = document.getElementById('vcLightbox');
   const lbImg = document.getElementById('vcLbImg');
   const lbCap = document.getElementById('vcLbCap');
@@ -892,11 +1069,42 @@
   if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDrawer(); closeLb(); } });
 
+  /* Bespoke GSAP Scroll Choreography: Masked Hero Lines, Parallax Portrait, Clip-Path Cinema Unfold */
   if (window.gsap && window.ScrollTrigger) {
-    window.gsap.registerPlugin(window.ScrollTrigger);
-    window.gsap.utils.toArray('.vc-gshot, .vc-step, .vc-team-card, .vc-rev-card, .vc-craft-card').forEach((el, i) => {
-      window.gsap.from(el, {
-        y: 24, opacity: 0, duration: 0.72, delay: (i % 3) * 0.05, ease: 'power3.out',
+    const gsap = window.gsap;
+    gsap.registerPlugin(window.ScrollTrigger);
+
+    gsap.from('.vc-hero-title .vc-line > span', {
+      yPercent: 110, duration: 0.95, stagger: 0.11, delay: 0.65, ease: 'power4.out', clearProps: 'transform'
+    });
+
+    gsap.to('#vcHeroMedia', {
+      yPercent: 10, scale: 1.05, ease: 'none',
+      scrollTrigger: { trigger: '.vc-hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+
+    // Architectural Clip-Path Unfold transitions on dark cinema sections!
+    gsap.utils.toArray('.vc-unfold-cinema').forEach((sec) => {
+      gsap.fromTo(sec,
+        { clipPath: 'inset(4% 3% 0% 3% round 28px)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 0px)',
+          ease: 'none',
+          scrollTrigger: { trigger: sec, start: 'top 92%', end: 'top 38%', scrub: 0.6 }
+        }
+      );
+    });
+
+    gsap.utils.toArray('.js-reveal-title').forEach((el) => {
+      gsap.from(el, {
+        y: 34, opacity: 0, duration: 0.85, ease: 'power4.out', clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+      });
+    });
+
+    gsap.utils.toArray('.vc-gshot, .vc-step, .vc-team-card, .vc-rev-card, .vc-craft-card').forEach((el, i) => {
+      gsap.from(el, {
+        y: 28, opacity: 0, duration: 0.75, delay: (i % 3) * 0.06, ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: { trigger: el, start: 'top 92%', once: true }
       });
