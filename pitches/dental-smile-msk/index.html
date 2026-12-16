@@ -3,277 +3,472 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dental & Smile centre — Стоматология для всей семьи · м. Котельники, ул. Кузьминская, 15</title>
-  <meta name="description" content="Семейная стоматология Dental & Smile centre у метро Котельники (ул. Кузьминская, 15). Перелечивание под увеличением, имплантация при дефиците кости, гнатология (ВНЧС), 3D КТ-томография и детский приём. Гарантия до 5 лет. Рейтинг 5.0 (372 отзыва)." />
+  <title>Dental & Smile centre — 3D Стоматология, КТ и Имплантация · м. Котельники</title>
+  <meta name="description" content="Dental & Smile centre (Котельники, Кузьминская ул., 15): 3D КТ-томография, имплантация при дефиците кости, перелечивание под увеличением, гнатология ВНЧС, брекеты и детский приём. Гарантия до 5 лет. Рейтинг 5.0 (372 отзыва)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
-  <!-- Frameless Cobalt & Brushed Chrome Optical Intro -->
+  <!-- Frameless Cinema Optical Intro -->
   <div class="ds-intro" id="dsIntro" aria-hidden="true">
     <div class="ds-intro-core">
       <img src="./assets/ds-logo-light.png" alt="Dental & Smile centre" class="ds-intro-logo" />
-      <div class="ds-intro-scan"><span></span></div>
-      <small>3D КТ · Имплантация · Гарантия до 5 лет</small>
+      <div class="ds-intro-laser"><span></span></div>
+      <div class="ds-intro-tags">
+        <span>3D КТ-ТОМОГРАФИЯ</span>
+        <span>ИМПЛАНТАЦИЯ</span>
+        <span>ГАРАНТИЯ ДО 5 ЛЕТ</span>
+      </div>
     </div>
   </div>
 
-  <!-- Clean Swiss Top Header -->
+  <!-- Floating Glass Top Header -->
   <header class="ds-header" id="dsHeader">
     <a href="#top" class="ds-brand" aria-label="Dental & Smile centre — На главную">
-      <img src="./assets/ds-logo-dark.png" alt="Dental & Smile centre — Стоматология для всей семьи" class="ds-brand-logo" />
+      <img src="./assets/ds-logo-light.png" alt="Dental & Smile centre" class="ds-brand-logo" />
     </a>
 
     <nav class="ds-nav" aria-label="Навигация">
-      <a href="#ct-lab">3D Диагностика</a>
-      <a href="#clinic-tour">Клиника</a>
-      <a href="#prices">Цены и план</a>
+      <a href="#jaw-3d">3D Модель челюсти</a>
+      <a href="#xray-loupe">Диагностика</a>
+      <a href="#gallery">Клиника</a>
       <a href="#doctors">Врачи</a>
+      <a href="#prices">Прайс и расчёт</a>
       <a href="#reviews">Отзывы</a>
       <a href="#location">Контакты</a>
     </nav>
 
     <div class="ds-header-actions">
       <a href="tel:+79777588827" class="ds-header-phone">+7 (977) 758-88-27</a>
-      <button type="button" class="ds-btn-cobalt" id="openBookTop">Записаться</button>
+      <button type="button" class="ds-btn-glow" id="openBookTop">Записаться</button>
     </div>
   </header>
 
   <main id="top">
-    <!-- ==================== 1. NORDIC-ARCHITECTURAL COBALT & CHROME HERO ==================== -->
+    <!-- ==================== 1. FULL-BLEED CINEMA COBALT & CHROME HERO ==================== -->
     <section class="ds-hero">
-      <div class="ds-container ds-hero-grid">
-        <div class="ds-hero-copy">
-          <div class="ds-award-bar">
-            <span class="ds-stars" aria-label="Рейтинг 5.0 из 5">★★★★★</span>
-            <strong>5.0</strong>
-            <span>372 отзыва на Яндекс Картах</span>
-            <span class="ds-award-pill">Хорошее место</span>
+      <!-- Live 4-Scene Full-Bleed Cinema Backdrop -->
+      <div class="ds-hero-bg" aria-hidden="true">
+        <img src="./assets/hero-mirror.jpg" alt="" class="ds-hero-bg-img is-active" data-scene="0" />
+        <img src="./assets/clinic-cab7.jpg" alt="" class="ds-hero-bg-img" data-scene="1" />
+        <img src="./assets/clinic-lamp.jpg" alt="" class="ds-hero-bg-img" data-scene="2" />
+        <img src="./assets/clinic-chair.jpg" alt="" class="ds-hero-bg-img" data-scene="3" />
+        <div class="ds-hero-scrim"></div>
+        <canvas id="heroOpticsCanvas" class="ds-hero-particles"></canvas>
+      </div>
+
+      <div class="ds-container ds-hero-inner">
+        <div class="ds-hero-left">
+          <div class="ds-hero-badges">
+            <span class="ds-badge-gold">★★★★★ 5.0 · 372 отзыва</span>
+            <span class="ds-badge-cyan">Награда «Хорошее место»</span>
+            <span class="ds-badge-glass">м. Котельники · 09:00–21:00</span>
           </div>
 
           <h1 class="ds-hero-title">
-            Сложная стоматология<br />с гарантией до 5 лет
+            Сложная 3D-стоматология<br />с гарантией до 5 лет
           </h1>
 
           <p class="ds-hero-lead">
-            Решаем нестандартные клинические задачи всей семьи у метро «Котельники»: перелечиваем зубы под увеличением, устанавливаем имплантаты при дефиците кости, лечим сустав (ВНЧС) и делаем 3D КТ прямо на приёме.
+            Перелечиваем зубы под оптическим увеличением, устанавливаем имплантаты при дефиците костной ткани, лечим сустав (ВНЧС) и делаем 3D КТ прямо на приёме — для взрослых и детей.
           </p>
 
           <div class="ds-hero-ctas">
-            <a href="#prices" class="ds-btn-cobalt ds-btn-lg">Рассчитать план лечения</a>
-            <button type="button" class="ds-btn-chrome ds-btn-lg" data-book-preset="Установка дентального импланта по акции (15 000 ₽)">
-              Имплант по акции · 15 000 ₽
+            <a href="#jaw-3d" class="ds-btn-glow ds-btn-xl">Открыть 3D-модель челюсти</a>
+            <button type="button" class="ds-btn-glass ds-btn-xl" data-book-preset="Установка дентального импланта по акции (15 000 ₽)">
+              Акция: Имплант · 15 000 ₽
             </button>
-          </div>
-
-          <div class="ds-hero-metrics">
-            <div class="ds-metric">
-              <b>до 5 лет</b>
-              <span>Официальная гарантия на полный план лечения</span>
-            </div>
-            <div class="ds-metric">
-              <b>3D КТ</b>
-              <span>Собственный томограф в клинике без поездок</span>
-            </div>
-            <div class="ds-metric">
-              <b>09:00–21:00</b>
-              <span>Ежедневно · Кузьминская ул., 15 (м. Котельники)</span>
-            </div>
           </div>
         </div>
 
-        <!-- Right Interactive Brushed-Chrome Architectural Showcase -->
-        <div class="ds-hero-visual">
-          <div class="ds-stage-card">
-            <img src="./assets/hero-mirror.jpg" alt="Зеркальное панно Dental & Smile centre" class="ds-stage-img is-active" data-frame="0" />
-            <img src="./assets/clinic-cab7.jpg" alt="Кабинет №7 — имплантация и цифровая диагностика" class="ds-stage-img" data-frame="1" />
-            <img src="./assets/clinic-lamp.jpg" alt="Хирургическое LED-освещение и асептика" class="ds-stage-img" data-frame="2" />
-
-            <!-- Floating Cobalt Promo Card -->
-            <div class="ds-promo-float">
-              <div class="ds-promo-head">
-                <span class="ds-promo-dot"></span>
-                <span>Спецпредложение · Котельники</span>
-              </div>
-              <div class="ds-promo-row">
-                <strong>Дентальный имплант</strong>
-                <b>15 000 ₽</b>
-              </div>
-              <small>Консультация хирурга-имплантолога + диагностика 3D КТ</small>
+        <!-- Right Floating Cinema Telemetry & Live Scene Deck -->
+        <div class="ds-hero-deck">
+          <div class="ds-promo-glass">
+            <div class="ds-promo-top">
+              <span class="ds-live-dot"></span>
+              <span>Спецпредложение · Котельники</span>
+            </div>
+            <div class="ds-promo-price-row">
+              <strong>Дентальный имплант</strong>
+              <b>15 000 ₽</b>
+            </div>
+            <p>Установка дентального импланта + цифровой 3D КТ-план лечения с гарантией до 5 лет</p>
+            <div class="ds-promo-stats">
+              <div><b data-count="372">372</b><span>отзыва 5.0 ★</span></div>
+              <div><b>0.1 мм</b><span>точность 3D КТ</span></div>
+              <div><b>7</b><span>кабинетов</span></div>
             </div>
           </div>
 
-          <div class="ds-frame-thumbs" role="tablist" aria-label="Фото клиники">
-            <button type="button" class="ds-thumb is-active" data-frame="0" role="tab" aria-selected="true">
-              <span>01</span><strong>Клиника и ресепшен</strong>
+          <!-- Interactive 4-Scene Cinema Switcher -->
+          <div class="ds-scene-bar" role="tablist" aria-label="Сцены клиники">
+            <button type="button" class="ds-scene-btn is-active" data-scene="0" role="tab" aria-selected="true">
+              <img src="./assets/hero-mirror.jpg" alt="Холл" />
+              <span>Бренд-холл</span>
             </button>
-            <button type="button" class="ds-thumb" data-frame="1" role="tab" aria-selected="false">
-              <span>02</span><strong>Кабинет №7 · 3D</strong>
+            <button type="button" class="ds-scene-btn" data-scene="1" role="tab" aria-selected="false">
+              <img src="./assets/clinic-cab7.jpg" alt="Кабинет 7" />
+              <span>Кабинет №7</span>
             </button>
-            <button type="button" class="ds-thumb" data-frame="2" role="tab" aria-selected="false">
-              <span>03</span><strong>Оптика и асептика</strong>
+            <button type="button" class="ds-scene-btn" data-scene="2" role="tab" aria-selected="false">
+              <img src="./assets/clinic-lamp.jpg" alt="Оптика" />
+              <span>LED-оптика</span>
+            </button>
+            <button type="button" class="ds-scene-btn" data-scene="3" role="tab" aria-selected="false">
+              <img src="./assets/clinic-chair.jpg" alt="3D установка" />
+              <span>3D-установка</span>
             </button>
           </div>
         </div>
       </div>
+
+      <!-- Kinetic Marquee Ticker -->
+      <div class="ds-ticker" aria-hidden="true">
+        <div class="ds-ticker-track">
+          <span>3D КТ В КЛИНИКЕ</span><i></i>
+          <span>ИМПЛАНТ ПО АКЦИИ 15 000 ₽</span><i></i>
+          <span>ПЕРЕЛЕЧИВАНИЕ ПОД УВЕЛИЧЕНИЕМ</span><i></i>
+          <span>ДЕФИЦИТ КОСТНОЙ ТКАНИ</span><i></i>
+          <span>ЛЕЧЕНИЕ СУСТАВА ВНЧС</span><i></i>
+          <span>БРЕКЕТЫ ОТ 50 000 ₽</span><i></i>
+          <span>ГАРАНТИЯ ДО 5 ЛЕТ</span><i></i>
+          <span>ДЕТСКИЙ ПРИЁМ ОТ 1 000 ₽</span><i></i>
+          <span>3D КТ В КЛИНИКЕ</span><i></i>
+          <span>ИМПЛАНТ ПО АКЦИИ 15 000 ₽</span><i></i>
+          <span>ПЕРЕЛЕЧИВАНИЕ ПОД УВЕЛИЧЕНИЕМ</span><i></i>
+          <span>ДЕФИЦИТ КОСТНОЙ ТКАНИ</span><i></i>
+          <span>ЛЕЧЕНИЕ СУСТАВА ВНЧС</span><i></i>
+          <span>БРЕКЕТЫ ОТ 50 000 ₽</span><i></i>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== 2. COBALT 3D CBCT TOMOGRAPHY & COMPLEX-CASE NAVIGATOR ==================== -->
-    <section class="ds-lab-section" id="ct-lab">
+    <!-- ==================== 2. REAL THREE.JS WEBGL 3D JAW & IMPLANT THEATER ==================== -->
+    <section class="ds-3d-section" id="jaw-3d">
       <div class="ds-container">
-        <div class="ds-lab-head">
+        <div class="ds-3d-head">
           <div>
-            <span class="ds-kicker ds-kicker--cobalt">3D CBCT & Клинический навигатор</span>
-            <h2 class="ds-title ds-title--light">Решаем сложные случаи, за которые боятся браться другие</h2>
+            <span class="ds-kicker">Интерактивный WebGL 3D-симулятор челюсти</span>
+            <h2 class="ds-title">Вращайте 3D-модель челюсти на 360° и изучите протоколы</h2>
           </div>
-          <p class="ds-lab-note">
-            Выберите клиническое направление ниже и нажмите «Запустить 3D КТ-скан», чтобы увидеть протокол лечения, оборудование и ориентир стоимости.
+          <p class="ds-3d-sub">
+            Потяните модель мышкой или пальцем, переключите визуализацию «Керамика / 3D КТ Рентген / Взрыв-схема импланта» и откройте прикус — как на приёме у хирурга и гнатолога Dental & Smile centre.
           </p>
         </div>
 
-        <div class="ds-case-tabs" id="caseTabs" role="tablist">
-          <button type="button" class="ds-case-tab is-active" data-case="implant" role="tab" aria-selected="true">
-            <span>3D · Кость</span><strong>Имплантация</strong>
+        <!-- 5 Clinical Protocol Mode Tabs -->
+        <div class="ds-mode-tabs" id="jawModeTabs" role="tablist">
+          <button type="button" class="ds-mode-tab is-active" data-mode="implant" role="tab" aria-selected="true">
+            <span>01 · Титан Grade 5</span>
+            <strong>3D Имплантация</strong>
           </button>
-          <button type="button" class="ds-case-tab" data-case="endo" role="tab" aria-selected="false">
-            <span>×16 Оптика</span><strong>Перелечивание</strong>
+          <button type="button" class="ds-mode-tab" data-mode="endo" role="tab" aria-selected="false">
+            <span>02 · Увеличение ×16</span>
+            <strong>Перелечивание каналов</strong>
           </button>
-          <button type="button" class="ds-case-tab" data-case="gnatho" role="tab" aria-selected="false">
-            <span>ВНЧС · Сустав</span><strong>Протезирование</strong>
+          <button type="button" class="ds-mode-tab" data-mode="gnatho" role="tab" aria-selected="false">
+            <span>03 · Сустав ВНЧС</span>
+            <strong>Биомеханика прикуса</strong>
           </button>
-          <button type="button" class="ds-case-tab" data-case="ortho" role="tab" aria-selected="false">
-            <span>Прикус</span><strong>Брекеты и ортодонтия</strong>
+          <button type="button" class="ds-mode-tab" data-mode="ortho" role="tab" aria-selected="false">
+            <span>04 · Ортодонтия</span>
+            <strong>3D Брекет-система</strong>
           </button>
-          <button type="button" class="ds-case-tab" data-case="kids" role="tab" aria-selected="false">
-            <span>Семья + КТ</span><strong>Детский приём и КТ</strong>
+          <button type="button" class="ds-mode-tab" data-mode="ct" role="tab" aria-selected="false">
+            <span>05 · 3D CBCT</span>
+            <strong>Томография челюстей</strong>
           </button>
         </div>
 
-        <div class="ds-lab-board">
-          <!-- Fixed-Height Retina-Safe 60fps 3D CBCT Scope Canvas -->
-          <div class="ds-ct-stage" id="ctStage">
-            <canvas id="ctCanvas"></canvas>
+        <div class="ds-3d-layout">
+          <!-- REAL WebGL 3D Jaw Viewport (Fixed 600px Height — Retina Safe!) -->
+          <div class="ds-jaw-stage" id="jawStage">
+            <canvas id="jaw3dCanvas"></canvas>
 
-            <div class="ds-ct-hud-top">
-              <span class="ds-ct-badge" id="ctModeCode">CBCT 3D · ТОЧНОСТЬ 0.1 ММ · КОСТНЫЙ ДЕФИЦИТ</span>
-              <span class="ds-ct-status">ГАРАНТИЯ ДО 5 ЛЕТ</span>
+            <!-- Top Interactive Material / Render Mode Pills -->
+            <div class="ds-3d-toolbar-top">
+              <div class="ds-render-pills" id="renderStyleBar">
+                <button type="button" class="ds-rpill is-active" data-style="ceramic">Керамика 3D</button>
+                <button type="button" class="ds-rpill" data-style="xray">3D КТ Рентген</button>
+                <button type="button" class="ds-rpill" data-style="cutaway">Разрез и корень</button>
+              </div>
+              <span class="ds-drag-hint">⟲ Крутите 3D-модель мышкой</span>
             </div>
 
-            <div class="ds-ct-hud-bottom">
-              <button type="button" class="ds-scan-btn" id="ctScanBtn">
-                <span class="ds-scan-pulse"></span>
-                <span>Запустить 3D КТ-скан</span>
-              </button>
-              <span class="ds-ct-readout" id="ctReadout">Протокол: Навигационная имплантация</span>
+            <!-- Bottom Live Camera & Action Controls -->
+            <div class="ds-3d-toolbar-bottom">
+              <div class="ds-cam-controls">
+                <button type="button" class="ds-cam-btn" id="btnJawBite">Открыть прикус</button>
+                <button type="button" class="ds-cam-btn" id="btnJawScan">Запустить КТ-луч</button>
+                <button type="button" class="ds-cam-btn" id="btnJawReset">Сброс 3D</button>
+              </div>
+              <span class="ds-3d-telemetry" id="jawTelemetry">28 3D-ЗУБОВ · ТИТАНОВЫЙ ИМПЛАНТ + КОРОНКА E-MAX</span>
             </div>
           </div>
 
-          <!-- Clinical Dossier -->
-          <aside class="ds-ct-dossier">
-            <span class="ds-dossier-tag" id="ctTag">Хирургия и имплантология · Стаж 16 лет</span>
-            <h3 id="ctTitle">Имплантация даже при дефиците костной ткани</h3>
-            <p id="ctDesc">
-              Планируем установку по данным собственного 3D КТ-томографа с точностью до десятой доли миллиметра. Работаем с проверенными системами имплантатов, проводим бережную костную пластику и даём гарантию до 5 лет на полный план лечения.
-            </p>
+          <!-- Clinical Case Dossier Panel -->
+          <aside class="ds-3d-dossier">
+            <div>
+              <span class="ds-dossier-pill" id="dTag">Хирургия и имплантология · Стаж 16 лет</span>
+              <h3 id="dTitle">Имплантация в 3D при дефиците костной ткани</h3>
+              <p id="dDesc">
+                Собственный 3D КТ-томограф позволяет спланировать ось имплантата с точностью 0.1 мм до операции. Посмотрите на 3D-модели: титановый винт фиксируется в кости, абатмент соединяет конструкцию, а сверху устанавливается эстетичная коронка.
+              </p>
 
-            <div class="ds-dossier-grid">
-              <div>
-                <span>Ведущий специалист</span>
-                <strong id="ctDoc">Снигерев Сергей Андреевич</strong>
+              <div class="ds-dossier-kpis">
+                <div>
+                  <span>Ведущий врач</span>
+                  <strong id="dDoc">Снигерев Сергей Андреевич</strong>
+                </div>
+                <div>
+                  <span>Ориентир цены</span>
+                  <strong id="dPrice">15 000 ₽ (акция) / от 24 000 ₽</strong>
+                </div>
               </div>
-              <div>
-                <span>Стоимость</span>
-                <strong id="ctPrice">от 15 000 ₽ (акция) / от 24 000 ₽</strong>
-              </div>
+
+              <ul class="ds-dossier-list" id="dPoints">
+                <li>Интерактивная 3D-разборка: имплант → абатмент → коронка</li>
+                <li>Собственный 3D КТ-снимок за 5 минут в клинике</li>
+                <li>Официальная гарантия до 5 лет на полный план лечения</li>
+              </ul>
             </div>
 
-            <ul class="ds-dossier-points" id="ctPoints">
-              <li>3D КТ-диагностика прямо в клинике в день визита</li>
-              <li>Комфортная анестезия — удаление и установка без боли</li>
-              <li>Фиксированный план лечения с прозрачной сметой заранее</li>
-            </ul>
-
-            <button type="button" class="ds-btn-cobalt ds-btn-full" id="ctAddBtn">
-              Добавить в расчёт плана лечения
-            </button>
+            <div class="ds-dossier-foot">
+              <button type="button" class="ds-btn-glow ds-btn-full" id="dAddBtn">
+                Добавить в мой план лечения
+              </button>
+              <button type="button" class="ds-btn-glass ds-btn-full" id="dBookBtn">
+                Записаться на 3D-диагностику
+              </button>
+            </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 3. REAL CLINIC TOUR (6 REAL PHOTOS + LIGHTBOX) ==================== -->
-    <section class="ds-section ds-tour-section" id="clinic-tour">
+    <!-- ==================== 3. INTERACTIVE X-RAY LOUPE & DIGITAL CLINIC EVIDENCE ==================== -->
+    <section class="ds-xray-section" id="xray-loupe">
+      <div class="ds-container">
+        <div class="ds-xray-grid">
+          <div class="ds-xray-copy">
+            <span class="ds-kicker">Живая оптика диагностики</span>
+            <h2 class="ds-title">Наведите курсор — включите рентген-линзу на реальном фото клиники</h2>
+            <p class="ds-xray-text">
+              В Dental & Smile centre лечение начинается не «на глаз», а с цифровой визуализации: 3D-томографии, снимков на мониторе прямо у кресла и оптического увеличения. Поводите мышкой по снимку справа, чтобы оценить режим рентген-диагностики.
+            </p>
+
+            <div class="ds-xray-facts">
+              <div class="ds-xfact">
+                <img src="./assets/clinic-model.jpg" alt="Фирменная 3D-модель челюсти Dental & Smile centre" data-lightbox="./assets/clinic-model.jpg" data-caption="Наглядная 3D-модель с корневыми каналами в кабинете Dental & Smile centre" />
+                <div>
+                  <strong>Показываем каждый шаг на 3D-модели</strong>
+                  <p>Врач заранее объясняет план, сроки и стоимость до начала любых работ — никаких сюрпризов в счёте.</p>
+                </div>
+              </div>
+              <div class="ds-xfact">
+                <img src="./assets/clinic-tools.jpg" alt="Стерильные хирургические инструменты в чёрных перчатках" data-lightbox="./assets/clinic-tools.jpg" data-caption="Строгая стерильность и прецизионный хирургический инструментарий" />
+                <div>
+                  <strong>Абсолютная стерильность и комфорт без боли</strong>
+                  <p>Современная анестезия, чистейшие кабинеты и внимательное ведение даже при сложных удалениях зубов мудрости.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Moving X-Ray Loupe over Real Cabinet Photo -->
+          <div class="ds-loupe-stage" id="loupeStage">
+            <img src="./assets/clinic-cab7.jpg" alt="Кабинет №7 — Dental & Smile centre" class="ds-loupe-base" draggable="false" />
+            <div class="ds-loupe-lens" id="loupeLens" aria-hidden="true">
+              <img src="./assets/clinic-cab7.jpg" alt="" class="ds-loupe-xray-img" id="loupeXrayImg" draggable="false" />
+              <div class="ds-loupe-crosshair"></div>
+              <span class="ds-loupe-label">3D CBCT · ×16</span>
+            </div>
+            <div class="ds-loupe-caption">
+              <span>Кабинет №7 · Цифровая диагностика и имплантация</span>
+              <b>Наведите курсор для рентген-скана</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 9-PHOTO ARCHITECTURAL CLINIC GALLERY ==================== -->
+    <section class="ds-gallery-section" id="gallery">
       <div class="ds-container">
         <div class="ds-head-row">
           <div>
-            <span class="ds-kicker">Интерьер и оборудование</span>
-            <h2 class="ds-title">Спокойная атмосфера, стерильность и 7 современных кабинетов</h2>
+            <span class="ds-kicker">Фототур по клинике</span>
+            <h2 class="ds-title">7 современных кабинетов, светлый холл и свой 3D КТ</h2>
           </div>
           <p class="ds-head-sub">
-            Пациенты в 372 отзывах отдельно отмечают идеальную чистоту, отсутствие «больничного» запаха и внимательное отношение на ресепшене с первых минут.
+            Нажмите на любой снимок, чтобы рассмотреть детали оборудования и интерьера Dental & Smile centre в полном размере.
           </p>
         </div>
 
-        <div class="ds-tour-grid">
-          <figure class="ds-tour-item ds-tour-item--wide" data-lightbox="./assets/clinic-hall.jpg" data-caption="Светлый холл клиники Dental & Smile centre — кабинеты №5 и №6">
+        <div class="ds-bento-gallery">
+          <figure class="ds-gcard ds-gcard--span2" data-lightbox="./assets/clinic-hall.jpg" data-caption="Светлый холл клиники Dental & Smile centre — кабинеты №5 и №6">
             <img src="./assets/clinic-hall.jpg" alt="Холл клиники Dental & Smile centre" loading="lazy" />
-            <figcaption>Холл клиники и зона ожидания</figcaption>
+            <figcaption>Холл и зеркальное панно клиники</figcaption>
           </figure>
-
-          <figure class="ds-tour-item" data-lightbox="./assets/clinic-cab7.jpg" data-caption="Кабинет №7 — цифровая установка для имплантации и протезирования">
-            <img src="./assets/clinic-cab7.jpg" alt="Стоматологический кабинет №7" loading="lazy" />
-            <figcaption>Кабинет №7 · Имплантация</figcaption>
+          <figure class="ds-gcard" data-lightbox="./assets/clinic-chair.jpg" data-caption="Цифровая стоматологическая установка и рентген-монитор прямо у кресла">
+            <img src="./assets/clinic-chair.jpg" alt="Стоматологическое кресло и монитор" loading="lazy" />
+            <figcaption>Цифровая установка и монитор</figcaption>
           </figure>
-
-          <figure class="ds-tour-item" data-lightbox="./assets/clinic-lamp.jpg" data-caption="Бестеневая LED-оптика Ajax и протоколы строгой асептики">
-            <img src="./assets/clinic-lamp.jpg" alt="Операционный свет и стерильные инструменты" loading="lazy" />
-            <figcaption>Оптика и стерильность</figcaption>
+          <figure class="ds-gcard" data-lightbox="./assets/clinic-lamp.jpg" data-caption="Бестеневая LED-оптика Ajax в хирургическом кабинете">
+            <img src="./assets/clinic-lamp.jpg" alt="Операционный LED-свет" loading="lazy" />
+            <figcaption>LED-оптика и асептика</figcaption>
           </figure>
-
-          <figure class="ds-tour-item" data-lightbox="./assets/clinic-reception.jpg" data-caption="Стойка ресепшен и фирменная навигация Dental & Smile centre">
+          <figure class="ds-gcard" data-lightbox="./assets/clinic-model.jpg" data-caption="Анатомическая 3D-модель с корневыми каналами для наглядной консультации">
+            <img src="./assets/clinic-model.jpg" alt="Анатомическая модель Dental & Smile centre" loading="lazy" />
+            <figcaption>Наглядное 3D-планирование</figcaption>
+          </figure>
+          <figure class="ds-gcard" data-lightbox="./assets/clinic-reception.jpg" data-caption="Стойка ресепшен и фирменная навигация Dental & Smile centre">
             <img src="./assets/clinic-reception.jpg" alt="Ресепшен Dental & Smile centre" loading="lazy" />
             <figcaption>Заботливый ресепшен</figcaption>
           </figure>
-
-          <figure class="ds-tour-item" data-lightbox="./assets/clinic-entrance.jpg" data-caption="Отдельный вход с улицы Кузьминская, 15 — рядом с м. Котельники">
-            <img src="./assets/clinic-entrance.jpg" alt="Вход в клинику на ул. Кузьминская, 15" loading="lazy" />
-            <figcaption>Вход с ул. Кузьминская, 15</figcaption>
+          <figure class="ds-gcard" data-lightbox="./assets/clinic-tools.jpg" data-caption="Прецизионный хирургический инструментарий клиники">
+            <img src="./assets/clinic-tools.jpg" alt="Хирургический инструмент" loading="lazy" />
+            <figcaption>Хирургия без боли</figcaption>
+          </figure>
+          <figure class="ds-gcard ds-gcard--span2" data-lightbox="./assets/clinic-entrance.jpg" data-caption="Отдельный вход в клинику на ул. Кузьминская, 15 (рядом с м. Котельники)">
+            <img src="./assets/clinic-entrance.jpg" alt="Вход в стоматологию на ул. Кузьминская, 15" loading="lazy" />
+            <figcaption>Удобный вход с ул. Кузьминская, 15 · м. Котельники</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 4. REAL OFFICIAL PRICE LIST & TREATMENT PLAN BUILDER ==================== -->
-    <section class="ds-section ds-prices-section" id="prices">
+    <!-- ==================== 5. VISUAL SPECIALIST DOSSIERS (5 REAL DOCTORS) ==================== -->
+    <section class="ds-doctors-section" id="doctors">
       <div class="ds-container">
         <div class="ds-head-row">
           <div>
-            <span class="ds-kicker">Честные цены до начала лечения</span>
-            <h2 class="ds-title">Официальный прайс-лист и расчёт визита</h2>
+            <span class="ds-kicker">Команда профильных врачей</span>
+            <h2 class="ds-title">Хирург, гнатолог, ортодонт и терапевты в одном плане</h2>
           </div>
           <p class="ds-head-sub">
-            Стоимость всегда озвучивается врачом заранее до любых манипуляций. Отметьте нужные направления — справа сформируется ориентировочный план для записи.
+            Сложные клинические задачи решаются консилиумом врачей — от 3D КТ и перелечивания до имплантации и протезирования с гарантией до 5 лет.
+          </p>
+        </div>
+
+        <div class="ds-doc-grid">
+          <article class="ds-doc-card">
+            <div class="ds-doc-bg" style="background-image: url('./assets/clinic-tools.jpg')"></div>
+            <div class="ds-doc-content">
+              <div class="ds-doc-head">
+                <span class="ds-doc-tag">Хирургия & Имплантация</span>
+                <b>16 лет стажа</b>
+              </div>
+              <h3>Снигерев Сергей Андреевич</h3>
+              <p>Дентальная имплантация в условиях дефицита костной ткани, костная пластика и бережное удаление сложных зубов мудрости.</p>
+              <div class="ds-doc-bar"><span style="width: 96%"></span></div>
+              <button type="button" class="ds-doc-cta" data-book-preset="Запись к хирургу Снигереву С.А.">Записаться на приём</button>
+            </div>
+          </article>
+
+          <article class="ds-doc-card">
+            <div class="ds-doc-bg" style="background-image: url('./assets/clinic-cab7.jpg')"></div>
+            <div class="ds-doc-content">
+              <div class="ds-doc-head">
+                <span class="ds-doc-tag">Ортопедия & Гнатология</span>
+                <b>8 лет стажа</b>
+              </div>
+              <h3>Шахгусейнов Анзор Робертович</h3>
+              <p>Сложное протезирование на имплантатах и собственных зубах, эстетические коронки и лечение дисфункций сустава ВНЧС.</p>
+              <div class="ds-doc-bar"><span style="width: 88%"></span></div>
+              <button type="button" class="ds-doc-cta" data-book-preset="Запись к ортопеду-гнатологу Шахгусейнову А.Р.">Записаться на приём</button>
+            </div>
+          </article>
+
+          <article class="ds-doc-card">
+            <div class="ds-doc-bg" style="background-image: url('./assets/clinic-model.jpg')"></div>
+            <div class="ds-doc-content">
+              <div class="ds-doc-head">
+                <span class="ds-doc-tag">Ортодонтия</span>
+                <b>Брекеты · Элайнеры</b>
+              </div>
+              <h3>Самарина Маргарита Сергеевна</h3>
+              <p>Исправление прикуса у взрослых и подростков с прогнозируемой эстетикой улыбки и контролем работы сустава.</p>
+              <div class="ds-doc-bar"><span style="width: 84%"></span></div>
+              <button type="button" class="ds-doc-cta" data-book-preset="Запись к ортодонту Самариной М.С.">Записаться на приём</button>
+            </div>
+          </article>
+
+          <article class="ds-doc-card">
+            <div class="ds-doc-bg" style="background-image: url('./assets/clinic-lamp.jpg')"></div>
+            <div class="ds-doc-content">
+              <div class="ds-doc-head">
+                <span class="ds-doc-tag">Терапия · ×16 Оптика</span>
+                <b>Спасение зубов</b>
+              </div>
+              <h3>Смолякова Радана Сергеевна</h3>
+              <p>Перелечивание сложных корневых каналов под увеличением, лечение кариеса и невидимые эстетические реставрации.</p>
+              <div class="ds-doc-bar"><span style="width: 90%"></span></div>
+              <button type="button" class="ds-doc-cta" data-book-preset="Запись к терапевту Смоляковой Р.С.">Записаться на приём</button>
+            </div>
+          </article>
+
+          <article class="ds-doc-card">
+            <div class="ds-doc-bg" style="background-image: url('./assets/clinic-hall.jpg')"></div>
+            <div class="ds-doc-content">
+              <div class="ds-doc-head">
+                <span class="ds-doc-tag">Гигиена & Детский приём</span>
+                <b>Без страха и боли</b>
+              </div>
+              <h3>Житкова Мариам Сергеевна</h3>
+              <p>Профессиональная гигиена полости рта, бережный уход за дёснами и мягкая адаптация детей на первом приёме.</p>
+              <div class="ds-doc-bar"><span style="width: 86%"></span></div>
+              <button type="button" class="ds-doc-cta" data-book-preset="Запись на гигиену к Житковой М.С.">Записаться на приём</button>
+            </div>
+          </article>
+
+          <article class="ds-doc-card ds-doc-card--consilium">
+            <div class="ds-doc-bg" style="background-image: url('./assets/clinic-reception.jpg')"></div>
+            <div class="ds-doc-content">
+              <div class="ds-doc-head">
+                <span class="ds-doc-tag">Консилиум врачей</span>
+                <b>Гарантия до 5 лет</b>
+              </div>
+              <h3>Единый цифровой 3D-план лечения</h3>
+              <p>Хирург, гнатолог, ортодонт и терапевт совместно разбирают ваш 3D КТ-снимок и фиксируют итоговую смету до начала работ.</p>
+              <div class="ds-doc-bar"><span style="width: 100%"></span></div>
+              <button type="button" class="ds-btn-glow" data-book-preset="Консилиум врачей и 3D КТ-план">Получить 3D-план лечения</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. REAL OFFICIAL PRICE CONFIGURATOR ==================== -->
+    <section class="ds-prices-section" id="prices">
+      <div class="ds-container">
+        <div class="ds-head-row">
+          <div>
+            <span class="ds-kicker">Честный прайс-лист</span>
+            <h2 class="ds-title">Официальные цены и живой расчёт плана</h2>
+          </div>
+          <p class="ds-head-sub">
+            Соберите нужные процедуры — справа сразу рассчитается ориентировочная стоимость и время визита для отправки в Telegram или WhatsApp.
           </p>
         </div>
 
         <div class="ds-price-layout">
           <div>
             <div class="ds-cat-bar" id="dsCatBar" role="tablist">
-              <button type="button" class="ds-cat-btn is-active" data-cat="therapy" role="tab" aria-selected="true">Терапия и гигиена</button>
-              <button type="button" class="ds-cat-btn" data-cat="surgery" role="tab" aria-selected="false">Имплантация и хирургия</button>
+              <button type="button" class="ds-cat-btn is-active" data-cat="surgery" role="tab" aria-selected="true">Имплантация и хирургия</button>
+              <button type="button" class="ds-cat-btn" data-cat="therapy" role="tab" aria-selected="false">Терапия и гигиена</button>
               <button type="button" class="ds-cat-btn" data-cat="ortho" role="tab" aria-selected="false">Протезирование и брекеты</button>
               <button type="button" class="ds-cat-btn" data-cat="family" role="tab" aria-selected="false">Детям и 3D КТ</button>
             </div>
-
             <div class="ds-svc-list" id="dsSvcList"></div>
           </div>
 
           <aside class="ds-plan-card" aria-live="polite">
             <div class="ds-plan-head">
-              <span class="ds-plan-badge">Гарантия на план до 5 лет</span>
-              <h3>Предварительный план</h3>
+              <span class="ds-plan-badge">Официальная гарантия до 5 лет</span>
+              <h3>Ваш план лечения</h3>
             </div>
 
             <div class="ds-plan-items" id="dsPlanItems"></div>
@@ -287,15 +482,15 @@
                 <span>Предварительная сумма</span>
                 <strong id="dsPlanSum">0 ₽</strong>
               </div>
-              <p class="ds-plan-note">Точный план лечения и итоговая стоимость фиксируются после осмотра и снимка 3D КТ.</p>
+              <p class="ds-plan-note">Итоговый план и точная смета фиксируются врачом после осмотра и снимка 3D КТ.</p>
             </div>
 
             <div class="ds-plan-actions">
-              <a href="https://t.me/DentalSmilecentre" target="_blank" rel="noopener" class="ds-btn-cobalt ds-btn-full" id="dsPlanTg">
+              <a href="https://t.me/DentalSmilecentre" target="_blank" rel="noopener" class="ds-btn-glow ds-btn-full" id="dsPlanTg">
                 Отправить план в Telegram
               </a>
-              <a href="https://wa.me/79777588827" target="_blank" rel="noopener" class="ds-btn-chrome ds-btn-full" id="dsPlanWa">
-                Написать в WhatsApp
+              <a href="https://wa.me/79777588827" target="_blank" rel="noopener" class="ds-btn-glass ds-btn-full" id="dsPlanWa">
+                Отправить план в WhatsApp
               </a>
               <button type="button" class="ds-clear-btn" id="dsPlanClear" hidden>Очистить расчёт</button>
             </div>
@@ -304,106 +499,33 @@
       </div>
     </section>
 
-    <!-- ==================== 5. 5 REAL SPECIALISTS ==================== -->
-    <section class="ds-section ds-doctors-section" id="doctors">
-      <div class="ds-container">
-        <div class="ds-head-row">
-          <div>
-            <span class="ds-kicker">Команда врачей клиники</span>
-            <h2 class="ds-title">Профильные специалисты, работающие в едином плане</h2>
-          </div>
-          <p class="ds-head-sub">
-            Хирург, ортопед-гнатолог, ортодонт, терапевт и гигиенист ведут пациента совместно — поэтому результат держится годами.
-          </p>
-        </div>
-
-        <div class="ds-doctors-grid">
-          <article class="ds-doc-card">
-            <div class="ds-doc-top">
-              <span class="ds-doc-mono">СС</span>
-              <span class="ds-doc-exp">Стаж 16 лет</span>
-            </div>
-            <h3>Снигерев Сергей Андреевич</h3>
-            <span class="ds-doc-role">Стоматолог-хирург · Имплантолог</span>
-            <p>Бережное удаление сложных зубов мудрости, дентальная имплантация и работа в условиях дефицита костной ткани.</p>
-            <button type="button" class="ds-doc-btn" data-book-preset="Запись к хирургу Снигереву С.А.">Записаться к врачу</button>
-          </article>
-
-          <article class="ds-doc-card">
-            <div class="ds-doc-top">
-              <span class="ds-doc-mono">ША</span>
-              <span class="ds-doc-exp">Стаж 8 лет</span>
-            </div>
-            <h3>Шахгусейнов Анзор Робертович</h3>
-            <span class="ds-doc-role">Стоматолог-ортопед · Гнатология</span>
-            <p>Эстетическое и функциональное протезирование, коронки, реабилитация прикуса и лечение дисфункций сустава ВНЧС.</p>
-            <button type="button" class="ds-doc-btn" data-book-preset="Запись к ортопеду Шахгусейнову А.Р.">Записаться к врачу</button>
-          </article>
-
-          <article class="ds-doc-card">
-            <div class="ds-doc-top">
-              <span class="ds-doc-mono">СМ</span>
-              <span class="ds-doc-exp">Ортодонтия</span>
-            </div>
-            <h3>Самарина Маргарита Сергеевна</h3>
-            <span class="ds-doc-role">Стоматолог-ортодонт</span>
-            <p>Исправление прикуса у взрослых и подростков на современных брекет-системах и элайнерах с прогнозируемым результатом.</p>
-            <button type="button" class="ds-doc-btn" data-book-preset="Запись к ортодонту Самариной М.С.">Записаться к врачу</button>
-          </article>
-
-          <article class="ds-doc-card">
-            <div class="ds-doc-top">
-              <span class="ds-doc-mono">СР</span>
-              <span class="ds-doc-exp">Терапия</span>
-            </div>
-            <h3>Смолякова Радана Сергеевна</h3>
-            <span class="ds-doc-role">Стоматолог-терапевт</span>
-            <p>Аккуратное безболезненное лечение кариеса, эстетические реставрации и перелечивание сложных корневых каналов под увеличением.</p>
-            <button type="button" class="ds-doc-btn" data-book-preset="Запись к терапевту Смоляковой Р.С.">Записаться к врачу</button>
-          </article>
-
-          <article class="ds-doc-card">
-            <div class="ds-doc-top">
-              <span class="ds-doc-mono">ЖМ</span>
-              <span class="ds-doc-exp">Профилактика</span>
-            </div>
-            <h3>Житкова Мариам Сергеевна</h3>
-            <span class="ds-doc-role">Врач-стоматолог · Гигиена</span>
-            <p>Профессиональная гигиена полости рта, профилактика заболеваний дёсен и мягкая адаптация для детей без страха.</p>
-            <button type="button" class="ds-doc-btn" data-book-preset="Запись на гигиену к Житковой М.С.">Записаться к врачу</button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 6. REAL 372 FIVE-STAR REVIEWS ==================== -->
+    <!-- ==================== 7. REAL 372 FIVE-STAR REVIEWS ==================== -->
     <section class="ds-reviews-section" id="reviews">
       <div class="ds-container ds-rev-head">
         <div>
-          <span class="ds-kicker">Подтверждённые отзывы пациентов</span>
+          <span class="ds-kicker">Подтверждённые отзывы · Яндекс Карты</span>
           <h2 class="ds-title">372 пятёрки и статус «Хорошее место»</h2>
         </div>
         <div class="ds-rating-box">
           <strong>5.0</strong>
           <div>
             <div class="ds-stars">★★★★★</div>
-            <small>372 отзыва · Яндекс Карты</small>
+            <small>372 отзыва · Котельники</small>
           </div>
         </div>
       </div>
-
       <div class="ds-marquee">
         <div class="ds-marquee-track" id="dsRevTrack"></div>
       </div>
     </section>
 
-    <!-- ==================== 7. KOTELNIKI LOCATION ==================== -->
-    <section class="ds-section ds-loc-section" id="location">
+    <!-- ==================== 8. KOTELNIKI LOCATION ==================== -->
+    <section class="ds-loc-section" id="location">
       <div class="ds-container">
         <div class="ds-loc-grid">
           <div class="ds-loc-card">
             <span class="ds-kicker">Котельники · Рядом с метро</span>
-            <h2 class="ds-title">Приезжайте на диагностику и 3D КТ</h2>
+            <h2 class="ds-title">Ждём всю семью на 3D-диагностику</h2>
 
             <div class="ds-loc-list">
               <div>
@@ -412,7 +534,7 @@
                 <small>1 этаж · рядом со ст. м. «Котельники»</small>
               </div>
               <div>
-                <span>Режим работы</span>
+                <span>График работы</span>
                 <strong>Ежедневно 09:00 – 21:00</strong>
                 <small>Без выходных · взрослый и детский приём</small>
               </div>
@@ -424,9 +546,9 @@
             </div>
 
             <div class="ds-loc-btns">
-              <a href="https://t.me/DentalSmilecentre" target="_blank" rel="noopener" class="ds-btn-cobalt">Написать в Telegram</a>
-              <a href="https://wa.me/79777588827" target="_blank" rel="noopener" class="ds-btn-chrome">Написать в WhatsApp</a>
-              <a href="tel:+79777588827" class="ds-btn-ghost">Позвонить</a>
+              <a href="https://t.me/DentalSmilecentre" target="_blank" rel="noopener" class="ds-btn-glow">Telegram @DentalSmilecentre</a>
+              <a href="https://wa.me/79777588827" target="_blank" rel="noopener" class="ds-btn-glass">WhatsApp</a>
+              <a href="tel:+79777588827" class="ds-btn-glass">Позвонить</a>
             </div>
           </div>
 
@@ -459,10 +581,10 @@
     </div>
   </footer>
 
-  <!-- Bottom-Left Scroll-Revealed Floating Concierge Button (never overlaps right sticky card!) -->
-  <button type="button" class="ds-fab" id="dsFab" aria-label="Быстрая запись в Dental & Smile centre">
+  <!-- Compact Scroll-Revealed Bottom-Right FAB (appears only past Hero & 3D stage!) -->
+  <button type="button" class="ds-fab" id="dsFab" aria-label="Записаться в Dental & Smile centre">
     <span class="ds-fab-dot"></span>
-    <span>Запись на приём · 3D КТ</span>
+    <span>Запись · 3D КТ</span>
   </button>
 
   <!-- Concierge Drawer -->
@@ -475,9 +597,8 @@
       </div>
       <button type="button" class="ds-drawer-close" id="dsDrawerClose" aria-label="Закрыть">✕</button>
     </div>
-
     <div class="ds-drawer-body">
-      <p>Укажите имя и задачу — администратор подберёт удобное окно к нужному врачу в Telegram или WhatsApp.</p>
+      <p>Укажите имя и задачу — администратор подберёт ближайшее окно к профильному врачу в Telegram или WhatsApp.</p>
       <form id="dsForm" class="ds-form">
         <label class="ds-field">
           <span>Ваше имя</span>
@@ -488,7 +609,7 @@
           <select id="dfTopic">
             <option value="Установка дентального импланта по акции (15 000 ₽)">Установка дентального импланта по акции (15 000 ₽)</option>
             <option value="Консультация и 3D КТ-томография">Консультация и 3D КТ-томография</option>
-            <option value="Лечение кариеса / перелечивание под увеличением">Лечение кариеса / перелечивание под увеличением</option>
+            <option value="Перелечивание под увеличением ×16">Перелечивание под увеличением ×16</option>
             <option value="Протезирование / лечение сустава ВНЧС">Протезирование / лечение сустава ВНЧС</option>
             <option value="Установка брекетов / ортодонтия">Установка брекетов / ортодонтия</option>
             <option value="Профессиональная гигиена полости рта">Профессиональная гигиена полости рта</option>
@@ -499,8 +620,8 @@
           <span>Комментарий</span>
           <textarea id="dfNote" rows="3" placeholder="Желаемый день или что беспокоит"></textarea>
         </label>
-        <button type="submit" class="ds-btn-cobalt ds-btn-full">Отправить в Telegram @DentalSmilecentre</button>
-        <button type="button" class="ds-btn-chrome ds-btn-full" id="dfWaBtn">Отправить в WhatsApp</button>
+        <button type="submit" class="ds-btn-glow ds-btn-full">Отправить в Telegram @DentalSmilecentre</button>
+        <button type="button" class="ds-btn-glass ds-btn-full" id="dfWaBtn">Отправить в WhatsApp</button>
       </form>
       <div class="ds-drawer-tel">
         <span>Или позвоните сейчас:</span>
@@ -509,7 +630,7 @@
     </div>
   </aside>
 
-  <!-- Lightbox -->
+  <!-- Fullscreen Lightbox -->
   <div class="ds-lightbox" id="dsLightbox" role="dialog" aria-modal="true" hidden>
     <button type="button" class="ds-lb-close" id="dsLbClose" aria-label="Закрыть фото">✕</button>
     <figure class="ds-lb-fig">
@@ -520,8 +641,10 @@
 
   <div class="ds-toast" id="dsToast" role="status" aria-live="polite"></div>
 
+  <!-- Local Bundled Three.js WebGL Engine + GSAP -->
+  <script src="./vendor/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="./app.js?v=1"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>
