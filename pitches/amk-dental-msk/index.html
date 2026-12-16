@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АМК-Дентал — Имплантация All-on-4 и лечение под микроскопом ×25 · пр-т Вернадского, 61к1</title>
+  <meta name="description" content="Стоматологическая клиника АМК-Дентал в Москве (проспект Вернадского, 61, корп. 1, м. Проспект Вернадского / Новаторская): имплантация All-on-4 (399 000 ₽), лечение под микроскопом от 12 000 ₽, брекеты Damon Q и Clarity, ZOOM 4. Рейтинг 5.0 (141 отзыв)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Geologica:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+</head>
+<body>
+  <!-- Custom Optical Reticle Cursor (Desktop) -->
+  <div class="amk-cursor" id="amkCursor" aria-hidden="true">
+    <span class="amk-cursor-tag" id="amkCursorTag"></span>
+  </div>
+
+  <!-- Horizontal Split-Shutter Optical Transition Wipe -->
+  <div class="amk-shutter" id="amkShutter" aria-hidden="true">
+    <div class="amk-shutter-leaf amk-shutter-leaf--l"></div>
+    <div class="amk-shutter-leaf amk-shutter-leaf--r"></div>
+    <div class="amk-shutter-label" id="amkShutterLabel">AMK-DENTAL · OPTICS ×25</div>
+  </div>
+
+  <!-- Frameless Optical Aperture Intro -->
+  <div class="amk-intro" id="amkIntro" aria-hidden="true">
+    <div class="amk-intro-core">
+      <svg viewBox="0 0 64 64" width="54" height="54" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" stroke="#10B981" stroke-width="1.2" stroke-opacity="0.7" />
+        <circle cx="32" cy="32" r="16" stroke="#D98E54" stroke-width="1" stroke-dasharray="4 4" />
+        <path d="M32 10V18M32 46V54M10 32H18M46 32H54" stroke="#F2F6F4" stroke-width="1.2" stroke-linecap="round" />
+      </svg>
+      <div class="amk-intro-title">АМК-ДЕНТАЛ</div>
+      <div class="amk-intro-sub">VERNADSKOGO 61K1 · ALL-ON-4 &amp; MICROSCOPE ×25</div>
+    </div>
+  </div>
+
+  <!-- Left Vertical Optical Depth Rail -->
+  <aside class="amk-rail" aria-hidden="true">
+    <span class="amk-rail-idx" id="amkRailIdx">01</span>
+    <div class="amk-rail-bar"><i id="amkRailFill"></i></div>
+    <span class="amk-rail-max">06</span>
+  </aside>
+
+  <!-- Crisp Swiss Optical Header -->
+  <header class="amk-header" id="amkHeader">
+    <a href="#top" class="amk-brand js-shutter-link" data-shutter="01 · АМК-ДЕНТАЛ МОСКВА" aria-label="АМК-Дентал — На главную">
+      <span class="amk-logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 38 38" width="34" height="34" fill="none">
+          <rect x="1.5" y="1.5" width="35" height="35" rx="9" stroke="#10B981" stroke-width="1.2" />
+          <circle cx="19" cy="19" r="8.5" stroke="#D98E54" stroke-width="1.2" />
+          <circle cx="19" cy="19" r="2.2" fill="#10B981" />
+          <path d="M19 6V10.5M19 27.5V32M6 19H10.5M27.5 19H32" stroke="#F2F6F4" stroke-width="1.1" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="amk-brand-txt">
+        <strong>АМК-ДЕНТАЛ</strong>
+        <small>ПР-Т ВЕРНАДСКОГО · 61К1</small>
+      </span>
+    </a>
+
+    <nav class="amk-nav" aria-label="Навигация">
+      <a href="#amk-3d" class="js-shutter-link" data-shutter="02 · 3D ALL-ON-4 И МИКРОСКОП">3D All-on-4 и Микроскоп</a>
+      <a href="#optics" class="js-shutter-link" data-shutter="03 · ОПТИКА ×25">Оптика ×25</a>
+      <a href="#doctors" class="js-shutter-link" data-shutter="04 · ВРАЧИ КЛИНИКИ">Врачи</a>
+      <a href="#prices" class="js-shutter-link" data-shutter="05 · ПРАЙС И РАСЧЁТ">Прайс и расчёт</a>
+      <a href="#location" class="js-shutter-link" data-shutter="06 · ПРОСПЕКТ ВЕРНАДСКОГО 61К1">Контакты</a>
+    </nav>
+
+    <div class="amk-head-right">
+      <a href="tel:+79015346996" class="amk-head-tel">+7 (901) 534-69-96</a>
+      <button type="button" class="amk-btn-em" id="openBookTop">Записаться</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 01. SWISS OPTICAL ENGINEERING HERO ==================== -->
+    <section class="amk-hero" data-sec="01">
+      <div class="amk-hero-media" id="amkHeroMedia">
+        <img src="./assets/hero-microscope.jpg" alt="Дентальный микроскоп в клинике АМК-Дентал на проспекте Вернадского" class="amk-hero-bg is-active" data-scene="0" />
+        <img src="./assets/clinic-vernadskogo.jpg" alt="Кабинет стоматологии АМК-Дентал" class="amk-hero-bg" data-scene="1" />
+        <img src="./assets/allon4-implant.jpg" alt="Имплантация All-on-4 и керамические коронки E-Max" class="amk-hero-bg" data-scene="2" />
+        <div class="amk-hero-scrim"></div>
+        <canvas id="amkLaserCanvas" class="amk-laser-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="amk-container amk-hero-grid">
+        <div class="amk-hero-copy">
+          <div class="amk-pills">
+            <span class="amk-pill amk-pill--em">★★★★★ 5.0 · 141 отзыв</span>
+            <span class="amk-pill amk-pill--bronze">All-on-4 под ключ · 399 000 ₽</span>
+            <span class="amk-pill">м. Проспект Вернадского · 09:00–21:00</span>
+          </div>
+
+          <h1 class="amk-hero-h1">
+            <span class="amk-line"><span>Имплантация All-on-4</span></span>
+            <span class="amk-line"><span>и&nbsp;<em>микроскоп ×25</em></span></span>
+            <span class="amk-line"><span>на Вернадского</span></span>
+          </h1>
+
+          <p class="amk-hero-lead">
+            Камерная стоматология экспертного уровня без сетевой суеты: спасаем сложные зубы под дентальным микроскопом, восстанавливаем полную челюсть по протоколу «Всё на 4-х» и работаем с системами Straumann, Nobel, Astra Tech и Dentium.
+          </p>
+
+          <div class="amk-hero-acts">
+            <a href="#amk-3d" class="amk-btn-em amk-btn-xl js-shutter-link" data-shutter="02 · 3D ALL-ON-4 И МИКРОСКОП">Открыть 3D-модель All-on-4</a>
+            <a href="#prices" class="amk-btn-wire amk-btn-xl js-shutter-link" data-shutter="05 · ПРАЙС И РАСЧЁТ">Рассчитать лечение</a>
+          </div>
+
+          <div class="amk-hero-kpis">
+            <div><b>399 000&nbsp;₽</b><span>комплекс All-on-4 Dentium под ключ</span></div>
+            <div><b>30+ лет</b><span>максимальный стаж врачей-терапевтов</span></div>
+            <div><b>от 12 000&nbsp;₽</b><span>лечение кариеса под микроскопом</span></div>
+          </div>
+        </div>
+
+        <aside class="amk-hero-dock">
+          <div class="amk-scene-strip" role="tablist" aria-label="Кадры клиники">
+            <button type="button" class="amk-scene-btn is-active" data-scene="0" role="tab" aria-selected="true">
+              <img src="./assets/hero-microscope.jpg" alt="" />
+              <span>01 · Микроскоп ×25</span>
+            </button>
+            <button type="button" class="amk-scene-btn" data-scene="1" role="tab" aria-selected="false">
+              <img src="./assets/clinic-vernadskogo.jpg" alt="" />
+              <span>02 · Кабинет</span>
+            </button>
+            <button type="button" class="amk-scene-btn" data-scene="2" role="tab" aria-selected="false">
+              <img src="./assets/allon4-implant.jpg" alt="" />
+              <span>03 · All-on-4</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="amk-marquee" aria-hidden="true">
+        <div class="amk-marquee-track">
+          <span>ALL-ON-4 DENTIUM ПОД КЛЮЧ — 399 000 ₽</span><i></i>
+          <span>ЛЕЧЕНИЕ ПОД МИКРОСКОПОМ ×25 ОТ 12 000 ₽</span><i></i>
+          <span>ИМПЛАНТЫ STRAUMANN · NOBEL · ASTRA TECH · OSSTEM</span><i></i>
+          <span>БРЕКЕТЫ DAMON Q ОТ 60 000 ₽ · CLARITY ОТ 80 000 ₽</span><i></i>
+          <span>ОТБЕЛИВАНИЕ ZOOM 4 · РЕСТАВРАЦИЯ ASTERIA −10%</span><i></i>
+          <span>ПРОСПЕКТ ВЕРНАДСКОГО, 61К1</span><i></i>
+          <span>ALL-ON-4 DENTIUM ПОД КЛЮЧ — 399 000 ₽</span><i></i>
+          <span>ЛЕЧЕНИЕ ПОД МИКРОСКОПОМ ×25 ОТ 12 000 ₽</span><i></i>
+          <span>ИМПЛАНТЫ STRAUMANN · NOBEL · ASTRA TECH · OSSTEM</span><i></i>
+          <span>БРЕКЕТЫ DAMON Q ОТ 60 000 ₽ · CLARITY ОТ 80 000 ₽</span><i></i>
+          <span>ОТБЕЛИВАНИЕ ZOOM 4 · РЕСТАВРАЦИЯ ASTERIA −10%</span><i></i>
+          <span>ПРОСПЕКТ ВЕРНАДСКОГО, 61К1</span><i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02. REAL THREE.JS WEBGL 3D ALL-ON-4 & MICROSCOPE ×25 ==================== -->
+    <section class="amk-sec amk-sec--light" id="amk-3d" data-sec="02">
+      <div class="amk-container">
+        <div class="amk-sec-head">
+          <div>
+            <span class="amk-kicker">02 / Интерактивная 3D-инженерия · WebGL</span>
+            <h2 class="amk-title js-reveal">Разберите <em>All-on-4</em> на 4 имплантах и&nbsp;микроскоп ×25 в&nbsp;3D</h2>
+          </div>
+          <p class="amk-sub">
+            Вращайте полную 3D-челюсть на 360°: посмотрите, как несъёмный мост на 12 зубов фиксируется на 2 прямых и 2 наклонных (35°) имплантах Dentium/Straumann, или переключитесь на микроскопическую эндодонтию ×25 и брекеты Damon&nbsp;Q.
+          </p>
+        </div>
+
+        <div class="amk-mode-bar" role="tablist" aria-label="Режимы 3D-симулятора">
+          <button type="button" class="amk-mtab is-active" data-mode="allon4" role="tab" aria-selected="true">
+            <span>01 · 399 000 ₽</span>
+            <strong>Протокол All-on-4 (4 импланта)</strong>
+          </button>
+          <button type="button" class="amk-mtab" data-mode="micro" role="tab" aria-selected="false">
+            <span>02 · Увеличение ×25</span>
+            <strong>Микроскоп и спасение каналов</strong>
+          </button>
+          <button type="button" class="amk-mtab" data-mode="systems" role="tab" aria-selected="false">
+            <span>03 · Корея / Швейцария</span>
+            <strong>Straumann, Nobel, Dentium</strong>
+          </button>
+          <button type="button" class="amk-mtab" data-mode="braces" role="tab" aria-selected="false">
+            <span>04 · от 60 000 ₽</span>
+            <strong>Брекеты Damon Q &amp; Clarity</strong>
+          </button>
+        </div>
+
+        <div class="amk-3d-layout">
+          <!-- Left: Real Three.js 3D All-on-4 & 28-Tooth Jaw Stage -->
+          <div class="amk-stage" id="amk3dStage" data-cursor="360°">
+            <canvas id="amk3dCanvas"></canvas>
+
+            <div class="amk-stage-top">
+              <div class="amk-cam-pills" role="group" aria-label="Визуализация">
+                <button type="button" class="amk-cpill is-active" data-view="cutaway">Прозрачная кость</button>
+                <button type="button" class="amk-cpill" data-view="ceramic">Керамика E-Max</button>
+                <button type="button" class="amk-cpill" data-view="optic">Оптическая сетка</button>
+              </div>
+              <span class="amk-drag-tag">⟳ Крутите 3D мышкой</span>
+            </div>
+
+            <div class="amk-stage-bottom">
+              <div class="amk-slider-wrap" id="amkExplodeWrap">
+                <div class="amk-slider-head">
+                  <span>Разборка несъёмного протеза All-on-4 (4 титановых импланта + Multi-Unit)</span>
+                  <b id="amkLiftPct">54% · Показ 4 имплантов</b>
+                </div>
+                <input type="range" id="amkLiftRange" min="0" max="100" value="54" aria-label="Подъём несъёмного моста All-on-4" />
+              </div>
+
+              <div class="amk-stage-controls">
+                <button type="button" class="amk-ctrl-btn is-active" id="amkBiteBtn">Сомкнуть прикус</button>
+                <button type="button" class="amk-ctrl-btn" id="amkFixBridgeBtn">Зафиксировать мост</button>
+                <button type="button" class="amk-ctrl-btn" id="amkResetBtn">Сброс камеры</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Clinical Dossier -->
+          <aside class="amk-dossier">
+            <div>
+              <span class="amk-dos-tag" id="amkDosTag">Хирургия и ортопедия · Акция под ключ</span>
+              <h3 id="amkDosTitle">Всё на 4-х (All-on-4) — новые зубы на 4 имплантах Dentium</h3>
+              <p id="amkDosDesc">
+                Два передних импланта устанавливаются вертикально, а два боковых — под углом 35° в обход гайморовых пазух и нерва. Это позволяет закрепить прочный несъёмный протез на винтовой фиксации без сложной костной пластики.
+              </p>
+
+              <div class="amk-dos-kpis">
+                <div><span>Ведущий специалист</span><strong id="amkDosDoc">Асланян Ашот Гришаевич</strong></div>
+                <div><span>Ориентир цены</span><strong id="amkDosPrice">399 000&nbsp;₽ под ключ</strong></div>
+              </div>
+
+              <ul class="amk-dos-list" id="amkDosList">
+                <li>4 оригинальных импланта Dentium + 4 абатмента Multi-Unit</li>
+                <li>Несъёмный протез на винтовой фиксации с точным прикусом</li>
+                <li>Без навязывания лишних операций и скрытых доплат</li>
+              </ul>
+            </div>
+
+            <div class="amk-dos-actions">
+              <button type="button" class="amk-btn-em amk-btn-full" id="amkDosAddBtn">Добавить в расчёт лечения</button>
+              <button type="button" class="amk-btn-dark amk-btn-full" id="amkDosBookBtn">Записаться на консультацию (0 ₽)</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. LIVE OPTICAL MICROSCOPE ×25 MAGNIFIER & SUITE GALLERY ==================== -->
+    <section class="amk-sec amk-sec--dark amk-unfold" id="optics" data-sec="03">
+      <div class="amk-container">
+        <div class="amk-optics-grid">
+          <div class="amk-optics-copy">
+            <span class="amk-kicker">03 / Дентальный микроскоп ×25</span>
+            <h2 class="amk-title js-reveal">Наведите прицел — оцените <em>точность ×25</em> при лечении и&nbsp;имплантации</h2>
+            <p class="amk-sub">
+              Под 25-кратным оптическим увеличением врач видит скрытые дополнительные каналы, микротрещины и границу реставрации до 0.02&nbsp;мм — спасаем зубы, которые без оптики отправляют на удаление.
+            </p>
+
+            <div class="amk-optic-switches" role="tablist" aria-label="Выбор объекта оптики">
+              <button type="button" class="amk-oswitch is-active" data-optic="0" role="tab" aria-selected="true">
+                <strong>Титан Grade-5 &amp; E-Max</strong>
+                <span>Микрорезьба импланта и стык коронки</span>
+              </button>
+              <button type="button" class="amk-oswitch" data-optic="1" role="tab" aria-selected="false">
+                <strong>Оптика и эндодонтия</strong>
+                <span>Микроинструменты и лупы ×25</span>
+              </button>
+            </div>
+
+            <div class="amk-optics-metrics">
+              <div><b>0.02 мм</b><span>точность препарирования</span></div>
+              <div><b>100%</b><span>сохранность живых тканей</span></div>
+              <div><b>−10%</b><span>на реставрацию Asteria</span></div>
+            </div>
+          </div>
+
+          <!-- Real Optical 2.2x Magnification Lens Stage -->
+          <div class="amk-loupe-box" id="amkLoupeBox" data-cursor="×25">
+            <img src="./assets/allon4-implant.jpg" alt="Прецизионный титановый имплант и керамическая коронка" class="amk-loupe-img" id="amkLoupeBase" draggable="false" />
+            <div class="amk-loupe-lens" id="amkLoupeLens" aria-hidden="true">
+              <img src="./assets/allon4-implant.jpg" alt="" class="amk-loupe-zoom" id="amkLoupeZoom" draggable="false" />
+              <div class="amk-loupe-reticle"></div>
+              <span class="amk-loupe-hud" id="amkLoupeHud">OPTICS ×25 · 0.02 mm</span>
+            </div>
+            <div class="amk-loupe-bar">
+              <span id="amkLoupeCap">Титан Grade-5 · Multi-Unit · Керамика E-Max</span>
+              <b>Водите курсором для увеличения ×25</b>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Suite Showcase -->
+        <div class="amk-suite-grid">
+          <figure class="amk-shot amk-shot--wide" data-cursor="ZOOM" data-lightbox="./assets/clinic-vernadskogo.jpg" data-caption="Камерный кабинет клиники АМК-Дентал на проспекте Вернадского, 61к1 — без суеты и очередей">
+            <img src="./assets/clinic-vernadskogo.jpg" alt="Кабинет стоматологии АМК-Дентал" loading="lazy" />
+            <figcaption><span>01 · АТМОСФЕРА</span><strong>Тихая камерная клиника без сетевой суеты · 1 этаж</strong></figcaption>
+          </figure>
+          <figure class="amk-shot" data-cursor="ZOOM" data-lightbox="./assets/micro-optics.jpg" data-caption="Оптические системы увеличения и микроинструменты для бережной эндодонтии">
+            <img src="./assets/micro-optics.jpg" alt="Оптические лупы и микроинструменты" loading="lazy" />
+            <figcaption><span>02 · ЭНДОДОНТИЯ</span><strong>Спасение безнадёжных каналов под микроскопом</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04. 4 REAL VERIFIED DOCTORS OF AMK-DENTAL ==================== -->
+    <section class="amk-sec amk-sec--light" id="doctors" data-sec="04">
+      <div class="amk-container">
+        <div class="amk-sec-head">
+          <div>
+            <span class="amk-kicker">04 / Команда врачей · ПроДокторов &amp; Яндекс Карты</span>
+            <h2 class="amk-title js-reveal">Проверенные специалисты со&nbsp;<em>стажем до 30+&nbsp;лет</em></h2>
+          </div>
+          <p class="amk-sub">
+            В АМК-Дентал пациенты приходят именно к конкретным врачам и советуют их семьям — за спокойствие, лёгкую руку и честный план без лишних процедур.
+          </p>
+        </div>
+
+        <div class="amk-doc-grid">
+          <article class="amk-doc-card">
+            <div class="amk-doc-top">
+              <span class="amk-doc-role">Хирург · Имплантолог · Ортопед</span>
+              <b>Стаж ~16 лет</b>
+            </div>
+            <h3>Асланян Ашот Гришаевич</h3>
+            <p>Специалист по сложной имплантации (All-on-4, Straumann, Nobel, Dentium), атравматичному удалению зубов без боли и протезированию. Пациенты в отзывах называют его врачом с «золотыми руками».</p>
+            <div class="amk-doc-tags"><span>All-on-4</span><span>Имплантация</span><span>Сложное удаление</span></div>
+            <button type="button" class="amk-btn-dark" data-book-preset="Запись к Асланяну А.Г. (хирург-имплантолог)">Записаться к врачу</button>
+          </article>
+
+          <article class="amk-doc-card">
+            <div class="amk-doc-top">
+              <span class="amk-doc-role">Стоматолог-терапевт · Микроскоп</span>
+              <b>Стаж 30+ лет</b>
+            </div>
+            <h3>Фалалеева Елена Евгеньевна</h3>
+            <p>Эксперт по лечению и перелечиванию сложнейших корневых каналов под дентальным микроскопом и художественной реставрации. Исключительная деликатность даже для пациентов со страхом стоматологов.</p>
+            <div class="amk-doc-tags"><span>Микроскоп ×25</span><span>Эндодонтия</span><span>Реставрация Asteria</span></div>
+            <button type="button" class="amk-btn-dark" data-book-preset="Запись к Фалалеевой Е.Е. (терапевт, микроскоп)">Записаться к врачу</button>
+          </article>
+
+          <article class="amk-doc-card">
+            <div class="amk-doc-top">
+              <span class="amk-doc-role">Стоматолог-ортопед</span>
+              <b>Эстетика и коронки</b>
+            </div>
+            <h3>Абраамян Юрий Варданович</h3>
+            <p>Ортопедическая реабилитация, безметалловые коронки E-Max и диоксид циркония, точное протезирование на имплантатах с естественной анатомией улыбки.</p>
+            <div class="amk-doc-tags"><span>Коронки E-Max</span><span>Диоксид циркония</span><span>На имплантах</span></div>
+            <button type="button" class="amk-btn-dark" data-book-preset="Запись к Абраамяну Ю.В. (ортопед)">Записаться к врачу</button>
+          </article>
+
+          <article class="amk-doc-card">
+            <div class="amk-doc-top">
+              <span class="amk-doc-role">Стоматолог-ортопед</span>
+              <b>Функция и прикус</b>
+            </div>
+            <h3>Ниазян Арсен Мушегович</h3>
+            <p>Комплексное функциональное протезирование, восстановление жевательной нагрузки и долговечные несъёмные конструкции с точным контролем прикуса.</p>
+            <div class="amk-doc-tags"><span>Протезирование</span><span>Виниры и вкладки</span><span>Контроль прикуса</span></div>
+            <button type="button" class="amk-btn-dark" data-book-preset="Запись к Ниазяну А.М. (ортопед)">Записаться к врачу</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05. OFFICIAL PRICE CONFIGURATOR & TREATMENT PLAN ==================== -->
+    <section class="amk-sec amk-sec--dark amk-unfold" id="prices" data-sec="05">
+      <div class="amk-container">
+        <div class="amk-sec-head">
+          <div>
+            <span class="amk-kicker">05 / Прозрачный прайс-лист</span>
+            <h2 class="amk-title js-reveal">Живой расчёт <em>плана лечения</em> в&nbsp;АМК-Дентал</h2>
+          </div>
+          <p class="amk-sub">
+            Отметьте нужные направления — справа сразу сложится ориентировочный бюджет и время визита, готовые к отправке в WhatsApp клиники на пр-те Вернадского.
+          </p>
+        </div>
+
+        <div class="amk-price-grid">
+          <div>
+            <div class="amk-cat-tabs" id="amkCatTabs" role="tablist">
+              <button type="button" class="amk-ctab is-active" data-cat="implants" role="tab" aria-selected="true">Имплантация &amp; All-on-4</button>
+              <button type="button" class="amk-ctab" data-cat="micro" role="tab" aria-selected="false">Микроскоп &amp; Терапия</button>
+              <button type="button" class="amk-ctab" data-cat="ortho" role="tab" aria-selected="false">Брекеты &amp; ZOOM 4</button>
+            </div>
+
+            <div class="amk-svc-list" id="amkSvcList"></div>
+          </div>
+
+          <aside class="amk-plan-card">
+            <span class="amk-plan-badge">Первичный план лечения — 0 ₽ по акции</span>
+            <h3>Ваш расчёт</h3>
+            <div class="amk-plan-items" id="amkPlanItems"></div>
+            <div class="amk-plan-totals">
+              <div><span>Ориентир по времени</span><strong id="amkPlanMins">90 мин</strong></div>
+              <div class="amk-plan-sum"><span>Предварительно</span><strong id="amkPlanSum">399 000 ₽</strong></div>
+              <p>Точная смета фиксируется на очном осмотре — без навязывания лишних услуг.</p>
+            </div>
+            <div class="amk-plan-acts">
+              <a href="https://wa.me/79015346996" target="_blank" rel="noopener" class="amk-btn-em amk-btn-full" id="amkPlanWa">Отправить расчёт в WhatsApp</a>
+              <button type="button" class="amk-btn-wire amk-btn-full" id="amkPlanBook">Записаться на осмотр</button>
+              <button type="button" class="amk-clear-link" id="amkPlanClear">Очистить расчёт</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06. REVIEWS (5.0 YANDEX / PRODOCTOROV) & LOCATION ==================== -->
+    <section class="amk-sec amk-sec--light" id="reviews" data-sec="06">
+      <div class="amk-container">
+        <div class="amk-rev-head">
+          <div>
+            <span class="amk-kicker">Репутация в ЮЗАО Москвы</span>
+            <h2 class="amk-title js-reveal"><em>5.0&nbsp;звёзд</em> на Яндекс Картах и&nbsp;ПроДокторов</h2>
+          </div>
+          <div class="amk-score-card">
+            <strong>5.0</strong>
+            <div>
+              <span>★★★★★</span>
+              <small>141 живой отзыв пациентов</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="amk-rev-grid">
+          <article class="amk-rev-card">
+            <div class="amk-rev-top"><span>★★★★★</span><b>ПроДокторов · Имплантация</b></div>
+            <p>«Обращался к Ашоту Гришаевичу Асланяну по сложной имплантации и удалению. Врач с золотыми руками — всё прошло быстро, спокойно и вообще без боли. Сразу озвучил честный план без навязывания.»</p>
+            <cite>Сергей В. · Пациент АМК-Дентал</cite>
+          </article>
+          <article class="amk-rev-card">
+            <div class="amk-rev-top"><span>★★★★★</span><b>Яндекс Карты · Микроскоп</b></div>
+            <p>«Елена Евгеньевна Фалалеева спасла зуб под микроскопом, который в другой клинике хотели удалять. Очень аккуратная, заботливая, с огромным опытом — страх перед стоматологами исчез полностью.»</p>
+            <cite>Марина Л. · Пациент АМК-Дентал</cite>
+          </article>
+          <article class="amk-rev-card">
+            <div class="amk-rev-top"><span>★★★★★</span><b>2ГИС · Атмосфера и цены</b></div>
+            <p>«Люблю небольшие спокойные клиники без конвейера. В АМК-Дентал уютно, чисто, отличная анестезия и абсолютно адекватные для Москвы цены. Приходим лечиться сюда уже не первый год.»</p>
+            <cite>Алексей П. · Пациент АМК-Дентал</cite>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="amk-sec amk-sec--dark amk-loc-sec" id="location" data-sec="06">
+      <div class="amk-container">
+        <div class="amk-loc-grid">
+          <div class="amk-loc-card">
+            <div>
+              <span class="amk-kicker">06 / Контакты в Москве</span>
+              <h2 class="amk-title">Проспект Вернадского,&nbsp;<em>61, корп.&nbsp;1</em></h2>
+
+              <div class="amk-loc-rows">
+                <div>
+                  <span>Адрес клиники</span>
+                  <strong>Москва, проспект Вернадского, 61, корп. 1</strong>
+                  <small>1 этаж · рядом с м. Проспект Вернадского и м. Новаторская</small>
+                </div>
+                <div>
+                  <span>Режим работы</span>
+                  <strong>Ежедневно, 09:00 – 21:00</strong>
+                  <small>Приём по предварительной записи без очередей</small>
+                </div>
+                <div>
+                  <span>Телефоны</span>
+                  <a href="tel:+79015346996" class="amk-tel">+7 (901) 534-69-96</a>
+                  <a href="tel:+74954891450" class="amk-tel amk-tel--sub">+7 (495) 489-14-50</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="amk-loc-btns">
+              <a href="https://wa.me/79015346996" target="_blank" rel="noopener" class="amk-btn-em">Написать в WhatsApp</a>
+              <a href="tel:+79015346996" class="amk-btn-wire">Позвонить сейчас</a>
+              <button type="button" class="amk-btn-wire" data-book-preset="Консультация в АМК-Дентал">Онлайн-запись</button>
+            </div>
+          </div>
+
+          <div class="amk-map-wrap">
+            <iframe
+              title="АМК-Дентал на карте — Москва, проспект Вернадского, 61к1"
+              src="https://yandex.ru/map-widget/v1/?ll=37.502777%2C55.671798&z=16&pt=37.502777%2C55.671798%2Cpm2gnm"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+            <a href="https://yandex.ru/maps/?pt=37.502777,55.671798&z=16&l=map" target="_blank" rel="noopener" class="amk-map-pill">
+              Построить маршрут в Яндекс Картах ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="amk-footer">
+    <div class="amk-container amk-footer-row">
+      <div>
+        <strong>АМК-ДЕНТАЛ</strong>
+        <span>ООО «ОРТО ДЕНТАЛ» · ИНН 9729274158 · ОГРН 1187746753072 · Москва, пр-т Вернадского, 61к1</span>
+      </div>
+      <div class="amk-footer-links">
+        <a href="#amk-3d" class="js-shutter-link" data-shutter="02 · 3D ALL-ON-4">3D All-on-4</a>
+        <a href="#optics" class="js-shutter-link" data-shutter="03 · ОПТИКА ×25">Микроскоп ×25</a>
+        <a href="#doctors" class="js-shutter-link" data-shutter="04 · ВРАЧИ КЛИНИКИ">Врачи</a>
+        <a href="https://wa.me/79015346996" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile-Only Floating Pill -->
+  <button type="button" class="amk-fab" id="amkFab" aria-label="Записаться в АМК-Дентал">
+    <i></i><span>Запись · All-on-4 / ×25</span>
+  </button>
+
+  <!-- Slide-over Booking Drawer -->
+  <div class="amk-backdrop" id="amkBackdrop" hidden></div>
+  <aside class="amk-drawer" id="amkDrawer" role="dialog" aria-modal="true" aria-labelledby="amkDrawerTitle" hidden>
+    <div class="amk-drawer-head">
+      <div>
+        <span>АМК-ДЕНТАЛ · ВЕРНАДСКОГО 61К1</span>
+        <h3 id="amkDrawerTitle">Запись на приём</h3>
+      </div>
+      <button type="button" class="amk-drawer-close" id="amkDrawerClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="amk-drawer-body">
+      <p>Выберите направление или врача — администратор ответит в WhatsApp и предложит удобное окно.</p>
+      <form id="amkForm" class="amk-form">
+        <label class="amk-field">
+          <span>Ваше имя</span>
+          <input type="text" id="afName" placeholder="Как к вам обращаться" required />
+        </label>
+        <label class="amk-field">
+          <span>Направление / врач</span>
+          <select id="afTopic">
+            <option value="Комплекс All-on-4 Dentium под ключ (399 000 ₽)">Комплекс All-on-4 Dentium под ключ (399 000 ₽)</option>
+            <option value="Лечение зубов под микроскопом ×25 (Фалалеева Е.Е.)">Лечение зубов под микроскопом ×25 (Фалалеева Е.Е.)</option>
+            <option value="Имплантация и хирургия (Асланян А.Г.)">Имплантация и хирургия (Асланян А.Г.)</option>
+            <option value="Коронки E-Max / диоксид циркония">Коронки E-Max / диоксид циркония</option>
+            <option value="Брекеты Damon Q / Clarity Advanced">Брекеты Damon Q / Clarity Advanced</option>
+            <option value="Профгигиена Air Flow / Отбеливание ZOOM 4">Профгигиена Air Flow / Отбеливание ZOOM 4</option>
+          </select>
+        </label>
+        <label class="amk-field">
+          <span>Комментарий</span>
+          <textarea id="afNote" rows="3" placeholder="Желаемый день или вопрос врачу"></textarea>
+        </label>
+        <button type="submit" class="amk-btn-em amk-btn-full">Отправить заявку в WhatsApp</button>
+      </form>
+      <div class="amk-drawer-tel">
+        <span>Или позвоните напрямую:</span>
+        <a href="tel:+79015346996">+7 (901) 534-69-96</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Lightbox -->
+  <div class="amk-lightbox" id="amkLightbox" role="dialog" aria-modal="true" hidden>
+    <button type="button" class="amk-lb-close" id="amkLbClose" aria-label="Закрыть фото">✕</button>
+    <figure class="amk-lb-fig">
+      <img id="amkLbImg" src="" alt="" />
+      <figcaption id="amkLbCap"></figcaption>
+    </figure>
+  </div>
+
+  <div class="amk-toast" id="amkToast" role="status" aria-live="polite"></div>
+
+  <script src="./vendor/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="./app.js?v=3"></script>
+</body>
+</html>
