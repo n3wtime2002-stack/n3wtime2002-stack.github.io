@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KP Clinic — Клиника эстетической косметологии д-ра Карины Погосовой · Москва</title>
+  <meta name="description" content="KP Clinic в Москве (ул. Авиаконструктора Миля, 1): RF- и SMAS-лифтинг, Lumecca IPL, биоревитализация Neauvia и Collost, контурная пластика Stylage, ботулинотерапия Full Face и уход GIGI. Рейтинг 5.0 на Яндекс Картах." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+</head>
+<body>
+  <!-- Custom Atelier Cursor (desktop pointer:fine only) -->
+  <div class="kp-cursor" id="kpCursor" aria-hidden="true">
+    <span class="kp-cursor-dot"></span>
+    <span class="kp-cursor-ring"></span>
+    <span class="kp-cursor-label" id="kpCursorLabel"></span>
+  </div>
+
+  <!-- Frameless Alabaster & 24K Gold Aperture Intro (zero center seam!) -->
+  <div class="kp-intro" id="kpIntro" aria-hidden="true">
+    <div class="kp-intro-veil kp-intro-veil--left"></div>
+    <div class="kp-intro-veil kp-intro-veil--right"></div>
+    <div class="kp-intro-center">
+      <img src="./assets/kp-logo.png" alt="KP Clinic" class="kp-intro-logo" />
+      <div class="kp-intro-bar"><span id="kpIntroProgress"></span></div>
+    </div>
+  </div>
+
+  <!-- Top Editorial Header -->
+  <header class="kp-header" id="kpHeader">
+    <a href="#top" class="kp-brand" aria-label="KP Clinic — На главную">
+      <img src="./assets/kp-logo.png" alt="KP Clinic" class="kp-brand-logo" />
+      <span class="kp-brand-meta">
+        <span class="kp-brand-name">KP Clinic</span>
+        <span class="kp-brand-sub">Москва · м. Жулебино</span>
+      </span>
+    </a>
+
+    <nav class="kp-nav" aria-label="Разделы сайта">
+      <a href="#lip-atelier">До и после</a>
+      <a href="#dermal-lab">Технологии</a>
+      <a href="#apothecary">Препараты</a>
+      <a href="#protocols">Прайс и план</a>
+      <a href="#doctors">Врачи</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#location">Контакты</a>
+    </nav>
+
+    <div class="kp-header-actions">
+      <a href="tel:+79104880222" class="kp-header-phone">+7 (910) 488-02-22</a>
+      <button type="button" class="kp-btn-noir" id="openConciergeTop">Записаться</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 1. OPEN GALLERY HERO ==================== -->
+    <section class="kp-hero">
+      <canvas id="silkCanvas" class="kp-silk-canvas" aria-hidden="true"></canvas>
+
+      <div class="kp-hero-grid">
+        <div class="kp-hero-copy">
+          <div class="kp-hero-proof">
+            <span class="kp-stars" aria-label="Рейтинг 5.0 из 5">★★★★★</span>
+            <span class="kp-proof-score">5.0</span>
+            <span class="kp-proof-text">86 отзывов на Яндекс Картах</span>
+            <span class="kp-proof-dot"></span>
+            <span class="kp-proof-text">Приём по записи</span>
+          </div>
+
+          <h1 class="kp-hero-title">
+            Архитектура<br />живого лица
+          </h1>
+
+          <p class="kp-hero-lead">
+            Авторская клиника эстетической косметологии доктора Карины Погосовой в Москве. Аппаратный RF и SMAS-лифтинг, фотоомоложение Lumecca, оригинальные препараты Neauvia, Stylage и Collost — без навязывания лишнего и с естественным результатом.
+          </p>
+
+          <div class="kp-hero-ctas">
+            <a href="#protocols" class="kp-btn-primary">
+              <span>Собрать личный план</span>
+            </a>
+            <a href="https://t.me/dr_KarinaPogosova" target="_blank" rel="noopener" class="kp-btn-ghost">
+              <span>Написать д-ру Карине</span>
+            </a>
+          </div>
+
+          <div class="kp-hero-pillars">
+            <div class="kp-pillar">
+              <span class="kp-pillar-val">4.5 мм</span>
+              <span class="kp-pillar-cap">Глубокий SMAS и микроигольчатый RF</span>
+            </div>
+            <div class="kp-pillar">
+              <span class="kp-pillar-val">100%</span>
+              <span class="kp-pillar-cap">Сертифицированные шприцы вскрываются при вас</span>
+            </div>
+            <div class="kp-pillar">
+              <span class="kp-pillar-val">10:00–21:00</span>
+              <span class="kp-pillar-cap">Ежедневно, ул. Авиаконструктора Миля, 1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monumental Editorial Stage with Live 3-Frame Portrait Switcher -->
+        <div class="kp-hero-stage" data-cursor="Сменить кадр">
+          <div class="kp-portrait-frame">
+            <img src="./assets/karina-silk.jpg" alt="Карина Михайловна Погосова — основатель KP Clinic" class="kp-hero-slide is-active" data-slide="0" />
+            <img src="./assets/karina-blazer.jpg" alt="Карина Погосова — эстетика контурной пластики губ" class="kp-hero-slide" data-slide="1" />
+            <img src="./assets/karina-procedure.jpg" alt="Деликатная инъекционная работа в KP Clinic" class="kp-hero-slide" data-slide="2" />
+
+            <!-- Floating Signature Badge -->
+            <div class="kp-stage-seal">
+              <span class="kp-seal-rouge"></span>
+              <div class="kp-seal-text">
+                <strong id="heroSlideTitle">Карина Погосова</strong>
+                <span id="heroSlideSub">Основатель и врач-косметолог</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Frame Selector Rail -->
+          <div class="kp-stage-switcher" role="tablist" aria-label="Кадры клиники">
+            <button type="button" class="kp-switch-btn is-active" data-target="0" role="tab" aria-selected="true">
+              <span class="kp-switch-num">01</span>
+              <span class="kp-switch-label">Основатель</span>
+            </button>
+            <button type="button" class="kp-switch-btn" data-target="1" role="tab" aria-selected="false">
+              <span class="kp-switch-num">02</span>
+              <span class="kp-switch-label">Скульптура губ</span>
+            </button>
+            <button type="button" class="kp-switch-btn" data-target="2" role="tab" aria-selected="false">
+              <span class="kp-switch-num">03</span>
+              <span class="kp-switch-label">В кабинете</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Subtle Atelier Ribbon -->
+      <div class="kp-hero-ribbon" aria-hidden="true">
+        <div class="kp-ribbon-track">
+          <span>RF-ЛИФТИНГ</span><i></i>
+          <span>SMAS-ЛИФТИНГ</span><i></i>
+          <span>LUMECCA IPL</span><i></i>
+          <span>NEAUVIA HYDRO DELUXE</span><i></i>
+          <span>STYLAGE VIVACY</span><i></i>
+          <span>COLLOST MICRO</span><i></i>
+          <span>БОТУЛИНОТЕРАПИЯ FULL FACE</span><i></i>
+          <span>GIGI LABORATORIES</span><i></i>
+          <span>BIOREPEELCL3</span><i></i>
+          <span>RF-ЛИФТИНГ</span><i></i>
+          <span>SMAS-ЛИФТИНГ</span><i></i>
+          <span>LUMECCA IPL</span><i></i>
+          <span>NEAUVIA HYDRO DELUXE</span><i></i>
+          <span>STYLAGE VIVACY</span><i></i>
+          <span>COLLOST MICRO</span><i></i>
+          <span>БОТУЛИНОТЕРАПИЯ FULL FACE</span><i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. INTERACTIVE LIP ARTISTRY BEFORE/AFTER ==================== -->
+    <section class="kp-section kp-lip-section" id="lip-atelier">
+      <div class="kp-container">
+        <div class="kp-lip-grid">
+          <div class="kp-lip-dossier">
+            <span class="kp-kicker">Клинический кейс · Контурная пластика</span>
+            <h2 class="kp-section-title">Естественный объём без эффекта «перекачанных губ»</h2>
+            <p class="kp-section-text">
+              Потяните золотой бегунок влево и вправо, чтобы увидеть реальную работу врача KP Clinic. Мы сохраняем анатомию арки Купидона, мягко разворачиваем контур и возвращаем тканям глубокое увлажнение без миграции филлера.
+            </p>
+
+            <div class="kp-case-specs">
+              <div class="kp-spec-row">
+                <span>Препарат</span>
+                <strong>Stylage M · Vivacy (Франция)</strong>
+              </div>
+              <div class="kp-spec-row">
+                <span>Объём и техника</span>
+                <strong>1.0 мл · деликатная атравматичная коррекция</strong>
+              </div>
+              <div class="kp-spec-row">
+                <span>Длительность визита</span>
+                <strong>40 минут с аппликационной анестезией</strong>
+              </div>
+              <div class="kp-spec-row">
+                <span>Стойкость результата</span>
+                <strong>9–12 месяцев естественной мягкости</strong>
+              </div>
+            </div>
+
+            <div class="kp-lip-presets">
+              <button type="button" class="kp-preset-btn" data-pos="12">Показать ДО</button>
+              <button type="button" class="kp-preset-btn is-active" data-pos="50">Сравнить 50/50</button>
+              <button type="button" class="kp-preset-btn" data-pos="88">Показать ПОСЛЕ</button>
+            </div>
+
+            <div class="kp-lip-action">
+              <button type="button" class="kp-btn-rouge" data-quick-service="Контурная пластика губ (Stylage)">
+                Записаться на консультацию по губам
+              </button>
+            </div>
+          </div>
+
+          <!-- Draggable Before / After Visual Instrument -->
+          <div class="kp-ba-wrap">
+            <div class="kp-ba-stage" id="baStage" data-cursor="Тяните">
+              <img src="./assets/lips-after.jpg" alt="Губы ПОСЛЕ коррекции в KP Clinic" class="kp-ba-img kp-ba-after" draggable="false" />
+              <div class="kp-ba-before-clip" id="baBeforeClip">
+                <img src="./assets/lips-before.jpg" alt="Губы ДО коррекции в KP Clinic" class="kp-ba-img kp-ba-before" draggable="false" />
+              </div>
+
+              <span class="kp-ba-tag kp-ba-tag--left">До процедуры</span>
+              <span class="kp-ba-tag kp-ba-tag--right">После · KP Clinic</span>
+
+              <div class="kp-ba-divider" id="baDivider">
+                <button type="button" class="kp-ba-knob" id="baKnob" aria-label="Сравнить фото до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="kp-ba-caption">
+              <img src="./assets/stylage-lips.jpg" alt="Stylage Vivacy в KP Clinic" class="kp-ba-mini" data-lightbox="./assets/stylage-lips.jpg" data-caption="Оригинальный шприц Stylage Vivacy вскрывается при пациенте" />
+              <div>
+                <strong>Честный протокол вскрытия</strong>
+                <p>Перед инъекцией вы лично проверяете герметичность упаковки и серию препарата, а стикер-паспорт вклеивается в вашу медицинскую карту.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. OBSIDIAN DERMAL PHYSICS & ENERGY LAB ==================== -->
+    <section class="kp-lab-section" id="dermal-lab">
+      <div class="kp-container">
+        <div class="kp-lab-head">
+          <div>
+            <span class="kp-kicker kp-kicker--gold">Интерактивный симулятор глубины воздействия</span>
+            <h2 class="kp-section-title kp-section-title--light">Как работают технологии KP Clinic на каждом слое кожи</h2>
+          </div>
+          <p class="kp-lab-sub">
+            Выберите методику ниже и нажмите «Запустить импульс», чтобы увидеть реальную глубину работы аппарата или препарата — от эпидермиса до глубокого мышечно-апоневротического слоя SMAS.
+          </p>
+        </div>
+
+        <!-- 5 Real Technology Selector Tabs -->
+        <div class="kp-tech-tabs" id="techTabs" role="tablist">
+          <button type="button" class="kp-tech-tab is-active" data-tech="smas" role="tab" aria-selected="true">
+            <span class="kp-tech-depth">4.5 мм</span>
+            <strong>SMAS-лифтинг</strong>
+          </button>
+          <button type="button" class="kp-tech-tab" data-tech="rf" role="tab" aria-selected="false">
+            <span class="kp-tech-depth">2.5 мм</span>
+            <strong>Микроигольчатый RF</strong>
+          </button>
+          <button type="button" class="kp-tech-tab" data-tech="lumecca" role="tab" aria-selected="false">
+            <span class="kp-tech-depth">515 нм</span>
+            <strong>Lumecca IPL</strong>
+          </button>
+          <button type="button" class="kp-tech-tab" data-tech="biorev" role="tab" aria-selected="false">
+            <span class="kp-tech-depth">1.5 мм</span>
+            <strong>Neauvia & Collost</strong>
+          </button>
+          <button type="button" class="kp-tech-tab" data-tech="botox" role="tab" aria-selected="false">
+            <span class="kp-tech-depth">Full Face</span>
+            <strong>Ботулинотерапия</strong>
+          </button>
+        </div>
+
+        <div class="kp-lab-board">
+          <!-- Fixed-height Retina-safe Canvas Stage -->
+          <div class="kp-canvas-stage" id="dermalStage">
+            <canvas id="dermalCanvas"></canvas>
+
+            <div class="kp-layer-hud" aria-hidden="true">
+              <div class="kp-layer-mark" data-layer="0">
+                <span>0.2 мм</span>
+                <small>Эпидермис · тон и пигмент</small>
+              </div>
+              <div class="kp-layer-mark" data-layer="1">
+                <span>1.5–2.5 мм</span>
+                <small>Дерма · коллаген и упругость</small>
+              </div>
+              <div class="kp-layer-mark" data-layer="2">
+                <span>4.5 мм</span>
+                <small>Слой SMAS · каркас овала</small>
+              </div>
+            </div>
+
+            <div class="kp-stage-controls">
+              <button type="button" class="kp-pulse-btn" id="triggerPulseBtn">
+                <span class="kp-pulse-dot"></span>
+                <span>Запустить клинический импульс</span>
+              </button>
+              <span class="kp-stage-telemetry" id="labTelemetry">Глубина фокуса: 4.5 мм · Лифтинг овала</span>
+            </div>
+          </div>
+
+          <!-- Clinical Readout Dossier -->
+          <aside class="kp-lab-dossier" id="labDossier">
+            <div class="kp-dossier-badge" id="labBadge">Ультразвуковой лифтинг без операции</div>
+            <h3 class="kp-dossier-title" id="labTitle">SMAS-лифтинг лица и подбородка</h3>
+            <p class="kp-dossier-desc" id="labDesc">
+              Сфокусированный ультразвук проникает на глубину 4.5 мм до мышечно-апоневротического каркаса, создаёт микроточки термокоагуляции и запускает мощную подтяжку овала лица без разрезов и реабилитации.
+            </p>
+
+            <div class="kp-dossier-metrics">
+              <div>
+                <span>Целевой слой</span>
+                <strong id="labTarget">SMAS-фасция (4.5 мм)</strong>
+              </div>
+              <div>
+                <span>Реабилитация</span>
+                <strong id="labRecovery">0 дней — сразу в ритм</strong>
+              </div>
+              <div>
+                <span>Результат нарастает</span>
+                <strong id="labEffect">2–3 месяца · держится до 1.5 лет</strong>
+              </div>
+              <div>
+                <span>Ориентир стоимости</span>
+                <strong id="labPrice">от 25 000 ₽</strong>
+              </div>
+            </div>
+
+            <ul class="kp-dossier-list" id="labIndications">
+              <li>Чёткий овал лица и подтяжка нижней трети</li>
+              <li>Уменьшение второго подбородка и брылей</li>
+              <li>Лифтинг области бровей и верхнего века</li>
+            </ul>
+
+            <button type="button" class="kp-btn-gold-full" id="labAddToPlan">
+              Добавить в мой план преображения
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. APOTHECARY OF ORIGINALS (REAL CABINET PHOTOS) ==================== -->
+    <section class="kp-section kp-apothecary-section" id="apothecary">
+      <div class="kp-container">
+        <div class="kp-section-head">
+          <div>
+            <span class="kp-kicker">Аптека оригиналов KP Clinic</span>
+            <h2 class="kp-section-title">Только сертифицированные формулы из Европы и Израиля</h2>
+          </div>
+          <p class="kp-head-note">
+            Каждое фото ниже снято прямо в процедурном кабинете клиники. Никаких серых копий — работаем на препаратах с доказанной клинической безопасностью.
+          </p>
+        </div>
+
+        <div class="kp-apoth-grid">
+          <article class="kp-apoth-card kp-apoth-card--tall" data-lightbox="./assets/neauvia.jpg" data-caption="Neauvia Organic Hydro Deluxe — органическая биоревитализация с гидроксиапатитом кальция">
+            <div class="kp-apoth-media">
+              <img src="./assets/neauvia.jpg" alt="Neauvia Organic Hydro Deluxe" loading="lazy" />
+              <span class="kp-apoth-origin">Швейцария / Италия</span>
+            </div>
+            <div class="kp-apoth-body">
+              <h3>Neauvia Hydro Deluxe</h3>
+              <p>Биоревитализация высокой плотности с чистейшей гиалуроновой кислотой и 0.01% гидроксиапатита кальция для мгновенного уплотнения кожи и сияния.</p>
+              <span class="kp-apoth-price">от 21 000 ₽</span>
+            </div>
+          </article>
+
+          <article class="kp-apoth-card" data-lightbox="./assets/collost.jpg" data-caption="Collost Micro — нативный коллаген для регенерации кожи и коррекции постакне">
+            <div class="kp-apoth-media">
+              <img src="./assets/collost.jpg" alt="Collost Micro коллагенотерапия" loading="lazy" />
+              <span class="kp-apoth-origin">Коллаген 1 типа</span>
+            </div>
+            <div class="kp-apoth-body">
+              <h3>Collost Micro</h3>
+              <p>Микронизированный нативный коллаген — золотой стандарт при снижении тонуса, рубцах постакне и тонкой коже вокруг глаз.</p>
+              <span class="kp-apoth-price">от 16 500 ₽</span>
+            </div>
+          </article>
+
+          <article class="kp-apoth-card" data-lightbox="./assets/biorepeel.jpg" data-caption="BioRePeelCl3 Blue — двухфазный биоревитализирующий пилинг без шелушения">
+            <div class="kp-apoth-media">
+              <img src="./assets/biorepeel.jpg" alt="BioRePeelCl3 Blue" loading="lazy" />
+              <span class="kp-apoth-origin">Италия</span>
+            </div>
+            <div class="kp-apoth-body">
+              <h3>BioRePeelCl3 Blue</h3>
+              <p>Двухфазный всесезонный пилинг с эффектом биоревитализации: сужает поры, выравнивает тон и запускает обновление без шелушения.</p>
+              <span class="kp-apoth-price">от 5 500 ₽</span>
+            </div>
+          </article>
+
+          <article class="kp-apoth-card kp-apoth-card--wide" data-lightbox="./assets/gigi-rose.jpg" data-caption="GIGI Laboratories — профессиональные чистки, атравматичный уход и терапия акне">
+            <div class="kp-apoth-media">
+              <img src="./assets/gigi-rose.jpg" alt="GIGI Laboratories в KP Clinic" loading="lazy" />
+              <span class="kp-apoth-origin">Израиль · дерматокосметика</span>
+            </div>
+            <div class="kp-apoth-body">
+              <h3>GIGI Laboratories Skin Expert</h3>
+              <p>Комплексные чистки лица, терапия проблемной кожи Lipacid и Ester C с индивидуальным подбором домашнего ухода под ваш тип кожи.</p>
+              <span class="kp-apoth-price">от 4 500 ₽</span>
+            </div>
+          </article>
+
+          <article class="kp-apoth-card" data-lightbox="./assets/stylage-lips.jpg" data-caption="Stylage M от французской лаборатории Vivacy — филлеры с антиоксидантом маннитолом">
+            <div class="kp-apoth-media">
+              <img src="./assets/stylage-lips.jpg" alt="Stylage M Vivacy" loading="lazy" />
+              <span class="kp-apoth-origin">Франция · Vivacy</span>
+            </div>
+            <div class="kp-apoth-body">
+              <h3>Stylage M & S</h3>
+              <p>Пластичные гиалуроновые филлеры с маннитолом для деликатной коррекции губ и носогубных складок с минимальной отёчностью.</p>
+              <span class="kp-apoth-price">от 18 500 ₽</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TRANSPARENT PRICE ATELIER & PRESCRIPTION BUILDER ==================== -->
+    <section class="kp-section kp-protocols-section" id="protocols">
+      <div class="kp-container">
+        <div class="kp-section-head">
+          <div>
+            <span class="kp-kicker">Прозрачный прайс-лист и конструктор визита</span>
+            <h2 class="kp-section-title">Соберите свой личный план процедур</h2>
+          </div>
+          <p class="kp-head-note">
+            Отметьте интересующие позиции — справа автоматически соберётся ваш персональный лист консультации, который можно в один клик отправить д-ру Карине Погосовой.
+          </p>
+        </div>
+
+        <div class="kp-protocols-layout">
+          <!-- Left: Categorized Interactive Menu -->
+          <div class="kp-menu-col">
+            <div class="kp-cat-bar" id="priceCatBar" role="tablist">
+              <button type="button" class="kp-cat-btn is-active" data-cat="inject" role="tab" aria-selected="true">Инъекции и губы</button>
+              <button type="button" class="kp-cat-btn" data-cat="hardware" role="tab" aria-selected="false">RF · SMAS · Lumecca</button>
+              <button type="button" class="kp-cat-btn" data-cat="care" role="tab" aria-selected="false">Чистка GIGI и пилинги</button>
+              <button type="button" class="kp-cat-btn" data-cat="laser" role="tab" aria-selected="false">Лазерная эпиляция</button>
+            </div>
+
+            <div class="kp-service-list" id="serviceList">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- Right: Live Sticky Prescription Card -->
+          <aside class="kp-rx-card" aria-live="polite">
+            <div class="kp-rx-head">
+              <img src="./assets/kp-logo.png" alt="KP Clinic" class="kp-rx-logo" />
+              <div>
+                <span class="kp-rx-label">Персональный лист</span>
+                <h3>План преображения</h3>
+              </div>
+            </div>
+
+            <div class="kp-rx-items" id="rxItems">
+              <p class="kp-rx-empty">Выберите 1 или несколько процедур слева — мы рассчитаем ориентировочную стоимость и время визита.</p>
+            </div>
+
+            <div class="kp-rx-summary">
+              <div class="kp-rx-row">
+                <span>Ориентировочно по времени</span>
+                <strong id="rxTime">0 мин</strong>
+              </div>
+              <div class="kp-rx-row kp-rx-total">
+                <span>Ориентир бюджета</span>
+                <strong id="rxTotal">0 ₽</strong>
+              </div>
+              <p class="kp-rx-note">
+                Точный объём препаратов подбирается врачом на очном осмотре — без навязывания лишних процедур.
+              </p>
+            </div>
+
+            <div class="kp-rx-actions">
+              <a href="https://t.me/dr_KarinaPogosova" target="_blank" rel="noopener" class="kp-btn-noir kp-btn-full" id="rxSendTg">
+                Отправить план д-ру Карине в Telegram
+              </a>
+              <a href="https://wa.me/message/MBPEMNWD3IS7I1" target="_blank" rel="noopener" class="kp-btn-outline kp-btn-full" id="rxSendWa">
+                Написать в WhatsApp клиники
+              </a>
+              <button type="button" class="kp-rx-clear" id="rxClear" hidden>Очистить список</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. DOCTORS & EDITORIAL LOOKBOOK ==================== -->
+    <section class="kp-section kp-doctors-section" id="doctors">
+      <div class="kp-container">
+        <div class="kp-section-head">
+          <div>
+            <span class="kp-kicker">Команда KP Clinic</span>
+            <h2 class="kp-section-title">Врачи, к которым возвращаются по рекомендациям подруг</h2>
+          </div>
+          <p class="kp-head-note">
+            Главный принцип нашей клиники — медицинская честность: подробный разбор состояния кожи, деликатная техника и только те процедуры, которые действительно работают для вас.
+          </p>
+        </div>
+
+        <div class="kp-doctors-grid">
+          <!-- Dr. Karina Pogosova -->
+          <article class="kp-doctor-card kp-doctor-card--lead">
+            <div class="kp-doctor-photo">
+              <img src="./assets/karina-blazer.jpg" alt="Карина Михайловна Погосова — основатель и врач-косметолог KP Clinic" loading="lazy" />
+            </div>
+            <div class="kp-doctor-info">
+              <span class="kp-doctor-role">Основатель клиники · Врач-косметолог</span>
+              <h3>Карина Михайловна Погосова</h3>
+              <p>
+                Специализируется на гармонизации лица, контурной пластике губ, ботулинотерапии Full Face, лечении пигментации и постакне, а также комплексных аппаратных протоколах RF-лифтинга, SMAS и Lumecca. Пациенты отмечают «лёгкую руку», спокойную атмосферу и понятный пошаговый план без лишних продаж.
+              </p>
+              <div class="kp-doctor-tags">
+                <span>SMAS & RF-лифтинг</span>
+                <span>Lumecca IPL</span>
+                <span>Губы & Full Face</span>
+                <span>Neauvia & Collost</span>
+              </div>
+              <div class="kp-doctor-links">
+                <a href="https://t.me/dr_KarinaPogosova" target="_blank" rel="noopener" class="kp-btn-noir">Записаться к Карине Михайловне</a>
+                <span class="kp-doctor-handle">@dr_KarinaPogosova</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Specialist Gabriela -->
+          <article class="kp-doctor-card">
+            <div class="kp-doctor-photo">
+              <img src="./assets/gabriela-care.jpg" alt="Габриела — специалист лазерной эпиляции и ухода GIGI в KP Clinic" loading="lazy" />
+            </div>
+            <div class="kp-doctor-info">
+              <span class="kp-doctor-role">Эстетист · Специалист лазерной эпиляции</span>
+              <h3>Габриела</h3>
+              <p>
+                Проводит деликатную лазерную эпиляцию с выраженным стойким результатом, атравматичные и комбинированные чистки лица GIGI, уходовые ритуалы и помогает выстроить эффективный домашний уход.
+              </p>
+              <div class="kp-doctor-tags">
+                <span>Лазерная эпиляция</span>
+                <span>Чистки GIGI</span>
+                <span>Домашний уход</span>
+              </div>
+              <button type="button" class="kp-btn-outline" data-quick-service="Запись к специалисту Габриеле (Лазер / Чистка GIGI)">
+                Записаться к Габриеле
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Editorial Atmosphere Strip (Real Clinic Photos + Lightbox) -->
+        <div class="kp-lookbook-strip">
+          <figure class="kp-look-item" data-lightbox="./assets/glow-result.jpg" data-caption="Сияющая, глубоко увлажнённая кожа после курса процедур в KP Clinic">
+            <img src="./assets/glow-result.jpg" alt="Результат ухода за кожей в KP Clinic" loading="lazy" />
+            <figcaption>Сияние и ровный тон кожи</figcaption>
+          </figure>
+          <figure class="kp-look-item" data-lightbox="./assets/gigi-ritual.jpg" data-caption="Профессиональная линия GIGI Skin Expert в процедурном кабинете">
+            <img src="./assets/gigi-ritual.jpg" alt="Процедура GIGI Skin Expert" loading="lazy" />
+            <figcaption>Клинический уход GIGI</figcaption>
+          </figure>
+          <figure class="kp-look-item" data-lightbox="./assets/mask-care.jpg" data-caption="Восстанавливающая маска после активной процедуры">
+            <img src="./assets/mask-care.jpg" alt="Восстанавливающий этап ухода" loading="lazy" />
+            <figcaption>Комфорт и забота в деталях</figcaption>
+          </figure>
+          <figure class="kp-look-item" data-lightbox="./assets/karina-procedure.jpg" data-caption="Ювелирная точность инъекционной работы врача Карины Погосовой">
+            <img src="./assets/karina-procedure.jpg" alt="Инъекционная косметология в KP Clinic" loading="lazy" />
+            <figcaption>Ювелирная техника врача</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. REAL 5.0 REVIEWS MARQUEE ==================== -->
+    <section class="kp-reviews-section" id="reviews">
+      <div class="kp-container">
+        <div class="kp-reviews-head">
+          <div>
+            <span class="kp-kicker">Живые отзывы с Яндекс Карт</span>
+            <h2 class="kp-section-title">86 честных пятёрок без единой накрутки</h2>
+          </div>
+          <div class="kp-rating-pill">
+            <span class="kp-rating-big">5.0</span>
+            <div>
+              <div class="kp-stars">★★★★★</div>
+              <small>86 отзывов · Москва</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kp-marquee" aria-label="Отзывы пациентов KP Clinic">
+        <div class="kp-marquee-track" id="reviewsRow1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. MOSCOW LOCATION & DIRECT CONTACT ==================== -->
+    <section class="kp-section kp-location-section" id="location">
+      <div class="kp-container">
+        <div class="kp-location-grid">
+          <div class="kp-location-card">
+            <span class="kp-kicker">Москва · 3 минуты от метро</span>
+            <h2 class="kp-section-title">Ждём вас в KP Clinic</h2>
+
+            <div class="kp-loc-list">
+              <div class="kp-loc-item">
+                <span>Адрес клиники</span>
+                <strong>Москва, ул. Авиаконструктора Миля, 1</strong>
+                <small>1 этаж · м. Жулебино (3 мин пешком)</small>
+              </div>
+              <div class="kp-loc-item">
+                <span>График приёма</span>
+                <strong>Ежедневно 10:00 – 21:00</strong>
+                <small>По предварительной записи</small>
+              </div>
+              <div class="kp-loc-item">
+                <span>Прямая связь</span>
+                <a href="tel:+79104880222" class="kp-loc-phone">+7 (910) 488-02-22</a>
+                <small>Telegram @dr_KarinaPogosova · WhatsApp Business</small>
+              </div>
+            </div>
+
+            <div class="kp-loc-ctas">
+              <a href="https://t.me/dr_KarinaPogosova" target="_blank" rel="noopener" class="kp-btn-noir">
+                Написать в Telegram
+              </a>
+              <a href="https://wa.me/message/MBPEMNWD3IS7I1" target="_blank" rel="noopener" class="kp-btn-outline">
+                Написать в WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="kp-map-wrap">
+            <iframe
+              title="KP Clinic на Яндекс Картах — ул. Авиаконструктора Миля, 1"
+              src="https://yandex.ru/map-widget/v1/?ll=37.851643%2C55.688450&z=16&pt=37.851643,55.688450,pm2rdm"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+            <a href="https://yandex.ru/maps/?pt=37.851643,55.688450&z=17&l=map" target="_blank" rel="noopener" class="kp-map-pill">
+              Открыть маршрут в Яндекс Картах
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Luxury Footer -->
+  <footer class="kp-footer">
+    <div class="kp-container kp-footer-inner">
+      <div class="kp-footer-brand">
+        <img src="./assets/kp-logo.png" alt="KP Clinic" />
+        <div>
+          <strong>KP Clinic</strong>
+          <span>Эстетическая косметология д-ра Карины Погосовой · Москва</span>
+        </div>
+      </div>
+      <div class="kp-footer-links">
+        <a href="tel:+79104880222">+7 (910) 488-02-22</a>
+        <a href="https://t.me/dr_KarinaPogosova" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://wa.me/message/MBPEMNWD3IS7I1" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="kp-footer-copy">ул. Авиаконструктора Миля, 1 · Ежедневно 10:00–21:00</div>
+    </div>
+  </footer>
+
+  <!-- Floating Concierge Pill (bottom-right, clean & non-blocking) -->
+  <button type="button" class="kp-fab" id="openConciergeFab" aria-label="Открыть консьерж-запись KP Clinic">
+    <span class="kp-fab-dot"></span>
+    <span class="kp-fab-text">Запись к д-ру Карине</span>
+  </button>
+
+  <!-- Slide-out KP Concierge Drawer -->
+  <div class="kp-drawer-backdrop" id="conciergeBackdrop" hidden></div>
+  <aside class="kp-drawer" id="conciergeDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="kp-drawer-head">
+      <div class="kp-drawer-brand">
+        <img src="./assets/kp-logo.png" alt="KP Clinic" />
+        <div>
+          <span class="kp-drawer-kicker">Консьерж-запись 24/7</span>
+          <h3 id="drawerTitle">Личная запись в KP Clinic</h3>
+        </div>
+      </div>
+      <button type="button" class="kp-drawer-close" id="closeConciergeBtn" aria-label="Закрыть окно записи">✕</button>
+    </div>
+
+    <div class="kp-drawer-body">
+      <p class="kp-drawer-lead">
+        Оставьте имя и интересующую процедуру — заявка мгновенно сформируется для отправки напрямую Карине Михайловне или администратору клиники.
+      </p>
+
+      <form id="conciergeForm" class="kp-form">
+        <label class="kp-field">
+          <span>Ваше имя</span>
+          <input type="text" id="cfName" placeholder="Например, Анна" required />
+        </label>
+
+        <label class="kp-field">
+          <span>Интересующее направление</span>
+          <select id="cfService">
+            <option value="Консультация д-ра Карины Погосовой">Консультация д-ра Карины Погосовой</option>
+            <option value="Контурная пластика губ (Stylage)">Контурная пластика губ (Stylage)</option>
+            <option value="SMAS-лифтинг">SMAS-лифтинг</option>
+            <option value="Микроигольчатый RF-лифтинг">Микроигольчатый RF-лифтинг</option>
+            <option value="Фотоомоложение Lumecca IPL">Фотоомоложение Lumecca IPL</option>
+            <option value="Биоревитализация Neauvia / Collost">Биоревитализация Neauvia / Collost</option>
+            <option value="Ботулинотерапия Full Face">Ботулинотерапия Full Face</option>
+            <option value="Чистка GIGI / BioRePeelCl3">Чистка GIGI / BioRePeelCl3</option>
+            <option value="Лазерная эпиляция у Габриелы">Лазерная эпиляция у Габриелы</option>
+          </select>
+        </label>
+
+        <label class="kp-field">
+          <span>Удобное время</span>
+          <div class="kp-time-chips" id="timeChips">
+            <button type="button" class="kp-chip is-active" data-time="Утро (10:00–13:00)">Утро</button>
+            <button type="button" class="kp-chip" data-time="День (13:00–17:00)">День</button>
+            <button type="button" class="kp-chip" data-time="Вечер (17:00–21:00)">Вечер</button>
+            <button type="button" class="kp-chip" data-time="Ближайшее окно">Ближайшее окно</button>
+          </div>
+        </label>
+
+        <label class="kp-field">
+          <span>Комментарий или запрос</span>
+          <textarea id="cfNote" rows="3" placeholder="Например: хочу естественный объём губ или консультацию по пигментации"></textarea>
+        </label>
+
+        <div class="kp-form-actions">
+          <button type="submit" class="kp-btn-noir kp-btn-full" data-channel="tg">Отправить в Telegram (@dr_KarinaPogosova)</button>
+          <button type="button" class="kp-btn-outline kp-btn-full" id="cfSendWa">Отправить в WhatsApp</button>
+        </div>
+      </form>
+
+      <div class="kp-drawer-direct">
+        <span>Или позвоните напрямую:</span>
+        <a href="tel:+79104880222">+7 (910) 488-02-22</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div class="kp-lightbox" id="kpLightbox" role="dialog" aria-modal="true" hidden>
+    <button type="button" class="kp-lb-close" id="lbClose" aria-label="Закрыть фото">✕</button>
+    <figure class="kp-lb-figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="kp-toast" id="kpToast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="./app.js?v=2"></script>
+</body>
+</html>
