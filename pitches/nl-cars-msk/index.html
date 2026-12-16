@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NL-CARS — Студия оклейки PPF и детейлинга в Москве · Зубарев пер., 15к2</title>
+  <meta name="description" content="NL-Cars (New Life) — профессиональная студия оклейки полиуретановой бронеплёнкой PPF (STEK, NAR), матовый и цветной полиуретан, бронь лобового и фар, антихром, полировка и керамика в Москве (Зубарев пер., 15к2, м. Алексеевская). С 2013 года · 5.0 ★ (130+ отзывов) · Скидка −10% на первую оклейку." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <!-- Матово-карбоновый стелс-фон NL-CARS с кислотно-лаймовой STEK-подсветкой -->
+  <div class="nl-backdrop" aria-hidden="true">
+    <div class="nl-hex-grid"></div>
+    <div class="nl-ambient nl-ambient-r"></div>
+    <div class="nl-ambient nl-ambient-l"></div>
+    <div class="nl-vignette"></div>
+  </div>
+
+  <!-- Диагональный лазерный Volt-сканер перехода между экранами -->
+  <div class="volt-wipe" id="voltWipe" aria-hidden="true">
+    <div class="volt-beam"></div>
+  </div>
+
+  <!-- Верхняя кокпит-панель NL-CARS MOSCOW -->
+  <header class="nl-header">
+    <button class="nl-brand" data-go="0" aria-label="NL-CARS — на главную">
+      <svg class="nl-mark" viewBox="0 0 42 42" width="38" height="38" fill="none" aria-hidden="true">
+        <path d="M8 4H34L39 11V28L21 39L3 28V11L8 4Z" fill="#0D1216" stroke="#C8FF2E" stroke-width="1.8" />
+        <path d="M12 27V14L22 27V14M26 14V27H32" stroke="#F4F7FA" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M26 14H32" stroke="#C8FF2E" stroke-width="2.2" />
+      </svg>
+      <div class="nl-brand-txt">
+        <strong>NL-CARS</strong>
+        <span>PPF &amp; DETAILING · С 2013</span>
+      </div>
+    </button>
+
+    <nav class="cockpit-nav" aria-label="Навигация по разделам">
+      <button class="c-tab is-active" data-go="0"><b>01</b><span>Шоурум PPF</span></button>
+      <button class="c-tab" data-go="1"><b>02</b><span>Лаборатория</span></button>
+      <button class="c-tab" data-go="2"><b>03</b><span>Все услуги</span></button>
+      <button class="c-tab" data-go="3"><b>04</b><span>Калькулятор −10%</span></button>
+      <button class="c-tab" data-go="4"><b>05</b><span>Отзывы и бокс</span></button>
+    </nav>
+
+    <div class="hdr-actions">
+      <a href="tel:+79017556145" class="hdr-phone">+7 (901) 755-61-45</a>
+      <button class="btn-volt-sm" data-go="3">Расчёт PPF</button>
+    </div>
+  </header>
+
+  <!-- ==================== 5 ИНТЕРАКТИВНЫХ ПОЛНОЭКРАННЫХ ЭКРАНОВ ==================== -->
+  <main class="nl-deck">
+
+    <!-- ==================== 01: ОТКРЫТЫЙ КИНО-ШОУРУМ NL-CARS (БЕЗ РАМОК!) ==================== -->
+    <section class="screen screen-hero is-active" data-scr="0" data-mood="volt" aria-label="NL-CARS — оклейка PPF и детейлинг в Москве">
+      <div class="hero-box-scene" aria-hidden="true">
+        <div class="hero-giant-brand">NL-CARS</div>
+        <canvas id="heroFxCanvas"></canvas>
+        <div class="hero-scene-scrim"></div>
+      </div>
+
+      <div class="hero-layout">
+        <!-- Левая часть: Оффер, реальные факты (STEK/NAR, 2013, 5.0★) и 4 плитки тарифов -->
+        <div class="hero-left">
+          <div class="hero-badges">
+            <span class="volt-badge"><i class="volt-dot"></i>★ 5.0 · 130+ отзывов · м. Алексеевская</span>
+            <span class="time-badge">Ежедневно 09:00 – 23:00</span>
+          </div>
+
+          <div class="hero-slogan">Опыт с 2013 года · Премиальные плёнки STEK &amp; NAR · Гарантия</div>
+
+          <h1 class="nl-h1">
+            БРОНЯ <span>PPF</span><br />
+            И ДЕТЕЙЛИНГ<br />
+            БЕЗ СТЫКОВ
+          </h1>
+
+          <p class="hero-sub">
+            Полная оклейка полиуретановой плёнкой, матовый и цветной PPF, зоны риска, бронь лобового и фар,
+            антихром, полировка и керамика. Работаем с подворотом краёв — Москва, Зубарев пер., 15к2.
+          </p>
+
+          <!-- 4 актуальных тарифа и акция NL-Cars (клик прыгает сразу в калькулятор!) -->
+          <div class="tariff-strip" role="group" aria-label="Популярные пакеты NL-CARS">
+            <button class="tx-tile" data-jump-pkg="zones">
+              <span>Зоны риска PPF</span>
+              <strong>от 40 000 ₽</strong>
+            </button>
+            <button class="tx-tile" data-jump-pkg="complex_ppf">
+              <span>Комплекс защиты</span>
+              <strong>от 65 000 ₽</strong>
+            </button>
+            <button class="tx-tile" data-jump-pkg="full_ppf">
+              <span>Полный кузов PPF</span>
+              <strong>от 165 000 ₽</strong>
+            </button>
+            <button class="tx-tile tx-tile--promo" data-jump-promo="1">
+              <span>1-я оклейка</span>
+              <strong>Скидка −10%</strong>
+            </button>
+          </div>
+
+          <div class="hero-cta-row">
+            <button class="btn-volt-primary" data-go="1">
+              <span>Лаборатория «ДО / ПОСЛЕ»</span>
+              <span class="arr">→</span>
+            </button>
+            <button class="btn-steel" id="btnWelcomeLights">
+              <span>⚡ Вспышка оптики LED</span>
+            </button>
+            <button class="btn-steel" data-go="2">
+              <span>Все 16 услуг</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Правая открытая шоурум-сцена БЕЗ коробки: стелс-силуэт + реальные авто из бокса NL-Cars -->
+        <div class="hero-stage-wrap">
+          <div class="stage-controls-top">
+            <div class="ctrl-group" role="tablist" aria-label="Свет в детейлинг-боксе">
+              <button class="st-pill is-active" data-mood="volt">⚡ STEK-свет</button>
+              <button class="st-pill" data-mood="led">💡 6500K Инспекция</button>
+              <button class="st-pill" data-mood="rain">🌧️ Гидрофоб PPF</button>
+            </div>
+            <div class="ctrl-group" role="tablist" aria-label="Авто в боксе">
+              <button class="st-pill is-active" data-angle="stealth">Stealth LED</button>
+              <button class="st-pill" data-angle="bmw">BMW G30</button>
+              <button class="st-pill" data-angle="matte">Мат PPF</button>
+            </div>
+          </div>
+
+          <div class="car-open-stage" id="heroStage" data-mood="volt" data-angle="stealth">
+            <div class="car-underglow"></div>
+            <div class="car-led-flares" id="carLedFlares" aria-hidden="true">
+              <span class="flare flare-l"></span>
+              <span class="flare flare-r"></span>
+            </div>
+
+            <div class="car-blend-wrap" id="carBlendWrap">
+              <img src="assets/stealth-front.jpg" alt="Премиальный автомобиль в полиуретановой бронеплёнке PPF в студии NL-CARS Москва" class="car-open-photo" id="heroCarImg" />
+            </div>
+
+            <div class="car-floor-mirror" aria-hidden="true">
+              <img src="assets/stealth-front.jpg" alt="" id="heroCarMirror" />
+            </div>
+
+            <!-- 4 живые точки защиты PPF на кузове -->
+            <button class="z-dot-btn is-active" style="left: 16%; top: 41%;" data-hs="0" aria-label="Бронирование фар и лобового">
+              <span class="zd-ring"></span><b>1</b>
+            </button>
+            <button class="z-dot-btn" style="left: 50%; top: 24%;" data-hs="1" aria-label="Зоны риска STEK и NAR 200 мкм">
+              <span class="zd-ring"></span><b>2</b>
+            </button>
+            <button class="z-dot-btn" style="left: 50%; top: 60%;" data-hs="2" aria-label="Антихром решётки и молдингов">
+              <span class="zd-ring"></span><b>3</b>
+            </button>
+            <button class="z-dot-btn" style="left: 84%; top: 41%;" data-hs="3" aria-label="Полный матовый PPF и керамика">
+              <span class="zd-ring"></span><b>4</b>
+            </button>
+          </div>
+
+          <!-- Парящая карточка выбранной зоны защиты NL-CARS -->
+          <div class="car-hotspot-hud" id="carHotspotHud">
+            <div class="ahh-top">
+              <span class="mono-volt" id="hsTag">ЗОНА 01 · ОПТИКА И ЛОБОВОЕ</span>
+              <strong class="ahh-price" id="hsPrice">от 7 000 ₽</strong>
+            </div>
+            <div class="ahh-body">
+              <div>
+                <h3 id="hsTitle">Реставрация и бронирование фар + лобового стекла</h3>
+                <p id="hsDesc">Шлифовка мутной оптики до заводской прозрачности и оклейка бронеплёнкой без пузырей и заломов.</p>
+              </div>
+              <button class="hud-action-chip" id="btnHsAdd">+ В расчёт</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02: ИНТЕРАКТИВНАЯ ЛАБОРАТОРИЯ PPF «ДО / ПОСЛЕ» ==================== -->
+    <section class="screen screen-lab" data-scr="1" aria-label="Лаборатория PPF и полировки NL-CARS">
+      <div class="scr-top">
+        <div>
+          <span class="mono-volt">02 · ОПТИЧЕСКАЯ ЛАБОРАТОРИЯ NL-CARS · РЕАЛЬНЫЕ РАБОТЫ</span>
+          <h2 class="nl-h2">СРАВНИТЕ <span>ДО И ПОСЛЕ</span> ОКЛЕЙКИ PPF, ФАР И КЕРАМИКИ</h2>
+        </div>
+
+        <div class="lab-modes-bar" role="tablist" aria-label="Режим обработки">
+          <button class="lm-btn is-active" data-lab="matte">Матовый PPF 200 мкм</button>
+          <button class="lm-btn" data-lab="headlight">Реставрация + Бронь фар</button>
+          <button class="lm-btn" data-lab="hydro">Гидрофоб + Керамика PPF</button>
+          <button class="lm-btn" data-lab="polish">Полировка притёртостей</button>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-stage" id="labStage">
+          <img src="assets/matte-ppf-split.jpg" alt="Результат работы студии NL-CARS Москва" class="lab-img-after" id="labImgAfter" />
+
+          <div class="lab-before-clip" id="labBeforeClip" style="width: 48%;">
+            <img src="assets/matte-ppf-split.jpg" alt="Кузов до защиты в NL-CARS" class="lab-img-before" id="labImgBefore" />
+          </div>
+
+          <canvas id="labFxCanvas"></canvas>
+
+          <div class="lab-divider" id="labDivider" style="left: 48%;">
+            <div class="lab-handle" aria-hidden="true">↔</div>
+          </div>
+
+          <div class="lab-tags-top">
+            <span class="lt-pill lt-before" id="labBeforeLbl">ДО · ОТКРЫТЫЙ ЛАК, СКОЛЫ, ПАУТИНКА</span>
+            <span class="lt-pill lt-after" id="labAfterLbl">ПОСЛЕ NL-CARS · МАТОВЫЙ PPF 200 МКМ</span>
+          </div>
+
+          <div class="lab-hint-bottom">
+            <span>Двигайте или кликайте по фото — сравните реальный эффект защиты в боксе NL-CARS</span>
+            <strong id="labMetricBadge">Толщина: 200 µm · STEK / NAR</strong>
+          </div>
+        </div>
+
+        <aside class="lab-aside">
+          <div>
+            <span class="mono-volt" id="labSideTag">ПРОТОКОЛ NL-CARS · САТИНОВЫЙ МАТОВЫЙ PPF</span>
+            <h3 class="lab-h3" id="labSideTitle">Заводской мат и броня от гравия</h3>
+            <p class="lab-desc" id="labSideDesc">
+              Превращаем обычный глянцевый цвет в дорогой сатиновый мат с максимальной защитой от сколов, пескоструя и реагентов — с аккуратным подворотом всех краёв и рёбер.
+            </p>
+          </div>
+
+          <div class="lab-steps-list" id="labStepsList"></div>
+
+          <div class="lab-aside-footer">
+            <div class="laf-row">
+              <span>Срок службы плёнки</span>
+              <strong id="labLongevity">5–10 лет + гарантия NL-Cars</strong>
+            </div>
+            <button class="btn-volt-primary btn-full" id="btnLabToCalc">
+              <span>Добавить в расчёт (−10%)</span>
+              <span class="arr">→</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 03: ПОЛНАЯ КАРТА УСЛУГ NL-CARS (6 ГЛАВНЫХ + 10 ТОЧЕЧНЫХ) ==================== -->
+    <section class="screen screen-services" data-scr="2" aria-label="Все услуги студии NL-CARS">
+      <div class="scr-top">
+        <div>
+          <span class="mono-volt">03 · РЕАЛЬНЫЕ РАБОТЫ ИЗ БОКСА NL-CARS · ЗУБАРЕВ ПЕР., 15К2</span>
+          <h2 class="nl-h2"><span>6 КЛЮЧЕВЫХ</span> НАПРАВЛЕНИЙ И <span>10 ОПЦИЙ</span> ЗАЩИТЫ</h2>
+        </div>
+        <span class="top-note">Нажмите на любую карточку — сразу добавим в калькулятор со скидкой −10%</span>
+      </div>
+
+      <div class="services-split">
+        <div class="core-6-grid" id="core6Grid">
+          <article class="core-card" data-quick-add="full_ppf">
+            <img src="assets/mercedes-ppf.jpg" alt="Полная оклейка кузова полиуретановой бронеплёнкой PPF в NL-CARS" />
+            <div class="cc-scrim"></div>
+            <div class="cc-content">
+              <span class="cc-num">01 · БРОНЯ PPF · STEK / NAR</span>
+              <h3>Полная оклейка в полиуретан</h3>
+              <p>Надёжная защита всего кузова от сколов, гравия, реагентов и царапин с подворотом. От 165 000 ₽.</p>
+            </div>
+          </article>
+
+          <article class="core-card" data-quick-add="zones">
+            <img src="assets/bmw-fender-ppf.jpg" alt="Оклейка зон риска полиуретановой плёнкой на BMW в NL-CARS" />
+            <div class="cc-scrim"></div>
+            <div class="cc-content">
+              <span class="cc-num">02 · ХИТ · ЗОНЫ РИСКА</span>
+              <h3>Капот, бампер, крылья, фары</h3>
+              <p>Точечная защита ударной зоны + стойки, зеркала и полоса крыши. От 40 000 ₽.</p>
+            </div>
+          </article>
+
+          <article class="core-card" data-quick-add="matte_color_ppf">
+            <img src="assets/matte-ppf-split.jpg" alt="Матовый и цветной полиуретан PPF в студии NL-CARS" />
+            <div class="cc-scrim"></div>
+            <div class="cc-content">
+              <span class="cc-num">03 · СТАЙЛИНГ + БРОНЯ</span>
+              <h3>Матовый и цветной PPF</h3>
+              <p>Замена цвета и перевод глянца в сатиновый мат с защитой 200 мкм как заводской окрас.</p>
+            </div>
+          </article>
+
+          <article class="core-card" data-quick-add="optics_glass">
+            <img src="assets/headlight-ppf.jpg" alt="Шлифовка и бронирование фар и лобового стекла в NL-CARS" />
+            <div class="cc-scrim"></div>
+            <div class="cc-content">
+              <span class="cc-num">04 · ОПТИКА И СТЁКЛА</span>
+              <h3>Бронь фар, лобового и панорамы</h3>
+              <p>Шлифовка мутных фар + защитная плёнка, а также бронь лобового стекла и панорамной крыши.</p>
+            </div>
+          </article>
+
+          <article class="core-card" data-quick-add="antichrome_cer">
+            <img src="assets/bmw-g30-side.jpg" alt="Антихром и керамическое покрытие BMW G30 в NL-CARS" />
+            <div class="cc-scrim"></div>
+            <div class="cc-content">
+              <span class="cc-num">05 · BLACK-OUT &amp; ГИДРОФОБ</span>
+              <h3>Антихром и керамика на PPF</h3>
+              <p>Полный чёрный антихром молдингов/решётки и керамика поверх кузова или бронеплёнки.</p>
+            </div>
+          </article>
+
+          <article class="core-card" data-quick-add="polish_interior">
+            <img src="assets/interior-detail.jpg" alt="Полировка кузова, химчистка и защита интерьера в NL-CARS" />
+            <div class="cc-scrim"></div>
+            <div class="cc-content">
+              <span class="cc-num">06 · ДЕТЕЙЛИНГ И САЛОН</span>
+              <h3>Полировка, химчистка, глянец</h3>
+              <p>Удаление притёртостей и царапин без следа, химчистка салона и бронь салонного глянца.</p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="addons-panel">
+          <div>
+            <span class="mono-volt">ТОЧЕЧНЫЕ ОПЦИИ NL-CARS (10)</span>
+            <h3 class="ap-title">Индивидуальная сборка под ваш авто</h3>
+          </div>
+
+          <div class="addons-chip-grid" id="addonsChipGrid"></div>
+
+          <div class="addon-detail-box">
+            <span class="mono-volt" id="adDetailTag">ВЫБЕРИТЕ ОПЦИЮ ВЫШЕ</span>
+            <p id="adDetailText">Нажмите на любую позицию — покажем состав работ, цену и добавим в расчёт со скидкой −10%.</p>
+          </div>
+
+          <button class="btn-volt-primary btn-full" data-go="3">
+            <span>Открыть калькулятор 4 классов</span>
+            <span class="arr">→</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 04: КАЛЬКУЛЯТОР ПО 4 КЛАССАМ + СКИДКА −10% + ПРЯМАЯ СВЯЗЬ С СЕРГЕЕМ ==================== -->
+    <section class="screen screen-price" data-scr="3" aria-label="Калькулятор оклейки PPF и детейлинга NL-CARS">
+      <div class="scr-top">
+        <div>
+          <span class="mono-volt">04 · ПРОЗРАЧНЫЙ РАСЧЁТ · ПЛЁНКИ STEK &amp; NAR · ОПЛАТА КАРТОЙ</span>
+          <h2 class="nl-h2">КАЛЬКУЛЯТОР <span>PPF И ДЕТЕЙЛИНГА</span> ПО 4 КЛАССАМ</h2>
+        </div>
+
+        <div class="cls4-bar" role="radiogroup" aria-label="Класс автомобиля">
+          <button class="cls4-btn is-active" data-cls="0">Седан / Купе</button>
+          <button class="cls4-btn" data-cls="1">Бизнес-класс</button>
+          <button class="cls4-btn" data-cls="2">Кроссовер</button>
+          <button class="cls4-btn" data-cls="3">Внедорожник / Премиум</button>
+        </div>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-left">
+          <div class="calc-filter-row">
+            <button class="cf-pill is-active" data-f="all">Все услуги (16)</button>
+            <button class="cf-pill" data-f="core">Пакеты PPF и детейлинг (6)</button>
+            <button class="cf-pill" data-f="addon">Точечные опции (10)</button>
+            <button class="promo-toggle is-on" id="promo10Btn" aria-pressed="true">
+              <span>🎁 1-я оклейка: −10%</span>
+            </button>
+          </div>
+          <div class="calc-grid" id="calcGrid"></div>
+        </div>
+
+        <aside class="nl-ticket">
+          <div class="bt-top">
+            <span class="mono-volt">СМЕТА ДЛЯ МАСТЕРА СЕРГЕЯ · NL-CARS</span>
+            <span class="bt-cls-tag" id="btClsTag">Седан / Купе</span>
+          </div>
+
+          <div class="bt-items" id="btItems"></div>
+
+          <div class="bt-sum-block">
+            <div class="bts-sub"><span>Выбрано позиций</span><strong id="btCount">2</strong></div>
+            <div class="bts-sub bts-promo-row" id="btPromoRow"><span>Скидка −10% (1-я оклейка)</span><strong id="btSave">−8 000 ₽</strong></div>
+            <div class="bts-total"><span>Ориентир под ключ</span><strong id="btTotal">от 72 000 ₽</strong></div>
+            <small class="bts-note">Подбираем плёнку (STEK / NAR) и точную смету под модель авто на консультации. Возможна оплата картой.</small>
+          </div>
+
+          <input type="text" id="nlCarInput" class="nl-input" placeholder="Марка авто и задача (например, BMW M5, матовый PPF)" maxlength="74" />
+
+          <div class="bt-msg-preview">
+            <span>Готовая заявка сразу Сергею в Telegram / WhatsApp:</span>
+            <p id="nlMsgPreview"></p>
+          </div>
+
+          <div class="bt-cta-stack">
+            <a href="#" id="nlTgBtn" target="_blank" rel="noopener" class="btn-volt-primary btn-full">
+              <span>Отправить Сергею в Telegram (@Nl_cars)</span>
+              <span class="arr">→</span>
+            </a>
+            <div class="bt-row-2">
+              <a href="#" id="nlWaBtn" target="_blank" rel="noopener" class="btn-steel btn-sm">WhatsApp</a>
+              <a href="tel:+79017556145" class="btn-steel btn-sm">+7 (901) 755-61-45</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 05: РЕАЛЬНЫЕ ОТЗЫВЫ 5.0 ★ + ДЕМО TG-БОТА СЕРГЕЯ + ЯНДЕКС КАРТА ==================== -->
+    <section class="screen screen-visit" data-scr="4" aria-label="Отзывы клиентов NL-CARS, Telegram-бот и локация">
+      <div class="scr-top">
+        <div>
+          <span class="mono-volt">05 · РЕЙТИНГ 5.0 ★ (130+ ОТЗЫВОВ) · ЗУБАРЕВ ПЕР., 15К2</span>
+          <h2 class="nl-h2">ОТЗЫВЫ О <span>МАСТЕРЕ СЕРГЕЕ</span>, TG-БОТ И ЗАЕЗД В БОКС</h2>
+        </div>
+        <span class="top-note">Москва, м. Алексеевская · Ежедневно 09:00 – 23:00</span>
+      </div>
+
+      <div class="visit-3col">
+        <!-- Левая колонка: 4 реальных подтверждённых отзыва с Яндекс Карт -->
+        <div class="v-reviews-col">
+          <div class="v-rev-grid">
+            <article class="vr-card">
+              <div class="vrc-h"><strong>Эксперт</strong><span>★★★★★ · BMW M5 · Матовый PPF</span></div>
+              <p>«Оклеил свой BMW M5 в матовый полиуретан у Сергея — никаких пузырей, складок или неровных стыков, плёнка лежит будто заводской окрас. Мастер спокойно объяснил плюсы и минусы, не впаривал лишнего.»</p>
+            </article>
+            <article class="vr-card">
+              <div class="vrc-h"><strong>Хан С.</strong><span>★★★★★ · Toyota Camry · Полный PPF</span></div>
+              <p>«Полностью оклеили Camry, сделали весь антихром, забронировали лобовое и панорамную крышу, нанесли керамику прямо на плёнку. Отдельное спасибо мастеру Сергею — всё идеально!»</p>
+            </article>
+            <article class="vr-card">
+              <div class="vrc-h"><strong>Дмитрий Крылов</strong><span>★★★★★ · Nissan · Реставрация фар</span></div>
+              <p>«Фары были мутные — ребята сделали полную шлифовку, полировку и оклеили защитной плёнкой. Фары снова как новые, без пузырей и заломов. Спасибо Сергею и NL-Cars!»</p>
+            </article>
+            <article class="vr-card">
+              <div class="vrc-h"><strong>Илья В.</strong><span>★★★★★ · Полировка притёртости</span></div>
+              <p>«Обращался к Сергею с притёртостью и царапиной на двери — всё отполировал настолько качественно, что не осталось ни малейшего следа! Настоящий профессионал.»</p>
+            </article>
+          </div>
+
+          <div class="v-contact-box">
+            <div>
+              <span class="mono-volt">NL-CARS (NEW LIFE) · МОСКВА · С 2013 ГОДА</span>
+              <h3>Зубарев переулок, 15, корп. 2 (м. Алексеевская)</h3>
+              <p>Ежедневно 09:00 – 23:00 · Консультация и запись лично к мастеру Сергею · Оплата картой · Гарантия.</p>
+            </div>
+            <div class="vc-btns">
+              <a href="https://t.me/Nl_cars" target="_blank" rel="noopener" class="btn-volt-primary btn-sm">Telegram @Nl_cars</a>
+              <a href="https://wa.me/79017556145" target="_blank" rel="noopener" class="btn-steel btn-sm">WhatsApp</a>
+              <a href="tel:+79017556145" class="btn-steel btn-sm">+7 (901) 755-61-45</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Центр: Интерактивное демо Telegram-бота NL-CARS с фото их реального бокса! -->
+        <div class="nl-bot-phone">
+          <div class="bb-head">
+            <img src="assets/nl-bay.jpg" alt="Детейлинг-бокс NL-CARS Москва" class="bb-ava" />
+            <div>
+              <strong>NL-CARS · Запись 24/7</strong>
+              <span>бот студии Сергея · живое демо</span>
+            </div>
+            <span class="bb-online">ONLINE</span>
+          </div>
+
+          <div class="bb-chat" id="nlBotChat"></div>
+
+          <div class="bb-kb">
+            <button class="bb-btn" data-bb="ppf">🛡️ Расчёт PPF (4 класса)</button>
+            <button class="bb-btn" data-bb="films">🎞️ STEK vs NAR + Мат</button>
+            <button class="bb-btn" data-bb="stage">📸 Статус авто в боксе</button>
+            <button class="bb-btn" data-bb="promo">🎁 Скидка −10% на 1-ю</button>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Реальная Яндекс Карта на Зубарев пер., 15к2 -->
+        <div class="v-map-col">
+          <div class="nl-map-box">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?ll=37.643085%2C55.810992&z=16&pt=37.643085%2C55.810992%2Cpm2gnm"
+              title="NL-CARS — Москва, Зубарев переулок, 15, корп. 2"
+              frameborder="0"
+              allowfullscreen="true"
+            ></iframe>
+          </div>
+          <a href="https://yandex.ru/maps/?pt=37.643085,55.810992&z=16&l=map" target="_blank" rel="noopener" class="btn-steel btn-full btn-sm">
+            Открыть маршрут в Яндекс Навигаторе ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
