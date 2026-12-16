@@ -2,78 +2,82 @@
 
 const ANGLES = {
   stealth: { img: 'assets/stealth-front.jpg', title: 'Stealth LED · Броня PPF 200 мкм и Антихром' },
-  bmw:     { img: 'assets/bmw-g30-front.jpg', title: 'BMW G30 (реальный бокс NL-CARS) · Полировка, PPF и Антихром' },
-  matte:   { img: 'assets/matte-ppf-split.jpg', title: 'Сатиновый матовый полиуретан PPF · реальная оклейка в NL-CARS' },
+  gloss:   { img: 'assets/studio-rs7.jpg', title: 'Глянец PPF 200 мкм · Зеркальный лак и Антихром' },
+  matte:   { img: 'assets/studio-matte.jpg', title: 'Сатиновый матовый полиуретан PPF · эффект заводского мата' },
 };
 
 const LAB_MODES = {
-  matte: {
-    img:       'assets/matte-ppf-split.jpg',
-    beforeLbl: 'ДО · ОТКРЫТЫЙ ЛАК, СКОЛЫ, ПАУТИНКА',
-    afterLbl:  'ПОСЛЕ NL-CARS · МАТОВЫЙ PPF 200 МКМ',
-    metric:    'Толщина: 200 µm · STEK / NAR',
-    tag:       'ПРОТОКОЛ NL-CARS · МАТОВЫЙ И ЦВЕТНОЙ PPF',
-    title:     'Заводской сатиновый мат и броня от сколов',
-    desc:      'Переводим глянцевый кузов в премиальный матовый полиуретан без пузырей, складок и видимых стыков. Плёнка сама затягивает мелкие царапины от нагрева и защищает от гравия и реагентов.',
-    steps: [
-      '01 · Деликатная 3-фазная подготовка кузова и аккуратный арматурный разбор',
-      '02 · Укладка полиуретана STEK / NAR 200 мкм с подворотом всех краёв и рёбер',
-      '03 · Инспекция под светом 6500K, сушка в боксе и письменная гарантия',
-    ],
-    longevity: '5–10 лет + гарантия NL-Cars',
-    calcId: 'matte_color_ppf',
-    beforeFilter: 'saturate(0.45) contrast(0.84) brightness(0.72) sepia(0.18)',
-  },
-  headlight: {
-    img:       'assets/headlight-ppf.jpg',
-    beforeLbl: 'ДО · МУТНАЯ, ПОЖЕЛТЕВШАЯ, ОТПЕСКОСТРУЕННАЯ ФАРА',
-    afterLbl:  'ПОСЛЕ NL-CARS · ШЛИФОВКА + БРОНЬ PPF',
-    metric:    'Свет: +92% яркости · Защита от камней',
-    tag:       'ПРОТОКОЛ NL-CARS · РЕСТАВРАЦИЯ И БРОНЬ ФАР',
-    title:     'Возвращаем оптике вид новой машины',
-    desc:      'Полная многоступенчатая шлифовка мутных фар, полировка до кристальной прозрачности и немедленная оклейка защитным полиуретаном — оптика больше не желтеет и не бьётся гравием.',
-    steps: [
-      '01 · Вышлифовка старого окисленного лака и глубокого пескоструя',
-      '02 · Финишная полировка поликарбоната до 100% прозрачности',
-      '03 · Оклейка оптическим полиуретаном STEK без искажения светового пучка',
-    ],
-    longevity: 'до 5–7 лет кристальной оптики',
-    calcId: 'headlight_restore',
-    beforeFilter: 'saturate(0.38) contrast(0.78) brightness(0.72) sepia(0.45) blur(1.4px)',
-  },
-  hydro: {
-    img:       'assets/bmw-g30-angle.jpg',
-    beforeLbl: 'ДО · ГРЯЗЕВАЯ ПЛЁНКА И СЛАБЫЙ СХОД ВОДЫ',
-    afterLbl:  'ПОСЛЕ NL-CARS · КЕРАМИКА ПОВЕРХ PPF · 115°',
-    metric:    'Гидрофоб: 115° · Глянец 99 GU',
-    tag:       'ПРОТОКОЛ NL-CARS · КЕРАМИКА НА PPF И АНТИХРОМ',
-    title:     'Бешеный гидрофоб поверх плёнки и зеркало',
-    desc:      'Наносим специализированный керамический состав прямо поверх полиуретановой плёнки и закрываем хром в чёрный глянец — вода, реагенты и битум буквально скатываются с кузова.',
-    steps: [
-      '01 · Обезжиривание кузова или свежеоклеенной плёнки PPF',
-      '02 · Нанесение эластичной керамики для полиуретана и защита антихрома',
-      '03 · Инфракрасная кристаллизация — мощный капельный эффект и антистатик',
-    ],
-    longevity: 'до 24 месяцев активного гидрофоба',
-    calcId: 'ceramic_on_ppf',
-    beforeFilter: 'saturate(0.56) contrast(0.84) brightness(0.74) blur(0.9px)',
-  },
   polish: {
-    img:       'assets/bmw-g30-front.jpg',
-    beforeLbl: 'ДО · ПРИТЁРТОСТИ, ЦАРАПИНЫ, ГОЛОГРАММЫ',
-    afterLbl:  'ПОСЛЕ NL-CARS · ГЛУБОКАЯ ПОЛИРОВКА БЕЗ СЛЕДА',
-    metric:    'Удаление риски: до 98% · 99 GU',
-    tag:       'ПРОТОКОЛ NL-CARS · ВОССТАНОВИТЕЛЬНАЯ ПОЛИРОВКА',
-    title:     'Убираем притёртости и паутинку без перекраса',
-    desc:      'Точечно убираем парковочные притёртости, следы чужих дверей и паутинку после моек с замером толщины лака — возвращаем глубину цвета без потери родного ЛКП.',
+    img:         'assets/studio-rs7.jpg',
+    beforeLbl:   'ДО · ПАУТИНКА, ЦАРАПИНЫ, МУТНЫЙ ЛАК',
+    afterLbl:    'ПОСЛЕ NL-CARS · ПОЛИРОВКА + КЕРАМИКА 9H',
+    metric:      'Блеск: 42 → 99 GU · Зеркало',
+    tag:         'ПРОТОКОЛ NL-CARS · ПОЛИРОВКА + КЕРАМИКА',
+    title:       'Зеркальный глянец и удаление паутинки',
+    desc:        'Убираем паутинку после моек, парковочные притёртости и голограммы с замером толщины лака, затем закрываем кузов керамикой или полиуретаном — глубина цвета как из салона.',
     steps: [
       '01 · Замер ЛКП толщиномером и глубокая очистка от битума и металла',
-      '02 · Многоступенчатая восстановительная полировка ротором и эксцентриком',
-      '03 · Финишная антиголограммная доводка и консервация керамикой',
+      '02 · Многоступенчатая восстановительная полировка без голограмм',
+      '03 · Закрепление керамикой 9H или полиуретановой бронеплёнкой PPF',
     ],
-    longevity: 'заводская глубина цвета и блеск',
-    calcId: 'scuff_remove',
-    beforeFilter: 'saturate(0.42) contrast(0.82) brightness(0.68) sepia(0.22)',
+    longevity:    'до 24 месяцев глубокого блеска',
+    calcId:       'polish_interior',
+    beforeFilter: 'saturate(0.1) contrast(0.74) brightness(0.64) sepia(0.22) blur(0.6px)',
+    afterFilter:  'saturate(0.14) contrast(1.24) brightness(1.08)',
+  },
+  matte: {
+    img:         'assets/studio-matte.jpg',
+    beforeLbl:   'ДО · СКОЛЫ ОТ ТРАССЫ, ПЕСКОСТРУЙ, РИСКА',
+    afterLbl:    'ПОСЛЕ NL-CARS · САТИНОВЫЙ МАТ PPF 200 МКМ',
+    metric:      'Толщина: 200 µm · STEK / NAR',
+    tag:         'ПРОТОКОЛ NL-CARS · МАТОВЫЙ И ЦВЕТНОЙ PPF',
+    title:       'Заводской сатиновый мат и броня от гравия',
+    desc:        'Переводим кузов в бархатный сатиновый полиуретан без пузырей, складок и видимых стыков. Плёнка сама затягивает мелкие царапины от нагрева и полностью блокирует сколы.',
+    steps: [
+      '01 · Деликатная 3-фазная подготовка кузова и аккуратный арматурный разбор',
+      '02 · Укладка полиуретана STEK / NAR 200 мкм с подворотом всех краёв',
+      '03 · Инспекция под светом 6500K, сушка в боксе и гарантия NL-Cars',
+    ],
+    longevity:    '5–10 лет + гарантия NL-Cars',
+    calcId:       'matte_color_ppf',
+    beforeFilter: 'saturate(0.18) contrast(0.76) brightness(0.64) sepia(0.24) blur(0.5px)',
+    afterFilter:  'saturate(0.26) contrast(1.18) brightness(1.08)',
+  },
+  hydro: {
+    img:         'assets/studio-rs5.jpg',
+    beforeLbl:   'ДО · СПЛОШНАЯ ГРЯЗНАЯ ВОДЯНАЯ ПЛЁНКА',
+    afterLbl:    'ПОСЛЕ NL-CARS · КЕРАМИКА НА PPF · 115°',
+    metric:      'Угол смачивания: 115° · Гидрофоб',
+    tag:         'ПРОТОКОЛ NL-CARS · КЕРАМИКА НА PPF И АНТИДОЖДЬ',
+    title:       'Бешеный гидрофоб поверх плёнки и стёкол',
+    desc:        'Наносим эластичный керамический состав прямо поверх полиуретана и обрабатываем стёкла — вода, реагенты и дорожная плёнка мгновенно собираются в шарики и слетают на ходу.',
+    steps: [
+      '01 · Глубокое обезжиривание ЛКП, стёкол или оклеенного полиуретана',
+      '02 · Нанесение гидрофобной керамики для PPF и антидождя на полусферу',
+      '03 · Инфракрасная кристаллизация — мощный капельный эффект и антистатик',
+    ],
+    longevity:    'до 18–24 месяцев активного гидрофоба',
+    calcId:       'ceramic_on_ppf',
+    beforeFilter: 'saturate(0.12) contrast(0.78) brightness(0.68) blur(1.4px)',
+    afterFilter:  'saturate(0.16) contrast(1.22) brightness(1.08)',
+  },
+  headlight: {
+    img:         'assets/studio-rs5.jpg',
+    beforeLbl:   'ДО · МУТНАЯ ПОЖЕЛТЕВШАЯ ФАРА И ПЕСКОСТРУЙ',
+    afterLbl:    'ПОСЛЕ NL-CARS · ШЛИФОВКА + БРОНЬ STEK',
+    metric:      'Свет: +92% яркости · Защита от камней',
+    tag:         'ПРОТОКОЛ NL-CARS · РЕСТАВРАЦИЯ И БРОНЬ ФАР',
+    title:       'Возвращаем оптике вид новой машины',
+    desc:        'Полная многоступенчатая шлифовка мутных фар, полировка до кристальной прозрачности и немедленная оклейка защитным полиуретаном — фары снова светят как с завода и не бьются гравием.',
+    steps: [
+      '01 · Вышлифовка старого окисленного лака и глубокого пескоструя',
+      '02 · Финишная полировка поликарбоната до 100% оптической чистоты',
+      '03 · Оклейка оптическим полиуретаном STEK без искажения пучка света',
+    ],
+    longevity:    'до 5–7 лет кристальной оптики',
+    calcId:       'headlight_restore',
+    beforeFilter: 'sepia(0.86) saturate(1.45) contrast(0.74) brightness(0.68) blur(2.4px)',
+    afterFilter:  'saturate(0.18) contrast(1.26) brightness(1.12)',
   },
 };
 
@@ -136,7 +140,7 @@ const HERO_HOTSPOTS = [
 let curScreen = 0;
 let wipeBusy = false;
 let heroMood = 'volt';
-let activeLab = 'matte';
+let activeLab = 'polish';
 let splitPct = 48;
 let activeCls = 0;
 let activeFilter = 'all';
@@ -507,7 +511,10 @@ function initBeforeAfterLab() {
     setT('labSideDesc', m.desc);
     setT('labLongevity', m.longevity);
 
-    if (imgAfter && m.img) imgAfter.src = m.img;
+    if (imgAfter && m.img) {
+      imgAfter.src = m.img;
+      imgAfter.style.filter = m.afterFilter || 'contrast(1.16) saturate(1.1) brightness(1.06)';
+    }
     if (imgBefore && m.img) {
       imgBefore.src = m.img;
       imgBefore.style.filter = m.beforeFilter;
@@ -545,16 +552,31 @@ function initBeforeAfterLab() {
 
   if (canvas) {
     const ctx = canvas.getContext('2d');
-    const drops = Array.from({ length: 58 }, () => ({
+    const drops = Array.from({ length: 76 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: 2 + Math.random() * 3.2,
+      r: 2.1 + Math.random() * 3.5,
       vy: 0.005 + Math.random() * 0.009,
     }));
-    const chips = Array.from({ length: 42 }, () => ({
-      x: Math.random() * 0.9,
-      y: 0.2 + Math.random() * 0.72,
-      r: 1.5 + Math.random() * 3.2,
+    // Real micro-scratches, stone-chip pits, and car-wash swirl cobwebs for authentic BEFORE vs AFTER!
+    const scratches = Array.from({ length: 75 }, () => ({
+      x: Math.random() * 0.92,
+      y: 0.14 + Math.random() * 0.76,
+      len: 12 + Math.random() * 34,
+      ang: (Math.random() - 0.5) * 1.1,
+      a: 0.22 + Math.random() * 0.34,
+    }));
+    const swirls = [
+      { x: 0.24, y: 0.28, r: 58 },
+      { x: 0.38, y: 0.42, r: 70 },
+      { x: 0.18, y: 0.58, r: 52 },
+      { x: 0.34, y: 0.68, r: 62 },
+    ];
+    const chips = Array.from({ length: 88 }, () => ({
+      x: Math.random() * 0.92,
+      y: 0.18 + Math.random() * 0.68,
+      r: 1.1 + Math.random() * 2.6,
+      a: 0.3 + Math.random() * 0.45,
     }));
 
     function resize() {
@@ -585,54 +607,137 @@ function initBeforeAfterLab() {
             const px = d.x * W, py = d.y * H;
             if (px > divX + 4) {
               const bg = ctx.createRadialGradient(px - d.r * 0.32, py - d.r * 0.32, 0.4, px, py, d.r);
-              bg.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
-              bg.addColorStop(0.55, 'rgba(180, 232, 255, 0.56)');
-              bg.addColorStop(1, 'rgba(200, 255, 46, 0.14)');
+              bg.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+              bg.addColorStop(0.55, 'rgba(180, 232, 255, 0.58)');
+              bg.addColorStop(1, 'rgba(200, 255, 46, 0.16)');
               ctx.beginPath();
               ctx.arc(px, py, d.r, 0, Math.PI * 2);
               ctx.fillStyle = bg;
               ctx.fill();
-              ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-              ctx.lineWidth = 0.65;
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.76)';
+              ctx.lineWidth = 0.7;
               ctx.stroke();
             } else if (px < divX - 6) {
-              const sg = ctx.createRadialGradient(px, py, 2, px, py, 22);
-              sg.addColorStop(0, 'rgba(190, 210, 230, 0.18)');
-              sg.addColorStop(0.6, 'rgba(155, 178, 204, 0.08)');
+              const sg = ctx.createRadialGradient(px, py, 2, px, py, 24);
+              sg.addColorStop(0, 'rgba(188, 206, 224, 0.22)');
+              sg.addColorStop(0.6, 'rgba(150, 172, 196, 0.1)');
               sg.addColorStop(1, 'transparent');
               ctx.save();
               ctx.translate(px, py);
-              ctx.scale(0.65, 1.85);
+              ctx.scale(0.65, 1.9);
               ctx.beginPath();
-              ctx.arc(0, 0, 22, 0, Math.PI * 2);
+              ctx.arc(0, 0, 24, 0, Math.PI * 2);
               ctx.fillStyle = sg;
               ctx.fill();
               ctx.restore();
             }
           }
         } else if (activeLab === 'polish') {
-          for (const sp of chips) {
-            const px = sp.x * W, py = sp.y * H;
-            if (px < divX - 6) {
-              ctx.beginPath();
-              ctx.moveTo(px - sp.r * 2.4, py - sp.r);
-              ctx.lineTo(px + sp.r * 2.4, py + sp.r * 0.6);
-              ctx.strokeStyle = 'rgba(225, 232, 240, 0.35)';
-              ctx.lineWidth = 0.9;
-              ctx.stroke();
-            }
+          // LEFT HALF: Subtle photorealistic micro-haze & fine car-wash spiderwebbing (no cartoon rings!)
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, Math.max(0, divX - 2), H);
+          ctx.clip();
+
+          // Soft hazy milky oxidation veil on untreated side
+          ctx.fillStyle = 'rgba(180, 186, 194, 0.08)';
+          ctx.fillRect(0, 0, divX, H);
+
+          // Ultra-fine organic hairline micro-scratches catching light
+          for (const sc of scratches) {
+            const px = sc.x * W, py = sc.y * H;
+            ctx.beginPath();
+            ctx.moveTo(px - Math.cos(sc.ang) * sc.len * 0.42, py - Math.sin(sc.ang) * sc.len * 0.42);
+            ctx.lineTo(px + Math.cos(sc.ang) * sc.len * 0.42, py + Math.sin(sc.ang) * sc.len * 0.42);
+            ctx.strokeStyle = `rgba(235, 240, 248, ${sc.a * 0.62})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
           }
-        } else {
+          ctx.restore();
+
+          // RIGHT HALF: Liquid mirror specular light beam sweeping smoothly across polished side!
           ctx.save();
           ctx.beginPath();
           ctx.rect(divX, 0, W - divX, H);
           ctx.clip();
-          const sx = divX + ((t * 140) % (W - divX + 260)) - 130;
-          const sg = ctx.createLinearGradient(sx - 65, 0, sx + 65, H);
+          const sx = divX + ((t * 145) % (W - divX + 260)) - 130;
+          const sg = ctx.createLinearGradient(sx - 70, 0, sx + 70, H);
           sg.addColorStop(0, 'transparent');
-          sg.addColorStop(0.5, 'rgba(200, 255, 46, 0.12)');
+          sg.addColorStop(0.5, 'rgba(255, 255, 255, 0.16)');
           sg.addColorStop(1, 'transparent');
           ctx.fillStyle = sg;
+          ctx.fillRect(divX, 0, W - divX, H);
+          ctx.restore();
+        } else if (activeLab === 'matte') {
+          // LEFT HALF: Gravel stone-chips & sandblast pockmarks clipped strictly to BEFORE side!
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, Math.max(0, divX - 2), H);
+          ctx.clip();
+          for (const ch of chips) {
+            const px = ch.x * W, py = ch.y * H;
+            ctx.beginPath();
+            ctx.arc(px, py, ch.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(225, 232, 238, ${ch.a})`;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(20, 24, 30, 0.65)';
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+          for (const sc of scratches.slice(0, 32)) {
+            const px = sc.x * W, py = sc.y * H;
+            ctx.beginPath();
+            ctx.moveTo(px - sc.len * 0.4, py);
+            ctx.lineTo(px + sc.len * 0.4, py + 4);
+            ctx.strokeStyle = `rgba(220, 228, 236, ${sc.a * 0.75})`;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // RIGHT HALF: Silky satin stealth sheen
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(divX, 0, W - divX, H);
+          ctx.clip();
+          const sx = divX + ((t * 115) % (W - divX + 260)) - 130;
+          const sg = ctx.createLinearGradient(sx - 80, 0, sx + 80, H);
+          sg.addColorStop(0, 'transparent');
+          sg.addColorStop(0.5, 'rgba(200, 255, 46, 0.11)');
+          sg.addColorStop(1, 'transparent');
+          ctx.fillStyle = sg;
+          ctx.fillRect(divX, 0, W - divX, H);
+          ctx.restore();
+        } else {
+          // HEADLIGHT RESTORATION on giant centered RS5 LED headlight: Yellow foggy haze on left vs crystal laser bloom on right!
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, Math.max(0, divX - 2), H);
+          ctx.clip();
+          ctx.fillStyle = 'rgba(186, 164, 88, 0.28)';
+          ctx.fillRect(0, 0, divX, H);
+          for (const ch of chips) {
+            const px = ch.x * W, py = ch.y * H;
+            ctx.beginPath();
+            ctx.arc(px, py, ch.r * 0.85, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(235, 224, 175, ${ch.a * 0.65})`;
+            ctx.fill();
+          }
+          ctx.restore();
+
+          // Blazing crystal laser glare right on the restored right side of the giant headlight!
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(divX, 0, W - divX, H);
+          ctx.clip();
+          const hx = W * 0.57, hy = H * 0.56;
+          const pulse = 0.86 + Math.sin(t * 2.4) * 0.12;
+          const hg = ctx.createRadialGradient(hx, hy, 4, hx, hy, 115 * pulse);
+          hg.addColorStop(0, 'rgba(255, 255, 255, 0.62)');
+          hg.addColorStop(0.28, 'rgba(210, 245, 255, 0.26)');
+          hg.addColorStop(0.65, 'rgba(200, 255, 46, 0.08)');
+          hg.addColorStop(1, 'transparent');
+          ctx.fillStyle = hg;
           ctx.fillRect(divX, 0, W - divX, H);
           ctx.restore();
         }
@@ -642,7 +747,7 @@ function initBeforeAfterLab() {
     draw();
   }
 
-  applyLabMode('matte');
+  applyLabMode('polish');
   setSplit(48);
 }
 

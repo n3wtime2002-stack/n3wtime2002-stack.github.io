@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Матово-карбоновый стелс-фон NL-CARS с кислотно-лаймовой STEK-подсветкой -->
@@ -126,10 +126,10 @@
               <button class="st-pill" data-mood="led">💡 6500K Инспекция</button>
               <button class="st-pill" data-mood="rain">🌧️ Гидрофоб PPF</button>
             </div>
-            <div class="ctrl-group" role="tablist" aria-label="Авто в боксе">
+            <div class="ctrl-group" role="tablist" aria-label="Ракурс авто">
               <button class="st-pill is-active" data-angle="stealth">Stealth LED</button>
-              <button class="st-pill" data-angle="bmw">BMW G30</button>
-              <button class="st-pill" data-angle="matte">Мат PPF</button>
+              <button class="st-pill" data-angle="gloss">Глянец PPF</button>
+              <button class="st-pill" data-angle="matte">Сатин Мат</button>
             </div>
           </div>
 
@@ -185,24 +185,24 @@
     <section class="screen screen-lab" data-scr="1" aria-label="Лаборатория PPF и полировки NL-CARS">
       <div class="scr-top">
         <div>
-          <span class="mono-volt">02 · ОПТИЧЕСКАЯ ЛАБОРАТОРИЯ NL-CARS · РЕАЛЬНЫЕ РАБОТЫ</span>
-          <h2 class="nl-h2">СРАВНИТЕ <span>ДО И ПОСЛЕ</span> ОКЛЕЙКИ PPF, ФАР И КЕРАМИКИ</h2>
+          <span class="mono-volt">02 · ОПТИЧЕСКАЯ ЛАБОРАТОРИЯ NL-CARS · ЖИВОЕ СРАВНЕНИЕ</span>
+          <h2 class="nl-h2">СРАВНИТЕ <span>ДО И ПОСЛЕ</span> ПОЛИРОВКИ, PPF, ГИДРОФОБА И ФАР</h2>
         </div>
 
         <div class="lab-modes-bar" role="tablist" aria-label="Режим обработки">
-          <button class="lm-btn is-active" data-lab="matte">Матовый PPF 200 мкм</button>
+          <button class="lm-btn is-active" data-lab="polish">Полировка + Керамика 9H</button>
+          <button class="lm-btn" data-lab="matte">Матовый PPF 200 мкм</button>
+          <button class="lm-btn" data-lab="hydro">Гидрофоб + Антидождь</button>
           <button class="lm-btn" data-lab="headlight">Реставрация + Бронь фар</button>
-          <button class="lm-btn" data-lab="hydro">Гидрофоб + Керамика PPF</button>
-          <button class="lm-btn" data-lab="polish">Полировка притёртостей</button>
         </div>
       </div>
 
       <div class="lab-grid">
         <div class="lab-stage" id="labStage">
-          <img src="assets/matte-ppf-split.jpg" alt="Результат работы студии NL-CARS Москва" class="lab-img-after" id="labImgAfter" />
+          <img src="assets/studio-rs7.jpg" alt="Кузов после полировки и керамики в студии NL-CARS Москва" class="lab-img-after" id="labImgAfter" />
 
           <div class="lab-before-clip" id="labBeforeClip" style="width: 48%;">
-            <img src="assets/matte-ppf-split.jpg" alt="Кузов до защиты в NL-CARS" class="lab-img-before" id="labImgBefore" />
+            <img src="assets/studio-rs7.jpg" alt="Кузов до полировки — паутинка, царапины и мутный лак" class="lab-img-before" id="labImgBefore" />
           </div>
 
           <canvas id="labFxCanvas"></canvas>
@@ -212,22 +212,22 @@
           </div>
 
           <div class="lab-tags-top">
-            <span class="lt-pill lt-before" id="labBeforeLbl">ДО · ОТКРЫТЫЙ ЛАК, СКОЛЫ, ПАУТИНКА</span>
-            <span class="lt-pill lt-after" id="labAfterLbl">ПОСЛЕ NL-CARS · МАТОВЫЙ PPF 200 МКМ</span>
+            <span class="lt-pill lt-before" id="labBeforeLbl">ДО · ПАУТИНКА, ЦАРАПИНЫ, МУТНЫЙ ЛАК</span>
+            <span class="lt-pill lt-after" id="labAfterLbl">ПОСЛЕ NL-CARS · ПОЛИРОВКА + КЕРАМИКА 9H</span>
           </div>
 
           <div class="lab-hint-bottom">
-            <span>Двигайте или кликайте по фото — сравните реальный эффект защиты в боксе NL-CARS</span>
-            <strong id="labMetricBadge">Толщина: 200 µm · STEK / NAR</strong>
+            <span>Двигайте лазерную шторку по кузову — смотрите, как исчезают паутинка, сколы и мутный налёт</span>
+            <strong id="labMetricBadge">Блеск: 42 → 99 GU · Зеркало</strong>
           </div>
         </div>
 
         <aside class="lab-aside">
           <div>
-            <span class="mono-volt" id="labSideTag">ПРОТОКОЛ NL-CARS · САТИНОВЫЙ МАТОВЫЙ PPF</span>
-            <h3 class="lab-h3" id="labSideTitle">Заводской мат и броня от гравия</h3>
+            <span class="mono-volt" id="labSideTag">ПРОТОКОЛ NL-CARS · ПОЛИРОВКА + КЕРАМИКА</span>
+            <h3 class="lab-h3" id="labSideTitle">Зеркальный глянец и удаление паутинки</h3>
             <p class="lab-desc" id="labSideDesc">
-              Превращаем обычный глянцевый цвет в дорогой сатиновый мат с максимальной защитой от сколов, пескоструя и реагентов — с аккуратным подворотом всех краёв и рёбер.
+              Убираем паутинку после моек, притёртости и голограммы с контролем толщины лака, затем закрываем кузов керамикой или бронеплёнкой PPF — глубина цвета как из салона.
             </p>
           </div>
 
@@ -260,7 +260,7 @@
       <div class="services-split">
         <div class="core-6-grid" id="core6Grid">
           <article class="core-card" data-quick-add="full_ppf">
-            <img src="assets/mercedes-ppf.jpg" alt="Полная оклейка кузова полиуретановой бронеплёнкой PPF в NL-CARS" />
+            <img src="assets/studio-rs7.jpg" alt="Полная оклейка кузова полиуретановой бронеплёнкой PPF в NL-CARS" class="cc-titanium" />
             <div class="cc-scrim"></div>
             <div class="cc-content">
               <span class="cc-num">01 · БРОНЯ PPF · STEK / NAR</span>
@@ -280,7 +280,7 @@
           </article>
 
           <article class="core-card" data-quick-add="matte_color_ppf">
-            <img src="assets/matte-ppf-split.jpg" alt="Матовый и цветной полиуретан PPF в студии NL-CARS" />
+            <img src="assets/studio-matte.jpg" alt="Матовый и цветной полиуретан PPF в студии NL-CARS" />
             <div class="cc-scrim"></div>
             <div class="cc-content">
               <span class="cc-num">03 · СТАЙЛИНГ + БРОНЯ</span>
@@ -290,7 +290,7 @@
           </article>
 
           <article class="core-card" data-quick-add="optics_glass">
-            <img src="assets/headlight-ppf.jpg" alt="Шлифовка и бронирование фар и лобового стекла в NL-CARS" />
+            <img src="assets/bmw-laser-ppf.jpg" alt="Шлифовка и бронирование фар и лобового стекла в NL-CARS" />
             <div class="cc-scrim"></div>
             <div class="cc-content">
               <span class="cc-num">04 · ОПТИКА И СТЁКЛА</span>
@@ -300,7 +300,7 @@
           </article>
 
           <article class="core-card" data-quick-add="antichrome_cer">
-            <img src="assets/bmw-g30-side.jpg" alt="Антихром и керамическое покрытие BMW G30 в NL-CARS" />
+            <img src="assets/studio-rs5.jpg" alt="Антихром и керамическое покрытие в студии NL-CARS" class="cc-titanium" />
             <div class="cc-scrim"></div>
             <div class="cc-content">
               <span class="cc-num">05 · BLACK-OUT &amp; ГИДРОФОБ</span>
@@ -492,6 +492,6 @@
 
   </main>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

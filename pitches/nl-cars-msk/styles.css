@@ -609,8 +609,8 @@ html, body {
 }
 .flare-l { left: 15%; }
 .flare-r { left: 85%; }
-.car-open-stage[data-angle="bmw"] .flare-l { left: 32%; top: 62%; width: 150px; }
-.car-open-stage[data-angle="bmw"] .flare-r { left: 65%; top: 62%; width: 150px; }
+.car-open-stage[data-angle="gloss"] .flare-l { left: 15%; top: 36%; }
+.car-open-stage[data-angle="gloss"] .flare-r { left: 85%; top: 36%; }
 
 /* Seamless feathered mask so the car floats cleanly inside the LED detailing bay */
 .car-blend-wrap {
@@ -633,7 +633,18 @@ html, body {
   filter: contrast(1.12) saturate(1.1) brightness(1.04);
   transition: filter 0.35s ease, opacity 0.22s ease;
 }
-.car-open-stage[data-angle="bmw"] .car-open-photo { object-position: center 68%; }
+/* Pure Stealth Liquid Gunmetal Titanium grading on gloss studio shot (zero red glow!) */
+.car-open-stage[data-angle="gloss"] .car-open-photo {
+  filter: saturate(0.14) contrast(1.2) brightness(1.06);
+  object-position: center 44%;
+}
+.car-open-stage[data-angle="gloss"][data-mood="led"] .car-open-photo {
+  filter: saturate(0.16) contrast(1.24) brightness(1.15);
+}
+.car-open-stage[data-angle="matte"] .car-open-photo {
+  filter: saturate(0.22) contrast(1.16) brightness(1.04);
+  object-position: center 50%;
+}
 .car-open-stage[data-mood="led"] .car-open-photo { filter: contrast(1.18) saturate(1.14) brightness(1.12); }
 .car-open-stage[data-mood="rain"] .car-open-photo { filter: contrast(1.14) saturate(1.06) brightness(0.96); }
 
@@ -651,7 +662,7 @@ html, body {
   overflow: hidden;
   -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 74%);
   mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 74%);
-  filter: blur(3px) saturate(1.25);
+  filter: blur(3px) saturate(0.35);
 }
 .car-floor-mirror img { width: 100%; height: auto; display: block; }
 
@@ -676,10 +687,10 @@ html, body {
   box-shadow: 0 0 22px rgba(200, 255, 46, 0.85);
   transition: transform 0.2s, background 0.2s, left 0.35s ease, top 0.35s ease;
 }
-.car-open-stage[data-angle="bmw"] .z-dot-btn[data-hs="0"] { left: 32% !important; top: 61% !important; }
-.car-open-stage[data-angle="bmw"] .z-dot-btn[data-hs="1"] { left: 50% !important; top: 44% !important; }
-.car-open-stage[data-angle="bmw"] .z-dot-btn[data-hs="2"] { left: 50% !important; top: 68% !important; }
-.car-open-stage[data-angle="bmw"] .z-dot-btn[data-hs="3"] { left: 66% !important; top: 61% !important; }
+.car-open-stage[data-angle="matte"] .z-dot-btn[data-hs="0"] { left: 48% !important; top: 68% !important; }
+.car-open-stage[data-angle="matte"] .z-dot-btn[data-hs="1"] { left: 42% !important; top: 36% !important; }
+.car-open-stage[data-angle="matte"] .z-dot-btn[data-hs="2"] { left: 74% !important; top: 48% !important; }
+.car-open-stage[data-angle="matte"] .z-dot-btn[data-hs="3"] { left: 26% !important; top: 52% !important; }
 .z-dot-btn:hover, .z-dot-btn.is-active {
   transform: translate(-50%, -50%) scale(1.18);
   background: #ffffff;
@@ -961,6 +972,9 @@ html, body {
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
+}
+.core-card img.cc-titanium {
+  filter: saturate(0.16) contrast(1.18) brightness(1.04);
 }
 .core-card:hover img { transform: scale(1.05); }
 .cc-scrim {
