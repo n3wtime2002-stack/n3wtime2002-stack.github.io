@@ -1,0 +1,48 @@
+# robots.txt — NIKITA / STUDIO (SEO + GEO)
+User-agent: *
+Allow: /
+Disallow: /pitches/
+
+# Поисковые роботы
+User-agent: Googlebot
+Allow: /
+Disallow: /pitches/
+
+User-agent: Yandex
+Allow: /
+Disallow: /pitches/
+
+# Роботы ИИ-поиска и нейросетей (GEO)
+User-agent: YandexAdditional
+Allow: /
+Disallow: /pitches/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /pitches/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /pitches/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /pitches/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /pitches/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /pitches/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /pitches/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /pitches/
+
+Sitemap: https://n3wtime2002-stack.github.io/sitemap.xml

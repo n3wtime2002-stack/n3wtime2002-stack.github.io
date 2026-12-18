@@ -1694,3 +1694,52 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* SEO / GEO Internal Links Hub */
+.seo-hub {
+  border-top: 1px solid var(--line-dark);
+  background: var(--obsidian-2);
+  padding: 40px 0;
+}
+.seo-hub__inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.seo-hub__lead span {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--vermilion);
+  margin-bottom: 10px;
+}
+.seo-hub__lead p {
+  margin: 0;
+  color: var(--muted-light);
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 60ch;
+}
+.seo-hub__lead strong { color: var(--text-light); }
+.seo-hub__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.seo-hub__links a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-dark-strong);
+  background: var(--obsidian);
+  transition: border-color 0.2s, color 0.2s;
+}
+.seo-hub__links a:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+@media (max-width: 820px) {
+  .seo-hub__inner { grid-template-columns: 1fr; }
+}
