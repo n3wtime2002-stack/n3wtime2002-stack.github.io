@@ -396,6 +396,11 @@ h3 {
   backdrop-filter: blur(4px);
 }
 
+.drawer-backdrop[hidden],
+.mobile-drawer[hidden] {
+  display: none !important;
+}
+
 .mobile-drawer {
   position: fixed;
   top: 0;
