@@ -3,6 +3,16 @@
 
   const TG_ADMIN = 'https://t.me/BikeXab93';
   const WA_ADMIN = 'https://wa.me/79385555752';
+  // После создания счётчика Яндекс Метрики вставьте сюда его номер (например 12345678)
+  const METRIKA_ID = null;
+
+  function trackGoal(goalName) {
+    if (METRIKA_ID && typeof window.ym === 'function') {
+      try {
+        window.ym(METRIKA_ID, 'reachGoal', goalName);
+      } catch (_) {}
+    }
+  }
 
   const BIKES = [
     {
@@ -616,9 +626,44 @@
 
       const msg = composeMessage();
       syncAltLinks();
+      trackGoal('booking_submit');
       const tgUrl = buildTgUrl(msg);
       showFeedback(false, 'Открываем Telegram @BikeXab93 с готовым текстом вашей заявки…');
       window.open(tgUrl, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  /* 9.5 Cookie Consent Banner + Metrika Click Goals */
+  function initComplianceAndGoals() {
+    const banner = document.getElementById('cookieBanner');
+    const acceptBtn = document.getElementById('cookieAccept');
+    const essentialBtn = document.getElementById('cookieEssential');
+
+    if (banner) {
+      let saved = null;
+      try {
+        saved = window.localStorage.getItem('bikehub_cookie_consent');
+      } catch (_) {}
+      if (!saved) {
+        banner.hidden = false;
+      }
+
+      function saveConsent(val) {
+        try {
+          window.localStorage.setItem('bikehub_cookie_consent', val);
+        } catch (_) {}
+        banner.hidden = true;
+      }
+
+      if (acceptBtn) acceptBtn.addEventListener('click', function () { saveConsent('all'); });
+      if (essentialBtn) essentialBtn.addEventListener('click', function () { saveConsent('essential'); });
+    }
+
+    document.querySelectorAll('a[href^="https://t.me/"]').forEach(function (a) {
+      a.addEventListener('click', function () { trackGoal('tg_click'); });
+    });
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+      a.addEventListener('click', function () { trackGoal('phone_click'); });
     });
   }
 
@@ -676,6 +721,7 @@
     initCabinetTabs();
     initLightbox();
     initBookingForm();
+    initComplianceAndGoals();
     initMotion();
   });
 })();
