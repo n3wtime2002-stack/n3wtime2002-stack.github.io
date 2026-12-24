@@ -3,14 +3,34 @@
 
   const TG_ADMIN = 'https://t.me/BikeXab93';
   const WA_ADMIN = 'https://wa.me/79385555752';
-  // После создания счётчика Яндекс Метрики вставьте сюда его номер (например 12345678)
-  const METRIKA_ID = null;
 
   function trackGoal(goalName) {
-    if (METRIKA_ID && typeof window.ym === 'function') {
-      try {
-        window.ym(METRIKA_ID, 'reachGoal', goalName);
-      } catch (_) {}
+    if (typeof window.bikehubTrack === 'function') {
+      window.bikehubTrack(goalName);
+    }
+  }
+
+  function captureUtm() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+      const found = [];
+      keys.forEach(function (k) {
+        const v = params.get(k);
+        if (v) found.push(k.replace('utm_', '') + '=' + v.replace(/[<>]/g, '').slice(0, 40));
+      });
+      if (found.length) {
+        window.sessionStorage.setItem('bikehub_utm', found.join(' · '));
+      }
+    } catch (_) {}
+  }
+
+  function getUtmLine() {
+    try {
+      const saved = window.sessionStorage.getItem('bikehub_utm');
+      return saved ? '\n• Метка: ' + saved : '';
+    } catch (_) {
+      return '';
     }
   }
 
@@ -432,7 +452,7 @@
         'Здравствуйте! Хочу забронировать электровелосипед в БайкХаб (Краснодар):\n' +
         '• Модель: ' + bike.name + ' (' + bike.battery + ')\n' +
         '• Срок: ' + weeksWord(state.weeks) + '\n' +
-        '• Расчёт по сайту: ' + formatRub(total) + '\n' +
+        '• Расчёт по сайту: ' + formatRub(total) + getUtmLine() + '\n' +
         'Подскажите, свободен ли этот вариант?';
 
       if (calcTgBtn) calcTgBtn.setAttribute('href', buildTgUrl(msg));
@@ -566,6 +586,8 @@
       if (phone) lines.push('• Телефон: ' + phone);
       if (date) lines.push('• Желаемая дата: ' + date);
       if (comment) lines.push('• Комментарий: ' + comment);
+      const utm = getUtmLine();
+      if (utm) lines.push(utm.trim());
       return lines.join('\n');
     }
 
@@ -658,13 +680,6 @@
       if (acceptBtn) acceptBtn.addEventListener('click', function () { saveConsent('all'); });
       if (essentialBtn) essentialBtn.addEventListener('click', function () { saveConsent('essential'); });
     }
-
-    document.querySelectorAll('a[href^="https://t.me/"]').forEach(function (a) {
-      a.addEventListener('click', function () { trackGoal('tg_click'); });
-    });
-    document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
-      a.addEventListener('click', function () { trackGoal('phone_click'); });
-    });
   }
 
   /* 10. GSAP Scroll Animations */
@@ -712,6 +727,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    captureUtm();
     initChrome();
     initMskStatus();
     initHeroScenes();
